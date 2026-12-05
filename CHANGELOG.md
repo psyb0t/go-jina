@@ -2,6 +2,13 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.6.2, 2026-12-05
+
+- Added the `JSON402` field (`*ErrorResponse`) and the `GetJSON402` method to the `jina` response types `CreateBatchJobV1BatchEmbeddingsPostResponse`, `CancelBatchJobV1BatchBatchIdDeleteResponse`, `GetBatchStatusV1BatchBatchIdGetResponse`, `DownloadBatchErrorsV1BatchBatchIdErrorsGetResponse`, `DownloadBatchOutputV1BatchBatchIdOutputGetResponse` and `ListBatchJobsV1BatchesGetResponse`.
+- Added the same `JSON402` field and `GetJSON402` method to `ChatCompletionsV1ChatCompletionsPostResponse`, `EmbeddingsV1EmbeddingsPostResponse`, `ListModelsV1ModelsGetResponse`, `GetModelV1ModelsModelIdGetResponse` and `RerankV1RerankPostResponse`.
+- The matching `Parse...Response` functions now decode a JSON body with HTTP status 402 into `JSON402`. Callers can read the 402 error body from these responses.
+- `jina` generates from spec version 2026.12.02.0452. The `jinareader` package is unchanged.
+
 ## v0.6.1, 2026-11-20
 
 - The module requires Go 1.26.11, up from 1.26.10, and the development image uses `golang:1.26.11-trixie`. Go 1.26.11 fixes GO-2026-6859 in `net/http`, which govulncheck reports for packages that make HTTP requests.
