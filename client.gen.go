@@ -104,6 +104,36 @@ func (e ChatMessageRole) Valid() bool {
 	}
 }
 
+// Defines values for ChoiceAnswerType.
+const (
+	ChoiceAnswerTypeChoice ChoiceAnswerType = "choice"
+)
+
+// Valid indicates whether the value is a known member of the ChoiceAnswerType enum.
+func (e ChoiceAnswerType) Valid() bool {
+	switch e {
+	case ChoiceAnswerTypeChoice:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ChoiceQuestionType.
+const (
+	ChoiceQuestionTypeChoice ChoiceQuestionType = "choice"
+)
+
+// Valid indicates whether the value is a known member of the ChoiceQuestionType enum.
+func (e ChoiceQuestionType) Valid() bool {
+	switch e {
+	case ChoiceQuestionTypeChoice:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ClipV1RequestModel.
 const (
 	ClipV1RequestModelJinaClipV1 ClipV1RequestModel = "jina-clip-v1"
@@ -350,6 +380,21 @@ func (e ColbertV2RequestModel) Valid() bool {
 	}
 }
 
+// Defines values for DecisionRequestModel.
+const (
+	DecisionRequestModelJinaDecisionV1 DecisionRequestModel = "jina-decision-v1"
+)
+
+// Valid indicates whether the value is a known member of the DecisionRequestModel enum.
+func (e DecisionRequestModel) Valid() bool {
+	switch e {
+	case DecisionRequestModelJinaDecisionV1:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EmbeddingType.
 const (
 	EmbeddingTypeBase64  EmbeddingType = "base64"
@@ -551,6 +596,36 @@ func (e ImageContentPartType) Valid() bool {
 	}
 }
 
+// Defines values for NoulAnswerType.
+const (
+	NoulAnswerTypeNoul NoulAnswerType = "noul"
+)
+
+// Valid indicates whether the value is a known member of the NoulAnswerType enum.
+func (e NoulAnswerType) Valid() bool {
+	switch e {
+	case NoulAnswerTypeNoul:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for NoulQuestionType.
+const (
+	NoulQuestionTypeNoul NoulQuestionType = "noul"
+)
+
+// Valid indicates whether the value is a known member of the NoulQuestionType enum.
+func (e NoulQuestionType) Valid() bool {
+	switch e {
+	case NoulQuestionTypeNoul:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for RerankerM0RequestModel.
 const (
 	RerankerM0RequestModelJinaRerankerM0 RerankerM0RequestModel = "jina-reranker-m0"
@@ -623,6 +698,36 @@ const (
 func (e ResponseFormatTextType) Valid() bool {
 	switch e {
 	case ResponseFormatTextTypeText:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ScoreAnswerType.
+const (
+	ScoreAnswerTypeScore ScoreAnswerType = "score"
+)
+
+// Valid indicates whether the value is a known member of the ScoreAnswerType enum.
+func (e ScoreAnswerType) Valid() bool {
+	switch e {
+	case ScoreAnswerTypeScore:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ScoreQuestionType.
+const (
+	ScoreQuestionTypeScore ScoreQuestionType = "score"
+)
+
+// Valid indicates whether the value is a known member of the ScoreQuestionType enum.
+func (e ScoreQuestionType) Valid() bool {
+	switch e {
+	case ScoreQuestionTypeScore:
 		return true
 	default:
 		return false
@@ -832,6 +937,55 @@ type ChatMessage_Content struct {
 
 // ChatMessageRole defines model for ChatMessage.Role.
 type ChatMessageRole string
+
+// ChoiceAnswer defines model for ChoiceAnswer.
+type ChoiceAnswer struct {
+	Choice        string             `json:"choice"`
+	Confidence    float64            `json:"confidence"`
+	Probabilities map[string]float64 `json:"probabilities"`
+	Type          *ChoiceAnswerType  `json:"type,omitempty"`
+}
+
+// ChoiceAnswerType defines model for ChoiceAnswer.Type.
+type ChoiceAnswerType string
+
+// ChoiceQuestion Pick one option. Each key is an option, each value its description; a null description is the key itself.
+type ChoiceQuestion struct {
+	Criteria     map[string]ChoiceQuestion_Criteria_AdditionalProperties `json:"criteria"`
+	Instructions *ChoiceQuestion_Instructions                            `json:"instructions,omitempty"`
+	Type         ChoiceQuestionType                                      `json:"type"`
+}
+
+// ChoiceQuestionCriteria0 defines model for ChoiceQuestion.Criteria.0.
+type ChoiceQuestionCriteria0 = string
+
+// ChoiceQuestionCriteria1 defines model for ChoiceQuestion.Criteria.1.
+type ChoiceQuestionCriteria1 map[string]interface{}
+
+// ChoiceQuestionCriteria2 defines model for ChoiceQuestion.Criteria.2.
+type ChoiceQuestionCriteria2 = []interface{}
+
+// ChoiceQuestion_Criteria_AdditionalProperties defines model for ChoiceQuestion.criteria.AdditionalProperties.
+type ChoiceQuestion_Criteria_AdditionalProperties struct {
+	union json.RawMessage
+}
+
+// ChoiceQuestionInstructions0 defines model for ChoiceQuestion.Instructions.0.
+type ChoiceQuestionInstructions0 = string
+
+// ChoiceQuestionInstructions1 defines model for ChoiceQuestion.Instructions.1.
+type ChoiceQuestionInstructions1 map[string]interface{}
+
+// ChoiceQuestionInstructions2 defines model for ChoiceQuestion.Instructions.2.
+type ChoiceQuestionInstructions2 = []interface{}
+
+// ChoiceQuestion_Instructions defines model for ChoiceQuestion.Instructions.
+type ChoiceQuestion_Instructions struct {
+	union json.RawMessage
+}
+
+// ChoiceQuestionType defines model for ChoiceQuestion.Type.
+type ChoiceQuestionType string
 
 // ClipV1Request CLIP v1 multimodal model for images and text in a shared vector space.
 type ClipV1Request struct {
@@ -1151,6 +1305,57 @@ type ColbertV2RequestInputType string
 
 // ColbertV2RequestModel The ColBERT model to use.
 type ColbertV2RequestModel string
+
+// DecisionRequest defines model for DecisionRequest.
+type DecisionRequest struct {
+	// Model The model to use.
+	Model     DecisionRequestModel                                      `json:"model"`
+	Questions map[string]DecisionRequest_Questions_AdditionalProperties `json:"questions"`
+	State     DecisionRequest_State                                     `json:"state"`
+}
+
+// DecisionRequestModel The model to use.
+type DecisionRequestModel string
+
+// DecisionRequest_Questions_AdditionalProperties defines model for DecisionRequest.questions.AdditionalProperties.
+type DecisionRequest_Questions_AdditionalProperties struct {
+	union json.RawMessage
+}
+
+// DecisionRequestState0 defines model for DecisionRequest.State.0.
+type DecisionRequestState0 = string
+
+// DecisionRequestState1 defines model for DecisionRequest.State.1.
+type DecisionRequestState1 map[string]interface{}
+
+// DecisionRequestState2 defines model for DecisionRequest.State.2.
+type DecisionRequestState2 = []interface{}
+
+// DecisionRequest_State defines model for DecisionRequest.State.
+type DecisionRequest_State struct {
+	union json.RawMessage
+}
+
+// DecisionResponse defines model for DecisionResponse.
+type DecisionResponse struct {
+	Answers map[string]DecisionResponse_Answers_AdditionalProperties `json:"answers"`
+	Model   string                                                   `json:"model"`
+	Usage   DecisionUsage                                            `json:"usage"`
+}
+
+// DecisionResponse_Answers_AdditionalProperties defines model for DecisionResponse.answers.AdditionalProperties.
+type DecisionResponse_Answers_AdditionalProperties struct {
+	union json.RawMessage
+}
+
+// DecisionUsage defines model for DecisionUsage.
+type DecisionUsage struct {
+	InputTokens  int `json:"input_tokens"`
+	OutputTokens int `json:"output_tokens"`
+
+	// TotalTokens `input_tokens` plus `output_tokens`. Only `input_tokens` is billed.
+	TotalTokens *int `json:"total_tokens,omitempty"`
+}
 
 // ELSERV2EmbeddingUsage Token usage statistics for Elser v2 embedding requests.
 type ELSERV2EmbeddingUsage struct {
@@ -1660,6 +1865,74 @@ type MultiEmbeddingData_Embeddings struct {
 	union json.RawMessage
 }
 
+// NoulAnswer defines model for NoulAnswer.
+type NoulAnswer struct {
+	Noul float64         `json:"noul"`
+	Type *NoulAnswerType `json:"type,omitempty"`
+}
+
+// NoulAnswerType defines model for NoulAnswer.Type.
+type NoulAnswerType string
+
+// NoulCriteria What each side means. A side left out keeps its plain yes or no meaning.
+type NoulCriteria struct {
+	False *NoulCriteria_False `json:"false,omitempty"`
+	True  *NoulCriteria_True  `json:"true,omitempty"`
+}
+
+// NoulCriteriaFalse0 defines model for NoulCriteria.False.0.
+type NoulCriteriaFalse0 = string
+
+// NoulCriteriaFalse1 defines model for NoulCriteria.False.1.
+type NoulCriteriaFalse1 map[string]interface{}
+
+// NoulCriteriaFalse2 defines model for NoulCriteria.False.2.
+type NoulCriteriaFalse2 = []interface{}
+
+// NoulCriteria_False defines model for NoulCriteria.False.
+type NoulCriteria_False struct {
+	union json.RawMessage
+}
+
+// NoulCriteriaTrue0 defines model for NoulCriteria.True.0.
+type NoulCriteriaTrue0 = string
+
+// NoulCriteriaTrue1 defines model for NoulCriteria.True.1.
+type NoulCriteriaTrue1 map[string]interface{}
+
+// NoulCriteriaTrue2 defines model for NoulCriteria.True.2.
+type NoulCriteriaTrue2 = []interface{}
+
+// NoulCriteria_True defines model for NoulCriteria.True.
+type NoulCriteria_True struct {
+	union json.RawMessage
+}
+
+// NoulQuestion A yes-or-no question. The answer is the probability of yes.
+type NoulQuestion struct {
+	// Criteria What each side means. A side left out keeps its plain yes or no meaning.
+	Criteria     *NoulCriteria              `json:"criteria,omitempty"`
+	Instructions *NoulQuestion_Instructions `json:"instructions,omitempty"`
+	Type         NoulQuestionType           `json:"type"`
+}
+
+// NoulQuestionInstructions0 defines model for NoulQuestion.Instructions.0.
+type NoulQuestionInstructions0 = string
+
+// NoulQuestionInstructions1 defines model for NoulQuestion.Instructions.1.
+type NoulQuestionInstructions1 map[string]interface{}
+
+// NoulQuestionInstructions2 defines model for NoulQuestion.Instructions.2.
+type NoulQuestionInstructions2 = []interface{}
+
+// NoulQuestion_Instructions defines model for NoulQuestion.Instructions.
+type NoulQuestion_Instructions struct {
+	union json.RawMessage
+}
+
+// NoulQuestionType defines model for NoulQuestion.Type.
+type NoulQuestionType string
+
 // OpenAIError OpenAI's error object. Our `code` and `request_id` ride inside it because
 // the OpenAI SDK keeps `body["error"]` and discards everything beside it.
 type OpenAIError struct {
@@ -1835,6 +2108,70 @@ type ResponseFormatText struct {
 // ResponseFormatTextType defines model for ResponseFormatText.Type.
 type ResponseFormatTextType string
 
+// ScoreAnswer `score` is the expected level; `legend` and `probabilities` are keyed by level.
+type ScoreAnswer struct {
+	Confidence    float64                                            `json:"confidence"`
+	Legend        map[string]ScoreAnswer_Legend_AdditionalProperties `json:"legend"`
+	Probabilities map[string]float64                                 `json:"probabilities"`
+	Score         float64                                            `json:"score"`
+	Type          *ScoreAnswerType                                   `json:"type,omitempty"`
+}
+
+// ScoreAnswerLegend0 defines model for ScoreAnswer.Legend.0.
+type ScoreAnswerLegend0 = string
+
+// ScoreAnswerLegend1 defines model for ScoreAnswer.Legend.1.
+type ScoreAnswerLegend1 map[string]interface{}
+
+// ScoreAnswerLegend2 defines model for ScoreAnswer.Legend.2.
+type ScoreAnswerLegend2 = []interface{}
+
+// ScoreAnswer_Legend_AdditionalProperties defines model for ScoreAnswer.legend.AdditionalProperties.
+type ScoreAnswer_Legend_AdditionalProperties struct {
+	union json.RawMessage
+}
+
+// ScoreAnswerType defines model for ScoreAnswer.Type.
+type ScoreAnswerType string
+
+// ScoreQuestion Place the state on an ordered scale, lowest level first.
+type ScoreQuestion struct {
+	Criteria     []ScoreQuestion_Criteria_Item `json:"criteria"`
+	Instructions *ScoreQuestion_Instructions   `json:"instructions,omitempty"`
+	Type         ScoreQuestionType             `json:"type"`
+}
+
+// ScoreQuestionCriteria0 defines model for ScoreQuestion.Criteria.0.
+type ScoreQuestionCriteria0 = string
+
+// ScoreQuestionCriteria1 defines model for ScoreQuestion.Criteria.1.
+type ScoreQuestionCriteria1 map[string]interface{}
+
+// ScoreQuestionCriteria2 defines model for ScoreQuestion.Criteria.2.
+type ScoreQuestionCriteria2 = []interface{}
+
+// ScoreQuestion_Criteria_Item defines model for ScoreQuestion.criteria.Item.
+type ScoreQuestion_Criteria_Item struct {
+	union json.RawMessage
+}
+
+// ScoreQuestionInstructions0 defines model for ScoreQuestion.Instructions.0.
+type ScoreQuestionInstructions0 = string
+
+// ScoreQuestionInstructions1 defines model for ScoreQuestion.Instructions.1.
+type ScoreQuestionInstructions1 map[string]interface{}
+
+// ScoreQuestionInstructions2 defines model for ScoreQuestion.Instructions.2.
+type ScoreQuestionInstructions2 = []interface{}
+
+// ScoreQuestion_Instructions defines model for ScoreQuestion.Instructions.
+type ScoreQuestion_Instructions struct {
+	union json.RawMessage
+}
+
+// ScoreQuestionType defines model for ScoreQuestion.Type.
+type ScoreQuestionType string
+
 // SingleEmbeddingData Single embedding result for one input item.
 type SingleEmbeddingData struct {
 	// Embedding The embedding vector: a list of floats for dense embeddings, a dict of token->score for sparse embeddings, or a base64 string for other encodings.
@@ -1927,6 +2264,9 @@ type CreateBatchJobV1BatchEmbeddingsPostJSONRequestBody = BatchEmbeddingRequest
 
 // ChatCompletionsV1ChatCompletionsPostJSONRequestBody defines body for ChatCompletionsV1ChatCompletionsPost for application/json ContentType.
 type ChatCompletionsV1ChatCompletionsPostJSONRequestBody = ChatCompletionRequest
+
+// DecisionsV1DecisionsPostJSONRequestBody defines body for DecisionsV1DecisionsPost for application/json ContentType.
+type DecisionsV1DecisionsPostJSONRequestBody = DecisionRequest
 
 // EmbeddingsV1EmbeddingsPostJSONRequestBody defines body for EmbeddingsV1EmbeddingsPost for application/json ContentType.
 type EmbeddingsV1EmbeddingsPostJSONRequestBody = EmbeddingRequest
@@ -2292,6 +2632,182 @@ func (t ChatMessage_Content) MarshalJSON() ([]byte, error) {
 }
 
 func (t *ChatMessage_Content) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsChoiceQuestionCriteria0 returns the union data inside the ChoiceQuestion_Criteria_AdditionalProperties as a ChoiceQuestionCriteria0
+func (t ChoiceQuestion_Criteria_AdditionalProperties) AsChoiceQuestionCriteria0() (ChoiceQuestionCriteria0, error) {
+	var body ChoiceQuestionCriteria0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromChoiceQuestionCriteria0 overwrites any union data inside the ChoiceQuestion_Criteria_AdditionalProperties as the provided ChoiceQuestionCriteria0
+func (t *ChoiceQuestion_Criteria_AdditionalProperties) FromChoiceQuestionCriteria0(v ChoiceQuestionCriteria0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeChoiceQuestionCriteria0 performs a merge with any union data inside the ChoiceQuestion_Criteria_AdditionalProperties, using the provided ChoiceQuestionCriteria0
+func (t *ChoiceQuestion_Criteria_AdditionalProperties) MergeChoiceQuestionCriteria0(v ChoiceQuestionCriteria0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsChoiceQuestionCriteria1 returns the union data inside the ChoiceQuestion_Criteria_AdditionalProperties as a ChoiceQuestionCriteria1
+func (t ChoiceQuestion_Criteria_AdditionalProperties) AsChoiceQuestionCriteria1() (ChoiceQuestionCriteria1, error) {
+	var body ChoiceQuestionCriteria1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromChoiceQuestionCriteria1 overwrites any union data inside the ChoiceQuestion_Criteria_AdditionalProperties as the provided ChoiceQuestionCriteria1
+func (t *ChoiceQuestion_Criteria_AdditionalProperties) FromChoiceQuestionCriteria1(v ChoiceQuestionCriteria1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeChoiceQuestionCriteria1 performs a merge with any union data inside the ChoiceQuestion_Criteria_AdditionalProperties, using the provided ChoiceQuestionCriteria1
+func (t *ChoiceQuestion_Criteria_AdditionalProperties) MergeChoiceQuestionCriteria1(v ChoiceQuestionCriteria1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsChoiceQuestionCriteria2 returns the union data inside the ChoiceQuestion_Criteria_AdditionalProperties as a ChoiceQuestionCriteria2
+func (t ChoiceQuestion_Criteria_AdditionalProperties) AsChoiceQuestionCriteria2() (ChoiceQuestionCriteria2, error) {
+	var body ChoiceQuestionCriteria2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromChoiceQuestionCriteria2 overwrites any union data inside the ChoiceQuestion_Criteria_AdditionalProperties as the provided ChoiceQuestionCriteria2
+func (t *ChoiceQuestion_Criteria_AdditionalProperties) FromChoiceQuestionCriteria2(v ChoiceQuestionCriteria2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeChoiceQuestionCriteria2 performs a merge with any union data inside the ChoiceQuestion_Criteria_AdditionalProperties, using the provided ChoiceQuestionCriteria2
+func (t *ChoiceQuestion_Criteria_AdditionalProperties) MergeChoiceQuestionCriteria2(v ChoiceQuestionCriteria2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ChoiceQuestion_Criteria_AdditionalProperties) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ChoiceQuestion_Criteria_AdditionalProperties) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsChoiceQuestionInstructions0 returns the union data inside the ChoiceQuestion_Instructions as a ChoiceQuestionInstructions0
+func (t ChoiceQuestion_Instructions) AsChoiceQuestionInstructions0() (ChoiceQuestionInstructions0, error) {
+	var body ChoiceQuestionInstructions0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromChoiceQuestionInstructions0 overwrites any union data inside the ChoiceQuestion_Instructions as the provided ChoiceQuestionInstructions0
+func (t *ChoiceQuestion_Instructions) FromChoiceQuestionInstructions0(v ChoiceQuestionInstructions0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeChoiceQuestionInstructions0 performs a merge with any union data inside the ChoiceQuestion_Instructions, using the provided ChoiceQuestionInstructions0
+func (t *ChoiceQuestion_Instructions) MergeChoiceQuestionInstructions0(v ChoiceQuestionInstructions0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsChoiceQuestionInstructions1 returns the union data inside the ChoiceQuestion_Instructions as a ChoiceQuestionInstructions1
+func (t ChoiceQuestion_Instructions) AsChoiceQuestionInstructions1() (ChoiceQuestionInstructions1, error) {
+	var body ChoiceQuestionInstructions1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromChoiceQuestionInstructions1 overwrites any union data inside the ChoiceQuestion_Instructions as the provided ChoiceQuestionInstructions1
+func (t *ChoiceQuestion_Instructions) FromChoiceQuestionInstructions1(v ChoiceQuestionInstructions1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeChoiceQuestionInstructions1 performs a merge with any union data inside the ChoiceQuestion_Instructions, using the provided ChoiceQuestionInstructions1
+func (t *ChoiceQuestion_Instructions) MergeChoiceQuestionInstructions1(v ChoiceQuestionInstructions1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsChoiceQuestionInstructions2 returns the union data inside the ChoiceQuestion_Instructions as a ChoiceQuestionInstructions2
+func (t ChoiceQuestion_Instructions) AsChoiceQuestionInstructions2() (ChoiceQuestionInstructions2, error) {
+	var body ChoiceQuestionInstructions2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromChoiceQuestionInstructions2 overwrites any union data inside the ChoiceQuestion_Instructions as the provided ChoiceQuestionInstructions2
+func (t *ChoiceQuestion_Instructions) FromChoiceQuestionInstructions2(v ChoiceQuestionInstructions2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeChoiceQuestionInstructions2 performs a merge with any union data inside the ChoiceQuestion_Instructions, using the provided ChoiceQuestionInstructions2
+func (t *ChoiceQuestion_Instructions) MergeChoiceQuestionInstructions2(v ChoiceQuestionInstructions2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ChoiceQuestion_Instructions) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ChoiceQuestion_Instructions) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -3720,6 +4236,368 @@ func (t ColbertV2Request_Input) MarshalJSON() ([]byte, error) {
 }
 
 func (t *ColbertV2Request_Input) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsChoiceQuestion returns the union data inside the DecisionRequest_Questions_AdditionalProperties as a ChoiceQuestion
+func (t DecisionRequest_Questions_AdditionalProperties) AsChoiceQuestion() (ChoiceQuestion, error) {
+	var body ChoiceQuestion
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromChoiceQuestion overwrites any union data inside the DecisionRequest_Questions_AdditionalProperties as the provided ChoiceQuestion
+func (t *DecisionRequest_Questions_AdditionalProperties) FromChoiceQuestion(v ChoiceQuestion) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"choice"}`))
+	t.union = b
+	return err
+}
+
+// MergeChoiceQuestion performs a merge with any union data inside the DecisionRequest_Questions_AdditionalProperties, using the provided ChoiceQuestion
+func (t *DecisionRequest_Questions_AdditionalProperties) MergeChoiceQuestion(v ChoiceQuestion) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"choice"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNoulQuestion returns the union data inside the DecisionRequest_Questions_AdditionalProperties as a NoulQuestion
+func (t DecisionRequest_Questions_AdditionalProperties) AsNoulQuestion() (NoulQuestion, error) {
+	var body NoulQuestion
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNoulQuestion overwrites any union data inside the DecisionRequest_Questions_AdditionalProperties as the provided NoulQuestion
+func (t *DecisionRequest_Questions_AdditionalProperties) FromNoulQuestion(v NoulQuestion) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"noul"}`))
+	t.union = b
+	return err
+}
+
+// MergeNoulQuestion performs a merge with any union data inside the DecisionRequest_Questions_AdditionalProperties, using the provided NoulQuestion
+func (t *DecisionRequest_Questions_AdditionalProperties) MergeNoulQuestion(v NoulQuestion) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"noul"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsScoreQuestion returns the union data inside the DecisionRequest_Questions_AdditionalProperties as a ScoreQuestion
+func (t DecisionRequest_Questions_AdditionalProperties) AsScoreQuestion() (ScoreQuestion, error) {
+	var body ScoreQuestion
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromScoreQuestion overwrites any union data inside the DecisionRequest_Questions_AdditionalProperties as the provided ScoreQuestion
+func (t *DecisionRequest_Questions_AdditionalProperties) FromScoreQuestion(v ScoreQuestion) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"score"}`))
+	t.union = b
+	return err
+}
+
+// MergeScoreQuestion performs a merge with any union data inside the DecisionRequest_Questions_AdditionalProperties, using the provided ScoreQuestion
+func (t *DecisionRequest_Questions_AdditionalProperties) MergeScoreQuestion(v ScoreQuestion) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"score"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t DecisionRequest_Questions_AdditionalProperties) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t DecisionRequest_Questions_AdditionalProperties) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "choice":
+		return t.AsChoiceQuestion()
+	case "noul":
+		return t.AsNoulQuestion()
+	case "score":
+		return t.AsScoreQuestion()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t DecisionRequest_Questions_AdditionalProperties) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *DecisionRequest_Questions_AdditionalProperties) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsDecisionRequestState0 returns the union data inside the DecisionRequest_State as a DecisionRequestState0
+func (t DecisionRequest_State) AsDecisionRequestState0() (DecisionRequestState0, error) {
+	var body DecisionRequestState0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDecisionRequestState0 overwrites any union data inside the DecisionRequest_State as the provided DecisionRequestState0
+func (t *DecisionRequest_State) FromDecisionRequestState0(v DecisionRequestState0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeDecisionRequestState0 performs a merge with any union data inside the DecisionRequest_State, using the provided DecisionRequestState0
+func (t *DecisionRequest_State) MergeDecisionRequestState0(v DecisionRequestState0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsDecisionRequestState1 returns the union data inside the DecisionRequest_State as a DecisionRequestState1
+func (t DecisionRequest_State) AsDecisionRequestState1() (DecisionRequestState1, error) {
+	var body DecisionRequestState1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDecisionRequestState1 overwrites any union data inside the DecisionRequest_State as the provided DecisionRequestState1
+func (t *DecisionRequest_State) FromDecisionRequestState1(v DecisionRequestState1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeDecisionRequestState1 performs a merge with any union data inside the DecisionRequest_State, using the provided DecisionRequestState1
+func (t *DecisionRequest_State) MergeDecisionRequestState1(v DecisionRequestState1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsDecisionRequestState2 returns the union data inside the DecisionRequest_State as a DecisionRequestState2
+func (t DecisionRequest_State) AsDecisionRequestState2() (DecisionRequestState2, error) {
+	var body DecisionRequestState2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDecisionRequestState2 overwrites any union data inside the DecisionRequest_State as the provided DecisionRequestState2
+func (t *DecisionRequest_State) FromDecisionRequestState2(v DecisionRequestState2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeDecisionRequestState2 performs a merge with any union data inside the DecisionRequest_State, using the provided DecisionRequestState2
+func (t *DecisionRequest_State) MergeDecisionRequestState2(v DecisionRequestState2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t DecisionRequest_State) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *DecisionRequest_State) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsChoiceAnswer returns the union data inside the DecisionResponse_Answers_AdditionalProperties as a ChoiceAnswer
+func (t DecisionResponse_Answers_AdditionalProperties) AsChoiceAnswer() (ChoiceAnswer, error) {
+	var body ChoiceAnswer
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromChoiceAnswer overwrites any union data inside the DecisionResponse_Answers_AdditionalProperties as the provided ChoiceAnswer
+func (t *DecisionResponse_Answers_AdditionalProperties) FromChoiceAnswer(v ChoiceAnswer) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"choice"}`))
+	t.union = b
+	return err
+}
+
+// MergeChoiceAnswer performs a merge with any union data inside the DecisionResponse_Answers_AdditionalProperties, using the provided ChoiceAnswer
+func (t *DecisionResponse_Answers_AdditionalProperties) MergeChoiceAnswer(v ChoiceAnswer) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"choice"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNoulAnswer returns the union data inside the DecisionResponse_Answers_AdditionalProperties as a NoulAnswer
+func (t DecisionResponse_Answers_AdditionalProperties) AsNoulAnswer() (NoulAnswer, error) {
+	var body NoulAnswer
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNoulAnswer overwrites any union data inside the DecisionResponse_Answers_AdditionalProperties as the provided NoulAnswer
+func (t *DecisionResponse_Answers_AdditionalProperties) FromNoulAnswer(v NoulAnswer) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"noul"}`))
+	t.union = b
+	return err
+}
+
+// MergeNoulAnswer performs a merge with any union data inside the DecisionResponse_Answers_AdditionalProperties, using the provided NoulAnswer
+func (t *DecisionResponse_Answers_AdditionalProperties) MergeNoulAnswer(v NoulAnswer) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"noul"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsScoreAnswer returns the union data inside the DecisionResponse_Answers_AdditionalProperties as a ScoreAnswer
+func (t DecisionResponse_Answers_AdditionalProperties) AsScoreAnswer() (ScoreAnswer, error) {
+	var body ScoreAnswer
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromScoreAnswer overwrites any union data inside the DecisionResponse_Answers_AdditionalProperties as the provided ScoreAnswer
+func (t *DecisionResponse_Answers_AdditionalProperties) FromScoreAnswer(v ScoreAnswer) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"score"}`))
+	t.union = b
+	return err
+}
+
+// MergeScoreAnswer performs a merge with any union data inside the DecisionResponse_Answers_AdditionalProperties, using the provided ScoreAnswer
+func (t *DecisionResponse_Answers_AdditionalProperties) MergeScoreAnswer(v ScoreAnswer) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"score"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t DecisionResponse_Answers_AdditionalProperties) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t DecisionResponse_Answers_AdditionalProperties) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "choice":
+		return t.AsChoiceAnswer()
+	case "noul":
+		return t.AsNoulAnswer()
+	case "score":
+		return t.AsScoreAnswer()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t DecisionResponse_Answers_AdditionalProperties) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *DecisionResponse_Answers_AdditionalProperties) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -5533,6 +6411,270 @@ func (t *MultiEmbeddingData_Embeddings) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsNoulCriteriaFalse0 returns the union data inside the NoulCriteria_False as a NoulCriteriaFalse0
+func (t NoulCriteria_False) AsNoulCriteriaFalse0() (NoulCriteriaFalse0, error) {
+	var body NoulCriteriaFalse0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNoulCriteriaFalse0 overwrites any union data inside the NoulCriteria_False as the provided NoulCriteriaFalse0
+func (t *NoulCriteria_False) FromNoulCriteriaFalse0(v NoulCriteriaFalse0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNoulCriteriaFalse0 performs a merge with any union data inside the NoulCriteria_False, using the provided NoulCriteriaFalse0
+func (t *NoulCriteria_False) MergeNoulCriteriaFalse0(v NoulCriteriaFalse0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNoulCriteriaFalse1 returns the union data inside the NoulCriteria_False as a NoulCriteriaFalse1
+func (t NoulCriteria_False) AsNoulCriteriaFalse1() (NoulCriteriaFalse1, error) {
+	var body NoulCriteriaFalse1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNoulCriteriaFalse1 overwrites any union data inside the NoulCriteria_False as the provided NoulCriteriaFalse1
+func (t *NoulCriteria_False) FromNoulCriteriaFalse1(v NoulCriteriaFalse1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNoulCriteriaFalse1 performs a merge with any union data inside the NoulCriteria_False, using the provided NoulCriteriaFalse1
+func (t *NoulCriteria_False) MergeNoulCriteriaFalse1(v NoulCriteriaFalse1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNoulCriteriaFalse2 returns the union data inside the NoulCriteria_False as a NoulCriteriaFalse2
+func (t NoulCriteria_False) AsNoulCriteriaFalse2() (NoulCriteriaFalse2, error) {
+	var body NoulCriteriaFalse2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNoulCriteriaFalse2 overwrites any union data inside the NoulCriteria_False as the provided NoulCriteriaFalse2
+func (t *NoulCriteria_False) FromNoulCriteriaFalse2(v NoulCriteriaFalse2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNoulCriteriaFalse2 performs a merge with any union data inside the NoulCriteria_False, using the provided NoulCriteriaFalse2
+func (t *NoulCriteria_False) MergeNoulCriteriaFalse2(v NoulCriteriaFalse2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t NoulCriteria_False) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *NoulCriteria_False) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsNoulCriteriaTrue0 returns the union data inside the NoulCriteria_True as a NoulCriteriaTrue0
+func (t NoulCriteria_True) AsNoulCriteriaTrue0() (NoulCriteriaTrue0, error) {
+	var body NoulCriteriaTrue0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNoulCriteriaTrue0 overwrites any union data inside the NoulCriteria_True as the provided NoulCriteriaTrue0
+func (t *NoulCriteria_True) FromNoulCriteriaTrue0(v NoulCriteriaTrue0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNoulCriteriaTrue0 performs a merge with any union data inside the NoulCriteria_True, using the provided NoulCriteriaTrue0
+func (t *NoulCriteria_True) MergeNoulCriteriaTrue0(v NoulCriteriaTrue0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNoulCriteriaTrue1 returns the union data inside the NoulCriteria_True as a NoulCriteriaTrue1
+func (t NoulCriteria_True) AsNoulCriteriaTrue1() (NoulCriteriaTrue1, error) {
+	var body NoulCriteriaTrue1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNoulCriteriaTrue1 overwrites any union data inside the NoulCriteria_True as the provided NoulCriteriaTrue1
+func (t *NoulCriteria_True) FromNoulCriteriaTrue1(v NoulCriteriaTrue1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNoulCriteriaTrue1 performs a merge with any union data inside the NoulCriteria_True, using the provided NoulCriteriaTrue1
+func (t *NoulCriteria_True) MergeNoulCriteriaTrue1(v NoulCriteriaTrue1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNoulCriteriaTrue2 returns the union data inside the NoulCriteria_True as a NoulCriteriaTrue2
+func (t NoulCriteria_True) AsNoulCriteriaTrue2() (NoulCriteriaTrue2, error) {
+	var body NoulCriteriaTrue2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNoulCriteriaTrue2 overwrites any union data inside the NoulCriteria_True as the provided NoulCriteriaTrue2
+func (t *NoulCriteria_True) FromNoulCriteriaTrue2(v NoulCriteriaTrue2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNoulCriteriaTrue2 performs a merge with any union data inside the NoulCriteria_True, using the provided NoulCriteriaTrue2
+func (t *NoulCriteria_True) MergeNoulCriteriaTrue2(v NoulCriteriaTrue2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t NoulCriteria_True) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *NoulCriteria_True) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsNoulQuestionInstructions0 returns the union data inside the NoulQuestion_Instructions as a NoulQuestionInstructions0
+func (t NoulQuestion_Instructions) AsNoulQuestionInstructions0() (NoulQuestionInstructions0, error) {
+	var body NoulQuestionInstructions0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNoulQuestionInstructions0 overwrites any union data inside the NoulQuestion_Instructions as the provided NoulQuestionInstructions0
+func (t *NoulQuestion_Instructions) FromNoulQuestionInstructions0(v NoulQuestionInstructions0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNoulQuestionInstructions0 performs a merge with any union data inside the NoulQuestion_Instructions, using the provided NoulQuestionInstructions0
+func (t *NoulQuestion_Instructions) MergeNoulQuestionInstructions0(v NoulQuestionInstructions0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNoulQuestionInstructions1 returns the union data inside the NoulQuestion_Instructions as a NoulQuestionInstructions1
+func (t NoulQuestion_Instructions) AsNoulQuestionInstructions1() (NoulQuestionInstructions1, error) {
+	var body NoulQuestionInstructions1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNoulQuestionInstructions1 overwrites any union data inside the NoulQuestion_Instructions as the provided NoulQuestionInstructions1
+func (t *NoulQuestion_Instructions) FromNoulQuestionInstructions1(v NoulQuestionInstructions1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNoulQuestionInstructions1 performs a merge with any union data inside the NoulQuestion_Instructions, using the provided NoulQuestionInstructions1
+func (t *NoulQuestion_Instructions) MergeNoulQuestionInstructions1(v NoulQuestionInstructions1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsNoulQuestionInstructions2 returns the union data inside the NoulQuestion_Instructions as a NoulQuestionInstructions2
+func (t NoulQuestion_Instructions) AsNoulQuestionInstructions2() (NoulQuestionInstructions2, error) {
+	var body NoulQuestionInstructions2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromNoulQuestionInstructions2 overwrites any union data inside the NoulQuestion_Instructions as the provided NoulQuestionInstructions2
+func (t *NoulQuestion_Instructions) FromNoulQuestionInstructions2(v NoulQuestionInstructions2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeNoulQuestionInstructions2 performs a merge with any union data inside the NoulQuestion_Instructions, using the provided NoulQuestionInstructions2
+func (t *NoulQuestion_Instructions) MergeNoulQuestionInstructions2(v NoulQuestionInstructions2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t NoulQuestion_Instructions) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *NoulQuestion_Instructions) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsRerankerM0RequestDocuments0 returns the union data inside the RerankerM0Request_Documents_Item as a RerankerM0RequestDocuments0
 func (t RerankerM0Request_Documents_Item) AsRerankerM0RequestDocuments0() (RerankerM0RequestDocuments0, error) {
 	var body RerankerM0RequestDocuments0
@@ -5958,6 +7100,270 @@ func (t *RerankingResult_Document) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsScoreAnswerLegend0 returns the union data inside the ScoreAnswer_Legend_AdditionalProperties as a ScoreAnswerLegend0
+func (t ScoreAnswer_Legend_AdditionalProperties) AsScoreAnswerLegend0() (ScoreAnswerLegend0, error) {
+	var body ScoreAnswerLegend0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromScoreAnswerLegend0 overwrites any union data inside the ScoreAnswer_Legend_AdditionalProperties as the provided ScoreAnswerLegend0
+func (t *ScoreAnswer_Legend_AdditionalProperties) FromScoreAnswerLegend0(v ScoreAnswerLegend0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeScoreAnswerLegend0 performs a merge with any union data inside the ScoreAnswer_Legend_AdditionalProperties, using the provided ScoreAnswerLegend0
+func (t *ScoreAnswer_Legend_AdditionalProperties) MergeScoreAnswerLegend0(v ScoreAnswerLegend0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsScoreAnswerLegend1 returns the union data inside the ScoreAnswer_Legend_AdditionalProperties as a ScoreAnswerLegend1
+func (t ScoreAnswer_Legend_AdditionalProperties) AsScoreAnswerLegend1() (ScoreAnswerLegend1, error) {
+	var body ScoreAnswerLegend1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromScoreAnswerLegend1 overwrites any union data inside the ScoreAnswer_Legend_AdditionalProperties as the provided ScoreAnswerLegend1
+func (t *ScoreAnswer_Legend_AdditionalProperties) FromScoreAnswerLegend1(v ScoreAnswerLegend1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeScoreAnswerLegend1 performs a merge with any union data inside the ScoreAnswer_Legend_AdditionalProperties, using the provided ScoreAnswerLegend1
+func (t *ScoreAnswer_Legend_AdditionalProperties) MergeScoreAnswerLegend1(v ScoreAnswerLegend1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsScoreAnswerLegend2 returns the union data inside the ScoreAnswer_Legend_AdditionalProperties as a ScoreAnswerLegend2
+func (t ScoreAnswer_Legend_AdditionalProperties) AsScoreAnswerLegend2() (ScoreAnswerLegend2, error) {
+	var body ScoreAnswerLegend2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromScoreAnswerLegend2 overwrites any union data inside the ScoreAnswer_Legend_AdditionalProperties as the provided ScoreAnswerLegend2
+func (t *ScoreAnswer_Legend_AdditionalProperties) FromScoreAnswerLegend2(v ScoreAnswerLegend2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeScoreAnswerLegend2 performs a merge with any union data inside the ScoreAnswer_Legend_AdditionalProperties, using the provided ScoreAnswerLegend2
+func (t *ScoreAnswer_Legend_AdditionalProperties) MergeScoreAnswerLegend2(v ScoreAnswerLegend2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ScoreAnswer_Legend_AdditionalProperties) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ScoreAnswer_Legend_AdditionalProperties) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsScoreQuestionCriteria0 returns the union data inside the ScoreQuestion_Criteria_Item as a ScoreQuestionCriteria0
+func (t ScoreQuestion_Criteria_Item) AsScoreQuestionCriteria0() (ScoreQuestionCriteria0, error) {
+	var body ScoreQuestionCriteria0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromScoreQuestionCriteria0 overwrites any union data inside the ScoreQuestion_Criteria_Item as the provided ScoreQuestionCriteria0
+func (t *ScoreQuestion_Criteria_Item) FromScoreQuestionCriteria0(v ScoreQuestionCriteria0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeScoreQuestionCriteria0 performs a merge with any union data inside the ScoreQuestion_Criteria_Item, using the provided ScoreQuestionCriteria0
+func (t *ScoreQuestion_Criteria_Item) MergeScoreQuestionCriteria0(v ScoreQuestionCriteria0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsScoreQuestionCriteria1 returns the union data inside the ScoreQuestion_Criteria_Item as a ScoreQuestionCriteria1
+func (t ScoreQuestion_Criteria_Item) AsScoreQuestionCriteria1() (ScoreQuestionCriteria1, error) {
+	var body ScoreQuestionCriteria1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromScoreQuestionCriteria1 overwrites any union data inside the ScoreQuestion_Criteria_Item as the provided ScoreQuestionCriteria1
+func (t *ScoreQuestion_Criteria_Item) FromScoreQuestionCriteria1(v ScoreQuestionCriteria1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeScoreQuestionCriteria1 performs a merge with any union data inside the ScoreQuestion_Criteria_Item, using the provided ScoreQuestionCriteria1
+func (t *ScoreQuestion_Criteria_Item) MergeScoreQuestionCriteria1(v ScoreQuestionCriteria1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsScoreQuestionCriteria2 returns the union data inside the ScoreQuestion_Criteria_Item as a ScoreQuestionCriteria2
+func (t ScoreQuestion_Criteria_Item) AsScoreQuestionCriteria2() (ScoreQuestionCriteria2, error) {
+	var body ScoreQuestionCriteria2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromScoreQuestionCriteria2 overwrites any union data inside the ScoreQuestion_Criteria_Item as the provided ScoreQuestionCriteria2
+func (t *ScoreQuestion_Criteria_Item) FromScoreQuestionCriteria2(v ScoreQuestionCriteria2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeScoreQuestionCriteria2 performs a merge with any union data inside the ScoreQuestion_Criteria_Item, using the provided ScoreQuestionCriteria2
+func (t *ScoreQuestion_Criteria_Item) MergeScoreQuestionCriteria2(v ScoreQuestionCriteria2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ScoreQuestion_Criteria_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ScoreQuestion_Criteria_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsScoreQuestionInstructions0 returns the union data inside the ScoreQuestion_Instructions as a ScoreQuestionInstructions0
+func (t ScoreQuestion_Instructions) AsScoreQuestionInstructions0() (ScoreQuestionInstructions0, error) {
+	var body ScoreQuestionInstructions0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromScoreQuestionInstructions0 overwrites any union data inside the ScoreQuestion_Instructions as the provided ScoreQuestionInstructions0
+func (t *ScoreQuestion_Instructions) FromScoreQuestionInstructions0(v ScoreQuestionInstructions0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeScoreQuestionInstructions0 performs a merge with any union data inside the ScoreQuestion_Instructions, using the provided ScoreQuestionInstructions0
+func (t *ScoreQuestion_Instructions) MergeScoreQuestionInstructions0(v ScoreQuestionInstructions0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsScoreQuestionInstructions1 returns the union data inside the ScoreQuestion_Instructions as a ScoreQuestionInstructions1
+func (t ScoreQuestion_Instructions) AsScoreQuestionInstructions1() (ScoreQuestionInstructions1, error) {
+	var body ScoreQuestionInstructions1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromScoreQuestionInstructions1 overwrites any union data inside the ScoreQuestion_Instructions as the provided ScoreQuestionInstructions1
+func (t *ScoreQuestion_Instructions) FromScoreQuestionInstructions1(v ScoreQuestionInstructions1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeScoreQuestionInstructions1 performs a merge with any union data inside the ScoreQuestion_Instructions, using the provided ScoreQuestionInstructions1
+func (t *ScoreQuestion_Instructions) MergeScoreQuestionInstructions1(v ScoreQuestionInstructions1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsScoreQuestionInstructions2 returns the union data inside the ScoreQuestion_Instructions as a ScoreQuestionInstructions2
+func (t ScoreQuestion_Instructions) AsScoreQuestionInstructions2() (ScoreQuestionInstructions2, error) {
+	var body ScoreQuestionInstructions2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromScoreQuestionInstructions2 overwrites any union data inside the ScoreQuestion_Instructions as the provided ScoreQuestionInstructions2
+func (t *ScoreQuestion_Instructions) FromScoreQuestionInstructions2(v ScoreQuestionInstructions2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeScoreQuestionInstructions2 performs a merge with any union data inside the ScoreQuestion_Instructions, using the provided ScoreQuestionInstructions2
+func (t *ScoreQuestion_Instructions) MergeScoreQuestionInstructions2(v ScoreQuestionInstructions2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ScoreQuestion_Instructions) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ScoreQuestion_Instructions) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsSingleEmbeddingDataEmbedding0 returns the union data inside the SingleEmbeddingData_Embedding as a SingleEmbeddingDataEmbedding0
 func (t SingleEmbeddingData_Embedding) AsSingleEmbeddingDataEmbedding0() (SingleEmbeddingDataEmbedding0, error) {
 	var body SingleEmbeddingDataEmbedding0
@@ -6253,6 +7659,24 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/chat/completions (the `ChatCompletionsV1ChatCompletionsPost` operationId).
 	ChatCompletionsV1ChatCompletionsPost(ctx context.Context, body ChatCompletionsV1ChatCompletionsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// DecisionsV1DecisionsPostWithBody Decisions
+	//
+	// Answer named `choice`, `noul` (yes/no) and `score` questions about one state, with a probability for every option.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/decisions (the `DecisionsV1DecisionsPost` operationId).
+	DecisionsV1DecisionsPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DecisionsV1DecisionsPost Decisions
+	//
+	// Answer named `choice`, `noul` (yes/no) and `score` questions about one state, with a probability for every option.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/decisions (the `DecisionsV1DecisionsPost` operationId).
+	DecisionsV1DecisionsPost(ctx context.Context, body DecisionsV1DecisionsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// EmbeddingsV1EmbeddingsPostWithBody Embeddings
 	//
 	// Embed text, images, audio, video or PDFs as dense vectors.
@@ -6468,6 +7892,44 @@ func (c *Client) ChatCompletionsV1ChatCompletionsPostWithBody(ctx context.Contex
 // Corresponds with POST /v1/chat/completions (the `ChatCompletionsV1ChatCompletionsPost` operationId).
 func (c *Client) ChatCompletionsV1ChatCompletionsPost(ctx context.Context, body ChatCompletionsV1ChatCompletionsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewChatCompletionsV1ChatCompletionsPostRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DecisionsV1DecisionsPostWithBody Decisions
+//
+// Answer named `choice`, `noul` (yes/no) and `score` questions about one state, with a probability for every option.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/decisions (the `DecisionsV1DecisionsPost` operationId).
+func (c *Client) DecisionsV1DecisionsPostWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDecisionsV1DecisionsPostRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DecisionsV1DecisionsPost Decisions
+//
+// Answer named `choice`, `noul` (yes/no) and `score` questions about one state, with a probability for every option.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/decisions (the `DecisionsV1DecisionsPost` operationId).
+func (c *Client) DecisionsV1DecisionsPost(ctx context.Context, body DecisionsV1DecisionsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDecisionsV1DecisionsPostRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6871,6 +8333,46 @@ func NewChatCompletionsV1ChatCompletionsPostRequestWithBody(server string, conte
 	return req, nil
 }
 
+// NewDecisionsV1DecisionsPostRequest calls the generic DecisionsV1DecisionsPost builder with application/json body
+func NewDecisionsV1DecisionsPostRequest(server string, body DecisionsV1DecisionsPostJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDecisionsV1DecisionsPostRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewDecisionsV1DecisionsPostRequestWithBody constructs an http.Request for the DecisionsV1DecisionsPost method, with any body, and a specified content type
+func NewDecisionsV1DecisionsPostRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/decisions")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewEmbeddingsV1EmbeddingsPostRequest calls the generic EmbeddingsV1EmbeddingsPost builder with application/json body
 func NewEmbeddingsV1EmbeddingsPostRequest(server string, body EmbeddingsV1EmbeddingsPostJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -7136,6 +8638,24 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/chat/completions (the `ChatCompletionsV1ChatCompletionsPost` operationId).
 	ChatCompletionsV1ChatCompletionsPostWithResponse(ctx context.Context, body ChatCompletionsV1ChatCompletionsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*ChatCompletionsV1ChatCompletionsPostResponse, error)
+
+	// DecisionsV1DecisionsPostWithBodyWithResponse Decisions
+	//
+	// Answer named `choice`, `noul` (yes/no) and `score` questions about one state, with a probability for every option.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/decisions (the `DecisionsV1DecisionsPost` operationId).
+	DecisionsV1DecisionsPostWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DecisionsV1DecisionsPostResponse, error)
+
+	// DecisionsV1DecisionsPostWithResponse Decisions
+	//
+	// Answer named `choice`, `noul` (yes/no) and `score` questions about one state, with a probability for every option.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/decisions (the `DecisionsV1DecisionsPost` operationId).
+	DecisionsV1DecisionsPostWithResponse(ctx context.Context, body DecisionsV1DecisionsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*DecisionsV1DecisionsPostResponse, error)
 
 	// EmbeddingsV1EmbeddingsPostWithBodyWithResponse Embeddings
 	//
@@ -8031,6 +9551,124 @@ func (r ChatCompletionsV1ChatCompletionsPostResponse) ContentType() string {
 	return ""
 }
 
+type DecisionsV1DecisionsPostResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DecisionResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ErrorResponse
+	// JSON402 the response for an HTTP 402 `application/json` response
+	JSON402 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *ErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *ErrorResponse
+	// JSON504 the response for an HTTP 504 `application/json` response
+	JSON504 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DecisionsV1DecisionsPostResponse) GetJSON200() *DecisionResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r DecisionsV1DecisionsPostResponse) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r DecisionsV1DecisionsPostResponse) GetJSON401() *ErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON402 returns the response for an HTTP 402 `application/json` response
+func (r DecisionsV1DecisionsPostResponse) GetJSON402() *ErrorResponse {
+	return r.JSON402
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DecisionsV1DecisionsPostResponse) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r DecisionsV1DecisionsPostResponse) GetJSON404() *ErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r DecisionsV1DecisionsPostResponse) GetJSON409() *ErrorResponse {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r DecisionsV1DecisionsPostResponse) GetJSON422() *ErrorResponse {
+	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r DecisionsV1DecisionsPostResponse) GetJSON429() *ErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DecisionsV1DecisionsPostResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r DecisionsV1DecisionsPostResponse) GetJSON503() *ErrorResponse {
+	return r.JSON503
+}
+
+// GetJSON504 returns the response for an HTTP 504 `application/json` response
+func (r DecisionsV1DecisionsPostResponse) GetJSON504() *ErrorResponse {
+	return r.JSON504
+}
+
+// GetBody returns the raw response body bytes
+func (r DecisionsV1DecisionsPostResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DecisionsV1DecisionsPostResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DecisionsV1DecisionsPostResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DecisionsV1DecisionsPostResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type EmbeddingsV1EmbeddingsPostResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -8636,6 +10274,36 @@ func (c *ClientWithResponses) ChatCompletionsV1ChatCompletionsPostWithResponse(c
 		return nil, err
 	}
 	return ParseChatCompletionsV1ChatCompletionsPostResponse(rsp)
+}
+
+// DecisionsV1DecisionsPostWithBodyWithResponse Decisions
+//
+// Answer named `choice`, `noul` (yes/no) and `score` questions about one state, with a probability for every option.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/decisions (the `DecisionsV1DecisionsPost` operationId).
+func (c *ClientWithResponses) DecisionsV1DecisionsPostWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DecisionsV1DecisionsPostResponse, error) {
+	rsp, err := c.DecisionsV1DecisionsPostWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDecisionsV1DecisionsPostResponse(rsp)
+}
+
+// DecisionsV1DecisionsPostWithResponse Decisions
+//
+// Answer named `choice`, `noul` (yes/no) and `score` questions about one state, with a probability for every option.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/decisions (the `DecisionsV1DecisionsPost` operationId).
+func (c *ClientWithResponses) DecisionsV1DecisionsPostWithResponse(ctx context.Context, body DecisionsV1DecisionsPostJSONRequestBody, reqEditors ...RequestEditorFn) (*DecisionsV1DecisionsPostResponse, error) {
+	rsp, err := c.DecisionsV1DecisionsPost(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDecisionsV1DecisionsPostResponse(rsp)
 }
 
 // EmbeddingsV1EmbeddingsPostWithBodyWithResponse Embeddings
@@ -9452,6 +11120,109 @@ func ParseChatCompletionsV1ChatCompletionsPostResponse(rsp *http.Response) (*Cha
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 504:
 		var dest OpenAIErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON504 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDecisionsV1DecisionsPostResponse parses an HTTP response from a DecisionsV1DecisionsPostWithResponse call
+func ParseDecisionsV1DecisionsPostResponse(rsp *http.Response) (*DecisionsV1DecisionsPostResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DecisionsV1DecisionsPostResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DecisionResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 504:
+		var dest ErrorResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

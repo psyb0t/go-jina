@@ -2,6 +2,15 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.7.0, 2026-12-11
+
+- Added the `POST /v1/decisions` operation to `jina`. New `Client` methods: `DecisionsV1DecisionsPost` and `DecisionsV1DecisionsPostWithBody`. New `ClientWithResponses` methods: `DecisionsV1DecisionsPostWithResponse` and `DecisionsV1DecisionsPostWithBodyWithResponse`.
+- Added the request builders `NewDecisionsV1DecisionsPostRequest` and `NewDecisionsV1DecisionsPostRequestWithBody`, the parser `ParseDecisionsV1DecisionsPostResponse`, and the types `DecisionsV1DecisionsPostJSONRequestBody` and `DecisionsV1DecisionsPostResponse`.
+- Added the decision models `DecisionRequest`, `DecisionResponse`, `DecisionUsage` and `DecisionRequestModel` (with the value `DecisionRequestModelJinaDecisionV1`), plus the question types `ChoiceQuestion`, `NoulQuestion` and `ScoreQuestion` and the answer types `ChoiceAnswer`, `NoulAnswer` and `ScoreAnswer`, with their union helper types.
+- The `ClientInterface` and `ClientWithResponsesInterface` interfaces in `jina` gained the four matching decisions methods. Custom implementations or mocks of these interfaces must add them.
+- `jina` generates from spec version 2026.12.11.0414. The `jinareader` package is unchanged.
+- The module requires Go 1.26.12, up from 1.26.11, and the development image uses `golang:1.26.12-trixie`. The setup reference in the agent skill lists Go 1.26.12 as the minimum version. The bump resolves the govulncheck findings in the standard library, including GO-2026-7052 and GO-2026-7051 in `net/http`.
+
 ## v0.6.2, 2026-12-05
 
 - Added the `JSON402` field (`*ErrorResponse`) and the `GetJSON402` method to the `jina` response types `CreateBatchJobV1BatchEmbeddingsPostResponse`, `CancelBatchJobV1BatchBatchIdDeleteResponse`, `GetBatchStatusV1BatchBatchIdGetResponse`, `DownloadBatchErrorsV1BatchBatchIdErrorsGetResponse`, `DownloadBatchOutputV1BatchBatchIdOutputGetResponse` and `ListBatchJobsV1BatchesGetResponse`.
