@@ -532,15 +532,21 @@ func (e EmbeddingsV4RequestTask) Valid() bool {
 
 // Defines values for EmbeddingsV5RequestModel.
 const (
-	EmbeddingsV5RequestModelJinaEmbeddingsV5OmniNano  EmbeddingsV5RequestModel = "jina-embeddings-v5-omni-nano"
-	EmbeddingsV5RequestModelJinaEmbeddingsV5OmniSmall EmbeddingsV5RequestModel = "jina-embeddings-v5-omni-small"
-	EmbeddingsV5RequestModelJinaEmbeddingsV5TextNano  EmbeddingsV5RequestModel = "jina-embeddings-v5-text-nano"
-	EmbeddingsV5RequestModelJinaEmbeddingsV5TextSmall EmbeddingsV5RequestModel = "jina-embeddings-v5-text-small"
+	EmbeddingsV5RequestModelJinaEmbeddingsV51OmniNano  EmbeddingsV5RequestModel = "jina-embeddings-v5.1-omni-nano"
+	EmbeddingsV5RequestModelJinaEmbeddingsV51OmniSmall EmbeddingsV5RequestModel = "jina-embeddings-v5.1-omni-small"
+	EmbeddingsV5RequestModelJinaEmbeddingsV5OmniNano   EmbeddingsV5RequestModel = "jina-embeddings-v5-omni-nano"
+	EmbeddingsV5RequestModelJinaEmbeddingsV5OmniSmall  EmbeddingsV5RequestModel = "jina-embeddings-v5-omni-small"
+	EmbeddingsV5RequestModelJinaEmbeddingsV5TextNano   EmbeddingsV5RequestModel = "jina-embeddings-v5-text-nano"
+	EmbeddingsV5RequestModelJinaEmbeddingsV5TextSmall  EmbeddingsV5RequestModel = "jina-embeddings-v5-text-small"
 )
 
 // Valid indicates whether the value is a known member of the EmbeddingsV5RequestModel enum.
 func (e EmbeddingsV5RequestModel) Valid() bool {
 	switch e {
+	case EmbeddingsV5RequestModelJinaEmbeddingsV51OmniNano:
+		return true
+	case EmbeddingsV5RequestModelJinaEmbeddingsV51OmniSmall:
+		return true
 	case EmbeddingsV5RequestModelJinaEmbeddingsV5OmniNano:
 		return true
 	case EmbeddingsV5RequestModelJinaEmbeddingsV5OmniSmall:
@@ -4909,6 +4915,10 @@ func (t EmbeddingRequest) ValueByDiscriminator() (interface{}, error) {
 	case "jina-embeddings-v5-text-nano":
 		return t.AsEmbeddingsV5Request()
 	case "jina-embeddings-v5-text-small":
+		return t.AsEmbeddingsV5Request()
+	case "jina-embeddings-v5.1-omni-nano":
+		return t.AsEmbeddingsV5Request()
+	case "jina-embeddings-v5.1-omni-small":
 		return t.AsEmbeddingsV5Request()
 	default:
 		return nil, errors.New("unknown discriminator value: " + discriminator)

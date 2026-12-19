@@ -2,6 +2,14 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.8.0, 2026-12-19
+
+- Added the models `EmbeddingsV5RequestModelJinaEmbeddingsV51OmniNano` ("jina-embeddings-v5.1-omni-nano") and `EmbeddingsV5RequestModelJinaEmbeddingsV51OmniSmall` ("jina-embeddings-v5.1-omni-small") to `jina`. `EmbeddingRequest.ValueByDiscriminator` and `EmbeddingsV5RequestModel.Valid` accept both.
+- Added the `JSON501` field and `GetJSON501` method to the `jinareader` response types `GetResponse`, `PostResponse`, `GetTargetUrlResponse`, `PostTargetUrlResponse` and `PostReadResponse`. The matching `Parse...Response` functions decode a 501 body into it.
+- Added the error type `ServiceFeatureNotConfiguredError0x3a` to `jinareader`.
+- Added the fields `LdJson`, `Pageshot`, `ResponseHeaders` and `Screenshot` to the formatted page type in `jinareader`.
+- The position-based names oapi-codegen gives anonymous and union types in `jinareader` shifted by one slot. For example `FormattedPageDto0x43` is now `FormattedPageDto0x44`, `CrawlerOptionsHeaderOnly0x3b` is now `CrawlerOptionsHeaderOnly0x3c`, `ResourceNotFoundError0x45` is now `ResourceNotFoundError0x46`, `ServiceNodeResourceDrainError0x3a` is now `ServiceNodeResourceDrainError0x3b` and `OutputServerEventStream0x44` is now `OutputServerEventStream0x45`. Their numbered member aliases and `From`, `Merge` and `As` helpers were renamed the same way. Code that names these generated types directly must update it.
+
 ## v0.7.0, 2026-12-11
 
 - Added the `POST /v1/decisions` operation to `jina`. New `Client` methods: `DecisionsV1DecisionsPost` and `DecisionsV1DecisionsPostWithBody`. New `ClientWithResponses` methods: `DecisionsV1DecisionsPostWithResponse` and `DecisionsV1DecisionsPostWithBodyWithResponse`.

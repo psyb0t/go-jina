@@ -8252,8 +8252,10 @@ type GetResponse struct {
 	JSON451 *HarmfulContentError0x38
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *DownstreamServiceError0x39
+	// JSON501 the response for an HTTP 501 `application/json` response
+	JSON501 *ServiceFeatureNotConfiguredError0x3a
 	// JSON503 the response for an HTTP 503 `application/json` response
-	JSON503 *ServiceNodeResourceDrainError0x3a
+	JSON503 *ServiceNodeResourceDrainError0x3b
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -8311,8 +8313,13 @@ func (r GetResponse) GetJSON500() *DownstreamServiceError0x39 {
 	return r.JSON500
 }
 
+// GetJSON501 returns the response for an HTTP 501 `application/json` response
+func (r GetResponse) GetJSON501() *ServiceFeatureNotConfiguredError0x3a {
+	return r.JSON501
+}
+
 // GetJSON503 returns the response for an HTTP 503 `application/json` response
-func (r GetResponse) GetJSON503() *ServiceNodeResourceDrainError0x3a {
+func (r GetResponse) GetJSON503() *ServiceNodeResourceDrainError0x3b {
 	return r.JSON503
 }
 
@@ -8368,7 +8375,7 @@ type PostResponse struct {
 		// - Cast to: &lt; **FormattedPageDto** &gt;
 		//
 		// - Member of &lt;ReaderEnvelope&gt;
-		Data *FormattedPageDto0x43 `json:"data,omitempty"`
+		Data *FormattedPageDto0x44 `json:"data,omitempty"`
 
 		// Meta The metadata that the payload sometimes came with
 		//
@@ -8410,8 +8417,10 @@ type PostResponse struct {
 	JSON451 *HarmfulContentError0x38
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *DownstreamServiceError0x39
+	// JSON501 the response for an HTTP 501 `application/json` response
+	JSON501 *ServiceFeatureNotConfiguredError0x3a
 	// JSON503 the response for an HTTP 503 `application/json` response
-	JSON503 *ServiceNodeResourceDrainError0x3a
+	JSON503 *ServiceNodeResourceDrainError0x3b
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -8434,7 +8443,7 @@ func (r PostResponse) GetJSON200() *struct {
 	// - Cast to: &lt; **FormattedPageDto** &gt;
 	//
 	// - Member of &lt;ReaderEnvelope&gt;
-	Data *FormattedPageDto0x43 `json:"data,omitempty"`
+	Data *FormattedPageDto0x44 `json:"data,omitempty"`
 
 	// Meta The metadata that the payload sometimes came with
 	//
@@ -8509,8 +8518,13 @@ func (r PostResponse) GetJSON500() *DownstreamServiceError0x39 {
 	return r.JSON500
 }
 
+// GetJSON501 returns the response for an HTTP 501 `application/json` response
+func (r PostResponse) GetJSON501() *ServiceFeatureNotConfiguredError0x3a {
+	return r.JSON501
+}
+
 // GetJSON503 returns the response for an HTTP 503 `application/json` response
-func (r PostResponse) GetJSON503() *ServiceNodeResourceDrainError0x3a {
+func (r PostResponse) GetJSON503() *ServiceNodeResourceDrainError0x3b {
 	return r.JSON503
 }
 
@@ -9871,7 +9885,7 @@ type GetEphemeralEncodedFidResponse struct {
 	// JSON403 the response for an HTTP 403 `application/json` response
 	JSON403 *OperationNotAllowedError0x2f
 	// JSON404 the response for an HTTP 404 `application/json` response
-	JSON404 *ResourceNotFoundError0x45
+	JSON404 *ResourceNotFoundError0x46
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -9930,7 +9944,7 @@ func (r GetEphemeralEncodedFidResponse) GetJSON403() *OperationNotAllowedError0x
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r GetEphemeralEncodedFidResponse) GetJSON404() *ResourceNotFoundError0x45 {
+func (r GetEphemeralEncodedFidResponse) GetJSON404() *ResourceNotFoundError0x46 {
 	return r.JSON404
 }
 
@@ -10013,7 +10027,7 @@ type PostEphemeralEncodedFidResponse struct {
 	// JSON403 the response for an HTTP 403 `application/json` response
 	JSON403 *OperationNotAllowedError0x2f
 	// JSON404 the response for an HTTP 404 `application/json` response
-	JSON404 *ResourceNotFoundError0x45
+	JSON404 *ResourceNotFoundError0x46
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -10072,7 +10086,7 @@ func (r PostEphemeralEncodedFidResponse) GetJSON403() *OperationNotAllowedError0
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r PostEphemeralEncodedFidResponse) GetJSON404() *ResourceNotFoundError0x45 {
+func (r PostEphemeralEncodedFidResponse) GetJSON404() *ResourceNotFoundError0x46 {
 	return r.JSON404
 }
 
@@ -10128,7 +10142,7 @@ type PostReadResponse struct {
 		// - Cast to: &lt; **FormattedPageDto** &gt;
 		//
 		// - Member of &lt;ReaderEnvelope&gt;
-		Data *FormattedPageDto0x43 `json:"data,omitempty"`
+		Data *FormattedPageDto0x44 `json:"data,omitempty"`
 
 		// Meta The metadata that the payload sometimes came with
 		//
@@ -10170,8 +10184,10 @@ type PostReadResponse struct {
 	JSON451 *HarmfulContentError0x38
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *DownstreamServiceError0x39
+	// JSON501 the response for an HTTP 501 `application/json` response
+	JSON501 *ServiceFeatureNotConfiguredError0x3a
 	// JSON503 the response for an HTTP 503 `application/json` response
-	JSON503 *ServiceNodeResourceDrainError0x3a
+	JSON503 *ServiceNodeResourceDrainError0x3b
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -10194,7 +10210,7 @@ func (r PostReadResponse) GetJSON200() *struct {
 	// - Cast to: &lt; **FormattedPageDto** &gt;
 	//
 	// - Member of &lt;ReaderEnvelope&gt;
-	Data *FormattedPageDto0x43 `json:"data,omitempty"`
+	Data *FormattedPageDto0x44 `json:"data,omitempty"`
 
 	// Meta The metadata that the payload sometimes came with
 	//
@@ -10269,8 +10285,13 @@ func (r PostReadResponse) GetJSON500() *DownstreamServiceError0x39 {
 	return r.JSON500
 }
 
+// GetJSON501 returns the response for an HTTP 501 `application/json` response
+func (r PostReadResponse) GetJSON501() *ServiceFeatureNotConfiguredError0x3a {
+	return r.JSON501
+}
+
 // GetJSON503 returns the response for an HTTP 503 `application/json` response
-func (r PostReadResponse) GetJSON503() *ServiceNodeResourceDrainError0x3a {
+func (r PostReadResponse) GetJSON503() *ServiceNodeResourceDrainError0x3b {
 	return r.JSON503
 }
 
@@ -10326,7 +10347,7 @@ type GetTargetUrlResponse struct {
 		// - Cast to: &lt; **FormattedPageDto** &gt;
 		//
 		// - Member of &lt;ReaderEnvelope&gt;
-		Data *FormattedPageDto0x43 `json:"data,omitempty"`
+		Data *FormattedPageDto0x44 `json:"data,omitempty"`
 
 		// Meta The metadata that the payload sometimes came with
 		//
@@ -10368,8 +10389,10 @@ type GetTargetUrlResponse struct {
 	JSON451 *HarmfulContentError0x38
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *DownstreamServiceError0x39
+	// JSON501 the response for an HTTP 501 `application/json` response
+	JSON501 *ServiceFeatureNotConfiguredError0x3a
 	// JSON503 the response for an HTTP 503 `application/json` response
-	JSON503 *ServiceNodeResourceDrainError0x3a
+	JSON503 *ServiceNodeResourceDrainError0x3b
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -10392,7 +10415,7 @@ func (r GetTargetUrlResponse) GetJSON200() *struct {
 	// - Cast to: &lt; **FormattedPageDto** &gt;
 	//
 	// - Member of &lt;ReaderEnvelope&gt;
-	Data *FormattedPageDto0x43 `json:"data,omitempty"`
+	Data *FormattedPageDto0x44 `json:"data,omitempty"`
 
 	// Meta The metadata that the payload sometimes came with
 	//
@@ -10467,8 +10490,13 @@ func (r GetTargetUrlResponse) GetJSON500() *DownstreamServiceError0x39 {
 	return r.JSON500
 }
 
+// GetJSON501 returns the response for an HTTP 501 `application/json` response
+func (r GetTargetUrlResponse) GetJSON501() *ServiceFeatureNotConfiguredError0x3a {
+	return r.JSON501
+}
+
 // GetJSON503 returns the response for an HTTP 503 `application/json` response
-func (r GetTargetUrlResponse) GetJSON503() *ServiceNodeResourceDrainError0x3a {
+func (r GetTargetUrlResponse) GetJSON503() *ServiceNodeResourceDrainError0x3b {
 	return r.JSON503
 }
 
@@ -10524,7 +10552,7 @@ type PostTargetUrlResponse struct {
 		// - Cast to: &lt; **FormattedPageDto** &gt;
 		//
 		// - Member of &lt;ReaderEnvelope&gt;
-		Data *FormattedPageDto0x43 `json:"data,omitempty"`
+		Data *FormattedPageDto0x44 `json:"data,omitempty"`
 
 		// Meta The metadata that the payload sometimes came with
 		//
@@ -10566,8 +10594,10 @@ type PostTargetUrlResponse struct {
 	JSON451 *HarmfulContentError0x38
 	// JSON500 the response for an HTTP 500 `application/json` response
 	JSON500 *DownstreamServiceError0x39
+	// JSON501 the response for an HTTP 501 `application/json` response
+	JSON501 *ServiceFeatureNotConfiguredError0x3a
 	// JSON503 the response for an HTTP 503 `application/json` response
-	JSON503 *ServiceNodeResourceDrainError0x3a
+	JSON503 *ServiceNodeResourceDrainError0x3b
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -10590,7 +10620,7 @@ func (r PostTargetUrlResponse) GetJSON200() *struct {
 	// - Cast to: &lt; **FormattedPageDto** &gt;
 	//
 	// - Member of &lt;ReaderEnvelope&gt;
-	Data *FormattedPageDto0x43 `json:"data,omitempty"`
+	Data *FormattedPageDto0x44 `json:"data,omitempty"`
 
 	// Meta The metadata that the payload sometimes came with
 	//
@@ -10665,8 +10695,13 @@ func (r PostTargetUrlResponse) GetJSON500() *DownstreamServiceError0x39 {
 	return r.JSON500
 }
 
+// GetJSON501 returns the response for an HTTP 501 `application/json` response
+func (r PostTargetUrlResponse) GetJSON501() *ServiceFeatureNotConfiguredError0x3a {
+	return r.JSON501
+}
+
 // GetJSON503 returns the response for an HTTP 503 `application/json` response
-func (r PostTargetUrlResponse) GetJSON503() *ServiceNodeResourceDrainError0x3a {
+func (r PostTargetUrlResponse) GetJSON503() *ServiceNodeResourceDrainError0x3b {
 	return r.JSON503
 }
 
@@ -11375,8 +11410,15 @@ func ParseGetResponse(rsp *http.Response) (*GetResponse, error) {
 		}
 		response.JSON500 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 501:
+		var dest ServiceFeatureNotConfiguredError0x3a
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON501 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
-		var dest ServiceNodeResourceDrainError0x3a
+		var dest ServiceNodeResourceDrainError0x3b
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -11421,7 +11463,7 @@ func ParsePostResponse(rsp *http.Response) (*PostResponse, error) {
 			// - Cast to: &lt; **FormattedPageDto** &gt;
 			//
 			// - Member of &lt;ReaderEnvelope&gt;
-			Data *FormattedPageDto0x43 `json:"data,omitempty"`
+			Data *FormattedPageDto0x44 `json:"data,omitempty"`
 
 			// Meta The metadata that the payload sometimes came with
 			//
@@ -11518,8 +11560,15 @@ func ParsePostResponse(rsp *http.Response) (*PostResponse, error) {
 		}
 		response.JSON500 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 501:
+		var dest ServiceFeatureNotConfiguredError0x3a
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON501 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
-		var dest ServiceNodeResourceDrainError0x3a
+		var dest ServiceNodeResourceDrainError0x3b
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -12301,7 +12350,7 @@ func ParseGetEphemeralEncodedFidResponse(rsp *http.Response) (*GetEphemeralEncod
 		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest ResourceNotFoundError0x45
+		var dest ResourceNotFoundError0x46
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -12388,7 +12437,7 @@ func ParsePostEphemeralEncodedFidResponse(rsp *http.Response) (*PostEphemeralEnc
 		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest ResourceNotFoundError0x45
+		var dest ResourceNotFoundError0x46
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -12433,7 +12482,7 @@ func ParsePostReadResponse(rsp *http.Response) (*PostReadResponse, error) {
 			// - Cast to: &lt; **FormattedPageDto** &gt;
 			//
 			// - Member of &lt;ReaderEnvelope&gt;
-			Data *FormattedPageDto0x43 `json:"data,omitempty"`
+			Data *FormattedPageDto0x44 `json:"data,omitempty"`
 
 			// Meta The metadata that the payload sometimes came with
 			//
@@ -12530,8 +12579,15 @@ func ParsePostReadResponse(rsp *http.Response) (*PostReadResponse, error) {
 		}
 		response.JSON500 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 501:
+		var dest ServiceFeatureNotConfiguredError0x3a
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON501 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
-		var dest ServiceNodeResourceDrainError0x3a
+		var dest ServiceNodeResourceDrainError0x3b
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -12579,7 +12635,7 @@ func ParseGetTargetUrlResponse(rsp *http.Response) (*GetTargetUrlResponse, error
 			// - Cast to: &lt; **FormattedPageDto** &gt;
 			//
 			// - Member of &lt;ReaderEnvelope&gt;
-			Data *FormattedPageDto0x43 `json:"data,omitempty"`
+			Data *FormattedPageDto0x44 `json:"data,omitempty"`
 
 			// Meta The metadata that the payload sometimes came with
 			//
@@ -12676,8 +12732,15 @@ func ParseGetTargetUrlResponse(rsp *http.Response) (*GetTargetUrlResponse, error
 		}
 		response.JSON500 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 501:
+		var dest ServiceFeatureNotConfiguredError0x3a
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON501 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
-		var dest ServiceNodeResourceDrainError0x3a
+		var dest ServiceNodeResourceDrainError0x3b
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -12725,7 +12788,7 @@ func ParsePostTargetUrlResponse(rsp *http.Response) (*PostTargetUrlResponse, err
 			// - Cast to: &lt; **FormattedPageDto** &gt;
 			//
 			// - Member of &lt;ReaderEnvelope&gt;
-			Data *FormattedPageDto0x43 `json:"data,omitempty"`
+			Data *FormattedPageDto0x44 `json:"data,omitempty"`
 
 			// Meta The metadata that the payload sometimes came with
 			//
@@ -12822,8 +12885,15 @@ func ParsePostTargetUrlResponse(rsp *http.Response) (*PostTargetUrlResponse, err
 		}
 		response.JSON500 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 501:
+		var dest ServiceFeatureNotConfiguredError0x3a
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON501 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
-		var dest ServiceNodeResourceDrainError0x3a
+		var dest ServiceNodeResourceDrainError0x3b
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

@@ -509,14 +509,14 @@ type AbuseAlleviationError0x30 struct {
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
-// Arraystring0x3c defines model for Array<string>@0x3c.
-type Arraystring0x3c = []string
+// Arraystring0x3d defines model for Array<string>@0x3d.
+type Arraystring0x3d = []string
 
-// Arraystring0x3e defines model for Array<string>@0x3e.
-type Arraystring0x3e = []string
+// Arraystring0x3f defines model for Array<string>@0x3f.
+type Arraystring0x3f = []string
 
-// Arraystring0x40 defines model for Array<string>@0x40.
-type Arraystring0x40 = []string
+// Arraystring0x41 defines model for Array<string>@0x41.
+type Arraystring0x41 = []string
 
 // AssertionFailureError0x36 defines model for AssertionFailureError@0x36.
 type AssertionFailureError0x36 struct {
@@ -1143,8 +1143,8 @@ type CrawlerOptions0x28_WithLinksSummary struct {
 	union json.RawMessage
 }
 
-// CrawlerOptionsHeaderOnly0x3b defines model for CrawlerOptionsHeaderOnly@0x3b.
-type CrawlerOptionsHeaderOnly0x3b struct {
+// CrawlerOptionsHeaderOnly0x3c defines model for CrawlerOptionsHeaderOnly@0x3c.
+type CrawlerOptionsHeaderOnly0x3c struct {
 	// AssertStatusCode - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
@@ -1175,7 +1175,7 @@ type CrawlerOptionsHeaderOnly0x3b struct {
 	// Engine - Cast to: &lt; **&quot;auto&quot; | &quot;browser&quot; | &quot;curl&quot; | &quot;cf-browser-rendering&quot;|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	Engine *CrawlerOptionsHeaderOnly0x3b_Engine `json:"engine,omitempty"`
+	Engine *CrawlerOptionsHeaderOnly0x3c_Engine `json:"engine,omitempty"`
 
 	// ExportStorageState - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
@@ -1187,7 +1187,7 @@ type CrawlerOptionsHeaderOnly0x3b struct {
 	// - Cast to: &lt; **FancyFile|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	File *CrawlerOptionsHeaderOnly0x3b_File `json:"file,omitempty"`
+	File *CrawlerOptionsHeaderOnly0x3c_File `json:"file,omitempty"`
 
 	// Html - Cast to: &lt; **string** &gt;
 	//
@@ -1234,7 +1234,7 @@ type CrawlerOptionsHeaderOnly0x3b struct {
 	// MarkdownChunking - Cast to: &lt; **&quot;true&quot; | &quot;h1&quot; | &quot;h2&quot; | &quot;h3&quot; | &quot;h4&quot; | &quot;h5&quot; | &quot;structured&quot; | &quot;s1&quot; | &quot;s2&quot; | &quot;s3&quot; | &quot;s4&quot; | &quot;s5&quot;|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	MarkdownChunking *CrawlerOptionsHeaderOnly0x3b_MarkdownChunking `json:"markdownChunking,omitempty"`
+	MarkdownChunking *CrawlerOptionsHeaderOnly0x3c_MarkdownChunking `json:"markdownChunking,omitempty"`
 
 	// MaxTokens - Cast to: &lt; **number** &gt;
 	//
@@ -1251,7 +1251,7 @@ type CrawlerOptionsHeaderOnly0x3b struct {
 	// NoGfm - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	NoGfm *CrawlerOptionsHeaderOnly0x3b_NoGfm `json:"noGfm,omitempty"`
+	NoGfm *CrawlerOptionsHeaderOnly0x3c_NoGfm `json:"noGfm,omitempty"`
 
 	// NoServiceWorker - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
@@ -1275,7 +1275,7 @@ type CrawlerOptionsHeaderOnly0x3b struct {
 	// - Cast to: &lt; **FancyFile|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	Pdf *CrawlerOptionsHeaderOnly0x3b_Pdf `json:"pdf,omitempty"`
+	Pdf *CrawlerOptionsHeaderOnly0x3c_Pdf `json:"pdf,omitempty"`
 
 	// PreloadUrl - Cast to: &lt; **string** &gt;
 	//
@@ -1327,7 +1327,7 @@ type CrawlerOptionsHeaderOnly0x3b struct {
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	//
 	// - Defaults to: &#39;content&#39;
-	RespondWith *CrawlerOptionsHeaderOnly0x3b_RespondWith `json:"respondWith,omitempty"`
+	RespondWith *CrawlerOptionsHeaderOnly0x3c_RespondWith `json:"respondWith,omitempty"`
 
 	// RetainImages - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;alt&quot; | &quot;all_p&quot; | &quot;alt_p&quot;** &gt;
 	//
@@ -1353,12 +1353,12 @@ type CrawlerOptionsHeaderOnly0x3b struct {
 	// RobotsTxt - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	RobotsTxt *CrawlerOptionsHeaderOnly0x3b_RobotsTxt `json:"robotsTxt,omitempty"`
+	RobotsTxt *CrawlerOptionsHeaderOnly0x3c_RobotsTxt `json:"robotsTxt,omitempty"`
 
 	// SetCookies - Cast to: &lt; **Array&lt;object|string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	SetCookies *[]CrawlerOptionsHeaderOnly0x3b_SetCookies_Item `json:"setCookies,omitempty"`
+	SetCookies *[]CrawlerOptionsHeaderOnly0x3c_SetCookies_Item `json:"setCookies,omitempty"`
 
 	// SkipCertVerification - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
@@ -1410,7 +1410,7 @@ type CrawlerOptionsHeaderOnly0x3b struct {
 	// WebBotAuth - Cast to: &lt; **PseudoBoolean|&quot;authority&quot; | &quot;target-uri&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	WebBotAuth *CrawlerOptionsHeaderOnly0x3b_WebBotAuth `json:"webBotAuth,omitempty"`
+	WebBotAuth *CrawlerOptionsHeaderOnly0x3c_WebBotAuth `json:"webBotAuth,omitempty"`
 
 	// WithGeneratedAlt - Cast to: &lt; **PseudoBoolean** &gt;
 	//
@@ -1420,7 +1420,7 @@ type CrawlerOptionsHeaderOnly0x3b struct {
 	// WithIframe - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	WithIframe *CrawlerOptionsHeaderOnly0x3b_WithIframe `json:"withIframe,omitempty"`
+	WithIframe *CrawlerOptionsHeaderOnly0x3c_WithIframe `json:"withIframe,omitempty"`
 
 	// WithImagesSummary - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
@@ -1430,7 +1430,7 @@ type CrawlerOptionsHeaderOnly0x3b struct {
 	// WithLinksSummary - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	WithLinksSummary *CrawlerOptionsHeaderOnly0x3b_WithLinksSummary `json:"withLinksSummary,omitempty"`
+	WithLinksSummary *CrawlerOptionsHeaderOnly0x3c_WithLinksSummary `json:"withLinksSummary,omitempty"`
 
 	// WithShadowDom - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
@@ -1443,117 +1443,117 @@ type CrawlerOptionsHeaderOnly0x3b struct {
 	ZeroDataRetention *PseudoBooleanLoose0x0c `json:"zeroDataRetention,omitempty"`
 }
 
-// CrawlerOptionsHeaderOnly0x3bEngine1 defines model for CrawlerOptionsHeaderOnly0x3b.Engine.1.
-type CrawlerOptionsHeaderOnly0x3bEngine1 = string
+// CrawlerOptionsHeaderOnly0x3cEngine1 defines model for CrawlerOptionsHeaderOnly0x3c.Engine.1.
+type CrawlerOptionsHeaderOnly0x3cEngine1 = string
 
-// CrawlerOptionsHeaderOnly0x3b_Engine - Cast to: &lt; **&quot;auto&quot; | &quot;browser&quot; | &quot;curl&quot; | &quot;cf-browser-rendering&quot;|string** &gt;
+// CrawlerOptionsHeaderOnly0x3c_Engine - Cast to: &lt; **&quot;auto&quot; | &quot;browser&quot; | &quot;curl&quot; | &quot;cf-browser-rendering&quot;|string** &gt;
 //
 // - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-type CrawlerOptionsHeaderOnly0x3b_Engine struct {
+type CrawlerOptionsHeaderOnly0x3c_Engine struct {
 	union json.RawMessage
 }
 
-// CrawlerOptionsHeaderOnly0x3bFile1 defines model for CrawlerOptionsHeaderOnly0x3b.File.1.
-type CrawlerOptionsHeaderOnly0x3bFile1 = string
+// CrawlerOptionsHeaderOnly0x3cFile1 defines model for CrawlerOptionsHeaderOnly0x3c.File.1.
+type CrawlerOptionsHeaderOnly0x3cFile1 = string
 
-// CrawlerOptionsHeaderOnly0x3b_File Base64 encoded file.
+// CrawlerOptionsHeaderOnly0x3c_File Base64 encoded file.
 //
 // - Cast to: &lt; **FancyFile|string** &gt;
 //
 // - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-type CrawlerOptionsHeaderOnly0x3b_File struct {
+type CrawlerOptionsHeaderOnly0x3c_File struct {
 	union json.RawMessage
 }
 
-// CrawlerOptionsHeaderOnly0x3bMarkdownChunking1 defines model for CrawlerOptionsHeaderOnly0x3b.MarkdownChunking.1.
-type CrawlerOptionsHeaderOnly0x3bMarkdownChunking1 = string
+// CrawlerOptionsHeaderOnly0x3cMarkdownChunking1 defines model for CrawlerOptionsHeaderOnly0x3c.MarkdownChunking.1.
+type CrawlerOptionsHeaderOnly0x3cMarkdownChunking1 = string
 
-// CrawlerOptionsHeaderOnly0x3b_MarkdownChunking - Cast to: &lt; **&quot;true&quot; | &quot;h1&quot; | &quot;h2&quot; | &quot;h3&quot; | &quot;h4&quot; | &quot;h5&quot; | &quot;structured&quot; | &quot;s1&quot; | &quot;s2&quot; | &quot;s3&quot; | &quot;s4&quot; | &quot;s5&quot;|string** &gt;
+// CrawlerOptionsHeaderOnly0x3c_MarkdownChunking - Cast to: &lt; **&quot;true&quot; | &quot;h1&quot; | &quot;h2&quot; | &quot;h3&quot; | &quot;h4&quot; | &quot;h5&quot; | &quot;structured&quot; | &quot;s1&quot; | &quot;s2&quot; | &quot;s3&quot; | &quot;s4&quot; | &quot;s5&quot;|string** &gt;
 //
 // - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-type CrawlerOptionsHeaderOnly0x3b_MarkdownChunking struct {
+type CrawlerOptionsHeaderOnly0x3c_MarkdownChunking struct {
 	union json.RawMessage
 }
 
-// CrawlerOptionsHeaderOnly0x3bNoGfm1 defines model for CrawlerOptionsHeaderOnly0x3b.NoGfm.1.
-type CrawlerOptionsHeaderOnly0x3bNoGfm1 = string
+// CrawlerOptionsHeaderOnly0x3cNoGfm1 defines model for CrawlerOptionsHeaderOnly0x3c.NoGfm.1.
+type CrawlerOptionsHeaderOnly0x3cNoGfm1 = string
 
-// CrawlerOptionsHeaderOnly0x3b_NoGfm - Cast to: &lt; **PseudoBoolean|string** &gt;
+// CrawlerOptionsHeaderOnly0x3c_NoGfm - Cast to: &lt; **PseudoBoolean|string** &gt;
 //
 // - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-type CrawlerOptionsHeaderOnly0x3b_NoGfm struct {
+type CrawlerOptionsHeaderOnly0x3c_NoGfm struct {
 	union json.RawMessage
 }
 
-// CrawlerOptionsHeaderOnly0x3bPdf1 defines model for CrawlerOptionsHeaderOnly0x3b.Pdf.1.
-type CrawlerOptionsHeaderOnly0x3bPdf1 = string
+// CrawlerOptionsHeaderOnly0x3cPdf1 defines model for CrawlerOptionsHeaderOnly0x3c.Pdf.1.
+type CrawlerOptionsHeaderOnly0x3cPdf1 = string
 
-// CrawlerOptionsHeaderOnly0x3b_Pdf Base64 encoded PDF.
+// CrawlerOptionsHeaderOnly0x3c_Pdf Base64 encoded PDF.
 //
 // - Cast to: &lt; **FancyFile|string** &gt;
 //
 // - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-type CrawlerOptionsHeaderOnly0x3b_Pdf struct {
+type CrawlerOptionsHeaderOnly0x3c_Pdf struct {
 	union json.RawMessage
 }
 
-// CrawlerOptionsHeaderOnly0x3bRespondWith1 defines model for CrawlerOptionsHeaderOnly0x3b.RespondWith.1.
-type CrawlerOptionsHeaderOnly0x3bRespondWith1 = string
+// CrawlerOptionsHeaderOnly0x3cRespondWith1 defines model for CrawlerOptionsHeaderOnly0x3c.RespondWith.1.
+type CrawlerOptionsHeaderOnly0x3cRespondWith1 = string
 
-// CrawlerOptionsHeaderOnly0x3b_RespondWith - Cast to: &lt; **&quot;content&quot; | &quot;markdown&quot; | &quot;html&quot; | &quot;text&quot; | &quot;pageshot&quot; | &quot;screenshot&quot; | &quot;vlm&quot; | &quot;readerlm-v2&quot; | &quot;frontmatter&quot; | &quot;readability&quot; | &quot;...|string** &gt;
+// CrawlerOptionsHeaderOnly0x3c_RespondWith - Cast to: &lt; **&quot;content&quot; | &quot;markdown&quot; | &quot;html&quot; | &quot;text&quot; | &quot;pageshot&quot; | &quot;screenshot&quot; | &quot;vlm&quot; | &quot;readerlm-v2&quot; | &quot;frontmatter&quot; | &quot;readability&quot; | &quot;...|string** &gt;
 //
 // - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 //
 // - Defaults to: &#39;content&#39;
-type CrawlerOptionsHeaderOnly0x3b_RespondWith struct {
+type CrawlerOptionsHeaderOnly0x3c_RespondWith struct {
 	union json.RawMessage
 }
 
-// CrawlerOptionsHeaderOnly0x3bRobotsTxt1 defines model for CrawlerOptionsHeaderOnly0x3b.RobotsTxt.1.
-type CrawlerOptionsHeaderOnly0x3bRobotsTxt1 = string
+// CrawlerOptionsHeaderOnly0x3cRobotsTxt1 defines model for CrawlerOptionsHeaderOnly0x3c.RobotsTxt.1.
+type CrawlerOptionsHeaderOnly0x3cRobotsTxt1 = string
 
-// CrawlerOptionsHeaderOnly0x3b_RobotsTxt - Cast to: &lt; **PseudoBoolean|string** &gt;
+// CrawlerOptionsHeaderOnly0x3c_RobotsTxt - Cast to: &lt; **PseudoBoolean|string** &gt;
 //
 // - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-type CrawlerOptionsHeaderOnly0x3b_RobotsTxt struct {
+type CrawlerOptionsHeaderOnly0x3c_RobotsTxt struct {
 	union json.RawMessage
 }
 
-// CrawlerOptionsHeaderOnly0x3bSetCookies0 Can be any value - string, number, boolean, array or object.
-type CrawlerOptionsHeaderOnly0x3bSetCookies0 = interface{}
+// CrawlerOptionsHeaderOnly0x3cSetCookies0 Can be any value - string, number, boolean, array or object.
+type CrawlerOptionsHeaderOnly0x3cSetCookies0 = interface{}
 
-// CrawlerOptionsHeaderOnly0x3bSetCookies1 defines model for CrawlerOptionsHeaderOnly0x3b.SetCookies.1.
-type CrawlerOptionsHeaderOnly0x3bSetCookies1 = string
+// CrawlerOptionsHeaderOnly0x3cSetCookies1 defines model for CrawlerOptionsHeaderOnly0x3c.SetCookies.1.
+type CrawlerOptionsHeaderOnly0x3cSetCookies1 = string
 
-// CrawlerOptionsHeaderOnly0x3b_SetCookies_Item defines model for CrawlerOptionsHeaderOnly@0x3b.setCookies.Item.
-type CrawlerOptionsHeaderOnly0x3b_SetCookies_Item struct {
+// CrawlerOptionsHeaderOnly0x3c_SetCookies_Item defines model for CrawlerOptionsHeaderOnly@0x3c.setCookies.Item.
+type CrawlerOptionsHeaderOnly0x3c_SetCookies_Item struct {
 	union json.RawMessage
 }
 
-// CrawlerOptionsHeaderOnly0x3b_WebBotAuth - Cast to: &lt; **PseudoBoolean|&quot;authority&quot; | &quot;target-uri&quot;** &gt;
+// CrawlerOptionsHeaderOnly0x3c_WebBotAuth - Cast to: &lt; **PseudoBoolean|&quot;authority&quot; | &quot;target-uri&quot;** &gt;
 //
 // - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-type CrawlerOptionsHeaderOnly0x3b_WebBotAuth struct {
+type CrawlerOptionsHeaderOnly0x3c_WebBotAuth struct {
 	union json.RawMessage
 }
 
-// CrawlerOptionsHeaderOnly0x3bWithIframe1 defines model for CrawlerOptionsHeaderOnly0x3b.WithIframe.1.
-type CrawlerOptionsHeaderOnly0x3bWithIframe1 = string
+// CrawlerOptionsHeaderOnly0x3cWithIframe1 defines model for CrawlerOptionsHeaderOnly0x3c.WithIframe.1.
+type CrawlerOptionsHeaderOnly0x3cWithIframe1 = string
 
-// CrawlerOptionsHeaderOnly0x3b_WithIframe - Cast to: &lt; **PseudoBoolean|string** &gt;
+// CrawlerOptionsHeaderOnly0x3c_WithIframe - Cast to: &lt; **PseudoBoolean|string** &gt;
 //
 // - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-type CrawlerOptionsHeaderOnly0x3b_WithIframe struct {
+type CrawlerOptionsHeaderOnly0x3c_WithIframe struct {
 	union json.RawMessage
 }
 
-// CrawlerOptionsHeaderOnly0x3bWithLinksSummary1 defines model for CrawlerOptionsHeaderOnly0x3b.WithLinksSummary.1.
-type CrawlerOptionsHeaderOnly0x3bWithLinksSummary1 = string
+// CrawlerOptionsHeaderOnly0x3cWithLinksSummary1 defines model for CrawlerOptionsHeaderOnly0x3c.WithLinksSummary.1.
+type CrawlerOptionsHeaderOnly0x3cWithLinksSummary1 = string
 
-// CrawlerOptionsHeaderOnly0x3b_WithLinksSummary - Cast to: &lt; **PseudoBoolean|string** &gt;
+// CrawlerOptionsHeaderOnly0x3c_WithLinksSummary - Cast to: &lt; **PseudoBoolean|string** &gt;
 //
 // - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-type CrawlerOptionsHeaderOnly0x3b_WithLinksSummary struct {
+type CrawlerOptionsHeaderOnly0x3c_WithLinksSummary struct {
 	union json.RawMessage
 }
 
@@ -1674,12 +1674,12 @@ type DownstreamServiceFailureError0x35 struct {
 // FancyFile0x0e defines model for FancyFile@0x0e.
 type FancyFile0x0e = openapi_types.File
 
-// FormattedPageDto0x43 defines model for FormattedPageDto@0x43.
-type FormattedPageDto0x43 struct {
+// FormattedPageDto0x44 defines model for FormattedPageDto@0x44.
+type FormattedPageDto0x44 struct {
 	// Chunks - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;FormattedPageDto&gt;
-	Chunks *Arraystring0x3c `json:"chunks,omitempty"`
+	Chunks *Arraystring0x3d `json:"chunks,omitempty"`
 
 	// Content - Cast to: &lt; **string** &gt;
 	//
@@ -1694,7 +1694,7 @@ type FormattedPageDto0x43 struct {
 	// External - Cast to: &lt; **object|Record&lt;string|symbol, Record&lt;string|symbol, Record&lt;string|symbol, string|object&gt;@0x08|object&gt;@0x09|object&gt;** &gt;
 	//
 	// - Member of &lt;FormattedPageDto&gt;
-	External *FormattedPageDto0x43_External `json:"external,omitempty"`
+	External *FormattedPageDto0x44_External `json:"external,omitempty"`
 
 	// FinalUrl - Cast to: &lt; **string** &gt;
 	//
@@ -1719,22 +1719,34 @@ type FormattedPageDto0x43 struct {
 	// Images - Cast to: &lt; **object|Record&lt;string|symbol, string&gt;|Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;FormattedPageDto&gt;
-	Images *FormattedPageDto0x43_Images `json:"images,omitempty"`
+	Images *FormattedPageDto0x44_Images `json:"images,omitempty"`
+
+	// LdJson Can be any value - string, number, boolean, array or object.
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;FormattedPageDto&gt;
+	LdJson interface{} `json:"ldJson,omitempty"`
 
 	// Links - Cast to: &lt; **object|Record&lt;string|symbol, string&gt;|Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;FormattedPageDto&gt;
-	Links *FormattedPageDto0x43_Links `json:"links,omitempty"`
+	Links *FormattedPageDto0x44_Links `json:"links,omitempty"`
 
 	// Metadata - Cast to: &lt; **object|Record&lt;string|symbol, string&gt;** &gt;
 	//
 	// - Member of &lt;FormattedPageDto&gt;
-	Metadata *FormattedPageDto0x43_Metadata `json:"metadata,omitempty"`
+	Metadata *FormattedPageDto0x44_Metadata `json:"metadata,omitempty"`
 
 	// NumPages - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;FormattedPageDto&gt;
 	NumPages *float64 `json:"numPages,omitempty"`
+
+	// Pageshot - Cast to: &lt; **Buffer** &gt;
+	//
+	// - Member of &lt;FormattedPageDto&gt;
+	Pageshot *openapi_types.File `json:"pageshot,omitempty"`
 
 	// PageshotUrl - Cast to: &lt; **string** &gt;
 	//
@@ -1745,6 +1757,16 @@ type FormattedPageDto0x43 struct {
 	//
 	// - Member of &lt;FormattedPageDto&gt;
 	PublishedTime *string `json:"publishedTime,omitempty"`
+
+	// ResponseHeaders - Cast to: &lt; **Record&lt;string, string&gt;** &gt;
+	//
+	// - Member of &lt;FormattedPageDto&gt;
+	ResponseHeaders *map[string]string `json:"responseHeaders,omitempty"`
+
+	// Screenshot - Cast to: &lt; **Buffer** &gt;
+	//
+	// - Member of &lt;FormattedPageDto&gt;
+	Screenshot *openapi_types.File `json:"screenshot,omitempty"`
 
 	// ScreenshotUrl - Cast to: &lt; **string** &gt;
 	//
@@ -1781,43 +1803,43 @@ type FormattedPageDto0x43 struct {
 	Warning *string `json:"warning,omitempty"`
 }
 
-// FormattedPageDto0x43External0 Can be any value - string, number, boolean, array or object.
-type FormattedPageDto0x43External0 = interface{}
+// FormattedPageDto0x44External0 Can be any value - string, number, boolean, array or object.
+type FormattedPageDto0x44External0 = interface{}
 
-// FormattedPageDto0x43_External - Cast to: &lt; **object|Record&lt;string|symbol, Record&lt;string|symbol, Record&lt;string|symbol, string|object&gt;@0x08|object&gt;@0x09|object&gt;** &gt;
+// FormattedPageDto0x44_External - Cast to: &lt; **object|Record&lt;string|symbol, Record&lt;string|symbol, Record&lt;string|symbol, string|object&gt;@0x08|object&gt;@0x09|object&gt;** &gt;
 //
 // - Member of &lt;FormattedPageDto&gt;
-type FormattedPageDto0x43_External struct {
+type FormattedPageDto0x44_External struct {
 	union json.RawMessage
 }
 
-// FormattedPageDto0x43Images0 Can be any value - string, number, boolean, array or object.
-type FormattedPageDto0x43Images0 = interface{}
+// FormattedPageDto0x44Images0 Can be any value - string, number, boolean, array or object.
+type FormattedPageDto0x44Images0 = interface{}
 
-// FormattedPageDto0x43_Images - Cast to: &lt; **object|Record&lt;string|symbol, string&gt;|Array&lt;string&gt;** &gt;
+// FormattedPageDto0x44_Images - Cast to: &lt; **object|Record&lt;string|symbol, string&gt;|Array&lt;string&gt;** &gt;
 //
 // - Member of &lt;FormattedPageDto&gt;
-type FormattedPageDto0x43_Images struct {
+type FormattedPageDto0x44_Images struct {
 	union json.RawMessage
 }
 
-// FormattedPageDto0x43Links0 Can be any value - string, number, boolean, array or object.
-type FormattedPageDto0x43Links0 = interface{}
+// FormattedPageDto0x44Links0 Can be any value - string, number, boolean, array or object.
+type FormattedPageDto0x44Links0 = interface{}
 
-// FormattedPageDto0x43_Links - Cast to: &lt; **object|Record&lt;string|symbol, string&gt;|Array&lt;string&gt;** &gt;
+// FormattedPageDto0x44_Links - Cast to: &lt; **object|Record&lt;string|symbol, string&gt;|Array&lt;string&gt;** &gt;
 //
 // - Member of &lt;FormattedPageDto&gt;
-type FormattedPageDto0x43_Links struct {
+type FormattedPageDto0x44_Links struct {
 	union json.RawMessage
 }
 
-// FormattedPageDto0x43Metadata0 Can be any value - string, number, boolean, array or object.
-type FormattedPageDto0x43Metadata0 = interface{}
+// FormattedPageDto0x44Metadata0 Can be any value - string, number, boolean, array or object.
+type FormattedPageDto0x44Metadata0 = interface{}
 
-// FormattedPageDto0x43_Metadata - Cast to: &lt; **object|Record&lt;string|symbol, string&gt;** &gt;
+// FormattedPageDto0x44_Metadata - Cast to: &lt; **object|Record&lt;string|symbol, string&gt;** &gt;
 //
 // - Member of &lt;FormattedPageDto&gt;
-type FormattedPageDto0x43_Metadata struct {
+type FormattedPageDto0x44_Metadata struct {
 	union json.RawMessage
 }
 
@@ -2014,8 +2036,8 @@ type OperationNotAllowedError0x2f struct {
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
-// OutputServerEventStream0x44 Binary data (stream)
-type OutputServerEventStream0x44 = openapi_types.File
+// OutputServerEventStream0x45 Binary data (stream)
+type OutputServerEventStream0x45 = openapi_types.File
 
 // PageSelection0x0f Selection of document pages (1-indexed, 0 is the same as 1).
 //
@@ -2158,14 +2180,14 @@ type RateLimitTriggeredError0x37 struct {
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
-// RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x42 defines model for Record<string|symbol, Record<string|symbol, Record<string|symbol, string|object>@0x08|object>@0x09|object>@0x42.
-type RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x42 map[string]RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x42_AdditionalProperties
+// RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43 defines model for Record<string|symbol, Record<string|symbol, Record<string|symbol, string|object>@0x08|object>@0x09|object>@0x43.
+type RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43 map[string]RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties
 
-// RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x421 Can be any value - string, number, boolean, array or object.
-type RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x421 = interface{}
+// RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x431 Can be any value - string, number, boolean, array or object.
+type RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x431 = interface{}
 
-// RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x42_AdditionalProperties defines model for Record<string|symbol, Record<string|symbol, Record<string|symbol, string|object>@0x08|object>@0x09|object>@0x42.AdditionalProperties.
-type RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x42_AdditionalProperties struct {
+// RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties defines model for Record<string|symbol, Record<string|symbol, Record<string|symbol, string|object>@0x08|object>@0x09|object>@0x43.AdditionalProperties.
+type RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties struct {
 	union json.RawMessage
 }
 
@@ -2180,14 +2202,14 @@ type RecordstringsymbolRecordstringsymbolStringobject0x08object0x09_AdditionalPr
 	union json.RawMessage
 }
 
-// RecordstringsymbolString0x3d defines model for Record<string|symbol, string>@0x3d.
-type RecordstringsymbolString0x3d map[string]string
+// RecordstringsymbolString0x3e defines model for Record<string|symbol, string>@0x3e.
+type RecordstringsymbolString0x3e map[string]string
 
-// RecordstringsymbolString0x3f defines model for Record<string|symbol, string>@0x3f.
-type RecordstringsymbolString0x3f map[string]string
+// RecordstringsymbolString0x40 defines model for Record<string|symbol, string>@0x40.
+type RecordstringsymbolString0x40 map[string]string
 
-// RecordstringsymbolString0x41 defines model for Record<string|symbol, string>@0x41.
-type RecordstringsymbolString0x41 map[string]string
+// RecordstringsymbolString0x42 defines model for Record<string|symbol, string>@0x42.
+type RecordstringsymbolString0x42 map[string]string
 
 // RecordstringsymbolStringobject0x08 defines model for Record<string|symbol, string|object>@0x08.
 type RecordstringsymbolStringobject0x08 map[string]RecordstringsymbolStringobject0x08_AdditionalProperties
@@ -2203,8 +2225,8 @@ type RecordstringsymbolStringobject0x08_AdditionalProperties struct {
 	union json.RawMessage
 }
 
-// ResourceNotFoundError0x45 defines model for ResourceNotFoundError@0x45.
-type ResourceNotFoundError0x45 struct {
+// ResourceNotFoundError0x46 defines model for ResourceNotFoundError@0x46.
+type ResourceNotFoundError0x46 struct {
 	// Code [REQUIRED]
 	//
 	// Expect HTTP response codes
@@ -2279,8 +2301,46 @@ type ResourcePolicyDenyError0x31 struct {
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
-// ServiceNodeResourceDrainError0x3a defines model for ServiceNodeResourceDrainError@0x3a.
-type ServiceNodeResourceDrainError0x3a struct {
+// ServiceFeatureNotConfiguredError0x3a defines model for ServiceFeatureNotConfiguredError@0x3a.
+type ServiceFeatureNotConfiguredError0x3a struct {
+	// Code [REQUIRED]
+	//
+	// Expect HTTP response codes
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ServiceFeatureNotConfiguredError&gt;
+	//
+	// - Defaults to: 501
+	Code float64 `json:"code"`
+
+	// Message [REQUIRED]
+	//
+	// - Cast to: &lt; **string** &gt;
+	//
+	// - Member of &lt;ServiceFeatureNotConfiguredError&gt;
+	Message string `json:"message"`
+
+	// ReadableMessage - Cast to: &lt; **string** &gt;
+	//
+	// - Member of &lt;ServiceFeatureNotConfiguredError&gt;
+	ReadableMessage *string `json:"readableMessage,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Application status code for the error in extension to HTTP status codes
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ServiceFeatureNotConfiguredError&gt;
+	//
+	// - Defaults to: 50101
+	Status               float64                `json:"status"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
+// ServiceNodeResourceDrainError0x3b defines model for ServiceNodeResourceDrainError@0x3b.
+type ServiceNodeResourceDrainError0x3b struct {
 	// Code [REQUIRED]
 	//
 	// Expect HTTP response codes
@@ -10098,25 +10158,25 @@ func (a RateLimitTriggeredError0x37) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
-// Getter for additional properties for ResourceNotFoundError0x45. Returns the specified
+// Getter for additional properties for ResourceNotFoundError0x46. Returns the specified
 // element and whether it was found
-func (a ResourceNotFoundError0x45) Get(fieldName string) (value interface{}, found bool) {
+func (a ResourceNotFoundError0x46) Get(fieldName string) (value interface{}, found bool) {
 	if a.AdditionalProperties != nil {
 		value, found = a.AdditionalProperties[fieldName]
 	}
 	return
 }
 
-// Setter for additional properties for ResourceNotFoundError0x45
-func (a *ResourceNotFoundError0x45) Set(fieldName string, value interface{}) {
+// Setter for additional properties for ResourceNotFoundError0x46
+func (a *ResourceNotFoundError0x46) Set(fieldName string, value interface{}) {
 	if a.AdditionalProperties == nil {
 		a.AdditionalProperties = make(map[string]interface{})
 	}
 	a.AdditionalProperties[fieldName] = value
 }
 
-// Override default JSON handling for ResourceNotFoundError0x45 to handle AdditionalProperties
-func (a *ResourceNotFoundError0x45) UnmarshalJSON(b []byte) error {
+// Override default JSON handling for ResourceNotFoundError0x46 to handle AdditionalProperties
+func (a *ResourceNotFoundError0x46) UnmarshalJSON(b []byte) error {
 	object := make(map[string]json.RawMessage)
 	err := json.Unmarshal(b, &object)
 	if err != nil {
@@ -10169,8 +10229,8 @@ func (a *ResourceNotFoundError0x45) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-// Override default JSON handling for ResourceNotFoundError0x45 to handle AdditionalProperties
-func (a ResourceNotFoundError0x45) MarshalJSON() ([]byte, error) {
+// Override default JSON handling for ResourceNotFoundError0x46 to handle AdditionalProperties
+func (a ResourceNotFoundError0x46) MarshalJSON() ([]byte, error) {
 	var err error
 	object := make(map[string]json.RawMessage)
 
@@ -10312,25 +10372,25 @@ func (a ResourcePolicyDenyError0x31) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
-// Getter for additional properties for ServiceNodeResourceDrainError0x3a. Returns the specified
+// Getter for additional properties for ServiceFeatureNotConfiguredError0x3a. Returns the specified
 // element and whether it was found
-func (a ServiceNodeResourceDrainError0x3a) Get(fieldName string) (value interface{}, found bool) {
+func (a ServiceFeatureNotConfiguredError0x3a) Get(fieldName string) (value interface{}, found bool) {
 	if a.AdditionalProperties != nil {
 		value, found = a.AdditionalProperties[fieldName]
 	}
 	return
 }
 
-// Setter for additional properties for ServiceNodeResourceDrainError0x3a
-func (a *ServiceNodeResourceDrainError0x3a) Set(fieldName string, value interface{}) {
+// Setter for additional properties for ServiceFeatureNotConfiguredError0x3a
+func (a *ServiceFeatureNotConfiguredError0x3a) Set(fieldName string, value interface{}) {
 	if a.AdditionalProperties == nil {
 		a.AdditionalProperties = make(map[string]interface{})
 	}
 	a.AdditionalProperties[fieldName] = value
 }
 
-// Override default JSON handling for ServiceNodeResourceDrainError0x3a to handle AdditionalProperties
-func (a *ServiceNodeResourceDrainError0x3a) UnmarshalJSON(b []byte) error {
+// Override default JSON handling for ServiceFeatureNotConfiguredError0x3a to handle AdditionalProperties
+func (a *ServiceFeatureNotConfiguredError0x3a) UnmarshalJSON(b []byte) error {
 	object := make(map[string]json.RawMessage)
 	err := json.Unmarshal(b, &object)
 	if err != nil {
@@ -10383,8 +10443,115 @@ func (a *ServiceNodeResourceDrainError0x3a) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-// Override default JSON handling for ServiceNodeResourceDrainError0x3a to handle AdditionalProperties
-func (a ServiceNodeResourceDrainError0x3a) MarshalJSON() ([]byte, error) {
+// Override default JSON handling for ServiceFeatureNotConfiguredError0x3a to handle AdditionalProperties
+func (a ServiceFeatureNotConfiguredError0x3a) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	object["code"], err = json.Marshal(a.Code)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'code': %w", err)
+	}
+
+	object["message"], err = json.Marshal(a.Message)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'message': %w", err)
+	}
+
+	if a.ReadableMessage != nil {
+		object["readableMessage"], err = json.Marshal(a.ReadableMessage)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'readableMessage': %w", err)
+		}
+	}
+
+	object["status"], err = json.Marshal(a.Status)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'status': %w", err)
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = json.Marshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return json.Marshal(object)
+}
+
+// Getter for additional properties for ServiceNodeResourceDrainError0x3b. Returns the specified
+// element and whether it was found
+func (a ServiceNodeResourceDrainError0x3b) Get(fieldName string) (value interface{}, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for ServiceNodeResourceDrainError0x3b
+func (a *ServiceNodeResourceDrainError0x3b) Set(fieldName string, value interface{}) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]interface{})
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for ServiceNodeResourceDrainError0x3b to handle AdditionalProperties
+func (a *ServiceNodeResourceDrainError0x3b) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["code"]; found {
+		err = json.Unmarshal(raw, &a.Code)
+		if err != nil {
+			return fmt.Errorf("error reading 'code': %w", err)
+		}
+		delete(object, "code")
+	}
+
+	if raw, found := object["message"]; found {
+		err = json.Unmarshal(raw, &a.Message)
+		if err != nil {
+			return fmt.Errorf("error reading 'message': %w", err)
+		}
+		delete(object, "message")
+	}
+
+	if raw, found := object["readableMessage"]; found {
+		err = json.Unmarshal(raw, &a.ReadableMessage)
+		if err != nil {
+			return fmt.Errorf("error reading 'readableMessage': %w", err)
+		}
+		delete(object, "readableMessage")
+	}
+
+	if raw, found := object["status"]; found {
+		err = json.Unmarshal(raw, &a.Status)
+		if err != nil {
+			return fmt.Errorf("error reading 'status': %w", err)
+		}
+		delete(object, "status")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]interface{})
+		for fieldName, fieldBuf := range object {
+			var fieldVal interface{}
+			err := json.Unmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for ServiceNodeResourceDrainError0x3b to handle AdditionalProperties
+func (a ServiceNodeResourceDrainError0x3b) MarshalJSON() ([]byte, error) {
 	var err error
 	object := make(map[string]json.RawMessage)
 
@@ -11484,22 +11651,22 @@ func (t *CrawlerOptions0x28_WithLinksSummary) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsEnum0x1c returns the union data inside the CrawlerOptionsHeaderOnly0x3b_Engine as a Enum0x1c
-func (t CrawlerOptionsHeaderOnly0x3b_Engine) AsEnum0x1c() (Enum0x1c, error) {
+// AsEnum0x1c returns the union data inside the CrawlerOptionsHeaderOnly0x3c_Engine as a Enum0x1c
+func (t CrawlerOptionsHeaderOnly0x3c_Engine) AsEnum0x1c() (Enum0x1c, error) {
 	var body Enum0x1c
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromEnum0x1c overwrites any union data inside the CrawlerOptionsHeaderOnly0x3b_Engine as the provided Enum0x1c
-func (t *CrawlerOptionsHeaderOnly0x3b_Engine) FromEnum0x1c(v Enum0x1c) error {
+// FromEnum0x1c overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_Engine as the provided Enum0x1c
+func (t *CrawlerOptionsHeaderOnly0x3c_Engine) FromEnum0x1c(v Enum0x1c) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeEnum0x1c performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3b_Engine, using the provided Enum0x1c
-func (t *CrawlerOptionsHeaderOnly0x3b_Engine) MergeEnum0x1c(v Enum0x1c) error {
+// MergeEnum0x1c performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_Engine, using the provided Enum0x1c
+func (t *CrawlerOptionsHeaderOnly0x3c_Engine) MergeEnum0x1c(v Enum0x1c) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -11510,22 +11677,22 @@ func (t *CrawlerOptionsHeaderOnly0x3b_Engine) MergeEnum0x1c(v Enum0x1c) error {
 	return err
 }
 
-// AsCrawlerOptionsHeaderOnly0x3bEngine1 returns the union data inside the CrawlerOptionsHeaderOnly0x3b_Engine as a CrawlerOptionsHeaderOnly0x3bEngine1
-func (t CrawlerOptionsHeaderOnly0x3b_Engine) AsCrawlerOptionsHeaderOnly0x3bEngine1() (CrawlerOptionsHeaderOnly0x3bEngine1, error) {
-	var body CrawlerOptionsHeaderOnly0x3bEngine1
+// AsCrawlerOptionsHeaderOnly0x3cEngine1 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_Engine as a CrawlerOptionsHeaderOnly0x3cEngine1
+func (t CrawlerOptionsHeaderOnly0x3c_Engine) AsCrawlerOptionsHeaderOnly0x3cEngine1() (CrawlerOptionsHeaderOnly0x3cEngine1, error) {
+	var body CrawlerOptionsHeaderOnly0x3cEngine1
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromCrawlerOptionsHeaderOnly0x3bEngine1 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3b_Engine as the provided CrawlerOptionsHeaderOnly0x3bEngine1
-func (t *CrawlerOptionsHeaderOnly0x3b_Engine) FromCrawlerOptionsHeaderOnly0x3bEngine1(v CrawlerOptionsHeaderOnly0x3bEngine1) error {
+// FromCrawlerOptionsHeaderOnly0x3cEngine1 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_Engine as the provided CrawlerOptionsHeaderOnly0x3cEngine1
+func (t *CrawlerOptionsHeaderOnly0x3c_Engine) FromCrawlerOptionsHeaderOnly0x3cEngine1(v CrawlerOptionsHeaderOnly0x3cEngine1) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeCrawlerOptionsHeaderOnly0x3bEngine1 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3b_Engine, using the provided CrawlerOptionsHeaderOnly0x3bEngine1
-func (t *CrawlerOptionsHeaderOnly0x3b_Engine) MergeCrawlerOptionsHeaderOnly0x3bEngine1(v CrawlerOptionsHeaderOnly0x3bEngine1) error {
+// MergeCrawlerOptionsHeaderOnly0x3cEngine1 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_Engine, using the provided CrawlerOptionsHeaderOnly0x3cEngine1
+func (t *CrawlerOptionsHeaderOnly0x3c_Engine) MergeCrawlerOptionsHeaderOnly0x3cEngine1(v CrawlerOptionsHeaderOnly0x3cEngine1) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -11536,32 +11703,32 @@ func (t *CrawlerOptionsHeaderOnly0x3b_Engine) MergeCrawlerOptionsHeaderOnly0x3bE
 	return err
 }
 
-func (t CrawlerOptionsHeaderOnly0x3b_Engine) MarshalJSON() ([]byte, error) {
+func (t CrawlerOptionsHeaderOnly0x3c_Engine) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *CrawlerOptionsHeaderOnly0x3b_Engine) UnmarshalJSON(b []byte) error {
+func (t *CrawlerOptionsHeaderOnly0x3c_Engine) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
 
-// AsFancyFile0x0e returns the union data inside the CrawlerOptionsHeaderOnly0x3b_File as a FancyFile0x0e
-func (t CrawlerOptionsHeaderOnly0x3b_File) AsFancyFile0x0e() (FancyFile0x0e, error) {
+// AsFancyFile0x0e returns the union data inside the CrawlerOptionsHeaderOnly0x3c_File as a FancyFile0x0e
+func (t CrawlerOptionsHeaderOnly0x3c_File) AsFancyFile0x0e() (FancyFile0x0e, error) {
 	var body FancyFile0x0e
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromFancyFile0x0e overwrites any union data inside the CrawlerOptionsHeaderOnly0x3b_File as the provided FancyFile0x0e
-func (t *CrawlerOptionsHeaderOnly0x3b_File) FromFancyFile0x0e(v FancyFile0x0e) error {
+// FromFancyFile0x0e overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_File as the provided FancyFile0x0e
+func (t *CrawlerOptionsHeaderOnly0x3c_File) FromFancyFile0x0e(v FancyFile0x0e) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeFancyFile0x0e performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3b_File, using the provided FancyFile0x0e
-func (t *CrawlerOptionsHeaderOnly0x3b_File) MergeFancyFile0x0e(v FancyFile0x0e) error {
+// MergeFancyFile0x0e performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_File, using the provided FancyFile0x0e
+func (t *CrawlerOptionsHeaderOnly0x3c_File) MergeFancyFile0x0e(v FancyFile0x0e) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -11572,22 +11739,22 @@ func (t *CrawlerOptionsHeaderOnly0x3b_File) MergeFancyFile0x0e(v FancyFile0x0e) 
 	return err
 }
 
-// AsCrawlerOptionsHeaderOnly0x3bFile1 returns the union data inside the CrawlerOptionsHeaderOnly0x3b_File as a CrawlerOptionsHeaderOnly0x3bFile1
-func (t CrawlerOptionsHeaderOnly0x3b_File) AsCrawlerOptionsHeaderOnly0x3bFile1() (CrawlerOptionsHeaderOnly0x3bFile1, error) {
-	var body CrawlerOptionsHeaderOnly0x3bFile1
+// AsCrawlerOptionsHeaderOnly0x3cFile1 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_File as a CrawlerOptionsHeaderOnly0x3cFile1
+func (t CrawlerOptionsHeaderOnly0x3c_File) AsCrawlerOptionsHeaderOnly0x3cFile1() (CrawlerOptionsHeaderOnly0x3cFile1, error) {
+	var body CrawlerOptionsHeaderOnly0x3cFile1
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromCrawlerOptionsHeaderOnly0x3bFile1 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3b_File as the provided CrawlerOptionsHeaderOnly0x3bFile1
-func (t *CrawlerOptionsHeaderOnly0x3b_File) FromCrawlerOptionsHeaderOnly0x3bFile1(v CrawlerOptionsHeaderOnly0x3bFile1) error {
+// FromCrawlerOptionsHeaderOnly0x3cFile1 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_File as the provided CrawlerOptionsHeaderOnly0x3cFile1
+func (t *CrawlerOptionsHeaderOnly0x3c_File) FromCrawlerOptionsHeaderOnly0x3cFile1(v CrawlerOptionsHeaderOnly0x3cFile1) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeCrawlerOptionsHeaderOnly0x3bFile1 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3b_File, using the provided CrawlerOptionsHeaderOnly0x3bFile1
-func (t *CrawlerOptionsHeaderOnly0x3b_File) MergeCrawlerOptionsHeaderOnly0x3bFile1(v CrawlerOptionsHeaderOnly0x3bFile1) error {
+// MergeCrawlerOptionsHeaderOnly0x3cFile1 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_File, using the provided CrawlerOptionsHeaderOnly0x3cFile1
+func (t *CrawlerOptionsHeaderOnly0x3c_File) MergeCrawlerOptionsHeaderOnly0x3cFile1(v CrawlerOptionsHeaderOnly0x3cFile1) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -11598,32 +11765,32 @@ func (t *CrawlerOptionsHeaderOnly0x3b_File) MergeCrawlerOptionsHeaderOnly0x3bFil
 	return err
 }
 
-func (t CrawlerOptionsHeaderOnly0x3b_File) MarshalJSON() ([]byte, error) {
+func (t CrawlerOptionsHeaderOnly0x3c_File) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *CrawlerOptionsHeaderOnly0x3b_File) UnmarshalJSON(b []byte) error {
+func (t *CrawlerOptionsHeaderOnly0x3c_File) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
 
-// AsEnum0x27 returns the union data inside the CrawlerOptionsHeaderOnly0x3b_MarkdownChunking as a Enum0x27
-func (t CrawlerOptionsHeaderOnly0x3b_MarkdownChunking) AsEnum0x27() (Enum0x27, error) {
+// AsEnum0x27 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_MarkdownChunking as a Enum0x27
+func (t CrawlerOptionsHeaderOnly0x3c_MarkdownChunking) AsEnum0x27() (Enum0x27, error) {
 	var body Enum0x27
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromEnum0x27 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3b_MarkdownChunking as the provided Enum0x27
-func (t *CrawlerOptionsHeaderOnly0x3b_MarkdownChunking) FromEnum0x27(v Enum0x27) error {
+// FromEnum0x27 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_MarkdownChunking as the provided Enum0x27
+func (t *CrawlerOptionsHeaderOnly0x3c_MarkdownChunking) FromEnum0x27(v Enum0x27) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeEnum0x27 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3b_MarkdownChunking, using the provided Enum0x27
-func (t *CrawlerOptionsHeaderOnly0x3b_MarkdownChunking) MergeEnum0x27(v Enum0x27) error {
+// MergeEnum0x27 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_MarkdownChunking, using the provided Enum0x27
+func (t *CrawlerOptionsHeaderOnly0x3c_MarkdownChunking) MergeEnum0x27(v Enum0x27) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -11634,22 +11801,22 @@ func (t *CrawlerOptionsHeaderOnly0x3b_MarkdownChunking) MergeEnum0x27(v Enum0x27
 	return err
 }
 
-// AsCrawlerOptionsHeaderOnly0x3bMarkdownChunking1 returns the union data inside the CrawlerOptionsHeaderOnly0x3b_MarkdownChunking as a CrawlerOptionsHeaderOnly0x3bMarkdownChunking1
-func (t CrawlerOptionsHeaderOnly0x3b_MarkdownChunking) AsCrawlerOptionsHeaderOnly0x3bMarkdownChunking1() (CrawlerOptionsHeaderOnly0x3bMarkdownChunking1, error) {
-	var body CrawlerOptionsHeaderOnly0x3bMarkdownChunking1
+// AsCrawlerOptionsHeaderOnly0x3cMarkdownChunking1 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_MarkdownChunking as a CrawlerOptionsHeaderOnly0x3cMarkdownChunking1
+func (t CrawlerOptionsHeaderOnly0x3c_MarkdownChunking) AsCrawlerOptionsHeaderOnly0x3cMarkdownChunking1() (CrawlerOptionsHeaderOnly0x3cMarkdownChunking1, error) {
+	var body CrawlerOptionsHeaderOnly0x3cMarkdownChunking1
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromCrawlerOptionsHeaderOnly0x3bMarkdownChunking1 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3b_MarkdownChunking as the provided CrawlerOptionsHeaderOnly0x3bMarkdownChunking1
-func (t *CrawlerOptionsHeaderOnly0x3b_MarkdownChunking) FromCrawlerOptionsHeaderOnly0x3bMarkdownChunking1(v CrawlerOptionsHeaderOnly0x3bMarkdownChunking1) error {
+// FromCrawlerOptionsHeaderOnly0x3cMarkdownChunking1 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_MarkdownChunking as the provided CrawlerOptionsHeaderOnly0x3cMarkdownChunking1
+func (t *CrawlerOptionsHeaderOnly0x3c_MarkdownChunking) FromCrawlerOptionsHeaderOnly0x3cMarkdownChunking1(v CrawlerOptionsHeaderOnly0x3cMarkdownChunking1) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeCrawlerOptionsHeaderOnly0x3bMarkdownChunking1 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3b_MarkdownChunking, using the provided CrawlerOptionsHeaderOnly0x3bMarkdownChunking1
-func (t *CrawlerOptionsHeaderOnly0x3b_MarkdownChunking) MergeCrawlerOptionsHeaderOnly0x3bMarkdownChunking1(v CrawlerOptionsHeaderOnly0x3bMarkdownChunking1) error {
+// MergeCrawlerOptionsHeaderOnly0x3cMarkdownChunking1 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_MarkdownChunking, using the provided CrawlerOptionsHeaderOnly0x3cMarkdownChunking1
+func (t *CrawlerOptionsHeaderOnly0x3c_MarkdownChunking) MergeCrawlerOptionsHeaderOnly0x3cMarkdownChunking1(v CrawlerOptionsHeaderOnly0x3cMarkdownChunking1) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -11660,32 +11827,32 @@ func (t *CrawlerOptionsHeaderOnly0x3b_MarkdownChunking) MergeCrawlerOptionsHeade
 	return err
 }
 
-func (t CrawlerOptionsHeaderOnly0x3b_MarkdownChunking) MarshalJSON() ([]byte, error) {
+func (t CrawlerOptionsHeaderOnly0x3c_MarkdownChunking) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *CrawlerOptionsHeaderOnly0x3b_MarkdownChunking) UnmarshalJSON(b []byte) error {
+func (t *CrawlerOptionsHeaderOnly0x3c_MarkdownChunking) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
 
-// AsPseudoBoolean0x11 returns the union data inside the CrawlerOptionsHeaderOnly0x3b_NoGfm as a PseudoBoolean0x11
-func (t CrawlerOptionsHeaderOnly0x3b_NoGfm) AsPseudoBoolean0x11() (PseudoBoolean0x11, error) {
+// AsPseudoBoolean0x11 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_NoGfm as a PseudoBoolean0x11
+func (t CrawlerOptionsHeaderOnly0x3c_NoGfm) AsPseudoBoolean0x11() (PseudoBoolean0x11, error) {
 	var body PseudoBoolean0x11
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromPseudoBoolean0x11 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3b_NoGfm as the provided PseudoBoolean0x11
-func (t *CrawlerOptionsHeaderOnly0x3b_NoGfm) FromPseudoBoolean0x11(v PseudoBoolean0x11) error {
+// FromPseudoBoolean0x11 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_NoGfm as the provided PseudoBoolean0x11
+func (t *CrawlerOptionsHeaderOnly0x3c_NoGfm) FromPseudoBoolean0x11(v PseudoBoolean0x11) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergePseudoBoolean0x11 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3b_NoGfm, using the provided PseudoBoolean0x11
-func (t *CrawlerOptionsHeaderOnly0x3b_NoGfm) MergePseudoBoolean0x11(v PseudoBoolean0x11) error {
+// MergePseudoBoolean0x11 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_NoGfm, using the provided PseudoBoolean0x11
+func (t *CrawlerOptionsHeaderOnly0x3c_NoGfm) MergePseudoBoolean0x11(v PseudoBoolean0x11) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -11696,22 +11863,22 @@ func (t *CrawlerOptionsHeaderOnly0x3b_NoGfm) MergePseudoBoolean0x11(v PseudoBool
 	return err
 }
 
-// AsCrawlerOptionsHeaderOnly0x3bNoGfm1 returns the union data inside the CrawlerOptionsHeaderOnly0x3b_NoGfm as a CrawlerOptionsHeaderOnly0x3bNoGfm1
-func (t CrawlerOptionsHeaderOnly0x3b_NoGfm) AsCrawlerOptionsHeaderOnly0x3bNoGfm1() (CrawlerOptionsHeaderOnly0x3bNoGfm1, error) {
-	var body CrawlerOptionsHeaderOnly0x3bNoGfm1
+// AsCrawlerOptionsHeaderOnly0x3cNoGfm1 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_NoGfm as a CrawlerOptionsHeaderOnly0x3cNoGfm1
+func (t CrawlerOptionsHeaderOnly0x3c_NoGfm) AsCrawlerOptionsHeaderOnly0x3cNoGfm1() (CrawlerOptionsHeaderOnly0x3cNoGfm1, error) {
+	var body CrawlerOptionsHeaderOnly0x3cNoGfm1
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromCrawlerOptionsHeaderOnly0x3bNoGfm1 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3b_NoGfm as the provided CrawlerOptionsHeaderOnly0x3bNoGfm1
-func (t *CrawlerOptionsHeaderOnly0x3b_NoGfm) FromCrawlerOptionsHeaderOnly0x3bNoGfm1(v CrawlerOptionsHeaderOnly0x3bNoGfm1) error {
+// FromCrawlerOptionsHeaderOnly0x3cNoGfm1 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_NoGfm as the provided CrawlerOptionsHeaderOnly0x3cNoGfm1
+func (t *CrawlerOptionsHeaderOnly0x3c_NoGfm) FromCrawlerOptionsHeaderOnly0x3cNoGfm1(v CrawlerOptionsHeaderOnly0x3cNoGfm1) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeCrawlerOptionsHeaderOnly0x3bNoGfm1 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3b_NoGfm, using the provided CrawlerOptionsHeaderOnly0x3bNoGfm1
-func (t *CrawlerOptionsHeaderOnly0x3b_NoGfm) MergeCrawlerOptionsHeaderOnly0x3bNoGfm1(v CrawlerOptionsHeaderOnly0x3bNoGfm1) error {
+// MergeCrawlerOptionsHeaderOnly0x3cNoGfm1 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_NoGfm, using the provided CrawlerOptionsHeaderOnly0x3cNoGfm1
+func (t *CrawlerOptionsHeaderOnly0x3c_NoGfm) MergeCrawlerOptionsHeaderOnly0x3cNoGfm1(v CrawlerOptionsHeaderOnly0x3cNoGfm1) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -11722,32 +11889,32 @@ func (t *CrawlerOptionsHeaderOnly0x3b_NoGfm) MergeCrawlerOptionsHeaderOnly0x3bNo
 	return err
 }
 
-func (t CrawlerOptionsHeaderOnly0x3b_NoGfm) MarshalJSON() ([]byte, error) {
+func (t CrawlerOptionsHeaderOnly0x3c_NoGfm) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *CrawlerOptionsHeaderOnly0x3b_NoGfm) UnmarshalJSON(b []byte) error {
+func (t *CrawlerOptionsHeaderOnly0x3c_NoGfm) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
 
-// AsFancyFile0x0e returns the union data inside the CrawlerOptionsHeaderOnly0x3b_Pdf as a FancyFile0x0e
-func (t CrawlerOptionsHeaderOnly0x3b_Pdf) AsFancyFile0x0e() (FancyFile0x0e, error) {
+// AsFancyFile0x0e returns the union data inside the CrawlerOptionsHeaderOnly0x3c_Pdf as a FancyFile0x0e
+func (t CrawlerOptionsHeaderOnly0x3c_Pdf) AsFancyFile0x0e() (FancyFile0x0e, error) {
 	var body FancyFile0x0e
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromFancyFile0x0e overwrites any union data inside the CrawlerOptionsHeaderOnly0x3b_Pdf as the provided FancyFile0x0e
-func (t *CrawlerOptionsHeaderOnly0x3b_Pdf) FromFancyFile0x0e(v FancyFile0x0e) error {
+// FromFancyFile0x0e overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_Pdf as the provided FancyFile0x0e
+func (t *CrawlerOptionsHeaderOnly0x3c_Pdf) FromFancyFile0x0e(v FancyFile0x0e) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeFancyFile0x0e performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3b_Pdf, using the provided FancyFile0x0e
-func (t *CrawlerOptionsHeaderOnly0x3b_Pdf) MergeFancyFile0x0e(v FancyFile0x0e) error {
+// MergeFancyFile0x0e performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_Pdf, using the provided FancyFile0x0e
+func (t *CrawlerOptionsHeaderOnly0x3c_Pdf) MergeFancyFile0x0e(v FancyFile0x0e) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -11758,22 +11925,22 @@ func (t *CrawlerOptionsHeaderOnly0x3b_Pdf) MergeFancyFile0x0e(v FancyFile0x0e) e
 	return err
 }
 
-// AsCrawlerOptionsHeaderOnly0x3bPdf1 returns the union data inside the CrawlerOptionsHeaderOnly0x3b_Pdf as a CrawlerOptionsHeaderOnly0x3bPdf1
-func (t CrawlerOptionsHeaderOnly0x3b_Pdf) AsCrawlerOptionsHeaderOnly0x3bPdf1() (CrawlerOptionsHeaderOnly0x3bPdf1, error) {
-	var body CrawlerOptionsHeaderOnly0x3bPdf1
+// AsCrawlerOptionsHeaderOnly0x3cPdf1 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_Pdf as a CrawlerOptionsHeaderOnly0x3cPdf1
+func (t CrawlerOptionsHeaderOnly0x3c_Pdf) AsCrawlerOptionsHeaderOnly0x3cPdf1() (CrawlerOptionsHeaderOnly0x3cPdf1, error) {
+	var body CrawlerOptionsHeaderOnly0x3cPdf1
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromCrawlerOptionsHeaderOnly0x3bPdf1 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3b_Pdf as the provided CrawlerOptionsHeaderOnly0x3bPdf1
-func (t *CrawlerOptionsHeaderOnly0x3b_Pdf) FromCrawlerOptionsHeaderOnly0x3bPdf1(v CrawlerOptionsHeaderOnly0x3bPdf1) error {
+// FromCrawlerOptionsHeaderOnly0x3cPdf1 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_Pdf as the provided CrawlerOptionsHeaderOnly0x3cPdf1
+func (t *CrawlerOptionsHeaderOnly0x3c_Pdf) FromCrawlerOptionsHeaderOnly0x3cPdf1(v CrawlerOptionsHeaderOnly0x3cPdf1) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeCrawlerOptionsHeaderOnly0x3bPdf1 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3b_Pdf, using the provided CrawlerOptionsHeaderOnly0x3bPdf1
-func (t *CrawlerOptionsHeaderOnly0x3b_Pdf) MergeCrawlerOptionsHeaderOnly0x3bPdf1(v CrawlerOptionsHeaderOnly0x3bPdf1) error {
+// MergeCrawlerOptionsHeaderOnly0x3cPdf1 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_Pdf, using the provided CrawlerOptionsHeaderOnly0x3cPdf1
+func (t *CrawlerOptionsHeaderOnly0x3c_Pdf) MergeCrawlerOptionsHeaderOnly0x3cPdf1(v CrawlerOptionsHeaderOnly0x3cPdf1) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -11784,32 +11951,32 @@ func (t *CrawlerOptionsHeaderOnly0x3b_Pdf) MergeCrawlerOptionsHeaderOnly0x3bPdf1
 	return err
 }
 
-func (t CrawlerOptionsHeaderOnly0x3b_Pdf) MarshalJSON() ([]byte, error) {
+func (t CrawlerOptionsHeaderOnly0x3c_Pdf) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *CrawlerOptionsHeaderOnly0x3b_Pdf) UnmarshalJSON(b []byte) error {
+func (t *CrawlerOptionsHeaderOnly0x3c_Pdf) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
 
-// AsEnum0x10 returns the union data inside the CrawlerOptionsHeaderOnly0x3b_RespondWith as a Enum0x10
-func (t CrawlerOptionsHeaderOnly0x3b_RespondWith) AsEnum0x10() (Enum0x10, error) {
+// AsEnum0x10 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_RespondWith as a Enum0x10
+func (t CrawlerOptionsHeaderOnly0x3c_RespondWith) AsEnum0x10() (Enum0x10, error) {
 	var body Enum0x10
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromEnum0x10 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3b_RespondWith as the provided Enum0x10
-func (t *CrawlerOptionsHeaderOnly0x3b_RespondWith) FromEnum0x10(v Enum0x10) error {
+// FromEnum0x10 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_RespondWith as the provided Enum0x10
+func (t *CrawlerOptionsHeaderOnly0x3c_RespondWith) FromEnum0x10(v Enum0x10) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeEnum0x10 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3b_RespondWith, using the provided Enum0x10
-func (t *CrawlerOptionsHeaderOnly0x3b_RespondWith) MergeEnum0x10(v Enum0x10) error {
+// MergeEnum0x10 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_RespondWith, using the provided Enum0x10
+func (t *CrawlerOptionsHeaderOnly0x3c_RespondWith) MergeEnum0x10(v Enum0x10) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -11820,22 +11987,22 @@ func (t *CrawlerOptionsHeaderOnly0x3b_RespondWith) MergeEnum0x10(v Enum0x10) err
 	return err
 }
 
-// AsCrawlerOptionsHeaderOnly0x3bRespondWith1 returns the union data inside the CrawlerOptionsHeaderOnly0x3b_RespondWith as a CrawlerOptionsHeaderOnly0x3bRespondWith1
-func (t CrawlerOptionsHeaderOnly0x3b_RespondWith) AsCrawlerOptionsHeaderOnly0x3bRespondWith1() (CrawlerOptionsHeaderOnly0x3bRespondWith1, error) {
-	var body CrawlerOptionsHeaderOnly0x3bRespondWith1
+// AsCrawlerOptionsHeaderOnly0x3cRespondWith1 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_RespondWith as a CrawlerOptionsHeaderOnly0x3cRespondWith1
+func (t CrawlerOptionsHeaderOnly0x3c_RespondWith) AsCrawlerOptionsHeaderOnly0x3cRespondWith1() (CrawlerOptionsHeaderOnly0x3cRespondWith1, error) {
+	var body CrawlerOptionsHeaderOnly0x3cRespondWith1
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromCrawlerOptionsHeaderOnly0x3bRespondWith1 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3b_RespondWith as the provided CrawlerOptionsHeaderOnly0x3bRespondWith1
-func (t *CrawlerOptionsHeaderOnly0x3b_RespondWith) FromCrawlerOptionsHeaderOnly0x3bRespondWith1(v CrawlerOptionsHeaderOnly0x3bRespondWith1) error {
+// FromCrawlerOptionsHeaderOnly0x3cRespondWith1 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_RespondWith as the provided CrawlerOptionsHeaderOnly0x3cRespondWith1
+func (t *CrawlerOptionsHeaderOnly0x3c_RespondWith) FromCrawlerOptionsHeaderOnly0x3cRespondWith1(v CrawlerOptionsHeaderOnly0x3cRespondWith1) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeCrawlerOptionsHeaderOnly0x3bRespondWith1 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3b_RespondWith, using the provided CrawlerOptionsHeaderOnly0x3bRespondWith1
-func (t *CrawlerOptionsHeaderOnly0x3b_RespondWith) MergeCrawlerOptionsHeaderOnly0x3bRespondWith1(v CrawlerOptionsHeaderOnly0x3bRespondWith1) error {
+// MergeCrawlerOptionsHeaderOnly0x3cRespondWith1 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_RespondWith, using the provided CrawlerOptionsHeaderOnly0x3cRespondWith1
+func (t *CrawlerOptionsHeaderOnly0x3c_RespondWith) MergeCrawlerOptionsHeaderOnly0x3cRespondWith1(v CrawlerOptionsHeaderOnly0x3cRespondWith1) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -11846,32 +12013,32 @@ func (t *CrawlerOptionsHeaderOnly0x3b_RespondWith) MergeCrawlerOptionsHeaderOnly
 	return err
 }
 
-func (t CrawlerOptionsHeaderOnly0x3b_RespondWith) MarshalJSON() ([]byte, error) {
+func (t CrawlerOptionsHeaderOnly0x3c_RespondWith) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *CrawlerOptionsHeaderOnly0x3b_RespondWith) UnmarshalJSON(b []byte) error {
+func (t *CrawlerOptionsHeaderOnly0x3c_RespondWith) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
 
-// AsPseudoBoolean0x11 returns the union data inside the CrawlerOptionsHeaderOnly0x3b_RobotsTxt as a PseudoBoolean0x11
-func (t CrawlerOptionsHeaderOnly0x3b_RobotsTxt) AsPseudoBoolean0x11() (PseudoBoolean0x11, error) {
+// AsPseudoBoolean0x11 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_RobotsTxt as a PseudoBoolean0x11
+func (t CrawlerOptionsHeaderOnly0x3c_RobotsTxt) AsPseudoBoolean0x11() (PseudoBoolean0x11, error) {
 	var body PseudoBoolean0x11
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromPseudoBoolean0x11 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3b_RobotsTxt as the provided PseudoBoolean0x11
-func (t *CrawlerOptionsHeaderOnly0x3b_RobotsTxt) FromPseudoBoolean0x11(v PseudoBoolean0x11) error {
+// FromPseudoBoolean0x11 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_RobotsTxt as the provided PseudoBoolean0x11
+func (t *CrawlerOptionsHeaderOnly0x3c_RobotsTxt) FromPseudoBoolean0x11(v PseudoBoolean0x11) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergePseudoBoolean0x11 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3b_RobotsTxt, using the provided PseudoBoolean0x11
-func (t *CrawlerOptionsHeaderOnly0x3b_RobotsTxt) MergePseudoBoolean0x11(v PseudoBoolean0x11) error {
+// MergePseudoBoolean0x11 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_RobotsTxt, using the provided PseudoBoolean0x11
+func (t *CrawlerOptionsHeaderOnly0x3c_RobotsTxt) MergePseudoBoolean0x11(v PseudoBoolean0x11) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -11882,22 +12049,22 @@ func (t *CrawlerOptionsHeaderOnly0x3b_RobotsTxt) MergePseudoBoolean0x11(v Pseudo
 	return err
 }
 
-// AsCrawlerOptionsHeaderOnly0x3bRobotsTxt1 returns the union data inside the CrawlerOptionsHeaderOnly0x3b_RobotsTxt as a CrawlerOptionsHeaderOnly0x3bRobotsTxt1
-func (t CrawlerOptionsHeaderOnly0x3b_RobotsTxt) AsCrawlerOptionsHeaderOnly0x3bRobotsTxt1() (CrawlerOptionsHeaderOnly0x3bRobotsTxt1, error) {
-	var body CrawlerOptionsHeaderOnly0x3bRobotsTxt1
+// AsCrawlerOptionsHeaderOnly0x3cRobotsTxt1 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_RobotsTxt as a CrawlerOptionsHeaderOnly0x3cRobotsTxt1
+func (t CrawlerOptionsHeaderOnly0x3c_RobotsTxt) AsCrawlerOptionsHeaderOnly0x3cRobotsTxt1() (CrawlerOptionsHeaderOnly0x3cRobotsTxt1, error) {
+	var body CrawlerOptionsHeaderOnly0x3cRobotsTxt1
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromCrawlerOptionsHeaderOnly0x3bRobotsTxt1 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3b_RobotsTxt as the provided CrawlerOptionsHeaderOnly0x3bRobotsTxt1
-func (t *CrawlerOptionsHeaderOnly0x3b_RobotsTxt) FromCrawlerOptionsHeaderOnly0x3bRobotsTxt1(v CrawlerOptionsHeaderOnly0x3bRobotsTxt1) error {
+// FromCrawlerOptionsHeaderOnly0x3cRobotsTxt1 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_RobotsTxt as the provided CrawlerOptionsHeaderOnly0x3cRobotsTxt1
+func (t *CrawlerOptionsHeaderOnly0x3c_RobotsTxt) FromCrawlerOptionsHeaderOnly0x3cRobotsTxt1(v CrawlerOptionsHeaderOnly0x3cRobotsTxt1) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeCrawlerOptionsHeaderOnly0x3bRobotsTxt1 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3b_RobotsTxt, using the provided CrawlerOptionsHeaderOnly0x3bRobotsTxt1
-func (t *CrawlerOptionsHeaderOnly0x3b_RobotsTxt) MergeCrawlerOptionsHeaderOnly0x3bRobotsTxt1(v CrawlerOptionsHeaderOnly0x3bRobotsTxt1) error {
+// MergeCrawlerOptionsHeaderOnly0x3cRobotsTxt1 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_RobotsTxt, using the provided CrawlerOptionsHeaderOnly0x3cRobotsTxt1
+func (t *CrawlerOptionsHeaderOnly0x3c_RobotsTxt) MergeCrawlerOptionsHeaderOnly0x3cRobotsTxt1(v CrawlerOptionsHeaderOnly0x3cRobotsTxt1) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -11908,32 +12075,32 @@ func (t *CrawlerOptionsHeaderOnly0x3b_RobotsTxt) MergeCrawlerOptionsHeaderOnly0x
 	return err
 }
 
-func (t CrawlerOptionsHeaderOnly0x3b_RobotsTxt) MarshalJSON() ([]byte, error) {
+func (t CrawlerOptionsHeaderOnly0x3c_RobotsTxt) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *CrawlerOptionsHeaderOnly0x3b_RobotsTxt) UnmarshalJSON(b []byte) error {
+func (t *CrawlerOptionsHeaderOnly0x3c_RobotsTxt) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
 
-// AsCrawlerOptionsHeaderOnly0x3bSetCookies0 returns the union data inside the CrawlerOptionsHeaderOnly0x3b_SetCookies_Item as a CrawlerOptionsHeaderOnly0x3bSetCookies0
-func (t CrawlerOptionsHeaderOnly0x3b_SetCookies_Item) AsCrawlerOptionsHeaderOnly0x3bSetCookies0() (CrawlerOptionsHeaderOnly0x3bSetCookies0, error) {
-	var body CrawlerOptionsHeaderOnly0x3bSetCookies0
+// AsCrawlerOptionsHeaderOnly0x3cSetCookies0 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_SetCookies_Item as a CrawlerOptionsHeaderOnly0x3cSetCookies0
+func (t CrawlerOptionsHeaderOnly0x3c_SetCookies_Item) AsCrawlerOptionsHeaderOnly0x3cSetCookies0() (CrawlerOptionsHeaderOnly0x3cSetCookies0, error) {
+	var body CrawlerOptionsHeaderOnly0x3cSetCookies0
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromCrawlerOptionsHeaderOnly0x3bSetCookies0 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3b_SetCookies_Item as the provided CrawlerOptionsHeaderOnly0x3bSetCookies0
-func (t *CrawlerOptionsHeaderOnly0x3b_SetCookies_Item) FromCrawlerOptionsHeaderOnly0x3bSetCookies0(v CrawlerOptionsHeaderOnly0x3bSetCookies0) error {
+// FromCrawlerOptionsHeaderOnly0x3cSetCookies0 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_SetCookies_Item as the provided CrawlerOptionsHeaderOnly0x3cSetCookies0
+func (t *CrawlerOptionsHeaderOnly0x3c_SetCookies_Item) FromCrawlerOptionsHeaderOnly0x3cSetCookies0(v CrawlerOptionsHeaderOnly0x3cSetCookies0) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeCrawlerOptionsHeaderOnly0x3bSetCookies0 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3b_SetCookies_Item, using the provided CrawlerOptionsHeaderOnly0x3bSetCookies0
-func (t *CrawlerOptionsHeaderOnly0x3b_SetCookies_Item) MergeCrawlerOptionsHeaderOnly0x3bSetCookies0(v CrawlerOptionsHeaderOnly0x3bSetCookies0) error {
+// MergeCrawlerOptionsHeaderOnly0x3cSetCookies0 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_SetCookies_Item, using the provided CrawlerOptionsHeaderOnly0x3cSetCookies0
+func (t *CrawlerOptionsHeaderOnly0x3c_SetCookies_Item) MergeCrawlerOptionsHeaderOnly0x3cSetCookies0(v CrawlerOptionsHeaderOnly0x3cSetCookies0) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -11944,22 +12111,22 @@ func (t *CrawlerOptionsHeaderOnly0x3b_SetCookies_Item) MergeCrawlerOptionsHeader
 	return err
 }
 
-// AsCrawlerOptionsHeaderOnly0x3bSetCookies1 returns the union data inside the CrawlerOptionsHeaderOnly0x3b_SetCookies_Item as a CrawlerOptionsHeaderOnly0x3bSetCookies1
-func (t CrawlerOptionsHeaderOnly0x3b_SetCookies_Item) AsCrawlerOptionsHeaderOnly0x3bSetCookies1() (CrawlerOptionsHeaderOnly0x3bSetCookies1, error) {
-	var body CrawlerOptionsHeaderOnly0x3bSetCookies1
+// AsCrawlerOptionsHeaderOnly0x3cSetCookies1 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_SetCookies_Item as a CrawlerOptionsHeaderOnly0x3cSetCookies1
+func (t CrawlerOptionsHeaderOnly0x3c_SetCookies_Item) AsCrawlerOptionsHeaderOnly0x3cSetCookies1() (CrawlerOptionsHeaderOnly0x3cSetCookies1, error) {
+	var body CrawlerOptionsHeaderOnly0x3cSetCookies1
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromCrawlerOptionsHeaderOnly0x3bSetCookies1 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3b_SetCookies_Item as the provided CrawlerOptionsHeaderOnly0x3bSetCookies1
-func (t *CrawlerOptionsHeaderOnly0x3b_SetCookies_Item) FromCrawlerOptionsHeaderOnly0x3bSetCookies1(v CrawlerOptionsHeaderOnly0x3bSetCookies1) error {
+// FromCrawlerOptionsHeaderOnly0x3cSetCookies1 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_SetCookies_Item as the provided CrawlerOptionsHeaderOnly0x3cSetCookies1
+func (t *CrawlerOptionsHeaderOnly0x3c_SetCookies_Item) FromCrawlerOptionsHeaderOnly0x3cSetCookies1(v CrawlerOptionsHeaderOnly0x3cSetCookies1) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeCrawlerOptionsHeaderOnly0x3bSetCookies1 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3b_SetCookies_Item, using the provided CrawlerOptionsHeaderOnly0x3bSetCookies1
-func (t *CrawlerOptionsHeaderOnly0x3b_SetCookies_Item) MergeCrawlerOptionsHeaderOnly0x3bSetCookies1(v CrawlerOptionsHeaderOnly0x3bSetCookies1) error {
+// MergeCrawlerOptionsHeaderOnly0x3cSetCookies1 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_SetCookies_Item, using the provided CrawlerOptionsHeaderOnly0x3cSetCookies1
+func (t *CrawlerOptionsHeaderOnly0x3c_SetCookies_Item) MergeCrawlerOptionsHeaderOnly0x3cSetCookies1(v CrawlerOptionsHeaderOnly0x3cSetCookies1) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -11970,32 +12137,32 @@ func (t *CrawlerOptionsHeaderOnly0x3b_SetCookies_Item) MergeCrawlerOptionsHeader
 	return err
 }
 
-func (t CrawlerOptionsHeaderOnly0x3b_SetCookies_Item) MarshalJSON() ([]byte, error) {
+func (t CrawlerOptionsHeaderOnly0x3c_SetCookies_Item) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *CrawlerOptionsHeaderOnly0x3b_SetCookies_Item) UnmarshalJSON(b []byte) error {
+func (t *CrawlerOptionsHeaderOnly0x3c_SetCookies_Item) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
 
-// AsPseudoBoolean0x11 returns the union data inside the CrawlerOptionsHeaderOnly0x3b_WebBotAuth as a PseudoBoolean0x11
-func (t CrawlerOptionsHeaderOnly0x3b_WebBotAuth) AsPseudoBoolean0x11() (PseudoBoolean0x11, error) {
+// AsPseudoBoolean0x11 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_WebBotAuth as a PseudoBoolean0x11
+func (t CrawlerOptionsHeaderOnly0x3c_WebBotAuth) AsPseudoBoolean0x11() (PseudoBoolean0x11, error) {
 	var body PseudoBoolean0x11
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromPseudoBoolean0x11 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3b_WebBotAuth as the provided PseudoBoolean0x11
-func (t *CrawlerOptionsHeaderOnly0x3b_WebBotAuth) FromPseudoBoolean0x11(v PseudoBoolean0x11) error {
+// FromPseudoBoolean0x11 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_WebBotAuth as the provided PseudoBoolean0x11
+func (t *CrawlerOptionsHeaderOnly0x3c_WebBotAuth) FromPseudoBoolean0x11(v PseudoBoolean0x11) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergePseudoBoolean0x11 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3b_WebBotAuth, using the provided PseudoBoolean0x11
-func (t *CrawlerOptionsHeaderOnly0x3b_WebBotAuth) MergePseudoBoolean0x11(v PseudoBoolean0x11) error {
+// MergePseudoBoolean0x11 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_WebBotAuth, using the provided PseudoBoolean0x11
+func (t *CrawlerOptionsHeaderOnly0x3c_WebBotAuth) MergePseudoBoolean0x11(v PseudoBoolean0x11) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -12006,22 +12173,22 @@ func (t *CrawlerOptionsHeaderOnly0x3b_WebBotAuth) MergePseudoBoolean0x11(v Pseud
 	return err
 }
 
-// AsEnum0x16 returns the union data inside the CrawlerOptionsHeaderOnly0x3b_WebBotAuth as a Enum0x16
-func (t CrawlerOptionsHeaderOnly0x3b_WebBotAuth) AsEnum0x16() (Enum0x16, error) {
+// AsEnum0x16 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_WebBotAuth as a Enum0x16
+func (t CrawlerOptionsHeaderOnly0x3c_WebBotAuth) AsEnum0x16() (Enum0x16, error) {
 	var body Enum0x16
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromEnum0x16 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3b_WebBotAuth as the provided Enum0x16
-func (t *CrawlerOptionsHeaderOnly0x3b_WebBotAuth) FromEnum0x16(v Enum0x16) error {
+// FromEnum0x16 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_WebBotAuth as the provided Enum0x16
+func (t *CrawlerOptionsHeaderOnly0x3c_WebBotAuth) FromEnum0x16(v Enum0x16) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeEnum0x16 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3b_WebBotAuth, using the provided Enum0x16
-func (t *CrawlerOptionsHeaderOnly0x3b_WebBotAuth) MergeEnum0x16(v Enum0x16) error {
+// MergeEnum0x16 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_WebBotAuth, using the provided Enum0x16
+func (t *CrawlerOptionsHeaderOnly0x3c_WebBotAuth) MergeEnum0x16(v Enum0x16) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -12032,32 +12199,32 @@ func (t *CrawlerOptionsHeaderOnly0x3b_WebBotAuth) MergeEnum0x16(v Enum0x16) erro
 	return err
 }
 
-func (t CrawlerOptionsHeaderOnly0x3b_WebBotAuth) MarshalJSON() ([]byte, error) {
+func (t CrawlerOptionsHeaderOnly0x3c_WebBotAuth) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *CrawlerOptionsHeaderOnly0x3b_WebBotAuth) UnmarshalJSON(b []byte) error {
+func (t *CrawlerOptionsHeaderOnly0x3c_WebBotAuth) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
 
-// AsPseudoBoolean0x11 returns the union data inside the CrawlerOptionsHeaderOnly0x3b_WithIframe as a PseudoBoolean0x11
-func (t CrawlerOptionsHeaderOnly0x3b_WithIframe) AsPseudoBoolean0x11() (PseudoBoolean0x11, error) {
+// AsPseudoBoolean0x11 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_WithIframe as a PseudoBoolean0x11
+func (t CrawlerOptionsHeaderOnly0x3c_WithIframe) AsPseudoBoolean0x11() (PseudoBoolean0x11, error) {
 	var body PseudoBoolean0x11
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromPseudoBoolean0x11 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3b_WithIframe as the provided PseudoBoolean0x11
-func (t *CrawlerOptionsHeaderOnly0x3b_WithIframe) FromPseudoBoolean0x11(v PseudoBoolean0x11) error {
+// FromPseudoBoolean0x11 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_WithIframe as the provided PseudoBoolean0x11
+func (t *CrawlerOptionsHeaderOnly0x3c_WithIframe) FromPseudoBoolean0x11(v PseudoBoolean0x11) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergePseudoBoolean0x11 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3b_WithIframe, using the provided PseudoBoolean0x11
-func (t *CrawlerOptionsHeaderOnly0x3b_WithIframe) MergePseudoBoolean0x11(v PseudoBoolean0x11) error {
+// MergePseudoBoolean0x11 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_WithIframe, using the provided PseudoBoolean0x11
+func (t *CrawlerOptionsHeaderOnly0x3c_WithIframe) MergePseudoBoolean0x11(v PseudoBoolean0x11) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -12068,22 +12235,22 @@ func (t *CrawlerOptionsHeaderOnly0x3b_WithIframe) MergePseudoBoolean0x11(v Pseud
 	return err
 }
 
-// AsCrawlerOptionsHeaderOnly0x3bWithIframe1 returns the union data inside the CrawlerOptionsHeaderOnly0x3b_WithIframe as a CrawlerOptionsHeaderOnly0x3bWithIframe1
-func (t CrawlerOptionsHeaderOnly0x3b_WithIframe) AsCrawlerOptionsHeaderOnly0x3bWithIframe1() (CrawlerOptionsHeaderOnly0x3bWithIframe1, error) {
-	var body CrawlerOptionsHeaderOnly0x3bWithIframe1
+// AsCrawlerOptionsHeaderOnly0x3cWithIframe1 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_WithIframe as a CrawlerOptionsHeaderOnly0x3cWithIframe1
+func (t CrawlerOptionsHeaderOnly0x3c_WithIframe) AsCrawlerOptionsHeaderOnly0x3cWithIframe1() (CrawlerOptionsHeaderOnly0x3cWithIframe1, error) {
+	var body CrawlerOptionsHeaderOnly0x3cWithIframe1
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromCrawlerOptionsHeaderOnly0x3bWithIframe1 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3b_WithIframe as the provided CrawlerOptionsHeaderOnly0x3bWithIframe1
-func (t *CrawlerOptionsHeaderOnly0x3b_WithIframe) FromCrawlerOptionsHeaderOnly0x3bWithIframe1(v CrawlerOptionsHeaderOnly0x3bWithIframe1) error {
+// FromCrawlerOptionsHeaderOnly0x3cWithIframe1 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_WithIframe as the provided CrawlerOptionsHeaderOnly0x3cWithIframe1
+func (t *CrawlerOptionsHeaderOnly0x3c_WithIframe) FromCrawlerOptionsHeaderOnly0x3cWithIframe1(v CrawlerOptionsHeaderOnly0x3cWithIframe1) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeCrawlerOptionsHeaderOnly0x3bWithIframe1 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3b_WithIframe, using the provided CrawlerOptionsHeaderOnly0x3bWithIframe1
-func (t *CrawlerOptionsHeaderOnly0x3b_WithIframe) MergeCrawlerOptionsHeaderOnly0x3bWithIframe1(v CrawlerOptionsHeaderOnly0x3bWithIframe1) error {
+// MergeCrawlerOptionsHeaderOnly0x3cWithIframe1 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_WithIframe, using the provided CrawlerOptionsHeaderOnly0x3cWithIframe1
+func (t *CrawlerOptionsHeaderOnly0x3c_WithIframe) MergeCrawlerOptionsHeaderOnly0x3cWithIframe1(v CrawlerOptionsHeaderOnly0x3cWithIframe1) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -12094,32 +12261,32 @@ func (t *CrawlerOptionsHeaderOnly0x3b_WithIframe) MergeCrawlerOptionsHeaderOnly0
 	return err
 }
 
-func (t CrawlerOptionsHeaderOnly0x3b_WithIframe) MarshalJSON() ([]byte, error) {
+func (t CrawlerOptionsHeaderOnly0x3c_WithIframe) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *CrawlerOptionsHeaderOnly0x3b_WithIframe) UnmarshalJSON(b []byte) error {
+func (t *CrawlerOptionsHeaderOnly0x3c_WithIframe) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
 
-// AsPseudoBoolean0x11 returns the union data inside the CrawlerOptionsHeaderOnly0x3b_WithLinksSummary as a PseudoBoolean0x11
-func (t CrawlerOptionsHeaderOnly0x3b_WithLinksSummary) AsPseudoBoolean0x11() (PseudoBoolean0x11, error) {
+// AsPseudoBoolean0x11 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_WithLinksSummary as a PseudoBoolean0x11
+func (t CrawlerOptionsHeaderOnly0x3c_WithLinksSummary) AsPseudoBoolean0x11() (PseudoBoolean0x11, error) {
 	var body PseudoBoolean0x11
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromPseudoBoolean0x11 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3b_WithLinksSummary as the provided PseudoBoolean0x11
-func (t *CrawlerOptionsHeaderOnly0x3b_WithLinksSummary) FromPseudoBoolean0x11(v PseudoBoolean0x11) error {
+// FromPseudoBoolean0x11 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_WithLinksSummary as the provided PseudoBoolean0x11
+func (t *CrawlerOptionsHeaderOnly0x3c_WithLinksSummary) FromPseudoBoolean0x11(v PseudoBoolean0x11) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergePseudoBoolean0x11 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3b_WithLinksSummary, using the provided PseudoBoolean0x11
-func (t *CrawlerOptionsHeaderOnly0x3b_WithLinksSummary) MergePseudoBoolean0x11(v PseudoBoolean0x11) error {
+// MergePseudoBoolean0x11 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_WithLinksSummary, using the provided PseudoBoolean0x11
+func (t *CrawlerOptionsHeaderOnly0x3c_WithLinksSummary) MergePseudoBoolean0x11(v PseudoBoolean0x11) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -12130,22 +12297,22 @@ func (t *CrawlerOptionsHeaderOnly0x3b_WithLinksSummary) MergePseudoBoolean0x11(v
 	return err
 }
 
-// AsCrawlerOptionsHeaderOnly0x3bWithLinksSummary1 returns the union data inside the CrawlerOptionsHeaderOnly0x3b_WithLinksSummary as a CrawlerOptionsHeaderOnly0x3bWithLinksSummary1
-func (t CrawlerOptionsHeaderOnly0x3b_WithLinksSummary) AsCrawlerOptionsHeaderOnly0x3bWithLinksSummary1() (CrawlerOptionsHeaderOnly0x3bWithLinksSummary1, error) {
-	var body CrawlerOptionsHeaderOnly0x3bWithLinksSummary1
+// AsCrawlerOptionsHeaderOnly0x3cWithLinksSummary1 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_WithLinksSummary as a CrawlerOptionsHeaderOnly0x3cWithLinksSummary1
+func (t CrawlerOptionsHeaderOnly0x3c_WithLinksSummary) AsCrawlerOptionsHeaderOnly0x3cWithLinksSummary1() (CrawlerOptionsHeaderOnly0x3cWithLinksSummary1, error) {
+	var body CrawlerOptionsHeaderOnly0x3cWithLinksSummary1
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromCrawlerOptionsHeaderOnly0x3bWithLinksSummary1 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3b_WithLinksSummary as the provided CrawlerOptionsHeaderOnly0x3bWithLinksSummary1
-func (t *CrawlerOptionsHeaderOnly0x3b_WithLinksSummary) FromCrawlerOptionsHeaderOnly0x3bWithLinksSummary1(v CrawlerOptionsHeaderOnly0x3bWithLinksSummary1) error {
+// FromCrawlerOptionsHeaderOnly0x3cWithLinksSummary1 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_WithLinksSummary as the provided CrawlerOptionsHeaderOnly0x3cWithLinksSummary1
+func (t *CrawlerOptionsHeaderOnly0x3c_WithLinksSummary) FromCrawlerOptionsHeaderOnly0x3cWithLinksSummary1(v CrawlerOptionsHeaderOnly0x3cWithLinksSummary1) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeCrawlerOptionsHeaderOnly0x3bWithLinksSummary1 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3b_WithLinksSummary, using the provided CrawlerOptionsHeaderOnly0x3bWithLinksSummary1
-func (t *CrawlerOptionsHeaderOnly0x3b_WithLinksSummary) MergeCrawlerOptionsHeaderOnly0x3bWithLinksSummary1(v CrawlerOptionsHeaderOnly0x3bWithLinksSummary1) error {
+// MergeCrawlerOptionsHeaderOnly0x3cWithLinksSummary1 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_WithLinksSummary, using the provided CrawlerOptionsHeaderOnly0x3cWithLinksSummary1
+func (t *CrawlerOptionsHeaderOnly0x3c_WithLinksSummary) MergeCrawlerOptionsHeaderOnly0x3cWithLinksSummary1(v CrawlerOptionsHeaderOnly0x3cWithLinksSummary1) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -12156,32 +12323,32 @@ func (t *CrawlerOptionsHeaderOnly0x3b_WithLinksSummary) MergeCrawlerOptionsHeade
 	return err
 }
 
-func (t CrawlerOptionsHeaderOnly0x3b_WithLinksSummary) MarshalJSON() ([]byte, error) {
+func (t CrawlerOptionsHeaderOnly0x3c_WithLinksSummary) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *CrawlerOptionsHeaderOnly0x3b_WithLinksSummary) UnmarshalJSON(b []byte) error {
+func (t *CrawlerOptionsHeaderOnly0x3c_WithLinksSummary) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
 
-// AsFormattedPageDto0x43External0 returns the union data inside the FormattedPageDto0x43_External as a FormattedPageDto0x43External0
-func (t FormattedPageDto0x43_External) AsFormattedPageDto0x43External0() (FormattedPageDto0x43External0, error) {
-	var body FormattedPageDto0x43External0
+// AsFormattedPageDto0x44External0 returns the union data inside the FormattedPageDto0x44_External as a FormattedPageDto0x44External0
+func (t FormattedPageDto0x44_External) AsFormattedPageDto0x44External0() (FormattedPageDto0x44External0, error) {
+	var body FormattedPageDto0x44External0
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromFormattedPageDto0x43External0 overwrites any union data inside the FormattedPageDto0x43_External as the provided FormattedPageDto0x43External0
-func (t *FormattedPageDto0x43_External) FromFormattedPageDto0x43External0(v FormattedPageDto0x43External0) error {
+// FromFormattedPageDto0x44External0 overwrites any union data inside the FormattedPageDto0x44_External as the provided FormattedPageDto0x44External0
+func (t *FormattedPageDto0x44_External) FromFormattedPageDto0x44External0(v FormattedPageDto0x44External0) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeFormattedPageDto0x43External0 performs a merge with any union data inside the FormattedPageDto0x43_External, using the provided FormattedPageDto0x43External0
-func (t *FormattedPageDto0x43_External) MergeFormattedPageDto0x43External0(v FormattedPageDto0x43External0) error {
+// MergeFormattedPageDto0x44External0 performs a merge with any union data inside the FormattedPageDto0x44_External, using the provided FormattedPageDto0x44External0
+func (t *FormattedPageDto0x44_External) MergeFormattedPageDto0x44External0(v FormattedPageDto0x44External0) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -12192,22 +12359,22 @@ func (t *FormattedPageDto0x43_External) MergeFormattedPageDto0x43External0(v For
 	return err
 }
 
-// AsRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x42 returns the union data inside the FormattedPageDto0x43_External as a RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x42
-func (t FormattedPageDto0x43_External) AsRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x42() (RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x42, error) {
-	var body RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x42
+// AsRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43 returns the union data inside the FormattedPageDto0x44_External as a RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43
+func (t FormattedPageDto0x44_External) AsRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43() (RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43, error) {
+	var body RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x42 overwrites any union data inside the FormattedPageDto0x43_External as the provided RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x42
-func (t *FormattedPageDto0x43_External) FromRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x42(v RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x42) error {
+// FromRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43 overwrites any union data inside the FormattedPageDto0x44_External as the provided RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43
+func (t *FormattedPageDto0x44_External) FromRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43(v RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x42 performs a merge with any union data inside the FormattedPageDto0x43_External, using the provided RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x42
-func (t *FormattedPageDto0x43_External) MergeRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x42(v RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x42) error {
+// MergeRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43 performs a merge with any union data inside the FormattedPageDto0x44_External, using the provided RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43
+func (t *FormattedPageDto0x44_External) MergeRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43(v RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -12218,32 +12385,32 @@ func (t *FormattedPageDto0x43_External) MergeRecordstringsymbolRecordstringsymbo
 	return err
 }
 
-func (t FormattedPageDto0x43_External) MarshalJSON() ([]byte, error) {
+func (t FormattedPageDto0x44_External) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *FormattedPageDto0x43_External) UnmarshalJSON(b []byte) error {
+func (t *FormattedPageDto0x44_External) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
 
-// AsFormattedPageDto0x43Images0 returns the union data inside the FormattedPageDto0x43_Images as a FormattedPageDto0x43Images0
-func (t FormattedPageDto0x43_Images) AsFormattedPageDto0x43Images0() (FormattedPageDto0x43Images0, error) {
-	var body FormattedPageDto0x43Images0
+// AsFormattedPageDto0x44Images0 returns the union data inside the FormattedPageDto0x44_Images as a FormattedPageDto0x44Images0
+func (t FormattedPageDto0x44_Images) AsFormattedPageDto0x44Images0() (FormattedPageDto0x44Images0, error) {
+	var body FormattedPageDto0x44Images0
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromFormattedPageDto0x43Images0 overwrites any union data inside the FormattedPageDto0x43_Images as the provided FormattedPageDto0x43Images0
-func (t *FormattedPageDto0x43_Images) FromFormattedPageDto0x43Images0(v FormattedPageDto0x43Images0) error {
+// FromFormattedPageDto0x44Images0 overwrites any union data inside the FormattedPageDto0x44_Images as the provided FormattedPageDto0x44Images0
+func (t *FormattedPageDto0x44_Images) FromFormattedPageDto0x44Images0(v FormattedPageDto0x44Images0) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeFormattedPageDto0x43Images0 performs a merge with any union data inside the FormattedPageDto0x43_Images, using the provided FormattedPageDto0x43Images0
-func (t *FormattedPageDto0x43_Images) MergeFormattedPageDto0x43Images0(v FormattedPageDto0x43Images0) error {
+// MergeFormattedPageDto0x44Images0 performs a merge with any union data inside the FormattedPageDto0x44_Images, using the provided FormattedPageDto0x44Images0
+func (t *FormattedPageDto0x44_Images) MergeFormattedPageDto0x44Images0(v FormattedPageDto0x44Images0) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -12254,22 +12421,22 @@ func (t *FormattedPageDto0x43_Images) MergeFormattedPageDto0x43Images0(v Formatt
 	return err
 }
 
-// AsRecordstringsymbolString0x3f returns the union data inside the FormattedPageDto0x43_Images as a RecordstringsymbolString0x3f
-func (t FormattedPageDto0x43_Images) AsRecordstringsymbolString0x3f() (RecordstringsymbolString0x3f, error) {
-	var body RecordstringsymbolString0x3f
+// AsRecordstringsymbolString0x40 returns the union data inside the FormattedPageDto0x44_Images as a RecordstringsymbolString0x40
+func (t FormattedPageDto0x44_Images) AsRecordstringsymbolString0x40() (RecordstringsymbolString0x40, error) {
+	var body RecordstringsymbolString0x40
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromRecordstringsymbolString0x3f overwrites any union data inside the FormattedPageDto0x43_Images as the provided RecordstringsymbolString0x3f
-func (t *FormattedPageDto0x43_Images) FromRecordstringsymbolString0x3f(v RecordstringsymbolString0x3f) error {
+// FromRecordstringsymbolString0x40 overwrites any union data inside the FormattedPageDto0x44_Images as the provided RecordstringsymbolString0x40
+func (t *FormattedPageDto0x44_Images) FromRecordstringsymbolString0x40(v RecordstringsymbolString0x40) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeRecordstringsymbolString0x3f performs a merge with any union data inside the FormattedPageDto0x43_Images, using the provided RecordstringsymbolString0x3f
-func (t *FormattedPageDto0x43_Images) MergeRecordstringsymbolString0x3f(v RecordstringsymbolString0x3f) error {
+// MergeRecordstringsymbolString0x40 performs a merge with any union data inside the FormattedPageDto0x44_Images, using the provided RecordstringsymbolString0x40
+func (t *FormattedPageDto0x44_Images) MergeRecordstringsymbolString0x40(v RecordstringsymbolString0x40) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -12280,22 +12447,22 @@ func (t *FormattedPageDto0x43_Images) MergeRecordstringsymbolString0x3f(v Record
 	return err
 }
 
-// AsArraystring0x40 returns the union data inside the FormattedPageDto0x43_Images as a Arraystring0x40
-func (t FormattedPageDto0x43_Images) AsArraystring0x40() (Arraystring0x40, error) {
-	var body Arraystring0x40
+// AsArraystring0x41 returns the union data inside the FormattedPageDto0x44_Images as a Arraystring0x41
+func (t FormattedPageDto0x44_Images) AsArraystring0x41() (Arraystring0x41, error) {
+	var body Arraystring0x41
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromArraystring0x40 overwrites any union data inside the FormattedPageDto0x43_Images as the provided Arraystring0x40
-func (t *FormattedPageDto0x43_Images) FromArraystring0x40(v Arraystring0x40) error {
+// FromArraystring0x41 overwrites any union data inside the FormattedPageDto0x44_Images as the provided Arraystring0x41
+func (t *FormattedPageDto0x44_Images) FromArraystring0x41(v Arraystring0x41) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeArraystring0x40 performs a merge with any union data inside the FormattedPageDto0x43_Images, using the provided Arraystring0x40
-func (t *FormattedPageDto0x43_Images) MergeArraystring0x40(v Arraystring0x40) error {
+// MergeArraystring0x41 performs a merge with any union data inside the FormattedPageDto0x44_Images, using the provided Arraystring0x41
+func (t *FormattedPageDto0x44_Images) MergeArraystring0x41(v Arraystring0x41) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -12306,32 +12473,32 @@ func (t *FormattedPageDto0x43_Images) MergeArraystring0x40(v Arraystring0x40) er
 	return err
 }
 
-func (t FormattedPageDto0x43_Images) MarshalJSON() ([]byte, error) {
+func (t FormattedPageDto0x44_Images) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *FormattedPageDto0x43_Images) UnmarshalJSON(b []byte) error {
+func (t *FormattedPageDto0x44_Images) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
 
-// AsFormattedPageDto0x43Links0 returns the union data inside the FormattedPageDto0x43_Links as a FormattedPageDto0x43Links0
-func (t FormattedPageDto0x43_Links) AsFormattedPageDto0x43Links0() (FormattedPageDto0x43Links0, error) {
-	var body FormattedPageDto0x43Links0
+// AsFormattedPageDto0x44Links0 returns the union data inside the FormattedPageDto0x44_Links as a FormattedPageDto0x44Links0
+func (t FormattedPageDto0x44_Links) AsFormattedPageDto0x44Links0() (FormattedPageDto0x44Links0, error) {
+	var body FormattedPageDto0x44Links0
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromFormattedPageDto0x43Links0 overwrites any union data inside the FormattedPageDto0x43_Links as the provided FormattedPageDto0x43Links0
-func (t *FormattedPageDto0x43_Links) FromFormattedPageDto0x43Links0(v FormattedPageDto0x43Links0) error {
+// FromFormattedPageDto0x44Links0 overwrites any union data inside the FormattedPageDto0x44_Links as the provided FormattedPageDto0x44Links0
+func (t *FormattedPageDto0x44_Links) FromFormattedPageDto0x44Links0(v FormattedPageDto0x44Links0) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeFormattedPageDto0x43Links0 performs a merge with any union data inside the FormattedPageDto0x43_Links, using the provided FormattedPageDto0x43Links0
-func (t *FormattedPageDto0x43_Links) MergeFormattedPageDto0x43Links0(v FormattedPageDto0x43Links0) error {
+// MergeFormattedPageDto0x44Links0 performs a merge with any union data inside the FormattedPageDto0x44_Links, using the provided FormattedPageDto0x44Links0
+func (t *FormattedPageDto0x44_Links) MergeFormattedPageDto0x44Links0(v FormattedPageDto0x44Links0) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -12342,22 +12509,22 @@ func (t *FormattedPageDto0x43_Links) MergeFormattedPageDto0x43Links0(v Formatted
 	return err
 }
 
-// AsRecordstringsymbolString0x3d returns the union data inside the FormattedPageDto0x43_Links as a RecordstringsymbolString0x3d
-func (t FormattedPageDto0x43_Links) AsRecordstringsymbolString0x3d() (RecordstringsymbolString0x3d, error) {
-	var body RecordstringsymbolString0x3d
+// AsRecordstringsymbolString0x3e returns the union data inside the FormattedPageDto0x44_Links as a RecordstringsymbolString0x3e
+func (t FormattedPageDto0x44_Links) AsRecordstringsymbolString0x3e() (RecordstringsymbolString0x3e, error) {
+	var body RecordstringsymbolString0x3e
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromRecordstringsymbolString0x3d overwrites any union data inside the FormattedPageDto0x43_Links as the provided RecordstringsymbolString0x3d
-func (t *FormattedPageDto0x43_Links) FromRecordstringsymbolString0x3d(v RecordstringsymbolString0x3d) error {
+// FromRecordstringsymbolString0x3e overwrites any union data inside the FormattedPageDto0x44_Links as the provided RecordstringsymbolString0x3e
+func (t *FormattedPageDto0x44_Links) FromRecordstringsymbolString0x3e(v RecordstringsymbolString0x3e) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeRecordstringsymbolString0x3d performs a merge with any union data inside the FormattedPageDto0x43_Links, using the provided RecordstringsymbolString0x3d
-func (t *FormattedPageDto0x43_Links) MergeRecordstringsymbolString0x3d(v RecordstringsymbolString0x3d) error {
+// MergeRecordstringsymbolString0x3e performs a merge with any union data inside the FormattedPageDto0x44_Links, using the provided RecordstringsymbolString0x3e
+func (t *FormattedPageDto0x44_Links) MergeRecordstringsymbolString0x3e(v RecordstringsymbolString0x3e) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -12368,22 +12535,22 @@ func (t *FormattedPageDto0x43_Links) MergeRecordstringsymbolString0x3d(v Records
 	return err
 }
 
-// AsArraystring0x3e returns the union data inside the FormattedPageDto0x43_Links as a Arraystring0x3e
-func (t FormattedPageDto0x43_Links) AsArraystring0x3e() (Arraystring0x3e, error) {
-	var body Arraystring0x3e
+// AsArraystring0x3f returns the union data inside the FormattedPageDto0x44_Links as a Arraystring0x3f
+func (t FormattedPageDto0x44_Links) AsArraystring0x3f() (Arraystring0x3f, error) {
+	var body Arraystring0x3f
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromArraystring0x3e overwrites any union data inside the FormattedPageDto0x43_Links as the provided Arraystring0x3e
-func (t *FormattedPageDto0x43_Links) FromArraystring0x3e(v Arraystring0x3e) error {
+// FromArraystring0x3f overwrites any union data inside the FormattedPageDto0x44_Links as the provided Arraystring0x3f
+func (t *FormattedPageDto0x44_Links) FromArraystring0x3f(v Arraystring0x3f) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeArraystring0x3e performs a merge with any union data inside the FormattedPageDto0x43_Links, using the provided Arraystring0x3e
-func (t *FormattedPageDto0x43_Links) MergeArraystring0x3e(v Arraystring0x3e) error {
+// MergeArraystring0x3f performs a merge with any union data inside the FormattedPageDto0x44_Links, using the provided Arraystring0x3f
+func (t *FormattedPageDto0x44_Links) MergeArraystring0x3f(v Arraystring0x3f) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -12394,32 +12561,32 @@ func (t *FormattedPageDto0x43_Links) MergeArraystring0x3e(v Arraystring0x3e) err
 	return err
 }
 
-func (t FormattedPageDto0x43_Links) MarshalJSON() ([]byte, error) {
+func (t FormattedPageDto0x44_Links) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *FormattedPageDto0x43_Links) UnmarshalJSON(b []byte) error {
+func (t *FormattedPageDto0x44_Links) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
 
-// AsFormattedPageDto0x43Metadata0 returns the union data inside the FormattedPageDto0x43_Metadata as a FormattedPageDto0x43Metadata0
-func (t FormattedPageDto0x43_Metadata) AsFormattedPageDto0x43Metadata0() (FormattedPageDto0x43Metadata0, error) {
-	var body FormattedPageDto0x43Metadata0
+// AsFormattedPageDto0x44Metadata0 returns the union data inside the FormattedPageDto0x44_Metadata as a FormattedPageDto0x44Metadata0
+func (t FormattedPageDto0x44_Metadata) AsFormattedPageDto0x44Metadata0() (FormattedPageDto0x44Metadata0, error) {
+	var body FormattedPageDto0x44Metadata0
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromFormattedPageDto0x43Metadata0 overwrites any union data inside the FormattedPageDto0x43_Metadata as the provided FormattedPageDto0x43Metadata0
-func (t *FormattedPageDto0x43_Metadata) FromFormattedPageDto0x43Metadata0(v FormattedPageDto0x43Metadata0) error {
+// FromFormattedPageDto0x44Metadata0 overwrites any union data inside the FormattedPageDto0x44_Metadata as the provided FormattedPageDto0x44Metadata0
+func (t *FormattedPageDto0x44_Metadata) FromFormattedPageDto0x44Metadata0(v FormattedPageDto0x44Metadata0) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeFormattedPageDto0x43Metadata0 performs a merge with any union data inside the FormattedPageDto0x43_Metadata, using the provided FormattedPageDto0x43Metadata0
-func (t *FormattedPageDto0x43_Metadata) MergeFormattedPageDto0x43Metadata0(v FormattedPageDto0x43Metadata0) error {
+// MergeFormattedPageDto0x44Metadata0 performs a merge with any union data inside the FormattedPageDto0x44_Metadata, using the provided FormattedPageDto0x44Metadata0
+func (t *FormattedPageDto0x44_Metadata) MergeFormattedPageDto0x44Metadata0(v FormattedPageDto0x44Metadata0) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -12430,22 +12597,22 @@ func (t *FormattedPageDto0x43_Metadata) MergeFormattedPageDto0x43Metadata0(v For
 	return err
 }
 
-// AsRecordstringsymbolString0x41 returns the union data inside the FormattedPageDto0x43_Metadata as a RecordstringsymbolString0x41
-func (t FormattedPageDto0x43_Metadata) AsRecordstringsymbolString0x41() (RecordstringsymbolString0x41, error) {
-	var body RecordstringsymbolString0x41
+// AsRecordstringsymbolString0x42 returns the union data inside the FormattedPageDto0x44_Metadata as a RecordstringsymbolString0x42
+func (t FormattedPageDto0x44_Metadata) AsRecordstringsymbolString0x42() (RecordstringsymbolString0x42, error) {
+	var body RecordstringsymbolString0x42
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromRecordstringsymbolString0x41 overwrites any union data inside the FormattedPageDto0x43_Metadata as the provided RecordstringsymbolString0x41
-func (t *FormattedPageDto0x43_Metadata) FromRecordstringsymbolString0x41(v RecordstringsymbolString0x41) error {
+// FromRecordstringsymbolString0x42 overwrites any union data inside the FormattedPageDto0x44_Metadata as the provided RecordstringsymbolString0x42
+func (t *FormattedPageDto0x44_Metadata) FromRecordstringsymbolString0x42(v RecordstringsymbolString0x42) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeRecordstringsymbolString0x41 performs a merge with any union data inside the FormattedPageDto0x43_Metadata, using the provided RecordstringsymbolString0x41
-func (t *FormattedPageDto0x43_Metadata) MergeRecordstringsymbolString0x41(v RecordstringsymbolString0x41) error {
+// MergeRecordstringsymbolString0x42 performs a merge with any union data inside the FormattedPageDto0x44_Metadata, using the provided RecordstringsymbolString0x42
+func (t *FormattedPageDto0x44_Metadata) MergeRecordstringsymbolString0x42(v RecordstringsymbolString0x42) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -12456,12 +12623,12 @@ func (t *FormattedPageDto0x43_Metadata) MergeRecordstringsymbolString0x41(v Reco
 	return err
 }
 
-func (t FormattedPageDto0x43_Metadata) MarshalJSON() ([]byte, error) {
+func (t FormattedPageDto0x44_Metadata) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *FormattedPageDto0x43_Metadata) UnmarshalJSON(b []byte) error {
+func (t *FormattedPageDto0x44_Metadata) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -12740,22 +12907,22 @@ func (t *PseudoBooleanLoose0x0c) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsRecordstringsymbolRecordstringsymbolStringobject0x08object0x09 returns the union data inside the RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x42_AdditionalProperties as a RecordstringsymbolRecordstringsymbolStringobject0x08object0x09
-func (t RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x42_AdditionalProperties) AsRecordstringsymbolRecordstringsymbolStringobject0x08object0x09() (RecordstringsymbolRecordstringsymbolStringobject0x08object0x09, error) {
+// AsRecordstringsymbolRecordstringsymbolStringobject0x08object0x09 returns the union data inside the RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties as a RecordstringsymbolRecordstringsymbolStringobject0x08object0x09
+func (t RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties) AsRecordstringsymbolRecordstringsymbolStringobject0x08object0x09() (RecordstringsymbolRecordstringsymbolStringobject0x08object0x09, error) {
 	var body RecordstringsymbolRecordstringsymbolStringobject0x08object0x09
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromRecordstringsymbolRecordstringsymbolStringobject0x08object0x09 overwrites any union data inside the RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x42_AdditionalProperties as the provided RecordstringsymbolRecordstringsymbolStringobject0x08object0x09
-func (t *RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x42_AdditionalProperties) FromRecordstringsymbolRecordstringsymbolStringobject0x08object0x09(v RecordstringsymbolRecordstringsymbolStringobject0x08object0x09) error {
+// FromRecordstringsymbolRecordstringsymbolStringobject0x08object0x09 overwrites any union data inside the RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties as the provided RecordstringsymbolRecordstringsymbolStringobject0x08object0x09
+func (t *RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties) FromRecordstringsymbolRecordstringsymbolStringobject0x08object0x09(v RecordstringsymbolRecordstringsymbolStringobject0x08object0x09) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeRecordstringsymbolRecordstringsymbolStringobject0x08object0x09 performs a merge with any union data inside the RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x42_AdditionalProperties, using the provided RecordstringsymbolRecordstringsymbolStringobject0x08object0x09
-func (t *RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x42_AdditionalProperties) MergeRecordstringsymbolRecordstringsymbolStringobject0x08object0x09(v RecordstringsymbolRecordstringsymbolStringobject0x08object0x09) error {
+// MergeRecordstringsymbolRecordstringsymbolStringobject0x08object0x09 performs a merge with any union data inside the RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties, using the provided RecordstringsymbolRecordstringsymbolStringobject0x08object0x09
+func (t *RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties) MergeRecordstringsymbolRecordstringsymbolStringobject0x08object0x09(v RecordstringsymbolRecordstringsymbolStringobject0x08object0x09) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -12766,22 +12933,22 @@ func (t *RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08o
 	return err
 }
 
-// AsRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x421 returns the union data inside the RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x42_AdditionalProperties as a RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x421
-func (t RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x42_AdditionalProperties) AsRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x421() (RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x421, error) {
-	var body RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x421
+// AsRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x431 returns the union data inside the RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties as a RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x431
+func (t RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties) AsRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x431() (RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x431, error) {
+	var body RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x431
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x421 overwrites any union data inside the RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x42_AdditionalProperties as the provided RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x421
-func (t *RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x42_AdditionalProperties) FromRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x421(v RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x421) error {
+// FromRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x431 overwrites any union data inside the RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties as the provided RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x431
+func (t *RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties) FromRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x431(v RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x431) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x421 performs a merge with any union data inside the RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x42_AdditionalProperties, using the provided RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x421
-func (t *RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x42_AdditionalProperties) MergeRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x421(v RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x421) error {
+// MergeRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x431 performs a merge with any union data inside the RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties, using the provided RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x431
+func (t *RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties) MergeRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x431(v RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x431) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -12792,12 +12959,12 @@ func (t *RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08o
 	return err
 }
 
-func (t RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x42_AdditionalProperties) MarshalJSON() ([]byte, error) {
+func (t RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x42_AdditionalProperties) UnmarshalJSON(b []byte) error {
+func (t *RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
