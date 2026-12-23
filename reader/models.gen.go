@@ -731,19 +731,27 @@ type Cookie0x18_SameSite struct {
 
 // CrawlerOptions0x28 defines model for CrawlerOptions@0x28.
 type CrawlerOptions0x28 struct {
-	// AssertStatusCode - Cast to: &lt; **number** &gt;
+	// AssertStatusCode Assert the HTTP status code of the crawled page. If the actual status code does not match the asserted one, the request is rejected with 422 Unprocessable Entity.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	AssertStatusCode *float64 `json:"assertStatusCode,omitempty"`
 
-	// Base - Cast to: &lt; **&quot;initial&quot; | &quot;final&quot;** &gt;
+	// Base Select base modes of relative URLs.
+	//
+	// Supported: initial, final
+	//
+	// - Cast to: &lt; **&quot;initial&quot; | &quot;final&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;final&#39;
 	Base *Enum0x0d `json:"base,omitempty"`
 
-	// CacheTolerance - Cast to: &lt; **number** &gt;
+	// CacheTolerance Sets internal cache tolerance in seconds if this header is specified with a integer.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	CacheTolerance *float64 `json:"cacheTolerance,omitempty"`
@@ -753,17 +761,31 @@ type CrawlerOptions0x28 struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	CustomHeader *map[string]string `json:"customHeader,omitempty"`
 
-	// DetachInvisibles - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// DetachInvisibles Temporarily detach elements with computed `display:none` before snapshotting, then restore them.
+	//
+	// Requires the browser engine and disables caching.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	DetachInvisibles *PseudoBooleanLoose0x0c `json:"detachInvisibles,omitempty"`
 
-	// Engine - Cast to: &lt; **&quot;auto&quot; | &quot;browser&quot; | &quot;curl&quot; | &quot;cf-browser-rendering&quot;|string** &gt;
+	// Engine Specify the engine to use for crawling.
+	//
+	// Supported: browser, direct, cf-browser-rendering
+	//
+	// - Cast to: &lt; **&quot;auto&quot; | &quot;browser&quot; | &quot;curl&quot; | &quot;cf-browser-rendering&quot;|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Engine *CrawlerOptions0x28_Engine `json:"engine,omitempty"`
 
-	// ExportStorageState - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// ExportStorageState Export the browser storage state (cookies and per-origin localStorage) accumulated during the crawl.
+	//
+	// When enabled, the JSON response includes a `storageState` field whose shape mirrors the `storageState` request option, so it can be fed back into a subsequent request.
+	//
+	// Requires the browser engine and disables caching.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ExportStorageState *PseudoBooleanLoose0x0c `json:"exportStorageState,omitempty"`
@@ -802,12 +824,18 @@ type CrawlerOptions0x28 struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	JsonSchema interface{} `json:"jsonSchema,omitempty"`
 
-	// KeepImgDataUrl - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// KeepImgDataUrl Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Img-Data-Url: true`
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	KeepImgDataUrl *PseudoBooleanLoose0x0c `json:"keepImgDataUrl,omitempty"`
 
-	// Locale - Cast to: &lt; **string** &gt;
+	// Locale Specify browser locale for the page.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Locale *string `json:"locale,omitempty"`
@@ -817,19 +845,45 @@ type CrawlerOptions0x28 struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Markdown *TurnDownTweakableOptions0x24 `json:"markdown,omitempty"`
 
-	// MarkdownChunking - Cast to: &lt; **&quot;true&quot; | &quot;h1&quot; | &quot;h2&quot; | &quot;h3&quot; | &quot;h4&quot; | &quot;h5&quot; | &quot;structured&quot; | &quot;s1&quot; | &quot;s2&quot; | &quot;s3&quot; | &quot;s4&quot; | &quot;s5&quot;|string** &gt;
+	// MarkdownChunking Opt-in markdown chunking.
+	//
+	// Supported values:
+	// - true
+	// - h1
+	// - h2
+	// - h3
+	// - h4
+	// - h5
+	// - structured
+	// - s1
+	// - s2
+	// - s3
+	// - s4
+	// - s5
+	//
+	// Note if you are expecting text return, the chunking is done by injecting character \u001D
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;true&quot; | &quot;h1&quot; | &quot;h2&quot; | &quot;h3&quot; | &quot;h4&quot; | &quot;h5&quot; | &quot;structured&quot; | &quot;s1&quot; | &quot;s2&quot; | &quot;s3&quot; | &quot;s4&quot; | &quot;s5&quot;|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	MarkdownChunking *CrawlerOptions0x28_MarkdownChunking `json:"markdownChunking,omitempty"`
 
-	// MaxTokens - Cast to: &lt; **number** &gt;
+	// MaxTokens Trim the response content at a maximum number of tokens.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Some validators will be applied on value(s): (v) =&gt; v &gt;= 500
 	MaxTokens *float64 `json:"maxTokens,omitempty"`
 
-	// NoCache - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// NoCache Ignores internal cache if this header is specified with a value.
+	//
+	// Equivalent to X-Cache-Tolerance: 0
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	NoCache *PseudoBooleanLoose0x0c `json:"noCache,omitempty"`
@@ -839,7 +893,11 @@ type CrawlerOptions0x28 struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	NoGfm *CrawlerOptions0x28_NoGfm `json:"noGfm,omitempty"`
 
-	// NoServiceWorker - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// NoServiceWorker Disable service workers when running the browser.
+	//
+	// Useful for bypassing service-worker-based caching or interception.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	NoServiceWorker *PseudoBooleanLoose0x0c `json:"noServiceWorker,omitempty"`
@@ -849,7 +907,13 @@ type CrawlerOptions0x28 struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Ocr *OCRPreferences0x25 `json:"ocr,omitempty"`
 
-	// Page Steer which page(s) to return for document files. See PageSelection.
+	// Page Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).
+	//
+	// 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.
+	//
+	// At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.
+	//
+	// Ignored when the target is not a document.
 	//
 	// - Cast to: &lt; **PageSelection** &gt;
 	//
@@ -863,90 +927,206 @@ type CrawlerOptions0x28 struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Pdf *CrawlerOptions0x28_Pdf `json:"pdf,omitempty"`
 
-	// PreloadUrl - Cast to: &lt; **string** &gt;
+	// PreloadUrl URL to preload before scraping.
+	//
+	// Ignored when no URL is provided.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	PreloadUrl *string `json:"preloadUrl,omitempty"`
 
-	// Preset - Cast to: &lt; **&quot;reader&quot; | &quot;index&quot; | &quot;research&quot; | &quot;agent&quot; | &quot;spider&quot; | &quot;ocr&quot; | &quot;ocr+&quot; | &quot;ocr++&quot; | &quot;pdf&quot; | &quot;pdf+&quot; | &quot;pdf++&quot;** &gt;
+	// Preset Apply a preset configuration for common scenarios.
+	//
+	// Supported presets:
+	// - reader: optimized for display to human users
+	// - index: optimized for semantic indexing
+	// - research: optimized for academic/research AI agents
+	// - agent: optimized for day-to-day AI agents
+	// - spider: optimized for recursive site crawling
+	//
+	// Preset values are applied only to options not explicitly set by the caller.
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;reader&quot; | &quot;index&quot; | &quot;research&quot; | &quot;agent&quot; | &quot;spider&quot; | &quot;ocr&quot; | &quot;ocr+&quot; | &quot;ocr++&quot; | &quot;pdf&quot; | &quot;pdf+&quot; | &quot;pdf++&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Preset *Enum0x14 `json:"preset,omitempty"`
 
-	// Proxy - Cast to: &lt; **string** &gt;
+	// Proxy Use a proxy server provided by us.
+	//
+	// Optionally specify two-letter country code.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Proxy *string `json:"proxy,omitempty"`
 
-	// ProxyResources - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// ProxyResources Whether to load resources like image/style/scripts via the proxy server.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ProxyResources *PseudoBooleanLoose0x0c `json:"proxyResources,omitempty"`
 
-	// ProxyUrl - Cast to: &lt; **string** &gt;
+	// ProxyUrl Specifies your custom proxy if you prefer to use one.
+	//
+	// Supported protocols:
+	// - http
+	// - https
+	// - socks4
+	// - socks5
+	//
+	// For authentication, https://user:pass@host:port
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ProxyUrl *string `json:"proxyUrl,omitempty"`
 
-	// Referer - Cast to: &lt; **string** &gt;
+	// Referer Specify referer for the page.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Referer *string `json:"referer,omitempty"`
 
-	// RemoveOverlay - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// RemoveOverlay Specify whether to remove overlay elements from the page.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RemoveOverlay *PseudoBooleanLoose0x0c `json:"removeOverlay,omitempty"`
 
-	// RemoveSelector - Cast to: &lt; **Array&lt;string&gt;** &gt;
+	// RemoveSelector Specifies a CSS selector to remove elements from the full html.
+	//
+	// Example `X-Remove-Selector: nav`
+	//
+	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RemoveSelector *[]string `json:"removeSelector,omitempty"`
 
-	// RespondTiming - Cast to: &lt; **&quot;html&quot; | &quot;visible-content&quot; | &quot;mutation-idle&quot; | &quot;resource-idle&quot; | &quot;media-idle&quot; | &quot;network-idle&quot;** &gt;
+	// RespondTiming Explicitly specify the respond timing. One of the following:
+	//
+	// - html: directly return unrendered HTML
+	// - visible-content: return immediately when any content becomes available
+	// - mutation-idle: wait for DOM mutations to settle and remain unchanged for at least 0.2s
+	// - resource-idle: wait for no additional resources that would affect page logic and content has SUCCEEDED loading in 0.5s
+	// - media-idle: wait for no additional resources, including media resources, has SUCCEEDED loading in 0.5s
+	// - network-idle: wait for full load of webpage, also known as networkidle0.
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;html&quot; | &quot;visible-content&quot; | &quot;mutation-idle&quot; | &quot;resource-idle&quot; | &quot;media-idle&quot; | &quot;network-idle&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RespondTiming *Enum0x26 `json:"respondTiming,omitempty"`
 
-	// RespondWith - Cast to: &lt; **&quot;content&quot; | &quot;markdown&quot; | &quot;html&quot; | &quot;text&quot; | &quot;pageshot&quot; | &quot;screenshot&quot; | &quot;vlm&quot; | &quot;readerlm-v2&quot; | &quot;frontmatter&quot; | &quot;readability&quot; | &quot;...|string** &gt;
+	// RespondWith Specifies the (non-default) form of the crawled data you prefer.
+	//
+	// Supported formats:
+	// - markdown
+	// - html
+	// - text
+	// - pageshot
+	// - screenshot
+	// - content
+	// - frontmatter
+	// - any combination of the above
+	// - vlm
+	// - jina-ocr-v1
+	// - jina-ocr
+	// - readerlm-v2
+	//
+	//
+	// Default: content
+	//
+	//
+	// - Cast to: &lt; **&quot;content&quot; | &quot;markdown&quot; | &quot;html&quot; | &quot;text&quot; | &quot;pageshot&quot; | &quot;screenshot&quot; | &quot;vlm&quot; | &quot;readerlm-v2&quot; | &quot;frontmatter&quot; | &quot;readability&quot; | &quot;...|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;content&#39;
 	RespondWith *CrawlerOptions0x28_RespondWith `json:"respondWith,omitempty"`
 
-	// RetainImages - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;alt&quot; | &quot;all_p&quot; | &quot;alt_p&quot;** &gt;
+	// RetainImages Image retention modes.
+	//
+	// Supported modes:
+	// - all: all images
+	// - none: no images
+	// - alt: only alt text
+	// - all_p: all images and with generated alt text
+	// - alt_p: only alt text and with generated alt
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;alt&quot; | &quot;all_p&quot; | &quot;alt_p&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;all&#39;
 	RetainImages *Enum0x12 `json:"retainImages,omitempty"`
 
-	// RetainLinks - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;text&quot; | &quot;gpt-oss&quot;** &gt;
+	// RetainLinks Link retention modes.
+	//
+	// Supported modes:
+	// - all: all links
+	// - none: no links
+	// - text: only link text
+	// - gpt-oss: gpt-oss link citation format `【{id}†.*】`
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;text&quot; | &quot;gpt-oss&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;all&#39;
 	RetainLinks *Enum0x15 `json:"retainLinks,omitempty"`
 
-	// RetainMedia - Cast to: &lt; **&quot;none&quot; | &quot;text&quot; | &quot;link&quot; | &quot;image&quot; | &quot;html&quot;** &gt;
+	// RetainMedia Media retention modes for video, audio, and embedded video iframes.
+	//
+	// Supported modes:
+	// - none: no media
+	// - text: plain label, e.g. `Video 1`
+	// - link: markdown link, e.g. `[Video 1](url)` (default)
+	// - image: markdown image syntax, e.g. `![Video 1](url)`
+	// - html: original HTML with irrelevant attributes (class, id, style, data-*, aria-*) stripped
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;none&quot; | &quot;text&quot; | &quot;link&quot; | &quot;image&quot; | &quot;html&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;link&#39;
 	RetainMedia *Enum0x13 `json:"retainMedia,omitempty"`
 
-	// RobotsTxt - Cast to: &lt; **PseudoBoolean|string** &gt;
+	// RobotsTxt Load and conform to the respective robot.txt on the target origin.
+	//
+	// Optionally specify a bot UA to check against.
+	//
+	//
+	//
+	// - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RobotsTxt *CrawlerOptions0x28_RobotsTxt `json:"robotsTxt,omitempty"`
 
-	// SetCookies - Cast to: &lt; **Array&lt;object|string&gt;** &gt;
+	// SetCookies Sets cookie(s) to the headless browser for your request.
+	//
+	// Syntax is the same with standard Set-Cookie
+	//
+	// - Cast to: &lt; **Array&lt;object|string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	SetCookies *[]CrawlerOptions0x28_SetCookies_Item `json:"setCookies,omitempty"`
 
-	// SkipCertVerification - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// SkipCertVerification Enable skipping SSL certificate verification. (violates security best practices)
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	SkipCertVerification *PseudoBooleanLoose0x0c `json:"skipCertVerification,omitempty"`
@@ -956,19 +1136,31 @@ type CrawlerOptions0x28 struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	StorageState *StorageState0x1b `json:"storageState,omitempty"`
 
-	// TargetSelector - Cast to: &lt; **Array&lt;string&gt;** &gt;
+	// TargetSelector Specifies a CSS selector for return target instead of the full html.
+	//
+	// Implies `X-Wait-For-Selector: (same selector)`
+	//
+	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	TargetSelector *[]string `json:"targetSelector,omitempty"`
 
-	// Timeout - Cast to: &lt; **number** &gt;
+	// Timeout Specify timeout in seconds. Max 180.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Some validators will be applied on value(s): (v) =&gt; v &gt; 0 &amp;&amp; v &lt;= 180
 	Timeout *float64 `json:"timeout,omitempty"`
 
-	// TokenBudget - Cast to: &lt; **number** &gt;
+	// TokenBudget Specify a budget in tokens.
+	//
+	// If the resulting token cost exceeds the budget, the request is rejected.
+	//
+	// Note this parameter is ignored for the search endpoint.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	TokenBudget *float64 `json:"tokenBudget,omitempty"`
@@ -978,7 +1170,22 @@ type CrawlerOptions0x28 struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Url *string `json:"url,omitempty"`
 
-	// UserAgent - Cast to: &lt; **string** &gt;
+	// UserAgent Override User-Agent.
+	//
+	// Several special values:
+	// - browser: use the internal browser UA
+	// - auto: pass-through your UA if it starts with `Mozilla/5.0`, otherwise use the internal browser UA
+	// - inherit / pass-through: use the User-Agent from the request context if applicable
+	// - bot: Use a pre-defined bot User-Agent from this service
+	// - diversify: Use a diversified browser User-Agent
+	//
+	// Or specify your own user agent string.
+	//
+	// Note: anonymous users specifying a browser UA will have no effect and will fall back to the internal browser UA.
+	//
+	// Default: browser
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	UserAgent *string `json:"userAgent,omitempty"`
@@ -988,7 +1195,12 @@ type CrawlerOptions0x28 struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Viewport *Viewport0x1d `json:"viewport,omitempty"`
 
-	// WaitForSelector - Cast to: &lt; **Array&lt;string&gt;** &gt;
+	// WaitForSelector Specifies a CSS selector to wait for the appearance of such an element before returning.
+	//
+	// Example: `X-Wait-For-Selector: .content-block`
+	//
+	//
+	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WaitForSelector *[]string `json:"waitForSelector,omitempty"`
@@ -998,32 +1210,48 @@ type CrawlerOptions0x28 struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	WebBotAuth *CrawlerOptions0x28_WebBotAuth `json:"webBotAuth,omitempty"`
 
-	// WithGeneratedAlt - Cast to: &lt; **PseudoBoolean** &gt;
+	// WithGeneratedAlt Enable automatic alt-text generating for images without an meaningful alt-text.
+	//
+	// Note: Does not work when `X-Respond-With` is specified
+	//
+	// - Cast to: &lt; **PseudoBoolean** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithGeneratedAlt *PseudoBoolean0x11 `json:"withGeneratedAlt,omitempty"`
 
-	// WithIframe - Cast to: &lt; **PseudoBoolean|string** &gt;
+	// WithIframe Enable filling iframe contents into main. (violates standards)
+	//
+	// - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithIframe *CrawlerOptions0x28_WithIframe `json:"withIframe,omitempty"`
 
-	// WithImagesSummary - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// WithImagesSummary Enable dedicated summary section for images on the page.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithImagesSummary *PseudoBooleanLoose0x0c `json:"withImagesSummary,omitempty"`
 
-	// WithLinksSummary - Cast to: &lt; **PseudoBoolean|string** &gt;
+	// WithLinksSummary Enable dedicated summary section for hyper links on the page.
+	//
+	// - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithLinksSummary *CrawlerOptions0x28_WithLinksSummary `json:"withLinksSummary,omitempty"`
 
-	// WithShadowDom - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// WithShadowDom Enable filling shadow dom contents into main. (violates standards)
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithShadowDom *PseudoBooleanLoose0x0c `json:"withShadowDom,omitempty"`
 
-	// ZeroDataRetention - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// ZeroDataRetention When set to 1, prevent the result of this request to be cached in the system.
+	//
+	//
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ZeroDataRetention *PseudoBooleanLoose0x0c `json:"zeroDataRetention,omitempty"`
@@ -1032,7 +1260,11 @@ type CrawlerOptions0x28 struct {
 // CrawlerOptions0x28Engine1 defines model for CrawlerOptions0x28.Engine.1.
 type CrawlerOptions0x28Engine1 = string
 
-// CrawlerOptions0x28_Engine - Cast to: &lt; **&quot;auto&quot; | &quot;browser&quot; | &quot;curl&quot; | &quot;cf-browser-rendering&quot;|string** &gt;
+// CrawlerOptions0x28_Engine Specify the engine to use for crawling.
+//
+// Supported: browser, direct, cf-browser-rendering
+//
+// - Cast to: &lt; **&quot;auto&quot; | &quot;browser&quot; | &quot;curl&quot; | &quot;cf-browser-rendering&quot;|string** &gt;
 //
 // - Member of &lt;CrawlerOptions&gt;
 type CrawlerOptions0x28_Engine struct {
@@ -1054,7 +1286,25 @@ type CrawlerOptions0x28_File struct {
 // CrawlerOptions0x28MarkdownChunking1 defines model for CrawlerOptions0x28.MarkdownChunking.1.
 type CrawlerOptions0x28MarkdownChunking1 = string
 
-// CrawlerOptions0x28_MarkdownChunking - Cast to: &lt; **&quot;true&quot; | &quot;h1&quot; | &quot;h2&quot; | &quot;h3&quot; | &quot;h4&quot; | &quot;h5&quot; | &quot;structured&quot; | &quot;s1&quot; | &quot;s2&quot; | &quot;s3&quot; | &quot;s4&quot; | &quot;s5&quot;|string** &gt;
+// CrawlerOptions0x28_MarkdownChunking Opt-in markdown chunking.
+//
+// Supported values:
+// - true
+// - h1
+// - h2
+// - h3
+// - h4
+// - h5
+// - structured
+// - s1
+// - s2
+// - s3
+// - s4
+// - s5
+//
+// Note if you are expecting text return, the chunking is done by injecting character \u001D
+//
+// - Cast to: &lt; **&quot;true&quot; | &quot;h1&quot; | &quot;h2&quot; | &quot;h3&quot; | &quot;h4&quot; | &quot;h5&quot; | &quot;structured&quot; | &quot;s1&quot; | &quot;s2&quot; | &quot;s3&quot; | &quot;s4&quot; | &quot;s5&quot;|string** &gt;
 //
 // - Member of &lt;CrawlerOptions&gt;
 type CrawlerOptions0x28_MarkdownChunking struct {
@@ -1086,7 +1336,25 @@ type CrawlerOptions0x28_Pdf struct {
 // CrawlerOptions0x28RespondWith1 defines model for CrawlerOptions0x28.RespondWith.1.
 type CrawlerOptions0x28RespondWith1 = string
 
-// CrawlerOptions0x28_RespondWith - Cast to: &lt; **&quot;content&quot; | &quot;markdown&quot; | &quot;html&quot; | &quot;text&quot; | &quot;pageshot&quot; | &quot;screenshot&quot; | &quot;vlm&quot; | &quot;readerlm-v2&quot; | &quot;frontmatter&quot; | &quot;readability&quot; | &quot;...|string** &gt;
+// CrawlerOptions0x28_RespondWith Specifies the (non-default) form of the crawled data you prefer.
+//
+// Supported formats:
+// - markdown
+// - html
+// - text
+// - pageshot
+// - screenshot
+// - content
+// - frontmatter
+// - any combination of the above
+// - vlm
+// - jina-ocr-v1
+// - jina-ocr
+// - readerlm-v2
+//
+// Default: content
+//
+// - Cast to: &lt; **&quot;content&quot; | &quot;markdown&quot; | &quot;html&quot; | &quot;text&quot; | &quot;pageshot&quot; | &quot;screenshot&quot; | &quot;vlm&quot; | &quot;readerlm-v2&quot; | &quot;frontmatter&quot; | &quot;readability&quot; | &quot;...|string** &gt;
 //
 // - Member of &lt;CrawlerOptions&gt;
 //
@@ -1098,7 +1366,11 @@ type CrawlerOptions0x28_RespondWith struct {
 // CrawlerOptions0x28RobotsTxt1 defines model for CrawlerOptions0x28.RobotsTxt.1.
 type CrawlerOptions0x28RobotsTxt1 = string
 
-// CrawlerOptions0x28_RobotsTxt - Cast to: &lt; **PseudoBoolean|string** &gt;
+// CrawlerOptions0x28_RobotsTxt Load and conform to the respective robot.txt on the target origin.
+//
+// Optionally specify a bot UA to check against.
+//
+// - Cast to: &lt; **PseudoBoolean|string** &gt;
 //
 // - Member of &lt;CrawlerOptions&gt;
 type CrawlerOptions0x28_RobotsTxt struct {
@@ -1126,7 +1398,9 @@ type CrawlerOptions0x28_WebBotAuth struct {
 // CrawlerOptions0x28WithIframe1 defines model for CrawlerOptions0x28.WithIframe.1.
 type CrawlerOptions0x28WithIframe1 = string
 
-// CrawlerOptions0x28_WithIframe - Cast to: &lt; **PseudoBoolean|string** &gt;
+// CrawlerOptions0x28_WithIframe Enable filling iframe contents into main. (violates standards)
+//
+// - Cast to: &lt; **PseudoBoolean|string** &gt;
 //
 // - Member of &lt;CrawlerOptions&gt;
 type CrawlerOptions0x28_WithIframe struct {
@@ -1136,7 +1410,9 @@ type CrawlerOptions0x28_WithIframe struct {
 // CrawlerOptions0x28WithLinksSummary1 defines model for CrawlerOptions0x28.WithLinksSummary.1.
 type CrawlerOptions0x28WithLinksSummary1 = string
 
-// CrawlerOptions0x28_WithLinksSummary - Cast to: &lt; **PseudoBoolean|string** &gt;
+// CrawlerOptions0x28_WithLinksSummary Enable dedicated summary section for hyper links on the page.
+//
+// - Cast to: &lt; **PseudoBoolean|string** &gt;
 //
 // - Member of &lt;CrawlerOptions&gt;
 type CrawlerOptions0x28_WithLinksSummary struct {
@@ -1145,19 +1421,27 @@ type CrawlerOptions0x28_WithLinksSummary struct {
 
 // CrawlerOptionsHeaderOnly0x3c defines model for CrawlerOptionsHeaderOnly@0x3c.
 type CrawlerOptionsHeaderOnly0x3c struct {
-	// AssertStatusCode - Cast to: &lt; **number** &gt;
+	// AssertStatusCode Assert the HTTP status code of the crawled page. If the actual status code does not match the asserted one, the request is rejected with 422 Unprocessable Entity.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	AssertStatusCode *float64 `json:"assertStatusCode,omitempty"`
 
-	// Base - Cast to: &lt; **&quot;initial&quot; | &quot;final&quot;** &gt;
+	// Base Select base modes of relative URLs.
+	//
+	// Supported: initial, final
+	//
+	// - Cast to: &lt; **&quot;initial&quot; | &quot;final&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	//
 	// - Defaults to: &#39;final&#39;
 	Base *Enum0x0d `json:"base,omitempty"`
 
-	// CacheTolerance - Cast to: &lt; **number** &gt;
+	// CacheTolerance Sets internal cache tolerance in seconds if this header is specified with a integer.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	CacheTolerance *float64 `json:"cacheTolerance,omitempty"`
@@ -1167,17 +1451,31 @@ type CrawlerOptionsHeaderOnly0x3c struct {
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	CustomHeader *map[string]string `json:"customHeader,omitempty"`
 
-	// DetachInvisibles - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// DetachInvisibles Temporarily detach elements with computed `display:none` before snapshotting, then restore them.
+	//
+	// Requires the browser engine and disables caching.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	DetachInvisibles *PseudoBooleanLoose0x0c `json:"detachInvisibles,omitempty"`
 
-	// Engine - Cast to: &lt; **&quot;auto&quot; | &quot;browser&quot; | &quot;curl&quot; | &quot;cf-browser-rendering&quot;|string** &gt;
+	// Engine Specify the engine to use for crawling.
+	//
+	// Supported: browser, direct, cf-browser-rendering
+	//
+	// - Cast to: &lt; **&quot;auto&quot; | &quot;browser&quot; | &quot;curl&quot; | &quot;cf-browser-rendering&quot;|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	Engine *CrawlerOptionsHeaderOnly0x3c_Engine `json:"engine,omitempty"`
 
-	// ExportStorageState - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// ExportStorageState Export the browser storage state (cookies and per-origin localStorage) accumulated during the crawl.
+	//
+	// When enabled, the JSON response includes a `storageState` field whose shape mirrors the `storageState` request option, so it can be fed back into a subsequent request.
+	//
+	// Requires the browser engine and disables caching.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	ExportStorageState *PseudoBooleanLoose0x0c `json:"exportStorageState,omitempty"`
@@ -1216,12 +1514,18 @@ type CrawlerOptionsHeaderOnly0x3c struct {
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	JsonSchema interface{} `json:"jsonSchema,omitempty"`
 
-	// KeepImgDataUrl - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// KeepImgDataUrl Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Img-Data-Url: true`
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	KeepImgDataUrl *PseudoBooleanLoose0x0c `json:"keepImgDataUrl,omitempty"`
 
-	// Locale - Cast to: &lt; **string** &gt;
+	// Locale Specify browser locale for the page.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	Locale *string `json:"locale,omitempty"`
@@ -1231,19 +1535,45 @@ type CrawlerOptionsHeaderOnly0x3c struct {
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	Markdown *TurnDownTweakableOptions0x24 `json:"markdown,omitempty"`
 
-	// MarkdownChunking - Cast to: &lt; **&quot;true&quot; | &quot;h1&quot; | &quot;h2&quot; | &quot;h3&quot; | &quot;h4&quot; | &quot;h5&quot; | &quot;structured&quot; | &quot;s1&quot; | &quot;s2&quot; | &quot;s3&quot; | &quot;s4&quot; | &quot;s5&quot;|string** &gt;
+	// MarkdownChunking Opt-in markdown chunking.
+	//
+	// Supported values:
+	// - true
+	// - h1
+	// - h2
+	// - h3
+	// - h4
+	// - h5
+	// - structured
+	// - s1
+	// - s2
+	// - s3
+	// - s4
+	// - s5
+	//
+	// Note if you are expecting text return, the chunking is done by injecting character \u001D
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;true&quot; | &quot;h1&quot; | &quot;h2&quot; | &quot;h3&quot; | &quot;h4&quot; | &quot;h5&quot; | &quot;structured&quot; | &quot;s1&quot; | &quot;s2&quot; | &quot;s3&quot; | &quot;s4&quot; | &quot;s5&quot;|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	MarkdownChunking *CrawlerOptionsHeaderOnly0x3c_MarkdownChunking `json:"markdownChunking,omitempty"`
 
-	// MaxTokens - Cast to: &lt; **number** &gt;
+	// MaxTokens Trim the response content at a maximum number of tokens.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	//
 	// - Some validators will be applied on value(s): (v) =&gt; v &gt;= 500
 	MaxTokens *float64 `json:"maxTokens,omitempty"`
 
-	// NoCache - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// NoCache Ignores internal cache if this header is specified with a value.
+	//
+	// Equivalent to X-Cache-Tolerance: 0
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	NoCache *PseudoBooleanLoose0x0c `json:"noCache,omitempty"`
@@ -1253,7 +1583,11 @@ type CrawlerOptionsHeaderOnly0x3c struct {
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	NoGfm *CrawlerOptionsHeaderOnly0x3c_NoGfm `json:"noGfm,omitempty"`
 
-	// NoServiceWorker - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// NoServiceWorker Disable service workers when running the browser.
+	//
+	// Useful for bypassing service-worker-based caching or interception.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	NoServiceWorker *PseudoBooleanLoose0x0c `json:"noServiceWorker,omitempty"`
@@ -1263,7 +1597,13 @@ type CrawlerOptionsHeaderOnly0x3c struct {
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	Ocr *OCRPreferences0x25 `json:"ocr,omitempty"`
 
-	// Page Steer which page(s) to return for document files. See PageSelection.
+	// Page Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).
+	//
+	// 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.
+	//
+	// At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.
+	//
+	// Ignored when the target is not a document.
 	//
 	// - Cast to: &lt; **PageSelection** &gt;
 	//
@@ -1277,90 +1617,206 @@ type CrawlerOptionsHeaderOnly0x3c struct {
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	Pdf *CrawlerOptionsHeaderOnly0x3c_Pdf `json:"pdf,omitempty"`
 
-	// PreloadUrl - Cast to: &lt; **string** &gt;
+	// PreloadUrl URL to preload before scraping.
+	//
+	// Ignored when no URL is provided.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	PreloadUrl *string `json:"preloadUrl,omitempty"`
 
-	// Preset - Cast to: &lt; **&quot;reader&quot; | &quot;index&quot; | &quot;research&quot; | &quot;agent&quot; | &quot;spider&quot; | &quot;ocr&quot; | &quot;ocr+&quot; | &quot;ocr++&quot; | &quot;pdf&quot; | &quot;pdf+&quot; | &quot;pdf++&quot;** &gt;
+	// Preset Apply a preset configuration for common scenarios.
+	//
+	// Supported presets:
+	// - reader: optimized for display to human users
+	// - index: optimized for semantic indexing
+	// - research: optimized for academic/research AI agents
+	// - agent: optimized for day-to-day AI agents
+	// - spider: optimized for recursive site crawling
+	//
+	// Preset values are applied only to options not explicitly set by the caller.
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;reader&quot; | &quot;index&quot; | &quot;research&quot; | &quot;agent&quot; | &quot;spider&quot; | &quot;ocr&quot; | &quot;ocr+&quot; | &quot;ocr++&quot; | &quot;pdf&quot; | &quot;pdf+&quot; | &quot;pdf++&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	Preset *Enum0x14 `json:"preset,omitempty"`
 
-	// Proxy - Cast to: &lt; **string** &gt;
+	// Proxy Use a proxy server provided by us.
+	//
+	// Optionally specify two-letter country code.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	Proxy *string `json:"proxy,omitempty"`
 
-	// ProxyResources - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// ProxyResources Whether to load resources like image/style/scripts via the proxy server.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	ProxyResources *PseudoBooleanLoose0x0c `json:"proxyResources,omitempty"`
 
-	// ProxyUrl - Cast to: &lt; **string** &gt;
+	// ProxyUrl Specifies your custom proxy if you prefer to use one.
+	//
+	// Supported protocols:
+	// - http
+	// - https
+	// - socks4
+	// - socks5
+	//
+	// For authentication, https://user:pass@host:port
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	ProxyUrl *string `json:"proxyUrl,omitempty"`
 
-	// Referer - Cast to: &lt; **string** &gt;
+	// Referer Specify referer for the page.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	Referer *string `json:"referer,omitempty"`
 
-	// RemoveOverlay - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// RemoveOverlay Specify whether to remove overlay elements from the page.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	RemoveOverlay *PseudoBooleanLoose0x0c `json:"removeOverlay,omitempty"`
 
-	// RemoveSelector - Cast to: &lt; **Array&lt;string&gt;** &gt;
+	// RemoveSelector Specifies a CSS selector to remove elements from the full html.
+	//
+	// Example `X-Remove-Selector: nav`
+	//
+	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	RemoveSelector *[]string `json:"removeSelector,omitempty"`
 
-	// RespondTiming - Cast to: &lt; **&quot;html&quot; | &quot;visible-content&quot; | &quot;mutation-idle&quot; | &quot;resource-idle&quot; | &quot;media-idle&quot; | &quot;network-idle&quot;** &gt;
+	// RespondTiming Explicitly specify the respond timing. One of the following:
+	//
+	// - html: directly return unrendered HTML
+	// - visible-content: return immediately when any content becomes available
+	// - mutation-idle: wait for DOM mutations to settle and remain unchanged for at least 0.2s
+	// - resource-idle: wait for no additional resources that would affect page logic and content has SUCCEEDED loading in 0.5s
+	// - media-idle: wait for no additional resources, including media resources, has SUCCEEDED loading in 0.5s
+	// - network-idle: wait for full load of webpage, also known as networkidle0.
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;html&quot; | &quot;visible-content&quot; | &quot;mutation-idle&quot; | &quot;resource-idle&quot; | &quot;media-idle&quot; | &quot;network-idle&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	RespondTiming *Enum0x26 `json:"respondTiming,omitempty"`
 
-	// RespondWith - Cast to: &lt; **&quot;content&quot; | &quot;markdown&quot; | &quot;html&quot; | &quot;text&quot; | &quot;pageshot&quot; | &quot;screenshot&quot; | &quot;vlm&quot; | &quot;readerlm-v2&quot; | &quot;frontmatter&quot; | &quot;readability&quot; | &quot;...|string** &gt;
+	// RespondWith Specifies the (non-default) form of the crawled data you prefer.
+	//
+	// Supported formats:
+	// - markdown
+	// - html
+	// - text
+	// - pageshot
+	// - screenshot
+	// - content
+	// - frontmatter
+	// - any combination of the above
+	// - vlm
+	// - jina-ocr-v1
+	// - jina-ocr
+	// - readerlm-v2
+	//
+	//
+	// Default: content
+	//
+	//
+	// - Cast to: &lt; **&quot;content&quot; | &quot;markdown&quot; | &quot;html&quot; | &quot;text&quot; | &quot;pageshot&quot; | &quot;screenshot&quot; | &quot;vlm&quot; | &quot;readerlm-v2&quot; | &quot;frontmatter&quot; | &quot;readability&quot; | &quot;...|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	//
 	// - Defaults to: &#39;content&#39;
 	RespondWith *CrawlerOptionsHeaderOnly0x3c_RespondWith `json:"respondWith,omitempty"`
 
-	// RetainImages - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;alt&quot; | &quot;all_p&quot; | &quot;alt_p&quot;** &gt;
+	// RetainImages Image retention modes.
+	//
+	// Supported modes:
+	// - all: all images
+	// - none: no images
+	// - alt: only alt text
+	// - all_p: all images and with generated alt text
+	// - alt_p: only alt text and with generated alt
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;alt&quot; | &quot;all_p&quot; | &quot;alt_p&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	//
 	// - Defaults to: &#39;all&#39;
 	RetainImages *Enum0x12 `json:"retainImages,omitempty"`
 
-	// RetainLinks - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;text&quot; | &quot;gpt-oss&quot;** &gt;
+	// RetainLinks Link retention modes.
+	//
+	// Supported modes:
+	// - all: all links
+	// - none: no links
+	// - text: only link text
+	// - gpt-oss: gpt-oss link citation format `【{id}†.*】`
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;text&quot; | &quot;gpt-oss&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	//
 	// - Defaults to: &#39;all&#39;
 	RetainLinks *Enum0x15 `json:"retainLinks,omitempty"`
 
-	// RetainMedia - Cast to: &lt; **&quot;none&quot; | &quot;text&quot; | &quot;link&quot; | &quot;image&quot; | &quot;html&quot;** &gt;
+	// RetainMedia Media retention modes for video, audio, and embedded video iframes.
+	//
+	// Supported modes:
+	// - none: no media
+	// - text: plain label, e.g. `Video 1`
+	// - link: markdown link, e.g. `[Video 1](url)` (default)
+	// - image: markdown image syntax, e.g. `![Video 1](url)`
+	// - html: original HTML with irrelevant attributes (class, id, style, data-*, aria-*) stripped
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;none&quot; | &quot;text&quot; | &quot;link&quot; | &quot;image&quot; | &quot;html&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	//
 	// - Defaults to: &#39;link&#39;
 	RetainMedia *Enum0x13 `json:"retainMedia,omitempty"`
 
-	// RobotsTxt - Cast to: &lt; **PseudoBoolean|string** &gt;
+	// RobotsTxt Load and conform to the respective robot.txt on the target origin.
+	//
+	// Optionally specify a bot UA to check against.
+	//
+	//
+	//
+	// - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	RobotsTxt *CrawlerOptionsHeaderOnly0x3c_RobotsTxt `json:"robotsTxt,omitempty"`
 
-	// SetCookies - Cast to: &lt; **Array&lt;object|string&gt;** &gt;
+	// SetCookies Sets cookie(s) to the headless browser for your request.
+	//
+	// Syntax is the same with standard Set-Cookie
+	//
+	// - Cast to: &lt; **Array&lt;object|string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	SetCookies *[]CrawlerOptionsHeaderOnly0x3c_SetCookies_Item `json:"setCookies,omitempty"`
 
-	// SkipCertVerification - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// SkipCertVerification Enable skipping SSL certificate verification. (violates security best practices)
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	SkipCertVerification *PseudoBooleanLoose0x0c `json:"skipCertVerification,omitempty"`
@@ -1370,19 +1826,31 @@ type CrawlerOptionsHeaderOnly0x3c struct {
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	StorageState *StorageState0x1b `json:"storageState,omitempty"`
 
-	// TargetSelector - Cast to: &lt; **Array&lt;string&gt;** &gt;
+	// TargetSelector Specifies a CSS selector for return target instead of the full html.
+	//
+	// Implies `X-Wait-For-Selector: (same selector)`
+	//
+	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	TargetSelector *[]string `json:"targetSelector,omitempty"`
 
-	// Timeout - Cast to: &lt; **number** &gt;
+	// Timeout Specify timeout in seconds. Max 180.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	//
 	// - Some validators will be applied on value(s): (v) =&gt; v &gt; 0 &amp;&amp; v &lt;= 180
 	Timeout *float64 `json:"timeout,omitempty"`
 
-	// TokenBudget - Cast to: &lt; **number** &gt;
+	// TokenBudget Specify a budget in tokens.
+	//
+	// If the resulting token cost exceeds the budget, the request is rejected.
+	//
+	// Note this parameter is ignored for the search endpoint.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	TokenBudget *float64 `json:"tokenBudget,omitempty"`
@@ -1392,7 +1860,22 @@ type CrawlerOptionsHeaderOnly0x3c struct {
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	Url *string `json:"url,omitempty"`
 
-	// UserAgent - Cast to: &lt; **string** &gt;
+	// UserAgent Override User-Agent.
+	//
+	// Several special values:
+	// - browser: use the internal browser UA
+	// - auto: pass-through your UA if it starts with `Mozilla/5.0`, otherwise use the internal browser UA
+	// - inherit / pass-through: use the User-Agent from the request context if applicable
+	// - bot: Use a pre-defined bot User-Agent from this service
+	// - diversify: Use a diversified browser User-Agent
+	//
+	// Or specify your own user agent string.
+	//
+	// Note: anonymous users specifying a browser UA will have no effect and will fall back to the internal browser UA.
+	//
+	// Default: browser
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	UserAgent *string `json:"userAgent,omitempty"`
@@ -1402,7 +1885,12 @@ type CrawlerOptionsHeaderOnly0x3c struct {
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	Viewport *Viewport0x1d `json:"viewport,omitempty"`
 
-	// WaitForSelector - Cast to: &lt; **Array&lt;string&gt;** &gt;
+	// WaitForSelector Specifies a CSS selector to wait for the appearance of such an element before returning.
+	//
+	// Example: `X-Wait-For-Selector: .content-block`
+	//
+	//
+	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	WaitForSelector *[]string `json:"waitForSelector,omitempty"`
@@ -1412,32 +1900,48 @@ type CrawlerOptionsHeaderOnly0x3c struct {
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	WebBotAuth *CrawlerOptionsHeaderOnly0x3c_WebBotAuth `json:"webBotAuth,omitempty"`
 
-	// WithGeneratedAlt - Cast to: &lt; **PseudoBoolean** &gt;
+	// WithGeneratedAlt Enable automatic alt-text generating for images without an meaningful alt-text.
+	//
+	// Note: Does not work when `X-Respond-With` is specified
+	//
+	// - Cast to: &lt; **PseudoBoolean** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	WithGeneratedAlt *PseudoBoolean0x11 `json:"withGeneratedAlt,omitempty"`
 
-	// WithIframe - Cast to: &lt; **PseudoBoolean|string** &gt;
+	// WithIframe Enable filling iframe contents into main. (violates standards)
+	//
+	// - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	WithIframe *CrawlerOptionsHeaderOnly0x3c_WithIframe `json:"withIframe,omitempty"`
 
-	// WithImagesSummary - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// WithImagesSummary Enable dedicated summary section for images on the page.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	WithImagesSummary *PseudoBooleanLoose0x0c `json:"withImagesSummary,omitempty"`
 
-	// WithLinksSummary - Cast to: &lt; **PseudoBoolean|string** &gt;
+	// WithLinksSummary Enable dedicated summary section for hyper links on the page.
+	//
+	// - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	WithLinksSummary *CrawlerOptionsHeaderOnly0x3c_WithLinksSummary `json:"withLinksSummary,omitempty"`
 
-	// WithShadowDom - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// WithShadowDom Enable filling shadow dom contents into main. (violates standards)
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	WithShadowDom *PseudoBooleanLoose0x0c `json:"withShadowDom,omitempty"`
 
-	// ZeroDataRetention - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// ZeroDataRetention When set to 1, prevent the result of this request to be cached in the system.
+	//
+	//
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	ZeroDataRetention *PseudoBooleanLoose0x0c `json:"zeroDataRetention,omitempty"`
@@ -1446,7 +1950,11 @@ type CrawlerOptionsHeaderOnly0x3c struct {
 // CrawlerOptionsHeaderOnly0x3cEngine1 defines model for CrawlerOptionsHeaderOnly0x3c.Engine.1.
 type CrawlerOptionsHeaderOnly0x3cEngine1 = string
 
-// CrawlerOptionsHeaderOnly0x3c_Engine - Cast to: &lt; **&quot;auto&quot; | &quot;browser&quot; | &quot;curl&quot; | &quot;cf-browser-rendering&quot;|string** &gt;
+// CrawlerOptionsHeaderOnly0x3c_Engine Specify the engine to use for crawling.
+//
+// Supported: browser, direct, cf-browser-rendering
+//
+// - Cast to: &lt; **&quot;auto&quot; | &quot;browser&quot; | &quot;curl&quot; | &quot;cf-browser-rendering&quot;|string** &gt;
 //
 // - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 type CrawlerOptionsHeaderOnly0x3c_Engine struct {
@@ -1468,7 +1976,25 @@ type CrawlerOptionsHeaderOnly0x3c_File struct {
 // CrawlerOptionsHeaderOnly0x3cMarkdownChunking1 defines model for CrawlerOptionsHeaderOnly0x3c.MarkdownChunking.1.
 type CrawlerOptionsHeaderOnly0x3cMarkdownChunking1 = string
 
-// CrawlerOptionsHeaderOnly0x3c_MarkdownChunking - Cast to: &lt; **&quot;true&quot; | &quot;h1&quot; | &quot;h2&quot; | &quot;h3&quot; | &quot;h4&quot; | &quot;h5&quot; | &quot;structured&quot; | &quot;s1&quot; | &quot;s2&quot; | &quot;s3&quot; | &quot;s4&quot; | &quot;s5&quot;|string** &gt;
+// CrawlerOptionsHeaderOnly0x3c_MarkdownChunking Opt-in markdown chunking.
+//
+// Supported values:
+// - true
+// - h1
+// - h2
+// - h3
+// - h4
+// - h5
+// - structured
+// - s1
+// - s2
+// - s3
+// - s4
+// - s5
+//
+// Note if you are expecting text return, the chunking is done by injecting character \u001D
+//
+// - Cast to: &lt; **&quot;true&quot; | &quot;h1&quot; | &quot;h2&quot; | &quot;h3&quot; | &quot;h4&quot; | &quot;h5&quot; | &quot;structured&quot; | &quot;s1&quot; | &quot;s2&quot; | &quot;s3&quot; | &quot;s4&quot; | &quot;s5&quot;|string** &gt;
 //
 // - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 type CrawlerOptionsHeaderOnly0x3c_MarkdownChunking struct {
@@ -1500,7 +2026,25 @@ type CrawlerOptionsHeaderOnly0x3c_Pdf struct {
 // CrawlerOptionsHeaderOnly0x3cRespondWith1 defines model for CrawlerOptionsHeaderOnly0x3c.RespondWith.1.
 type CrawlerOptionsHeaderOnly0x3cRespondWith1 = string
 
-// CrawlerOptionsHeaderOnly0x3c_RespondWith - Cast to: &lt; **&quot;content&quot; | &quot;markdown&quot; | &quot;html&quot; | &quot;text&quot; | &quot;pageshot&quot; | &quot;screenshot&quot; | &quot;vlm&quot; | &quot;readerlm-v2&quot; | &quot;frontmatter&quot; | &quot;readability&quot; | &quot;...|string** &gt;
+// CrawlerOptionsHeaderOnly0x3c_RespondWith Specifies the (non-default) form of the crawled data you prefer.
+//
+// Supported formats:
+// - markdown
+// - html
+// - text
+// - pageshot
+// - screenshot
+// - content
+// - frontmatter
+// - any combination of the above
+// - vlm
+// - jina-ocr-v1
+// - jina-ocr
+// - readerlm-v2
+//
+// Default: content
+//
+// - Cast to: &lt; **&quot;content&quot; | &quot;markdown&quot; | &quot;html&quot; | &quot;text&quot; | &quot;pageshot&quot; | &quot;screenshot&quot; | &quot;vlm&quot; | &quot;readerlm-v2&quot; | &quot;frontmatter&quot; | &quot;readability&quot; | &quot;...|string** &gt;
 //
 // - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 //
@@ -1512,7 +2056,11 @@ type CrawlerOptionsHeaderOnly0x3c_RespondWith struct {
 // CrawlerOptionsHeaderOnly0x3cRobotsTxt1 defines model for CrawlerOptionsHeaderOnly0x3c.RobotsTxt.1.
 type CrawlerOptionsHeaderOnly0x3cRobotsTxt1 = string
 
-// CrawlerOptionsHeaderOnly0x3c_RobotsTxt - Cast to: &lt; **PseudoBoolean|string** &gt;
+// CrawlerOptionsHeaderOnly0x3c_RobotsTxt Load and conform to the respective robot.txt on the target origin.
+//
+// Optionally specify a bot UA to check against.
+//
+// - Cast to: &lt; **PseudoBoolean|string** &gt;
 //
 // - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 type CrawlerOptionsHeaderOnly0x3c_RobotsTxt struct {
@@ -1540,7 +2088,9 @@ type CrawlerOptionsHeaderOnly0x3c_WebBotAuth struct {
 // CrawlerOptionsHeaderOnly0x3cWithIframe1 defines model for CrawlerOptionsHeaderOnly0x3c.WithIframe.1.
 type CrawlerOptionsHeaderOnly0x3cWithIframe1 = string
 
-// CrawlerOptionsHeaderOnly0x3c_WithIframe - Cast to: &lt; **PseudoBoolean|string** &gt;
+// CrawlerOptionsHeaderOnly0x3c_WithIframe Enable filling iframe contents into main. (violates standards)
+//
+// - Cast to: &lt; **PseudoBoolean|string** &gt;
 //
 // - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 type CrawlerOptionsHeaderOnly0x3c_WithIframe struct {
@@ -1550,7 +2100,9 @@ type CrawlerOptionsHeaderOnly0x3c_WithIframe struct {
 // CrawlerOptionsHeaderOnly0x3cWithLinksSummary1 defines model for CrawlerOptionsHeaderOnly0x3c.WithLinksSummary.1.
 type CrawlerOptionsHeaderOnly0x3cWithLinksSummary1 = string
 
-// CrawlerOptionsHeaderOnly0x3c_WithLinksSummary - Cast to: &lt; **PseudoBoolean|string** &gt;
+// CrawlerOptionsHeaderOnly0x3c_WithLinksSummary Enable dedicated summary section for hyper links on the page.
+//
+// - Cast to: &lt; **PseudoBoolean|string** &gt;
 //
 // - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 type CrawlerOptionsHeaderOnly0x3c_WithLinksSummary struct {
@@ -2510,28 +3062,42 @@ type TierFeatureConstraintError0x2d struct {
 
 // TurnDownTweakableOptions0x24 defines model for TurnDownTweakableOptions@0x24.
 type TurnDownTweakableOptions0x24 struct {
-	// BulletListMarker Turndown options > bulletListMarker
+	// BulletListMarker Bullet list marker of the generated markdown.
+	//
+	// This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options).
+	//
+	// Supported: -, +, *
 	//
 	// - Cast to: &lt; **&quot;-&quot; | &quot;+&quot; | &quot;*&quot;** &gt;
 	//
 	// - Member of &lt;TurnDownTweakableOptions&gt;
 	BulletListMarker *Enum0x1f `json:"bulletListMarker,omitempty"`
 
-	// EmDelimiter Turndown options > emDelimiter
+	// EmDelimiter Em delimiter of the generated markdown.
+	//
+	// This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options).
+	//
+	// Supported: _, *
 	//
 	// - Cast to: &lt; **&quot;_&quot; | &quot;*&quot;** &gt;
 	//
 	// - Member of &lt;TurnDownTweakableOptions&gt;
 	EmDelimiter *Enum0x20 `json:"emDelimiter,omitempty"`
 
-	// HeadingStyle Turndown options > headingStyle
+	// HeadingStyle Heading style of the generated markdown.
+	//
+	// This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options).
+	//
+	// Supported: setext, atx
 	//
 	// - Cast to: &lt; **&quot;setext&quot; | &quot;atx&quot;** &gt;
 	//
 	// - Member of &lt;TurnDownTweakableOptions&gt;
 	HeadingStyle *Enum0x1e `json:"headingStyle,omitempty"`
 
-	// Hr Turndown options > hr
+	// Hr Hr text of the generated markdown.
+	//
+	// This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options).
 	//
 	// - Cast to: &lt; **string** &gt;
 	//
@@ -2540,23 +3106,35 @@ type TurnDownTweakableOptions0x24 struct {
 	// - Some validators will be applied on value(s): (v) =&gt; v.length &gt; 0 &amp;&amp; v.length &lt;= 128
 	Hr *string `json:"hr,omitempty"`
 
-	// LinkReferenceStyle Turndown options > linkReferenceStyle
+	// LinkReferenceStyle Link reference style of the generated markdown.
+	//
+	// This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options).
+	//
+	// Supported: full, collapsed, shortcut, discarded
 	//
 	// - Cast to: &lt; **&quot;full&quot; | &quot;collapsed&quot; | &quot;shortcut&quot; | &quot;discarded&quot;** &gt;
 	//
 	// - Member of &lt;TurnDownTweakableOptions&gt;
 	LinkReferenceStyle *Enum0x23 `json:"linkReferenceStyle,omitempty"`
 
-	// LinkStyle Turndown options > linkStyle
+	// LinkStyle Link style of the generated markdown.
+	//
+	// This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options).
+	//
+	// Supported: inlined, referenced, discarded
 	//
 	// - Cast to: &lt; **&quot;inlined&quot; | &quot;referenced&quot; | &quot;discarded&quot;** &gt;
 	//
 	// - Member of &lt;TurnDownTweakableOptions&gt;
 	LinkStyle *Enum0x22 `json:"linkStyle,omitempty"`
 
-	// StrongDelimiter Turndown options > strongDelimiter
+	// StrongDelimiter Strong delimiter of the generated markdown.
 	//
-	// - Cast to: &lt; **&quot;__&quot; | &quot;**&quot;** &gt;
+	// This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options).
+	//
+	// Supported: **, __
+	//
+	// - Cast to: &lt; **&quot;**&quot; | &quot;__&quot;** &gt;
 	//
 	// - Member of &lt;TurnDownTweakableOptions&gt;
 	StrongDelimiter *Enum0x21 `json:"strongDelimiter,omitempty"`
@@ -2635,7 +3213,7 @@ type Enum0x1f string
 // Enum0x20 Enum<"_" | "*">
 type Enum0x20 string
 
-// Enum0x21 Enum<"__" | "**">
+// Enum0x21 Enum<"**" | "__">
 type Enum0x21 string
 
 // Enum0x22 Enum<"inlined" | "referenced" | "discarded">
@@ -2742,13 +3320,29 @@ type GetParams struct {
 	// - text/plain
 	Accept *string `json:"Accept,omitempty"`
 
-	// XCacheTolerance Sets internal cache tolerance in seconds if this header is specified with a integer.
-	XCacheTolerance *string `json:"X-Cache-Tolerance,omitempty"`
-
-	// XNoCache Ignores internal cache if this header is specified with a value.
+	// XPreloadUrl URL to preload before scraping.
 	//
-	// Equivalent to X-Cache-Tolerance: 0
-	XNoCache *string `json:"X-No-Cache,omitempty"`
+	// Ignored when no URL is provided.
+	XPreloadUrl *string `json:"X-Preload-Url,omitempty"`
+
+	// XNoServiceWorker Disable service workers when running the browser.
+	//
+	// Useful for bypassing service-worker-based caching or interception.
+	XNoServiceWorker *string `json:"X-No-Service-Worker,omitempty"`
+
+	// XBase Select base modes of relative URLs.
+	//
+	// Supported: initial, final
+	XBase *string `json:"X-Base,omitempty"`
+
+	// XPage Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).
+	//
+	// 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.
+	//
+	// At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.
+	//
+	// Ignored when the target is not a document.
+	XPage *string `json:"X-Page,omitempty"`
 
 	// XRespondWith Specifies the (non-default) form of the crawled data you prefer.
 	//
@@ -2770,87 +3364,10 @@ type GetParams struct {
 	// Default: content
 	XRespondWith *string `json:"X-Respond-With,omitempty"`
 
-	// XWaitForSelector Specifies a CSS selector to wait for the appearance of such an element before returning.
-	//
-	// Example: `X-Wait-For-Selector: .content-block`
-	XWaitForSelector *string `json:"X-Wait-For-Selector,omitempty"`
-
-	// XTargetSelector Specifies a CSS selector for return target instead of the full html.
-	//
-	// Implies `X-Wait-For-Selector: (same selector)`
-	XTargetSelector *string `json:"X-Target-Selector,omitempty"`
-
-	// XRemoveSelector Specifies a CSS selector to remove elements from the full html.
-	//
-	// Example `X-Remove-Selector: nav`
-	XRemoveSelector *string `json:"X-Remove-Selector,omitempty"`
-
-	// XKeepImgDataUrl Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)
-	//
-	// Example `X-Keep-Img-Data-Url: true`
-	XKeepImgDataUrl *string `json:"X-Keep-Img-Data-Url,omitempty"`
-
-	// XProxyUrl Specifies your custom proxy if you prefer to use one.
-	//
-	// Supported protocols:
-	// - http
-	// - https
-	// - socks4
-	// - socks5
-	//
-	// For authentication, https://user:pass@host:port
-	XProxyUrl *string `json:"X-Proxy-Url,omitempty"`
-
-	// XProxyResources Whether to load resources like image/style/scripts via the proxy server.
-	XProxyResources *string `json:"X-Proxy-Resources,omitempty"`
-
-	// XProxy Use a proxy server provided by us.
-	//
-	// Optionally specify two-letter country code.
-	XProxy *string `json:"X-Proxy,omitempty"`
-
-	// XRobotsTxt Load and conform to the respective robot.txt on the target origin.
-	//
-	// Optionally specify a bot UA to check against.
-	//
-	XRobotsTxt *string `json:"X-Robots-Txt,omitempty"`
-
-	// DNT When set to 1, prevent the result of this request to be cached in the system.
-	//
-	DNT *string `json:"DNT,omitempty"`
-
-	// XSetCookie Sets cookie(s) to the headless browser for your request.
-	//
-	// Syntax is the same with standard Set-Cookie
-	XSetCookie *string `json:"X-Set-Cookie,omitempty"`
-
-	// XExportStorageState Export the browser storage state (cookies and per-origin localStorage) accumulated during the crawl.
-	//
-	// When enabled, the JSON response includes a `storageState` field whose shape mirrors the `storageState` request option, so it can be fed back into a subsequent request.
-	//
-	// Requires the browser engine and disables caching.
-	XExportStorageState *string `json:"X-Export-Storage-State,omitempty"`
-
 	// XWithGeneratedAlt Enable automatic alt-text generating for images without an meaningful alt-text.
 	//
 	// Note: Does not work when `X-Respond-With` is specified
 	XWithGeneratedAlt *string `json:"X-With-Generated-Alt,omitempty"`
-
-	// XWithImagesSummary Enable dedicated summary section for images on the page.
-	XWithImagesSummary *string `json:"X-With-Images-Summary,omitempty"`
-
-	// XWithLinksSummary Enable dedicated summary section for hyper links on the page.
-	XWithLinksSummary *string `json:"X-With-links-Summary,omitempty"`
-
-	// XRetainLinks Link retention modes.
-	//
-	// Supported modes:
-	// - all: all links
-	// - none: no links
-	// - text: only link text
-	// - gpt-oss: gpt-oss link citation format `【{id}†.*】`
-	//
-	XRetainLinks *string `json:"X-Retain-Links,omitempty"`
 
 	// XRetainImages Image retention modes.
 	//
@@ -2887,6 +3404,58 @@ type GetParams struct {
 	//
 	XPreset *string `json:"X-Preset,omitempty"`
 
+	// XRetainLinks Link retention modes.
+	//
+	// Supported modes:
+	// - all: all links
+	// - none: no links
+	// - text: only link text
+	// - gpt-oss: gpt-oss link citation format `【{id}†.*】`
+	//
+	XRetainLinks *string `json:"X-Retain-Links,omitempty"`
+
+	// XWithLinksSummary Enable dedicated summary section for hyper links on the page.
+	XWithLinksSummary *string `json:"X-With-Links-Summary,omitempty"`
+
+	// XWithImagesSummary Enable dedicated summary section for images on the page.
+	XWithImagesSummary *string `json:"X-With-Images-Summary,omitempty"`
+
+	// XNoCache Ignores internal cache if this header is specified with a value.
+	//
+	// Equivalent to X-Cache-Tolerance: 0
+	XNoCache *string `json:"X-No-Cache,omitempty"`
+
+	// XRemoveOverlay Specify whether to remove overlay elements from the page.
+	XRemoveOverlay *string `json:"X-Remove-Overlay,omitempty"`
+
+	// XDetachInvisibles Temporarily detach elements with computed `display:none` before snapshotting, then restore them.
+	//
+	// Requires the browser engine and disables caching.
+	XDetachInvisibles *string `json:"X-Detach-Invisibles,omitempty"`
+
+	// XCacheTolerance Sets internal cache tolerance in seconds if this header is specified with a integer.
+	XCacheTolerance *string `json:"X-Cache-Tolerance,omitempty"`
+
+	// XTargetSelector Specifies a CSS selector for return target instead of the full html.
+	//
+	// Implies `X-Wait-For-Selector: (same selector)`
+	XTargetSelector *string `json:"X-Target-Selector,omitempty"`
+
+	// XWaitForSelector Specifies a CSS selector to wait for the appearance of such an element before returning.
+	//
+	// Example: `X-Wait-For-Selector: .content-block`
+	XWaitForSelector *string `json:"X-Wait-For-Selector,omitempty"`
+
+	// XRemoveSelector Specifies a CSS selector to remove elements from the full html.
+	//
+	// Example `X-Remove-Selector: nav`
+	XRemoveSelector *string `json:"X-Remove-Selector,omitempty"`
+
+	// XKeepImgDataUrl Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Img-Data-Url: true`
+	XKeepImgDataUrl *string `json:"X-Keep-Img-Data-Url,omitempty"`
+
 	// XWithIframe Enable filling iframe contents into main. (violates standards)
 	XWithIframe *string `json:"X-With-Iframe,omitempty"`
 
@@ -2895,6 +3464,40 @@ type GetParams struct {
 
 	// XSkipCertVerification Enable skipping SSL certificate verification. (violates security best practices)
 	XSkipCertVerification *string `json:"X-Skip-Cert-Verification,omitempty"`
+
+	// XWebBotAuth Sign outgoing requests with HTTP Message Signatures
+	XWebBotAuth *string `json:"X-Web-Bot-Auth,omitempty"`
+
+	// XSetCookie Sets cookie(s) to the headless browser for your request.
+	//
+	// Syntax is the same with standard Set-Cookie
+	XSetCookie *string `json:"X-Set-Cookie,omitempty"`
+
+	// XExportStorageState Export the browser storage state (cookies and per-origin localStorage) accumulated during the crawl.
+	//
+	// When enabled, the JSON response includes a `storageState` field whose shape mirrors the `storageState` request option, so it can be fed back into a subsequent request.
+	//
+	// Requires the browser engine and disables caching.
+	XExportStorageState *string `json:"X-Export-Storage-State,omitempty"`
+
+	// XProxyUrl Specifies your custom proxy if you prefer to use one.
+	//
+	// Supported protocols:
+	// - http
+	// - https
+	// - socks4
+	// - socks5
+	//
+	// For authentication, https://user:pass@host:port
+	XProxyUrl *string `json:"X-Proxy-Url,omitempty"`
+
+	// XProxyResources Whether to load resources like image/style/scripts via the proxy server.
+	XProxyResources *string `json:"X-Proxy-Resources,omitempty"`
+
+	// XProxy Use a proxy server provided by us.
+	//
+	// Optionally specify two-letter country code.
+	XProxy *string `json:"X-Proxy,omitempty"`
 
 	// XUserAgent Override User-Agent.
 	//
@@ -2912,6 +3515,11 @@ type GetParams struct {
 	// Default: browser
 	XUserAgent *string `json:"X-User-Agent,omitempty"`
 
+	// XEngine Specify the engine to use for crawling.
+	//
+	// Supported: browser, direct, cf-browser-rendering
+	XEngine *string `json:"X-Engine,omitempty"`
+
 	// XTimeout Specify timeout in seconds. Max 180.
 	XTimeout *string `json:"X-Timeout,omitempty"`
 
@@ -2928,11 +3536,18 @@ type GetParams struct {
 	// Note this parameter is ignored for the search endpoint.
 	XTokenBudget *string `json:"X-Token-Budget,omitempty"`
 
-	// XMaxTokens Trim the response content at a maximum number of tokens.
-	XMaxTokens *string `json:"X-Max-Tokens,omitempty"`
-
 	// XAssertStatusCode Assert the HTTP status code of the crawled page. If the actual status code does not match the asserted one, the request is rejected with 422 Unprocessable Entity.
 	XAssertStatusCode *string `json:"X-Assert-Status-Code,omitempty"`
+
+	// XRobotsTxt Load and conform to the respective robot.txt on the target origin.
+	//
+	// Optionally specify a bot UA to check against.
+	//
+	XRobotsTxt *string `json:"X-Robots-Txt,omitempty"`
+
+	// DNT When set to 1, prevent the result of this request to be cached in the system.
+	//
+	DNT *string `json:"DNT,omitempty"`
 
 	// XRespondTiming Explicitly specify the respond timing. One of the following:
 	//
@@ -2944,24 +3559,6 @@ type GetParams struct {
 	// - network-idle: wait for full load of webpage, also known as networkidle0.
 	//
 	XRespondTiming *string `json:"X-Respond-Timing,omitempty"`
-
-	// XEngine Specify the engine to use for crawling.
-	//
-	// Supported: browser, direct, cf-browser-rendering
-	XEngine *string `json:"X-Engine,omitempty"`
-
-	// XBase Select base modes of relative URLs.
-	//
-	// Supported: initial, final
-	XBase *string `json:"X-Base,omitempty"`
-
-	// XRemoveOverlay Specify whether to remove overlay elements from the page.
-	XRemoveOverlay *string `json:"X-Remove-Overlay,omitempty"`
-
-	// XDetachInvisibles Temporarily detach elements with computed `display:none` before snapshotting, then restore them.
-	//
-	// Requires the browser engine and disables caching.
-	XDetachInvisibles *string `json:"X-Detach-Invisibles,omitempty"`
 
 	// XMarkdownChunking Opt-in markdown chunking.
 	//
@@ -2982,6 +3579,9 @@ type GetParams struct {
 	// Note if you are expecting text return, the chunking is done by injecting character \u001D
 	//
 	XMarkdownChunking *string `json:"X-Markdown-Chunking,omitempty"`
+
+	// XMaxTokens Trim the response content at a maximum number of tokens.
+	XMaxTokens *string `json:"X-Max-Tokens,omitempty"`
 
 	// XMdHeadingStyle Heading style of the generated markdown.
 	//
@@ -3029,25 +3629,6 @@ type GetParams struct {
 	//
 	// Supported: full, collapsed, shortcut, discarded
 	XMdLinkReferenceStyle *string `json:"X-Md-Link-Reference-Style,omitempty"`
-
-	// XPage Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).
-	//
-	// 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.
-	//
-	// At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.
-	//
-	// Ignored when the target is not a document.
-	XPage *string `json:"X-Page,omitempty"`
-
-	// XPreloadUrl URL to preload before scraping.
-	//
-	// Ignored when no URL is provided.
-	XPreloadUrl *string `json:"X-Preload-Url,omitempty"`
-
-	// XNoServiceWorker Disable service workers when running the browser.
-	//
-	// Useful for bypassing service-worker-based caching or interception.
-	XNoServiceWorker *string `json:"X-No-Service-Worker,omitempty"`
 }
 
 // GetParamsPdf1 defines parameters for Get.
@@ -3209,19 +3790,27 @@ type Get422JSONResponseBody struct {
 
 // PostJSONBody defines parameters for Post.
 type PostJSONBody struct {
-	// AssertStatusCode - Cast to: &lt; **number** &gt;
+	// AssertStatusCode Assert the HTTP status code of the crawled page. If the actual status code does not match the asserted one, the request is rejected with 422 Unprocessable Entity.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	AssertStatusCode *float64 `json:"assertStatusCode,omitempty"`
 
-	// Base - Cast to: &lt; **&quot;initial&quot; | &quot;final&quot;** &gt;
+	// Base Select base modes of relative URLs.
+	//
+	// Supported: initial, final
+	//
+	// - Cast to: &lt; **&quot;initial&quot; | &quot;final&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;final&#39;
 	Base *Enum0x0d `json:"base,omitempty"`
 
-	// CacheTolerance - Cast to: &lt; **number** &gt;
+	// CacheTolerance Sets internal cache tolerance in seconds if this header is specified with a integer.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	CacheTolerance *float64 `json:"cacheTolerance,omitempty"`
@@ -3231,17 +3820,31 @@ type PostJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	CustomHeader *map[string]string `json:"customHeader,omitempty"`
 
-	// DetachInvisibles - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// DetachInvisibles Temporarily detach elements with computed `display:none` before snapshotting, then restore them.
+	//
+	// Requires the browser engine and disables caching.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	DetachInvisibles *PseudoBooleanLoose0x0c `json:"detachInvisibles,omitempty"`
 
-	// Engine - Cast to: &lt; **&quot;auto&quot; | &quot;browser&quot; | &quot;curl&quot; | &quot;cf-browser-rendering&quot;|string** &gt;
+	// Engine Specify the engine to use for crawling.
+	//
+	// Supported: browser, direct, cf-browser-rendering
+	//
+	// - Cast to: &lt; **&quot;auto&quot; | &quot;browser&quot; | &quot;curl&quot; | &quot;cf-browser-rendering&quot;|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Engine *PostJSONBody_Engine `json:"engine,omitempty"`
 
-	// ExportStorageState - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// ExportStorageState Export the browser storage state (cookies and per-origin localStorage) accumulated during the crawl.
+	//
+	// When enabled, the JSON response includes a `storageState` field whose shape mirrors the `storageState` request option, so it can be fed back into a subsequent request.
+	//
+	// Requires the browser engine and disables caching.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ExportStorageState *PseudoBooleanLoose0x0c `json:"exportStorageState,omitempty"`
@@ -3280,12 +3883,18 @@ type PostJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	JsonSchema interface{} `json:"jsonSchema,omitempty"`
 
-	// KeepImgDataUrl - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// KeepImgDataUrl Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Img-Data-Url: true`
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	KeepImgDataUrl *PseudoBooleanLoose0x0c `json:"keepImgDataUrl,omitempty"`
 
-	// Locale - Cast to: &lt; **string** &gt;
+	// Locale Specify browser locale for the page.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Locale *string `json:"locale,omitempty"`
@@ -3295,19 +3904,45 @@ type PostJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Markdown *TurnDownTweakableOptions0x24 `json:"markdown,omitempty"`
 
-	// MarkdownChunking - Cast to: &lt; **&quot;true&quot; | &quot;h1&quot; | &quot;h2&quot; | &quot;h3&quot; | &quot;h4&quot; | &quot;h5&quot; | &quot;structured&quot; | &quot;s1&quot; | &quot;s2&quot; | &quot;s3&quot; | &quot;s4&quot; | &quot;s5&quot;|string** &gt;
+	// MarkdownChunking Opt-in markdown chunking.
+	//
+	// Supported values:
+	// - true
+	// - h1
+	// - h2
+	// - h3
+	// - h4
+	// - h5
+	// - structured
+	// - s1
+	// - s2
+	// - s3
+	// - s4
+	// - s5
+	//
+	// Note if you are expecting text return, the chunking is done by injecting character \u001D
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;true&quot; | &quot;h1&quot; | &quot;h2&quot; | &quot;h3&quot; | &quot;h4&quot; | &quot;h5&quot; | &quot;structured&quot; | &quot;s1&quot; | &quot;s2&quot; | &quot;s3&quot; | &quot;s4&quot; | &quot;s5&quot;|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	MarkdownChunking *PostJSONBody_MarkdownChunking `json:"markdownChunking,omitempty"`
 
-	// MaxTokens - Cast to: &lt; **number** &gt;
+	// MaxTokens Trim the response content at a maximum number of tokens.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Some validators will be applied on value(s): (v) =&gt; v &gt;= 500
 	MaxTokens *float64 `json:"maxTokens,omitempty"`
 
-	// NoCache - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// NoCache Ignores internal cache if this header is specified with a value.
+	//
+	// Equivalent to X-Cache-Tolerance: 0
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	NoCache *PseudoBooleanLoose0x0c `json:"noCache,omitempty"`
@@ -3317,7 +3952,11 @@ type PostJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	NoGfm *PostJSONBody_NoGfm `json:"noGfm,omitempty"`
 
-	// NoServiceWorker - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// NoServiceWorker Disable service workers when running the browser.
+	//
+	// Useful for bypassing service-worker-based caching or interception.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	NoServiceWorker *PseudoBooleanLoose0x0c `json:"noServiceWorker,omitempty"`
@@ -3327,7 +3966,13 @@ type PostJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Ocr *OCRPreferences0x25 `json:"ocr,omitempty"`
 
-	// Page Steer which page(s) to return for document files. See PageSelection.
+	// Page Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).
+	//
+	// 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.
+	//
+	// At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.
+	//
+	// Ignored when the target is not a document.
 	//
 	// - Cast to: &lt; **PageSelection** &gt;
 	//
@@ -3341,90 +3986,206 @@ type PostJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Pdf *PostJSONBody_Pdf `json:"pdf,omitempty"`
 
-	// PreloadUrl - Cast to: &lt; **string** &gt;
+	// PreloadUrl URL to preload before scraping.
+	//
+	// Ignored when no URL is provided.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	PreloadUrl *string `json:"preloadUrl,omitempty"`
 
-	// Preset - Cast to: &lt; **&quot;reader&quot; | &quot;index&quot; | &quot;research&quot; | &quot;agent&quot; | &quot;spider&quot; | &quot;ocr&quot; | &quot;ocr+&quot; | &quot;ocr++&quot; | &quot;pdf&quot; | &quot;pdf+&quot; | &quot;pdf++&quot;** &gt;
+	// Preset Apply a preset configuration for common scenarios.
+	//
+	// Supported presets:
+	// - reader: optimized for display to human users
+	// - index: optimized for semantic indexing
+	// - research: optimized for academic/research AI agents
+	// - agent: optimized for day-to-day AI agents
+	// - spider: optimized for recursive site crawling
+	//
+	// Preset values are applied only to options not explicitly set by the caller.
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;reader&quot; | &quot;index&quot; | &quot;research&quot; | &quot;agent&quot; | &quot;spider&quot; | &quot;ocr&quot; | &quot;ocr+&quot; | &quot;ocr++&quot; | &quot;pdf&quot; | &quot;pdf+&quot; | &quot;pdf++&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Preset *Enum0x14 `json:"preset,omitempty"`
 
-	// Proxy - Cast to: &lt; **string** &gt;
+	// Proxy Use a proxy server provided by us.
+	//
+	// Optionally specify two-letter country code.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Proxy *string `json:"proxy,omitempty"`
 
-	// ProxyResources - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// ProxyResources Whether to load resources like image/style/scripts via the proxy server.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ProxyResources *PseudoBooleanLoose0x0c `json:"proxyResources,omitempty"`
 
-	// ProxyUrl - Cast to: &lt; **string** &gt;
+	// ProxyUrl Specifies your custom proxy if you prefer to use one.
+	//
+	// Supported protocols:
+	// - http
+	// - https
+	// - socks4
+	// - socks5
+	//
+	// For authentication, https://user:pass@host:port
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ProxyUrl *string `json:"proxyUrl,omitempty"`
 
-	// Referer - Cast to: &lt; **string** &gt;
+	// Referer Specify referer for the page.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Referer *string `json:"referer,omitempty"`
 
-	// RemoveOverlay - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// RemoveOverlay Specify whether to remove overlay elements from the page.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RemoveOverlay *PseudoBooleanLoose0x0c `json:"removeOverlay,omitempty"`
 
-	// RemoveSelector - Cast to: &lt; **Array&lt;string&gt;** &gt;
+	// RemoveSelector Specifies a CSS selector to remove elements from the full html.
+	//
+	// Example `X-Remove-Selector: nav`
+	//
+	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RemoveSelector *[]string `json:"removeSelector,omitempty"`
 
-	// RespondTiming - Cast to: &lt; **&quot;html&quot; | &quot;visible-content&quot; | &quot;mutation-idle&quot; | &quot;resource-idle&quot; | &quot;media-idle&quot; | &quot;network-idle&quot;** &gt;
+	// RespondTiming Explicitly specify the respond timing. One of the following:
+	//
+	// - html: directly return unrendered HTML
+	// - visible-content: return immediately when any content becomes available
+	// - mutation-idle: wait for DOM mutations to settle and remain unchanged for at least 0.2s
+	// - resource-idle: wait for no additional resources that would affect page logic and content has SUCCEEDED loading in 0.5s
+	// - media-idle: wait for no additional resources, including media resources, has SUCCEEDED loading in 0.5s
+	// - network-idle: wait for full load of webpage, also known as networkidle0.
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;html&quot; | &quot;visible-content&quot; | &quot;mutation-idle&quot; | &quot;resource-idle&quot; | &quot;media-idle&quot; | &quot;network-idle&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RespondTiming *Enum0x26 `json:"respondTiming,omitempty"`
 
-	// RespondWith - Cast to: &lt; **&quot;content&quot; | &quot;markdown&quot; | &quot;html&quot; | &quot;text&quot; | &quot;pageshot&quot; | &quot;screenshot&quot; | &quot;vlm&quot; | &quot;readerlm-v2&quot; | &quot;frontmatter&quot; | &quot;readability&quot; | &quot;...|string** &gt;
+	// RespondWith Specifies the (non-default) form of the crawled data you prefer.
+	//
+	// Supported formats:
+	// - markdown
+	// - html
+	// - text
+	// - pageshot
+	// - screenshot
+	// - content
+	// - frontmatter
+	// - any combination of the above
+	// - vlm
+	// - jina-ocr-v1
+	// - jina-ocr
+	// - readerlm-v2
+	//
+	//
+	// Default: content
+	//
+	//
+	// - Cast to: &lt; **&quot;content&quot; | &quot;markdown&quot; | &quot;html&quot; | &quot;text&quot; | &quot;pageshot&quot; | &quot;screenshot&quot; | &quot;vlm&quot; | &quot;readerlm-v2&quot; | &quot;frontmatter&quot; | &quot;readability&quot; | &quot;...|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;content&#39;
 	RespondWith *PostJSONBody_RespondWith `json:"respondWith,omitempty"`
 
-	// RetainImages - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;alt&quot; | &quot;all_p&quot; | &quot;alt_p&quot;** &gt;
+	// RetainImages Image retention modes.
+	//
+	// Supported modes:
+	// - all: all images
+	// - none: no images
+	// - alt: only alt text
+	// - all_p: all images and with generated alt text
+	// - alt_p: only alt text and with generated alt
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;alt&quot; | &quot;all_p&quot; | &quot;alt_p&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;all&#39;
 	RetainImages *Enum0x12 `json:"retainImages,omitempty"`
 
-	// RetainLinks - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;text&quot; | &quot;gpt-oss&quot;** &gt;
+	// RetainLinks Link retention modes.
+	//
+	// Supported modes:
+	// - all: all links
+	// - none: no links
+	// - text: only link text
+	// - gpt-oss: gpt-oss link citation format `【{id}†.*】`
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;text&quot; | &quot;gpt-oss&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;all&#39;
 	RetainLinks *Enum0x15 `json:"retainLinks,omitempty"`
 
-	// RetainMedia - Cast to: &lt; **&quot;none&quot; | &quot;text&quot; | &quot;link&quot; | &quot;image&quot; | &quot;html&quot;** &gt;
+	// RetainMedia Media retention modes for video, audio, and embedded video iframes.
+	//
+	// Supported modes:
+	// - none: no media
+	// - text: plain label, e.g. `Video 1`
+	// - link: markdown link, e.g. `[Video 1](url)` (default)
+	// - image: markdown image syntax, e.g. `![Video 1](url)`
+	// - html: original HTML with irrelevant attributes (class, id, style, data-*, aria-*) stripped
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;none&quot; | &quot;text&quot; | &quot;link&quot; | &quot;image&quot; | &quot;html&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;link&#39;
 	RetainMedia *Enum0x13 `json:"retainMedia,omitempty"`
 
-	// RobotsTxt - Cast to: &lt; **PseudoBoolean|string** &gt;
+	// RobotsTxt Load and conform to the respective robot.txt on the target origin.
+	//
+	// Optionally specify a bot UA to check against.
+	//
+	//
+	//
+	// - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RobotsTxt *PostJSONBody_RobotsTxt `json:"robotsTxt,omitempty"`
 
-	// SetCookies - Cast to: &lt; **Array&lt;object|string&gt;** &gt;
+	// SetCookies Sets cookie(s) to the headless browser for your request.
+	//
+	// Syntax is the same with standard Set-Cookie
+	//
+	// - Cast to: &lt; **Array&lt;object|string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	SetCookies *[]PostJSONBody_SetCookies_Item `json:"setCookies,omitempty"`
 
-	// SkipCertVerification - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// SkipCertVerification Enable skipping SSL certificate verification. (violates security best practices)
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	SkipCertVerification *PseudoBooleanLoose0x0c `json:"skipCertVerification,omitempty"`
@@ -3434,19 +4195,31 @@ type PostJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	StorageState *StorageState0x1b `json:"storageState,omitempty"`
 
-	// TargetSelector - Cast to: &lt; **Array&lt;string&gt;** &gt;
+	// TargetSelector Specifies a CSS selector for return target instead of the full html.
+	//
+	// Implies `X-Wait-For-Selector: (same selector)`
+	//
+	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	TargetSelector *[]string `json:"targetSelector,omitempty"`
 
-	// Timeout - Cast to: &lt; **number** &gt;
+	// Timeout Specify timeout in seconds. Max 180.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Some validators will be applied on value(s): (v) =&gt; v &gt; 0 &amp;&amp; v &lt;= 180
 	Timeout *float64 `json:"timeout,omitempty"`
 
-	// TokenBudget - Cast to: &lt; **number** &gt;
+	// TokenBudget Specify a budget in tokens.
+	//
+	// If the resulting token cost exceeds the budget, the request is rejected.
+	//
+	// Note this parameter is ignored for the search endpoint.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	TokenBudget *float64 `json:"tokenBudget,omitempty"`
@@ -3456,7 +4229,22 @@ type PostJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Url *string `json:"url,omitempty"`
 
-	// UserAgent - Cast to: &lt; **string** &gt;
+	// UserAgent Override User-Agent.
+	//
+	// Several special values:
+	// - browser: use the internal browser UA
+	// - auto: pass-through your UA if it starts with `Mozilla/5.0`, otherwise use the internal browser UA
+	// - inherit / pass-through: use the User-Agent from the request context if applicable
+	// - bot: Use a pre-defined bot User-Agent from this service
+	// - diversify: Use a diversified browser User-Agent
+	//
+	// Or specify your own user agent string.
+	//
+	// Note: anonymous users specifying a browser UA will have no effect and will fall back to the internal browser UA.
+	//
+	// Default: browser
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	UserAgent *string `json:"userAgent,omitempty"`
@@ -3466,7 +4254,12 @@ type PostJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Viewport *Viewport0x1d `json:"viewport,omitempty"`
 
-	// WaitForSelector - Cast to: &lt; **Array&lt;string&gt;** &gt;
+	// WaitForSelector Specifies a CSS selector to wait for the appearance of such an element before returning.
+	//
+	// Example: `X-Wait-For-Selector: .content-block`
+	//
+	//
+	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WaitForSelector *[]string `json:"waitForSelector,omitempty"`
@@ -3476,32 +4269,48 @@ type PostJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	WebBotAuth *PostJSONBody_WebBotAuth `json:"webBotAuth,omitempty"`
 
-	// WithGeneratedAlt - Cast to: &lt; **PseudoBoolean** &gt;
+	// WithGeneratedAlt Enable automatic alt-text generating for images without an meaningful alt-text.
+	//
+	// Note: Does not work when `X-Respond-With` is specified
+	//
+	// - Cast to: &lt; **PseudoBoolean** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithGeneratedAlt *PseudoBoolean0x11 `json:"withGeneratedAlt,omitempty"`
 
-	// WithIframe - Cast to: &lt; **PseudoBoolean|string** &gt;
+	// WithIframe Enable filling iframe contents into main. (violates standards)
+	//
+	// - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithIframe *PostJSONBody_WithIframe `json:"withIframe,omitempty"`
 
-	// WithImagesSummary - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// WithImagesSummary Enable dedicated summary section for images on the page.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithImagesSummary *PseudoBooleanLoose0x0c `json:"withImagesSummary,omitempty"`
 
-	// WithLinksSummary - Cast to: &lt; **PseudoBoolean|string** &gt;
+	// WithLinksSummary Enable dedicated summary section for hyper links on the page.
+	//
+	// - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithLinksSummary *PostJSONBody_WithLinksSummary `json:"withLinksSummary,omitempty"`
 
-	// WithShadowDom - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// WithShadowDom Enable filling shadow dom contents into main. (violates standards)
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithShadowDom *PseudoBooleanLoose0x0c `json:"withShadowDom,omitempty"`
 
-	// ZeroDataRetention - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// ZeroDataRetention When set to 1, prevent the result of this request to be cached in the system.
+	//
+	//
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ZeroDataRetention *PseudoBooleanLoose0x0c `json:"zeroDataRetention,omitempty"`
@@ -3509,34 +4318,56 @@ type PostJSONBody struct {
 
 // PostFormdataBody defines parameters for Post.
 type PostFormdataBody struct {
-	// AssertStatusCode - Cast to: &lt; **number** &gt;
+	// AssertStatusCode Assert the HTTP status code of the crawled page. If the actual status code does not match the asserted one, the request is rejected with 422 Unprocessable Entity.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	AssertStatusCode *float64 `form:"assertStatusCode,omitempty" json:"assertStatusCode,omitempty"`
 
-	// Base - Cast to: &lt; **&quot;initial&quot; | &quot;final&quot;** &gt;
+	// Base Select base modes of relative URLs.
+	//
+	// Supported: initial, final
+	//
+	// - Cast to: &lt; **&quot;initial&quot; | &quot;final&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;final&#39;
 	Base *Enum0x0d `form:"base,omitempty" json:"base,omitempty"`
 
-	// CacheTolerance - Cast to: &lt; **number** &gt;
+	// CacheTolerance Sets internal cache tolerance in seconds if this header is specified with a integer.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	CacheTolerance *float64 `form:"cacheTolerance,omitempty" json:"cacheTolerance,omitempty"`
 
-	// DetachInvisibles - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// DetachInvisibles Temporarily detach elements with computed `display:none` before snapshotting, then restore them.
+	//
+	// Requires the browser engine and disables caching.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	DetachInvisibles *PseudoBooleanLoose0x0c `form:"detachInvisibles,omitempty" json:"detachInvisibles,omitempty"`
 
-	// Engine - Cast to: &lt; **&quot;auto&quot; | &quot;browser&quot; | &quot;curl&quot; | &quot;cf-browser-rendering&quot;|string** &gt;
+	// Engine Specify the engine to use for crawling.
+	//
+	// Supported: browser, direct, cf-browser-rendering
+	//
+	// - Cast to: &lt; **&quot;auto&quot; | &quot;browser&quot; | &quot;curl&quot; | &quot;cf-browser-rendering&quot;|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Engine *PostFormdataBody_Engine `form:"engine,omitempty" json:"engine,omitempty"`
 
-	// ExportStorageState - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// ExportStorageState Export the browser storage state (cookies and per-origin localStorage) accumulated during the crawl.
+	//
+	// When enabled, the JSON response includes a `storageState` field whose shape mirrors the `storageState` request option, so it can be fed back into a subsequent request.
+	//
+	// Requires the browser engine and disables caching.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ExportStorageState *PseudoBooleanLoose0x0c `form:"exportStorageState,omitempty" json:"exportStorageState,omitempty"`
@@ -3575,29 +4406,61 @@ type PostFormdataBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	JsonSchema interface{} `form:"jsonSchema,omitempty" json:"jsonSchema,omitempty"`
 
-	// KeepImgDataUrl - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// KeepImgDataUrl Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Img-Data-Url: true`
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	KeepImgDataUrl *PseudoBooleanLoose0x0c `form:"keepImgDataUrl,omitempty" json:"keepImgDataUrl,omitempty"`
 
-	// Locale - Cast to: &lt; **string** &gt;
+	// Locale Specify browser locale for the page.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Locale *string `form:"locale,omitempty" json:"locale,omitempty"`
 
-	// MarkdownChunking - Cast to: &lt; **&quot;true&quot; | &quot;h1&quot; | &quot;h2&quot; | &quot;h3&quot; | &quot;h4&quot; | &quot;h5&quot; | &quot;structured&quot; | &quot;s1&quot; | &quot;s2&quot; | &quot;s3&quot; | &quot;s4&quot; | &quot;s5&quot;|string** &gt;
+	// MarkdownChunking Opt-in markdown chunking.
+	//
+	// Supported values:
+	// - true
+	// - h1
+	// - h2
+	// - h3
+	// - h4
+	// - h5
+	// - structured
+	// - s1
+	// - s2
+	// - s3
+	// - s4
+	// - s5
+	//
+	// Note if you are expecting text return, the chunking is done by injecting character \u001D
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;true&quot; | &quot;h1&quot; | &quot;h2&quot; | &quot;h3&quot; | &quot;h4&quot; | &quot;h5&quot; | &quot;structured&quot; | &quot;s1&quot; | &quot;s2&quot; | &quot;s3&quot; | &quot;s4&quot; | &quot;s5&quot;|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	MarkdownChunking *PostFormdataBody_MarkdownChunking `form:"markdownChunking,omitempty" json:"markdownChunking,omitempty"`
 
-	// MaxTokens - Cast to: &lt; **number** &gt;
+	// MaxTokens Trim the response content at a maximum number of tokens.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Some validators will be applied on value(s): (v) =&gt; v &gt;= 500
 	MaxTokens *float64 `form:"maxTokens,omitempty" json:"maxTokens,omitempty"`
 
-	// NoCache - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// NoCache Ignores internal cache if this header is specified with a value.
+	//
+	// Equivalent to X-Cache-Tolerance: 0
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	NoCache *PseudoBooleanLoose0x0c `form:"noCache,omitempty" json:"noCache,omitempty"`
@@ -3607,12 +4470,22 @@ type PostFormdataBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	NoGfm *PostFormdataBody_NoGfm `form:"noGfm,omitempty" json:"noGfm,omitempty"`
 
-	// NoServiceWorker - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// NoServiceWorker Disable service workers when running the browser.
+	//
+	// Useful for bypassing service-worker-based caching or interception.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	NoServiceWorker *PseudoBooleanLoose0x0c `form:"noServiceWorker,omitempty" json:"noServiceWorker,omitempty"`
 
-	// Page Steer which page(s) to return for document files. See PageSelection.
+	// Page Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).
+	//
+	// 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.
+	//
+	// At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.
+	//
+	// Ignored when the target is not a document.
 	//
 	// - Cast to: &lt; **PageSelection** &gt;
 	//
@@ -3626,107 +4499,235 @@ type PostFormdataBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Pdf *PostFormdataBody_Pdf `form:"pdf,omitempty" json:"pdf,omitempty"`
 
-	// PreloadUrl - Cast to: &lt; **string** &gt;
+	// PreloadUrl URL to preload before scraping.
+	//
+	// Ignored when no URL is provided.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	PreloadUrl *string `form:"preloadUrl,omitempty" json:"preloadUrl,omitempty"`
 
-	// Preset - Cast to: &lt; **&quot;reader&quot; | &quot;index&quot; | &quot;research&quot; | &quot;agent&quot; | &quot;spider&quot; | &quot;ocr&quot; | &quot;ocr+&quot; | &quot;ocr++&quot; | &quot;pdf&quot; | &quot;pdf+&quot; | &quot;pdf++&quot;** &gt;
+	// Preset Apply a preset configuration for common scenarios.
+	//
+	// Supported presets:
+	// - reader: optimized for display to human users
+	// - index: optimized for semantic indexing
+	// - research: optimized for academic/research AI agents
+	// - agent: optimized for day-to-day AI agents
+	// - spider: optimized for recursive site crawling
+	//
+	// Preset values are applied only to options not explicitly set by the caller.
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;reader&quot; | &quot;index&quot; | &quot;research&quot; | &quot;agent&quot; | &quot;spider&quot; | &quot;ocr&quot; | &quot;ocr+&quot; | &quot;ocr++&quot; | &quot;pdf&quot; | &quot;pdf+&quot; | &quot;pdf++&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Preset *Enum0x14 `form:"preset,omitempty" json:"preset,omitempty"`
 
-	// Proxy - Cast to: &lt; **string** &gt;
+	// Proxy Use a proxy server provided by us.
+	//
+	// Optionally specify two-letter country code.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Proxy *string `form:"proxy,omitempty" json:"proxy,omitempty"`
 
-	// ProxyResources - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// ProxyResources Whether to load resources like image/style/scripts via the proxy server.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ProxyResources *PseudoBooleanLoose0x0c `form:"proxyResources,omitempty" json:"proxyResources,omitempty"`
 
-	// ProxyUrl - Cast to: &lt; **string** &gt;
+	// ProxyUrl Specifies your custom proxy if you prefer to use one.
+	//
+	// Supported protocols:
+	// - http
+	// - https
+	// - socks4
+	// - socks5
+	//
+	// For authentication, https://user:pass@host:port
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ProxyUrl *string `form:"proxyUrl,omitempty" json:"proxyUrl,omitempty"`
 
-	// Referer - Cast to: &lt; **string** &gt;
+	// Referer Specify referer for the page.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Referer *string `form:"referer,omitempty" json:"referer,omitempty"`
 
-	// RemoveOverlay - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// RemoveOverlay Specify whether to remove overlay elements from the page.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RemoveOverlay *PseudoBooleanLoose0x0c `form:"removeOverlay,omitempty" json:"removeOverlay,omitempty"`
 
-	// RemoveSelector - Cast to: &lt; **Array&lt;string&gt;** &gt;
+	// RemoveSelector Specifies a CSS selector to remove elements from the full html.
+	//
+	// Example `X-Remove-Selector: nav`
+	//
+	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RemoveSelector *string `form:"removeSelector,omitempty" json:"removeSelector,omitempty"`
 
-	// RespondTiming - Cast to: &lt; **&quot;html&quot; | &quot;visible-content&quot; | &quot;mutation-idle&quot; | &quot;resource-idle&quot; | &quot;media-idle&quot; | &quot;network-idle&quot;** &gt;
+	// RespondTiming Explicitly specify the respond timing. One of the following:
+	//
+	// - html: directly return unrendered HTML
+	// - visible-content: return immediately when any content becomes available
+	// - mutation-idle: wait for DOM mutations to settle and remain unchanged for at least 0.2s
+	// - resource-idle: wait for no additional resources that would affect page logic and content has SUCCEEDED loading in 0.5s
+	// - media-idle: wait for no additional resources, including media resources, has SUCCEEDED loading in 0.5s
+	// - network-idle: wait for full load of webpage, also known as networkidle0.
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;html&quot; | &quot;visible-content&quot; | &quot;mutation-idle&quot; | &quot;resource-idle&quot; | &quot;media-idle&quot; | &quot;network-idle&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RespondTiming *Enum0x26 `form:"respondTiming,omitempty" json:"respondTiming,omitempty"`
 
-	// RespondWith - Cast to: &lt; **&quot;content&quot; | &quot;markdown&quot; | &quot;html&quot; | &quot;text&quot; | &quot;pageshot&quot; | &quot;screenshot&quot; | &quot;vlm&quot; | &quot;readerlm-v2&quot; | &quot;frontmatter&quot; | &quot;readability&quot; | &quot;...|string** &gt;
+	// RespondWith Specifies the (non-default) form of the crawled data you prefer.
+	//
+	// Supported formats:
+	// - markdown
+	// - html
+	// - text
+	// - pageshot
+	// - screenshot
+	// - content
+	// - frontmatter
+	// - any combination of the above
+	// - vlm
+	// - jina-ocr-v1
+	// - jina-ocr
+	// - readerlm-v2
+	//
+	//
+	// Default: content
+	//
+	//
+	// - Cast to: &lt; **&quot;content&quot; | &quot;markdown&quot; | &quot;html&quot; | &quot;text&quot; | &quot;pageshot&quot; | &quot;screenshot&quot; | &quot;vlm&quot; | &quot;readerlm-v2&quot; | &quot;frontmatter&quot; | &quot;readability&quot; | &quot;...|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;content&#39;
 	RespondWith *PostFormdataBody_RespondWith `form:"respondWith,omitempty" json:"respondWith,omitempty"`
 
-	// RetainImages - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;alt&quot; | &quot;all_p&quot; | &quot;alt_p&quot;** &gt;
+	// RetainImages Image retention modes.
+	//
+	// Supported modes:
+	// - all: all images
+	// - none: no images
+	// - alt: only alt text
+	// - all_p: all images and with generated alt text
+	// - alt_p: only alt text and with generated alt
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;alt&quot; | &quot;all_p&quot; | &quot;alt_p&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;all&#39;
 	RetainImages *Enum0x12 `form:"retainImages,omitempty" json:"retainImages,omitempty"`
 
-	// RetainLinks - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;text&quot; | &quot;gpt-oss&quot;** &gt;
+	// RetainLinks Link retention modes.
+	//
+	// Supported modes:
+	// - all: all links
+	// - none: no links
+	// - text: only link text
+	// - gpt-oss: gpt-oss link citation format `【{id}†.*】`
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;text&quot; | &quot;gpt-oss&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;all&#39;
 	RetainLinks *Enum0x15 `form:"retainLinks,omitempty" json:"retainLinks,omitempty"`
 
-	// RetainMedia - Cast to: &lt; **&quot;none&quot; | &quot;text&quot; | &quot;link&quot; | &quot;image&quot; | &quot;html&quot;** &gt;
+	// RetainMedia Media retention modes for video, audio, and embedded video iframes.
+	//
+	// Supported modes:
+	// - none: no media
+	// - text: plain label, e.g. `Video 1`
+	// - link: markdown link, e.g. `[Video 1](url)` (default)
+	// - image: markdown image syntax, e.g. `![Video 1](url)`
+	// - html: original HTML with irrelevant attributes (class, id, style, data-*, aria-*) stripped
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;none&quot; | &quot;text&quot; | &quot;link&quot; | &quot;image&quot; | &quot;html&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;link&#39;
 	RetainMedia *Enum0x13 `form:"retainMedia,omitempty" json:"retainMedia,omitempty"`
 
-	// RobotsTxt - Cast to: &lt; **PseudoBoolean|string** &gt;
+	// RobotsTxt Load and conform to the respective robot.txt on the target origin.
+	//
+	// Optionally specify a bot UA to check against.
+	//
+	//
+	//
+	// - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RobotsTxt *PostFormdataBody_RobotsTxt `form:"robotsTxt,omitempty" json:"robotsTxt,omitempty"`
 
-	// SetCookies - Cast to: &lt; **Array&lt;object|string&gt;** &gt;
+	// SetCookies Sets cookie(s) to the headless browser for your request.
+	//
+	// Syntax is the same with standard Set-Cookie
+	//
+	// - Cast to: &lt; **Array&lt;object|string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	SetCookies *PostFormdataBody_SetCookies `form:"setCookies,omitempty" json:"setCookies,omitempty"`
 
-	// SkipCertVerification - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// SkipCertVerification Enable skipping SSL certificate verification. (violates security best practices)
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	SkipCertVerification *PseudoBooleanLoose0x0c `form:"skipCertVerification,omitempty" json:"skipCertVerification,omitempty"`
 
-	// TargetSelector - Cast to: &lt; **Array&lt;string&gt;** &gt;
+	// TargetSelector Specifies a CSS selector for return target instead of the full html.
+	//
+	// Implies `X-Wait-For-Selector: (same selector)`
+	//
+	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	TargetSelector *string `form:"targetSelector,omitempty" json:"targetSelector,omitempty"`
 
-	// Timeout - Cast to: &lt; **number** &gt;
+	// Timeout Specify timeout in seconds. Max 180.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Some validators will be applied on value(s): (v) =&gt; v &gt; 0 &amp;&amp; v &lt;= 180
 	Timeout *float64 `form:"timeout,omitempty" json:"timeout,omitempty"`
 
-	// TokenBudget - Cast to: &lt; **number** &gt;
+	// TokenBudget Specify a budget in tokens.
+	//
+	// If the resulting token cost exceeds the budget, the request is rejected.
+	//
+	// Note this parameter is ignored for the search endpoint.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	TokenBudget *float64 `form:"tokenBudget,omitempty" json:"tokenBudget,omitempty"`
@@ -3736,12 +4737,32 @@ type PostFormdataBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Url *string `form:"url,omitempty" json:"url,omitempty"`
 
-	// UserAgent - Cast to: &lt; **string** &gt;
+	// UserAgent Override User-Agent.
+	//
+	// Several special values:
+	// - browser: use the internal browser UA
+	// - auto: pass-through your UA if it starts with `Mozilla/5.0`, otherwise use the internal browser UA
+	// - inherit / pass-through: use the User-Agent from the request context if applicable
+	// - bot: Use a pre-defined bot User-Agent from this service
+	// - diversify: Use a diversified browser User-Agent
+	//
+	// Or specify your own user agent string.
+	//
+	// Note: anonymous users specifying a browser UA will have no effect and will fall back to the internal browser UA.
+	//
+	// Default: browser
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	UserAgent *string `form:"userAgent,omitempty" json:"userAgent,omitempty"`
 
-	// WaitForSelector - Cast to: &lt; **Array&lt;string&gt;** &gt;
+	// WaitForSelector Specifies a CSS selector to wait for the appearance of such an element before returning.
+	//
+	// Example: `X-Wait-For-Selector: .content-block`
+	//
+	//
+	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WaitForSelector *string `form:"waitForSelector,omitempty" json:"waitForSelector,omitempty"`
@@ -3751,32 +4772,48 @@ type PostFormdataBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	WebBotAuth *PostFormdataBody_WebBotAuth `form:"webBotAuth,omitempty" json:"webBotAuth,omitempty"`
 
-	// WithGeneratedAlt - Cast to: &lt; **PseudoBoolean** &gt;
+	// WithGeneratedAlt Enable automatic alt-text generating for images without an meaningful alt-text.
+	//
+	// Note: Does not work when `X-Respond-With` is specified
+	//
+	// - Cast to: &lt; **PseudoBoolean** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithGeneratedAlt *PseudoBoolean0x11 `form:"withGeneratedAlt,omitempty" json:"withGeneratedAlt,omitempty"`
 
-	// WithIframe - Cast to: &lt; **PseudoBoolean|string** &gt;
+	// WithIframe Enable filling iframe contents into main. (violates standards)
+	//
+	// - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithIframe *PostFormdataBody_WithIframe `form:"withIframe,omitempty" json:"withIframe,omitempty"`
 
-	// WithImagesSummary - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// WithImagesSummary Enable dedicated summary section for images on the page.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithImagesSummary *PseudoBooleanLoose0x0c `form:"withImagesSummary,omitempty" json:"withImagesSummary,omitempty"`
 
-	// WithLinksSummary - Cast to: &lt; **PseudoBoolean|string** &gt;
+	// WithLinksSummary Enable dedicated summary section for hyper links on the page.
+	//
+	// - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithLinksSummary *PostFormdataBody_WithLinksSummary `form:"withLinksSummary,omitempty" json:"withLinksSummary,omitempty"`
 
-	// WithShadowDom - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// WithShadowDom Enable filling shadow dom contents into main. (violates standards)
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithShadowDom *PseudoBooleanLoose0x0c `form:"withShadowDom,omitempty" json:"withShadowDom,omitempty"`
 
-	// ZeroDataRetention - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// ZeroDataRetention When set to 1, prevent the result of this request to be cached in the system.
+	//
+	//
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ZeroDataRetention *PseudoBooleanLoose0x0c `form:"zeroDataRetention,omitempty" json:"zeroDataRetention,omitempty"`
@@ -3784,19 +4821,27 @@ type PostFormdataBody struct {
 
 // PostMultipartBody defines parameters for Post.
 type PostMultipartBody struct {
-	// AssertStatusCode - Cast to: &lt; **number** &gt;
+	// AssertStatusCode Assert the HTTP status code of the crawled page. If the actual status code does not match the asserted one, the request is rejected with 422 Unprocessable Entity.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	AssertStatusCode *float64 `json:"assertStatusCode,omitempty"`
 
-	// Base - Cast to: &lt; **&quot;initial&quot; | &quot;final&quot;** &gt;
+	// Base Select base modes of relative URLs.
+	//
+	// Supported: initial, final
+	//
+	// - Cast to: &lt; **&quot;initial&quot; | &quot;final&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;final&#39;
 	Base *Enum0x0d `json:"base,omitempty"`
 
-	// CacheTolerance - Cast to: &lt; **number** &gt;
+	// CacheTolerance Sets internal cache tolerance in seconds if this header is specified with a integer.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	CacheTolerance *float64 `json:"cacheTolerance,omitempty"`
@@ -3806,17 +4851,31 @@ type PostMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	CustomHeader *map[string]string `json:"customHeader,omitempty"`
 
-	// DetachInvisibles - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// DetachInvisibles Temporarily detach elements with computed `display:none` before snapshotting, then restore them.
+	//
+	// Requires the browser engine and disables caching.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	DetachInvisibles *PseudoBooleanLoose0x0c `json:"detachInvisibles,omitempty"`
 
-	// Engine - Cast to: &lt; **&quot;auto&quot; | &quot;browser&quot; | &quot;curl&quot; | &quot;cf-browser-rendering&quot;|string** &gt;
+	// Engine Specify the engine to use for crawling.
+	//
+	// Supported: browser, direct, cf-browser-rendering
+	//
+	// - Cast to: &lt; **&quot;auto&quot; | &quot;browser&quot; | &quot;curl&quot; | &quot;cf-browser-rendering&quot;|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Engine *PostMultipartBody_Engine `json:"engine,omitempty"`
 
-	// ExportStorageState - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// ExportStorageState Export the browser storage state (cookies and per-origin localStorage) accumulated during the crawl.
+	//
+	// When enabled, the JSON response includes a `storageState` field whose shape mirrors the `storageState` request option, so it can be fed back into a subsequent request.
+	//
+	// Requires the browser engine and disables caching.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ExportStorageState *PseudoBooleanLoose0x0c `json:"exportStorageState,omitempty"`
@@ -3855,12 +4914,18 @@ type PostMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	JsonSchema interface{} `json:"jsonSchema,omitempty"`
 
-	// KeepImgDataUrl - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// KeepImgDataUrl Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Img-Data-Url: true`
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	KeepImgDataUrl *PseudoBooleanLoose0x0c `json:"keepImgDataUrl,omitempty"`
 
-	// Locale - Cast to: &lt; **string** &gt;
+	// Locale Specify browser locale for the page.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Locale *string `json:"locale,omitempty"`
@@ -3870,19 +4935,45 @@ type PostMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Markdown *TurnDownTweakableOptions0x24 `json:"markdown,omitempty"`
 
-	// MarkdownChunking - Cast to: &lt; **&quot;true&quot; | &quot;h1&quot; | &quot;h2&quot; | &quot;h3&quot; | &quot;h4&quot; | &quot;h5&quot; | &quot;structured&quot; | &quot;s1&quot; | &quot;s2&quot; | &quot;s3&quot; | &quot;s4&quot; | &quot;s5&quot;|string** &gt;
+	// MarkdownChunking Opt-in markdown chunking.
+	//
+	// Supported values:
+	// - true
+	// - h1
+	// - h2
+	// - h3
+	// - h4
+	// - h5
+	// - structured
+	// - s1
+	// - s2
+	// - s3
+	// - s4
+	// - s5
+	//
+	// Note if you are expecting text return, the chunking is done by injecting character \u001D
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;true&quot; | &quot;h1&quot; | &quot;h2&quot; | &quot;h3&quot; | &quot;h4&quot; | &quot;h5&quot; | &quot;structured&quot; | &quot;s1&quot; | &quot;s2&quot; | &quot;s3&quot; | &quot;s4&quot; | &quot;s5&quot;|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	MarkdownChunking *PostMultipartBody_MarkdownChunking `json:"markdownChunking,omitempty"`
 
-	// MaxTokens - Cast to: &lt; **number** &gt;
+	// MaxTokens Trim the response content at a maximum number of tokens.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Some validators will be applied on value(s): (v) =&gt; v &gt;= 500
 	MaxTokens *float64 `json:"maxTokens,omitempty"`
 
-	// NoCache - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// NoCache Ignores internal cache if this header is specified with a value.
+	//
+	// Equivalent to X-Cache-Tolerance: 0
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	NoCache *PseudoBooleanLoose0x0c `json:"noCache,omitempty"`
@@ -3892,7 +4983,11 @@ type PostMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	NoGfm *PostMultipartBody_NoGfm `json:"noGfm,omitempty"`
 
-	// NoServiceWorker - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// NoServiceWorker Disable service workers when running the browser.
+	//
+	// Useful for bypassing service-worker-based caching or interception.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	NoServiceWorker *PseudoBooleanLoose0x0c `json:"noServiceWorker,omitempty"`
@@ -3902,7 +4997,13 @@ type PostMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Ocr *OCRPreferences0x25 `json:"ocr,omitempty"`
 
-	// Page Steer which page(s) to return for document files. See PageSelection.
+	// Page Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).
+	//
+	// 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.
+	//
+	// At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.
+	//
+	// Ignored when the target is not a document.
 	//
 	// - Cast to: &lt; **PageSelection** &gt;
 	//
@@ -3916,90 +5017,206 @@ type PostMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Pdf *PostMultipartBody_Pdf `json:"pdf,omitempty"`
 
-	// PreloadUrl - Cast to: &lt; **string** &gt;
+	// PreloadUrl URL to preload before scraping.
+	//
+	// Ignored when no URL is provided.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	PreloadUrl *string `json:"preloadUrl,omitempty"`
 
-	// Preset - Cast to: &lt; **&quot;reader&quot; | &quot;index&quot; | &quot;research&quot; | &quot;agent&quot; | &quot;spider&quot; | &quot;ocr&quot; | &quot;ocr+&quot; | &quot;ocr++&quot; | &quot;pdf&quot; | &quot;pdf+&quot; | &quot;pdf++&quot;** &gt;
+	// Preset Apply a preset configuration for common scenarios.
+	//
+	// Supported presets:
+	// - reader: optimized for display to human users
+	// - index: optimized for semantic indexing
+	// - research: optimized for academic/research AI agents
+	// - agent: optimized for day-to-day AI agents
+	// - spider: optimized for recursive site crawling
+	//
+	// Preset values are applied only to options not explicitly set by the caller.
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;reader&quot; | &quot;index&quot; | &quot;research&quot; | &quot;agent&quot; | &quot;spider&quot; | &quot;ocr&quot; | &quot;ocr+&quot; | &quot;ocr++&quot; | &quot;pdf&quot; | &quot;pdf+&quot; | &quot;pdf++&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Preset *Enum0x14 `json:"preset,omitempty"`
 
-	// Proxy - Cast to: &lt; **string** &gt;
+	// Proxy Use a proxy server provided by us.
+	//
+	// Optionally specify two-letter country code.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Proxy *string `json:"proxy,omitempty"`
 
-	// ProxyResources - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// ProxyResources Whether to load resources like image/style/scripts via the proxy server.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ProxyResources *PseudoBooleanLoose0x0c `json:"proxyResources,omitempty"`
 
-	// ProxyUrl - Cast to: &lt; **string** &gt;
+	// ProxyUrl Specifies your custom proxy if you prefer to use one.
+	//
+	// Supported protocols:
+	// - http
+	// - https
+	// - socks4
+	// - socks5
+	//
+	// For authentication, https://user:pass@host:port
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ProxyUrl *string `json:"proxyUrl,omitempty"`
 
-	// Referer - Cast to: &lt; **string** &gt;
+	// Referer Specify referer for the page.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Referer *string `json:"referer,omitempty"`
 
-	// RemoveOverlay - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// RemoveOverlay Specify whether to remove overlay elements from the page.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RemoveOverlay *PseudoBooleanLoose0x0c `json:"removeOverlay,omitempty"`
 
-	// RemoveSelector - Cast to: &lt; **Array&lt;string&gt;** &gt;
+	// RemoveSelector Specifies a CSS selector to remove elements from the full html.
+	//
+	// Example `X-Remove-Selector: nav`
+	//
+	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RemoveSelector *[]string `json:"removeSelector,omitempty"`
 
-	// RespondTiming - Cast to: &lt; **&quot;html&quot; | &quot;visible-content&quot; | &quot;mutation-idle&quot; | &quot;resource-idle&quot; | &quot;media-idle&quot; | &quot;network-idle&quot;** &gt;
+	// RespondTiming Explicitly specify the respond timing. One of the following:
+	//
+	// - html: directly return unrendered HTML
+	// - visible-content: return immediately when any content becomes available
+	// - mutation-idle: wait for DOM mutations to settle and remain unchanged for at least 0.2s
+	// - resource-idle: wait for no additional resources that would affect page logic and content has SUCCEEDED loading in 0.5s
+	// - media-idle: wait for no additional resources, including media resources, has SUCCEEDED loading in 0.5s
+	// - network-idle: wait for full load of webpage, also known as networkidle0.
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;html&quot; | &quot;visible-content&quot; | &quot;mutation-idle&quot; | &quot;resource-idle&quot; | &quot;media-idle&quot; | &quot;network-idle&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RespondTiming *Enum0x26 `json:"respondTiming,omitempty"`
 
-	// RespondWith - Cast to: &lt; **&quot;content&quot; | &quot;markdown&quot; | &quot;html&quot; | &quot;text&quot; | &quot;pageshot&quot; | &quot;screenshot&quot; | &quot;vlm&quot; | &quot;readerlm-v2&quot; | &quot;frontmatter&quot; | &quot;readability&quot; | &quot;...|string** &gt;
+	// RespondWith Specifies the (non-default) form of the crawled data you prefer.
+	//
+	// Supported formats:
+	// - markdown
+	// - html
+	// - text
+	// - pageshot
+	// - screenshot
+	// - content
+	// - frontmatter
+	// - any combination of the above
+	// - vlm
+	// - jina-ocr-v1
+	// - jina-ocr
+	// - readerlm-v2
+	//
+	//
+	// Default: content
+	//
+	//
+	// - Cast to: &lt; **&quot;content&quot; | &quot;markdown&quot; | &quot;html&quot; | &quot;text&quot; | &quot;pageshot&quot; | &quot;screenshot&quot; | &quot;vlm&quot; | &quot;readerlm-v2&quot; | &quot;frontmatter&quot; | &quot;readability&quot; | &quot;...|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;content&#39;
 	RespondWith *PostMultipartBody_RespondWith `json:"respondWith,omitempty"`
 
-	// RetainImages - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;alt&quot; | &quot;all_p&quot; | &quot;alt_p&quot;** &gt;
+	// RetainImages Image retention modes.
+	//
+	// Supported modes:
+	// - all: all images
+	// - none: no images
+	// - alt: only alt text
+	// - all_p: all images and with generated alt text
+	// - alt_p: only alt text and with generated alt
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;alt&quot; | &quot;all_p&quot; | &quot;alt_p&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;all&#39;
 	RetainImages *Enum0x12 `json:"retainImages,omitempty"`
 
-	// RetainLinks - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;text&quot; | &quot;gpt-oss&quot;** &gt;
+	// RetainLinks Link retention modes.
+	//
+	// Supported modes:
+	// - all: all links
+	// - none: no links
+	// - text: only link text
+	// - gpt-oss: gpt-oss link citation format `【{id}†.*】`
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;text&quot; | &quot;gpt-oss&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;all&#39;
 	RetainLinks *Enum0x15 `json:"retainLinks,omitempty"`
 
-	// RetainMedia - Cast to: &lt; **&quot;none&quot; | &quot;text&quot; | &quot;link&quot; | &quot;image&quot; | &quot;html&quot;** &gt;
+	// RetainMedia Media retention modes for video, audio, and embedded video iframes.
+	//
+	// Supported modes:
+	// - none: no media
+	// - text: plain label, e.g. `Video 1`
+	// - link: markdown link, e.g. `[Video 1](url)` (default)
+	// - image: markdown image syntax, e.g. `![Video 1](url)`
+	// - html: original HTML with irrelevant attributes (class, id, style, data-*, aria-*) stripped
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;none&quot; | &quot;text&quot; | &quot;link&quot; | &quot;image&quot; | &quot;html&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;link&#39;
 	RetainMedia *Enum0x13 `json:"retainMedia,omitempty"`
 
-	// RobotsTxt - Cast to: &lt; **PseudoBoolean|string** &gt;
+	// RobotsTxt Load and conform to the respective robot.txt on the target origin.
+	//
+	// Optionally specify a bot UA to check against.
+	//
+	//
+	//
+	// - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RobotsTxt *PostMultipartBody_RobotsTxt `json:"robotsTxt,omitempty"`
 
-	// SetCookies - Cast to: &lt; **Array&lt;object|string&gt;** &gt;
+	// SetCookies Sets cookie(s) to the headless browser for your request.
+	//
+	// Syntax is the same with standard Set-Cookie
+	//
+	// - Cast to: &lt; **Array&lt;object|string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	SetCookies *[]PostMultipartBody_SetCookies_Item `json:"setCookies,omitempty"`
 
-	// SkipCertVerification - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// SkipCertVerification Enable skipping SSL certificate verification. (violates security best practices)
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	SkipCertVerification *PseudoBooleanLoose0x0c `json:"skipCertVerification,omitempty"`
@@ -4009,19 +5226,31 @@ type PostMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	StorageState *StorageState0x1b `json:"storageState,omitempty"`
 
-	// TargetSelector - Cast to: &lt; **Array&lt;string&gt;** &gt;
+	// TargetSelector Specifies a CSS selector for return target instead of the full html.
+	//
+	// Implies `X-Wait-For-Selector: (same selector)`
+	//
+	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	TargetSelector *[]string `json:"targetSelector,omitempty"`
 
-	// Timeout - Cast to: &lt; **number** &gt;
+	// Timeout Specify timeout in seconds. Max 180.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Some validators will be applied on value(s): (v) =&gt; v &gt; 0 &amp;&amp; v &lt;= 180
 	Timeout *float64 `json:"timeout,omitempty"`
 
-	// TokenBudget - Cast to: &lt; **number** &gt;
+	// TokenBudget Specify a budget in tokens.
+	//
+	// If the resulting token cost exceeds the budget, the request is rejected.
+	//
+	// Note this parameter is ignored for the search endpoint.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	TokenBudget *float64 `json:"tokenBudget,omitempty"`
@@ -4031,7 +5260,22 @@ type PostMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Url *string `json:"url,omitempty"`
 
-	// UserAgent - Cast to: &lt; **string** &gt;
+	// UserAgent Override User-Agent.
+	//
+	// Several special values:
+	// - browser: use the internal browser UA
+	// - auto: pass-through your UA if it starts with `Mozilla/5.0`, otherwise use the internal browser UA
+	// - inherit / pass-through: use the User-Agent from the request context if applicable
+	// - bot: Use a pre-defined bot User-Agent from this service
+	// - diversify: Use a diversified browser User-Agent
+	//
+	// Or specify your own user agent string.
+	//
+	// Note: anonymous users specifying a browser UA will have no effect and will fall back to the internal browser UA.
+	//
+	// Default: browser
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	UserAgent *string `json:"userAgent,omitempty"`
@@ -4041,7 +5285,12 @@ type PostMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Viewport *Viewport0x1d `json:"viewport,omitempty"`
 
-	// WaitForSelector - Cast to: &lt; **Array&lt;string&gt;** &gt;
+	// WaitForSelector Specifies a CSS selector to wait for the appearance of such an element before returning.
+	//
+	// Example: `X-Wait-For-Selector: .content-block`
+	//
+	//
+	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WaitForSelector *[]string `json:"waitForSelector,omitempty"`
@@ -4051,32 +5300,48 @@ type PostMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	WebBotAuth *PostMultipartBody_WebBotAuth `json:"webBotAuth,omitempty"`
 
-	// WithGeneratedAlt - Cast to: &lt; **PseudoBoolean** &gt;
+	// WithGeneratedAlt Enable automatic alt-text generating for images without an meaningful alt-text.
+	//
+	// Note: Does not work when `X-Respond-With` is specified
+	//
+	// - Cast to: &lt; **PseudoBoolean** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithGeneratedAlt *PseudoBoolean0x11 `json:"withGeneratedAlt,omitempty"`
 
-	// WithIframe - Cast to: &lt; **PseudoBoolean|string** &gt;
+	// WithIframe Enable filling iframe contents into main. (violates standards)
+	//
+	// - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithIframe *PostMultipartBody_WithIframe `json:"withIframe,omitempty"`
 
-	// WithImagesSummary - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// WithImagesSummary Enable dedicated summary section for images on the page.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithImagesSummary *PseudoBooleanLoose0x0c `json:"withImagesSummary,omitempty"`
 
-	// WithLinksSummary - Cast to: &lt; **PseudoBoolean|string** &gt;
+	// WithLinksSummary Enable dedicated summary section for hyper links on the page.
+	//
+	// - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithLinksSummary *PostMultipartBody_WithLinksSummary `json:"withLinksSummary,omitempty"`
 
-	// WithShadowDom - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// WithShadowDom Enable filling shadow dom contents into main. (violates standards)
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithShadowDom *PseudoBooleanLoose0x0c `json:"withShadowDom,omitempty"`
 
-	// ZeroDataRetention - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// ZeroDataRetention When set to 1, prevent the result of this request to be cached in the system.
+	//
+	//
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ZeroDataRetention *PseudoBooleanLoose0x0c `json:"zeroDataRetention,omitempty"`
@@ -4174,13 +5439,29 @@ type PostParams struct {
 	// - text/plain
 	Accept *string `json:"Accept,omitempty"`
 
-	// XCacheTolerance Sets internal cache tolerance in seconds if this header is specified with a integer.
-	XCacheTolerance *string `json:"X-Cache-Tolerance,omitempty"`
-
-	// XNoCache Ignores internal cache if this header is specified with a value.
+	// XPreloadUrl URL to preload before scraping.
 	//
-	// Equivalent to X-Cache-Tolerance: 0
-	XNoCache *string `json:"X-No-Cache,omitempty"`
+	// Ignored when no URL is provided.
+	XPreloadUrl *string `json:"X-Preload-Url,omitempty"`
+
+	// XNoServiceWorker Disable service workers when running the browser.
+	//
+	// Useful for bypassing service-worker-based caching or interception.
+	XNoServiceWorker *string `json:"X-No-Service-Worker,omitempty"`
+
+	// XBase Select base modes of relative URLs.
+	//
+	// Supported: initial, final
+	XBase *string `json:"X-Base,omitempty"`
+
+	// XPage Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).
+	//
+	// 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.
+	//
+	// At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.
+	//
+	// Ignored when the target is not a document.
+	XPage *string `json:"X-Page,omitempty"`
 
 	// XRespondWith Specifies the (non-default) form of the crawled data you prefer.
 	//
@@ -4202,87 +5483,10 @@ type PostParams struct {
 	// Default: content
 	XRespondWith *string `json:"X-Respond-With,omitempty"`
 
-	// XWaitForSelector Specifies a CSS selector to wait for the appearance of such an element before returning.
-	//
-	// Example: `X-Wait-For-Selector: .content-block`
-	XWaitForSelector *string `json:"X-Wait-For-Selector,omitempty"`
-
-	// XTargetSelector Specifies a CSS selector for return target instead of the full html.
-	//
-	// Implies `X-Wait-For-Selector: (same selector)`
-	XTargetSelector *string `json:"X-Target-Selector,omitempty"`
-
-	// XRemoveSelector Specifies a CSS selector to remove elements from the full html.
-	//
-	// Example `X-Remove-Selector: nav`
-	XRemoveSelector *string `json:"X-Remove-Selector,omitempty"`
-
-	// XKeepImgDataUrl Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)
-	//
-	// Example `X-Keep-Img-Data-Url: true`
-	XKeepImgDataUrl *string `json:"X-Keep-Img-Data-Url,omitempty"`
-
-	// XProxyUrl Specifies your custom proxy if you prefer to use one.
-	//
-	// Supported protocols:
-	// - http
-	// - https
-	// - socks4
-	// - socks5
-	//
-	// For authentication, https://user:pass@host:port
-	XProxyUrl *string `json:"X-Proxy-Url,omitempty"`
-
-	// XProxyResources Whether to load resources like image/style/scripts via the proxy server.
-	XProxyResources *string `json:"X-Proxy-Resources,omitempty"`
-
-	// XProxy Use a proxy server provided by us.
-	//
-	// Optionally specify two-letter country code.
-	XProxy *string `json:"X-Proxy,omitempty"`
-
-	// XRobotsTxt Load and conform to the respective robot.txt on the target origin.
-	//
-	// Optionally specify a bot UA to check against.
-	//
-	XRobotsTxt *string `json:"X-Robots-Txt,omitempty"`
-
-	// DNT When set to 1, prevent the result of this request to be cached in the system.
-	//
-	DNT *string `json:"DNT,omitempty"`
-
-	// XSetCookie Sets cookie(s) to the headless browser for your request.
-	//
-	// Syntax is the same with standard Set-Cookie
-	XSetCookie *string `json:"X-Set-Cookie,omitempty"`
-
-	// XExportStorageState Export the browser storage state (cookies and per-origin localStorage) accumulated during the crawl.
-	//
-	// When enabled, the JSON response includes a `storageState` field whose shape mirrors the `storageState` request option, so it can be fed back into a subsequent request.
-	//
-	// Requires the browser engine and disables caching.
-	XExportStorageState *string `json:"X-Export-Storage-State,omitempty"`
-
 	// XWithGeneratedAlt Enable automatic alt-text generating for images without an meaningful alt-text.
 	//
 	// Note: Does not work when `X-Respond-With` is specified
 	XWithGeneratedAlt *string `json:"X-With-Generated-Alt,omitempty"`
-
-	// XWithImagesSummary Enable dedicated summary section for images on the page.
-	XWithImagesSummary *string `json:"X-With-Images-Summary,omitempty"`
-
-	// XWithLinksSummary Enable dedicated summary section for hyper links on the page.
-	XWithLinksSummary *string `json:"X-With-links-Summary,omitempty"`
-
-	// XRetainLinks Link retention modes.
-	//
-	// Supported modes:
-	// - all: all links
-	// - none: no links
-	// - text: only link text
-	// - gpt-oss: gpt-oss link citation format `【{id}†.*】`
-	//
-	XRetainLinks *string `json:"X-Retain-Links,omitempty"`
 
 	// XRetainImages Image retention modes.
 	//
@@ -4319,6 +5523,58 @@ type PostParams struct {
 	//
 	XPreset *string `json:"X-Preset,omitempty"`
 
+	// XRetainLinks Link retention modes.
+	//
+	// Supported modes:
+	// - all: all links
+	// - none: no links
+	// - text: only link text
+	// - gpt-oss: gpt-oss link citation format `【{id}†.*】`
+	//
+	XRetainLinks *string `json:"X-Retain-Links,omitempty"`
+
+	// XWithLinksSummary Enable dedicated summary section for hyper links on the page.
+	XWithLinksSummary *string `json:"X-With-Links-Summary,omitempty"`
+
+	// XWithImagesSummary Enable dedicated summary section for images on the page.
+	XWithImagesSummary *string `json:"X-With-Images-Summary,omitempty"`
+
+	// XNoCache Ignores internal cache if this header is specified with a value.
+	//
+	// Equivalent to X-Cache-Tolerance: 0
+	XNoCache *string `json:"X-No-Cache,omitempty"`
+
+	// XRemoveOverlay Specify whether to remove overlay elements from the page.
+	XRemoveOverlay *string `json:"X-Remove-Overlay,omitempty"`
+
+	// XDetachInvisibles Temporarily detach elements with computed `display:none` before snapshotting, then restore them.
+	//
+	// Requires the browser engine and disables caching.
+	XDetachInvisibles *string `json:"X-Detach-Invisibles,omitempty"`
+
+	// XCacheTolerance Sets internal cache tolerance in seconds if this header is specified with a integer.
+	XCacheTolerance *string `json:"X-Cache-Tolerance,omitempty"`
+
+	// XTargetSelector Specifies a CSS selector for return target instead of the full html.
+	//
+	// Implies `X-Wait-For-Selector: (same selector)`
+	XTargetSelector *string `json:"X-Target-Selector,omitempty"`
+
+	// XWaitForSelector Specifies a CSS selector to wait for the appearance of such an element before returning.
+	//
+	// Example: `X-Wait-For-Selector: .content-block`
+	XWaitForSelector *string `json:"X-Wait-For-Selector,omitempty"`
+
+	// XRemoveSelector Specifies a CSS selector to remove elements from the full html.
+	//
+	// Example `X-Remove-Selector: nav`
+	XRemoveSelector *string `json:"X-Remove-Selector,omitempty"`
+
+	// XKeepImgDataUrl Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Img-Data-Url: true`
+	XKeepImgDataUrl *string `json:"X-Keep-Img-Data-Url,omitempty"`
+
 	// XWithIframe Enable filling iframe contents into main. (violates standards)
 	XWithIframe *string `json:"X-With-Iframe,omitempty"`
 
@@ -4327,6 +5583,40 @@ type PostParams struct {
 
 	// XSkipCertVerification Enable skipping SSL certificate verification. (violates security best practices)
 	XSkipCertVerification *string `json:"X-Skip-Cert-Verification,omitempty"`
+
+	// XWebBotAuth Sign outgoing requests with HTTP Message Signatures
+	XWebBotAuth *string `json:"X-Web-Bot-Auth,omitempty"`
+
+	// XSetCookie Sets cookie(s) to the headless browser for your request.
+	//
+	// Syntax is the same with standard Set-Cookie
+	XSetCookie *string `json:"X-Set-Cookie,omitempty"`
+
+	// XExportStorageState Export the browser storage state (cookies and per-origin localStorage) accumulated during the crawl.
+	//
+	// When enabled, the JSON response includes a `storageState` field whose shape mirrors the `storageState` request option, so it can be fed back into a subsequent request.
+	//
+	// Requires the browser engine and disables caching.
+	XExportStorageState *string `json:"X-Export-Storage-State,omitempty"`
+
+	// XProxyUrl Specifies your custom proxy if you prefer to use one.
+	//
+	// Supported protocols:
+	// - http
+	// - https
+	// - socks4
+	// - socks5
+	//
+	// For authentication, https://user:pass@host:port
+	XProxyUrl *string `json:"X-Proxy-Url,omitempty"`
+
+	// XProxyResources Whether to load resources like image/style/scripts via the proxy server.
+	XProxyResources *string `json:"X-Proxy-Resources,omitempty"`
+
+	// XProxy Use a proxy server provided by us.
+	//
+	// Optionally specify two-letter country code.
+	XProxy *string `json:"X-Proxy,omitempty"`
 
 	// XUserAgent Override User-Agent.
 	//
@@ -4344,6 +5634,11 @@ type PostParams struct {
 	// Default: browser
 	XUserAgent *string `json:"X-User-Agent,omitempty"`
 
+	// XEngine Specify the engine to use for crawling.
+	//
+	// Supported: browser, direct, cf-browser-rendering
+	XEngine *string `json:"X-Engine,omitempty"`
+
 	// XTimeout Specify timeout in seconds. Max 180.
 	XTimeout *string `json:"X-Timeout,omitempty"`
 
@@ -4360,11 +5655,18 @@ type PostParams struct {
 	// Note this parameter is ignored for the search endpoint.
 	XTokenBudget *string `json:"X-Token-Budget,omitempty"`
 
-	// XMaxTokens Trim the response content at a maximum number of tokens.
-	XMaxTokens *string `json:"X-Max-Tokens,omitempty"`
-
 	// XAssertStatusCode Assert the HTTP status code of the crawled page. If the actual status code does not match the asserted one, the request is rejected with 422 Unprocessable Entity.
 	XAssertStatusCode *string `json:"X-Assert-Status-Code,omitempty"`
+
+	// XRobotsTxt Load and conform to the respective robot.txt on the target origin.
+	//
+	// Optionally specify a bot UA to check against.
+	//
+	XRobotsTxt *string `json:"X-Robots-Txt,omitempty"`
+
+	// DNT When set to 1, prevent the result of this request to be cached in the system.
+	//
+	DNT *string `json:"DNT,omitempty"`
 
 	// XRespondTiming Explicitly specify the respond timing. One of the following:
 	//
@@ -4376,24 +5678,6 @@ type PostParams struct {
 	// - network-idle: wait for full load of webpage, also known as networkidle0.
 	//
 	XRespondTiming *string `json:"X-Respond-Timing,omitempty"`
-
-	// XEngine Specify the engine to use for crawling.
-	//
-	// Supported: browser, direct, cf-browser-rendering
-	XEngine *string `json:"X-Engine,omitempty"`
-
-	// XBase Select base modes of relative URLs.
-	//
-	// Supported: initial, final
-	XBase *string `json:"X-Base,omitempty"`
-
-	// XRemoveOverlay Specify whether to remove overlay elements from the page.
-	XRemoveOverlay *string `json:"X-Remove-Overlay,omitempty"`
-
-	// XDetachInvisibles Temporarily detach elements with computed `display:none` before snapshotting, then restore them.
-	//
-	// Requires the browser engine and disables caching.
-	XDetachInvisibles *string `json:"X-Detach-Invisibles,omitempty"`
 
 	// XMarkdownChunking Opt-in markdown chunking.
 	//
@@ -4414,6 +5698,9 @@ type PostParams struct {
 	// Note if you are expecting text return, the chunking is done by injecting character \u001D
 	//
 	XMarkdownChunking *string `json:"X-Markdown-Chunking,omitempty"`
+
+	// XMaxTokens Trim the response content at a maximum number of tokens.
+	XMaxTokens *string `json:"X-Max-Tokens,omitempty"`
 
 	// XMdHeadingStyle Heading style of the generated markdown.
 	//
@@ -4461,25 +5748,6 @@ type PostParams struct {
 	//
 	// Supported: full, collapsed, shortcut, discarded
 	XMdLinkReferenceStyle *string `json:"X-Md-Link-Reference-Style,omitempty"`
-
-	// XPage Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).
-	//
-	// 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.
-	//
-	// At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.
-	//
-	// Ignored when the target is not a document.
-	XPage *string `json:"X-Page,omitempty"`
-
-	// XPreloadUrl URL to preload before scraping.
-	//
-	// Ignored when no URL is provided.
-	XPreloadUrl *string `json:"X-Preload-Url,omitempty"`
-
-	// XNoServiceWorker Disable service workers when running the browser.
-	//
-	// Useful for bypassing service-worker-based caching or interception.
-	XNoServiceWorker *string `json:"X-No-Service-Worker,omitempty"`
 }
 
 // PostParamsPdf1 defines parameters for Post.
@@ -4973,21 +6241,49 @@ type PostEphemeralEncodedFidParams struct {
 	Crop *string    `form:"crop,omitempty" json:"crop,omitempty"`
 }
 
+// PostMcpJSONBody defines parameters for PostMcp.
+type PostMcpJSONBody interface{}
+
+// PostMcpFormdataBody defines parameters for PostMcp.
+type PostMcpFormdataBody = struct {
+}
+
+// PostMcpMultipartBody defines parameters for PostMcp.
+type PostMcpMultipartBody interface{}
+
+// PostMcpSlashJSONBody defines parameters for PostMcpSlash.
+type PostMcpSlashJSONBody interface{}
+
+// PostMcpSlashFormdataBody defines parameters for PostMcpSlash.
+type PostMcpSlashFormdataBody = struct {
+}
+
+// PostMcpSlashMultipartBody defines parameters for PostMcpSlash.
+type PostMcpSlashMultipartBody interface{}
+
 // PostReadJSONBody defines parameters for PostRead.
 type PostReadJSONBody struct {
-	// AssertStatusCode - Cast to: &lt; **number** &gt;
+	// AssertStatusCode Assert the HTTP status code of the crawled page. If the actual status code does not match the asserted one, the request is rejected with 422 Unprocessable Entity.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	AssertStatusCode *float64 `json:"assertStatusCode,omitempty"`
 
-	// Base - Cast to: &lt; **&quot;initial&quot; | &quot;final&quot;** &gt;
+	// Base Select base modes of relative URLs.
+	//
+	// Supported: initial, final
+	//
+	// - Cast to: &lt; **&quot;initial&quot; | &quot;final&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;final&#39;
 	Base *Enum0x0d `json:"base,omitempty"`
 
-	// CacheTolerance - Cast to: &lt; **number** &gt;
+	// CacheTolerance Sets internal cache tolerance in seconds if this header is specified with a integer.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	CacheTolerance *float64 `json:"cacheTolerance,omitempty"`
@@ -4997,17 +6293,31 @@ type PostReadJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	CustomHeader *map[string]string `json:"customHeader,omitempty"`
 
-	// DetachInvisibles - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// DetachInvisibles Temporarily detach elements with computed `display:none` before snapshotting, then restore them.
+	//
+	// Requires the browser engine and disables caching.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	DetachInvisibles *PseudoBooleanLoose0x0c `json:"detachInvisibles,omitempty"`
 
-	// Engine - Cast to: &lt; **&quot;auto&quot; | &quot;browser&quot; | &quot;curl&quot; | &quot;cf-browser-rendering&quot;|string** &gt;
+	// Engine Specify the engine to use for crawling.
+	//
+	// Supported: browser, direct, cf-browser-rendering
+	//
+	// - Cast to: &lt; **&quot;auto&quot; | &quot;browser&quot; | &quot;curl&quot; | &quot;cf-browser-rendering&quot;|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Engine *PostReadJSONBody_Engine `json:"engine,omitempty"`
 
-	// ExportStorageState - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// ExportStorageState Export the browser storage state (cookies and per-origin localStorage) accumulated during the crawl.
+	//
+	// When enabled, the JSON response includes a `storageState` field whose shape mirrors the `storageState` request option, so it can be fed back into a subsequent request.
+	//
+	// Requires the browser engine and disables caching.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ExportStorageState *PseudoBooleanLoose0x0c `json:"exportStorageState,omitempty"`
@@ -5046,12 +6356,18 @@ type PostReadJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	JsonSchema interface{} `json:"jsonSchema,omitempty"`
 
-	// KeepImgDataUrl - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// KeepImgDataUrl Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Img-Data-Url: true`
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	KeepImgDataUrl *PseudoBooleanLoose0x0c `json:"keepImgDataUrl,omitempty"`
 
-	// Locale - Cast to: &lt; **string** &gt;
+	// Locale Specify browser locale for the page.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Locale *string `json:"locale,omitempty"`
@@ -5061,19 +6377,45 @@ type PostReadJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Markdown *TurnDownTweakableOptions0x24 `json:"markdown,omitempty"`
 
-	// MarkdownChunking - Cast to: &lt; **&quot;true&quot; | &quot;h1&quot; | &quot;h2&quot; | &quot;h3&quot; | &quot;h4&quot; | &quot;h5&quot; | &quot;structured&quot; | &quot;s1&quot; | &quot;s2&quot; | &quot;s3&quot; | &quot;s4&quot; | &quot;s5&quot;|string** &gt;
+	// MarkdownChunking Opt-in markdown chunking.
+	//
+	// Supported values:
+	// - true
+	// - h1
+	// - h2
+	// - h3
+	// - h4
+	// - h5
+	// - structured
+	// - s1
+	// - s2
+	// - s3
+	// - s4
+	// - s5
+	//
+	// Note if you are expecting text return, the chunking is done by injecting character \u001D
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;true&quot; | &quot;h1&quot; | &quot;h2&quot; | &quot;h3&quot; | &quot;h4&quot; | &quot;h5&quot; | &quot;structured&quot; | &quot;s1&quot; | &quot;s2&quot; | &quot;s3&quot; | &quot;s4&quot; | &quot;s5&quot;|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	MarkdownChunking *PostReadJSONBody_MarkdownChunking `json:"markdownChunking,omitempty"`
 
-	// MaxTokens - Cast to: &lt; **number** &gt;
+	// MaxTokens Trim the response content at a maximum number of tokens.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Some validators will be applied on value(s): (v) =&gt; v &gt;= 500
 	MaxTokens *float64 `json:"maxTokens,omitempty"`
 
-	// NoCache - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// NoCache Ignores internal cache if this header is specified with a value.
+	//
+	// Equivalent to X-Cache-Tolerance: 0
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	NoCache *PseudoBooleanLoose0x0c `json:"noCache,omitempty"`
@@ -5083,7 +6425,11 @@ type PostReadJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	NoGfm *PostReadJSONBody_NoGfm `json:"noGfm,omitempty"`
 
-	// NoServiceWorker - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// NoServiceWorker Disable service workers when running the browser.
+	//
+	// Useful for bypassing service-worker-based caching or interception.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	NoServiceWorker *PseudoBooleanLoose0x0c `json:"noServiceWorker,omitempty"`
@@ -5093,7 +6439,13 @@ type PostReadJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Ocr *OCRPreferences0x25 `json:"ocr,omitempty"`
 
-	// Page Steer which page(s) to return for document files. See PageSelection.
+	// Page Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).
+	//
+	// 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.
+	//
+	// At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.
+	//
+	// Ignored when the target is not a document.
 	//
 	// - Cast to: &lt; **PageSelection** &gt;
 	//
@@ -5107,90 +6459,206 @@ type PostReadJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Pdf *PostReadJSONBody_Pdf `json:"pdf,omitempty"`
 
-	// PreloadUrl - Cast to: &lt; **string** &gt;
+	// PreloadUrl URL to preload before scraping.
+	//
+	// Ignored when no URL is provided.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	PreloadUrl *string `json:"preloadUrl,omitempty"`
 
-	// Preset - Cast to: &lt; **&quot;reader&quot; | &quot;index&quot; | &quot;research&quot; | &quot;agent&quot; | &quot;spider&quot; | &quot;ocr&quot; | &quot;ocr+&quot; | &quot;ocr++&quot; | &quot;pdf&quot; | &quot;pdf+&quot; | &quot;pdf++&quot;** &gt;
+	// Preset Apply a preset configuration for common scenarios.
+	//
+	// Supported presets:
+	// - reader: optimized for display to human users
+	// - index: optimized for semantic indexing
+	// - research: optimized for academic/research AI agents
+	// - agent: optimized for day-to-day AI agents
+	// - spider: optimized for recursive site crawling
+	//
+	// Preset values are applied only to options not explicitly set by the caller.
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;reader&quot; | &quot;index&quot; | &quot;research&quot; | &quot;agent&quot; | &quot;spider&quot; | &quot;ocr&quot; | &quot;ocr+&quot; | &quot;ocr++&quot; | &quot;pdf&quot; | &quot;pdf+&quot; | &quot;pdf++&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Preset *Enum0x14 `json:"preset,omitempty"`
 
-	// Proxy - Cast to: &lt; **string** &gt;
+	// Proxy Use a proxy server provided by us.
+	//
+	// Optionally specify two-letter country code.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Proxy *string `json:"proxy,omitempty"`
 
-	// ProxyResources - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// ProxyResources Whether to load resources like image/style/scripts via the proxy server.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ProxyResources *PseudoBooleanLoose0x0c `json:"proxyResources,omitempty"`
 
-	// ProxyUrl - Cast to: &lt; **string** &gt;
+	// ProxyUrl Specifies your custom proxy if you prefer to use one.
+	//
+	// Supported protocols:
+	// - http
+	// - https
+	// - socks4
+	// - socks5
+	//
+	// For authentication, https://user:pass@host:port
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ProxyUrl *string `json:"proxyUrl,omitempty"`
 
-	// Referer - Cast to: &lt; **string** &gt;
+	// Referer Specify referer for the page.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Referer *string `json:"referer,omitempty"`
 
-	// RemoveOverlay - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// RemoveOverlay Specify whether to remove overlay elements from the page.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RemoveOverlay *PseudoBooleanLoose0x0c `json:"removeOverlay,omitempty"`
 
-	// RemoveSelector - Cast to: &lt; **Array&lt;string&gt;** &gt;
+	// RemoveSelector Specifies a CSS selector to remove elements from the full html.
+	//
+	// Example `X-Remove-Selector: nav`
+	//
+	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RemoveSelector *[]string `json:"removeSelector,omitempty"`
 
-	// RespondTiming - Cast to: &lt; **&quot;html&quot; | &quot;visible-content&quot; | &quot;mutation-idle&quot; | &quot;resource-idle&quot; | &quot;media-idle&quot; | &quot;network-idle&quot;** &gt;
+	// RespondTiming Explicitly specify the respond timing. One of the following:
+	//
+	// - html: directly return unrendered HTML
+	// - visible-content: return immediately when any content becomes available
+	// - mutation-idle: wait for DOM mutations to settle and remain unchanged for at least 0.2s
+	// - resource-idle: wait for no additional resources that would affect page logic and content has SUCCEEDED loading in 0.5s
+	// - media-idle: wait for no additional resources, including media resources, has SUCCEEDED loading in 0.5s
+	// - network-idle: wait for full load of webpage, also known as networkidle0.
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;html&quot; | &quot;visible-content&quot; | &quot;mutation-idle&quot; | &quot;resource-idle&quot; | &quot;media-idle&quot; | &quot;network-idle&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RespondTiming *Enum0x26 `json:"respondTiming,omitempty"`
 
-	// RespondWith - Cast to: &lt; **&quot;content&quot; | &quot;markdown&quot; | &quot;html&quot; | &quot;text&quot; | &quot;pageshot&quot; | &quot;screenshot&quot; | &quot;vlm&quot; | &quot;readerlm-v2&quot; | &quot;frontmatter&quot; | &quot;readability&quot; | &quot;...|string** &gt;
+	// RespondWith Specifies the (non-default) form of the crawled data you prefer.
+	//
+	// Supported formats:
+	// - markdown
+	// - html
+	// - text
+	// - pageshot
+	// - screenshot
+	// - content
+	// - frontmatter
+	// - any combination of the above
+	// - vlm
+	// - jina-ocr-v1
+	// - jina-ocr
+	// - readerlm-v2
+	//
+	//
+	// Default: content
+	//
+	//
+	// - Cast to: &lt; **&quot;content&quot; | &quot;markdown&quot; | &quot;html&quot; | &quot;text&quot; | &quot;pageshot&quot; | &quot;screenshot&quot; | &quot;vlm&quot; | &quot;readerlm-v2&quot; | &quot;frontmatter&quot; | &quot;readability&quot; | &quot;...|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;content&#39;
 	RespondWith *PostReadJSONBody_RespondWith `json:"respondWith,omitempty"`
 
-	// RetainImages - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;alt&quot; | &quot;all_p&quot; | &quot;alt_p&quot;** &gt;
+	// RetainImages Image retention modes.
+	//
+	// Supported modes:
+	// - all: all images
+	// - none: no images
+	// - alt: only alt text
+	// - all_p: all images and with generated alt text
+	// - alt_p: only alt text and with generated alt
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;alt&quot; | &quot;all_p&quot; | &quot;alt_p&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;all&#39;
 	RetainImages *Enum0x12 `json:"retainImages,omitempty"`
 
-	// RetainLinks - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;text&quot; | &quot;gpt-oss&quot;** &gt;
+	// RetainLinks Link retention modes.
+	//
+	// Supported modes:
+	// - all: all links
+	// - none: no links
+	// - text: only link text
+	// - gpt-oss: gpt-oss link citation format `【{id}†.*】`
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;text&quot; | &quot;gpt-oss&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;all&#39;
 	RetainLinks *Enum0x15 `json:"retainLinks,omitempty"`
 
-	// RetainMedia - Cast to: &lt; **&quot;none&quot; | &quot;text&quot; | &quot;link&quot; | &quot;image&quot; | &quot;html&quot;** &gt;
+	// RetainMedia Media retention modes for video, audio, and embedded video iframes.
+	//
+	// Supported modes:
+	// - none: no media
+	// - text: plain label, e.g. `Video 1`
+	// - link: markdown link, e.g. `[Video 1](url)` (default)
+	// - image: markdown image syntax, e.g. `![Video 1](url)`
+	// - html: original HTML with irrelevant attributes (class, id, style, data-*, aria-*) stripped
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;none&quot; | &quot;text&quot; | &quot;link&quot; | &quot;image&quot; | &quot;html&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;link&#39;
 	RetainMedia *Enum0x13 `json:"retainMedia,omitempty"`
 
-	// RobotsTxt - Cast to: &lt; **PseudoBoolean|string** &gt;
+	// RobotsTxt Load and conform to the respective robot.txt on the target origin.
+	//
+	// Optionally specify a bot UA to check against.
+	//
+	//
+	//
+	// - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RobotsTxt *PostReadJSONBody_RobotsTxt `json:"robotsTxt,omitempty"`
 
-	// SetCookies - Cast to: &lt; **Array&lt;object|string&gt;** &gt;
+	// SetCookies Sets cookie(s) to the headless browser for your request.
+	//
+	// Syntax is the same with standard Set-Cookie
+	//
+	// - Cast to: &lt; **Array&lt;object|string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	SetCookies *[]PostReadJSONBody_SetCookies_Item `json:"setCookies,omitempty"`
 
-	// SkipCertVerification - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// SkipCertVerification Enable skipping SSL certificate verification. (violates security best practices)
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	SkipCertVerification *PseudoBooleanLoose0x0c `json:"skipCertVerification,omitempty"`
@@ -5200,19 +6668,31 @@ type PostReadJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	StorageState *StorageState0x1b `json:"storageState,omitempty"`
 
-	// TargetSelector - Cast to: &lt; **Array&lt;string&gt;** &gt;
+	// TargetSelector Specifies a CSS selector for return target instead of the full html.
+	//
+	// Implies `X-Wait-For-Selector: (same selector)`
+	//
+	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	TargetSelector *[]string `json:"targetSelector,omitempty"`
 
-	// Timeout - Cast to: &lt; **number** &gt;
+	// Timeout Specify timeout in seconds. Max 180.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Some validators will be applied on value(s): (v) =&gt; v &gt; 0 &amp;&amp; v &lt;= 180
 	Timeout *float64 `json:"timeout,omitempty"`
 
-	// TokenBudget - Cast to: &lt; **number** &gt;
+	// TokenBudget Specify a budget in tokens.
+	//
+	// If the resulting token cost exceeds the budget, the request is rejected.
+	//
+	// Note this parameter is ignored for the search endpoint.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	TokenBudget *float64 `json:"tokenBudget,omitempty"`
@@ -5222,7 +6702,22 @@ type PostReadJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Url *string `json:"url,omitempty"`
 
-	// UserAgent - Cast to: &lt; **string** &gt;
+	// UserAgent Override User-Agent.
+	//
+	// Several special values:
+	// - browser: use the internal browser UA
+	// - auto: pass-through your UA if it starts with `Mozilla/5.0`, otherwise use the internal browser UA
+	// - inherit / pass-through: use the User-Agent from the request context if applicable
+	// - bot: Use a pre-defined bot User-Agent from this service
+	// - diversify: Use a diversified browser User-Agent
+	//
+	// Or specify your own user agent string.
+	//
+	// Note: anonymous users specifying a browser UA will have no effect and will fall back to the internal browser UA.
+	//
+	// Default: browser
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	UserAgent *string `json:"userAgent,omitempty"`
@@ -5232,7 +6727,12 @@ type PostReadJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Viewport *Viewport0x1d `json:"viewport,omitempty"`
 
-	// WaitForSelector - Cast to: &lt; **Array&lt;string&gt;** &gt;
+	// WaitForSelector Specifies a CSS selector to wait for the appearance of such an element before returning.
+	//
+	// Example: `X-Wait-For-Selector: .content-block`
+	//
+	//
+	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WaitForSelector *[]string `json:"waitForSelector,omitempty"`
@@ -5242,32 +6742,48 @@ type PostReadJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	WebBotAuth *PostReadJSONBody_WebBotAuth `json:"webBotAuth,omitempty"`
 
-	// WithGeneratedAlt - Cast to: &lt; **PseudoBoolean** &gt;
+	// WithGeneratedAlt Enable automatic alt-text generating for images without an meaningful alt-text.
+	//
+	// Note: Does not work when `X-Respond-With` is specified
+	//
+	// - Cast to: &lt; **PseudoBoolean** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithGeneratedAlt *PseudoBoolean0x11 `json:"withGeneratedAlt,omitempty"`
 
-	// WithIframe - Cast to: &lt; **PseudoBoolean|string** &gt;
+	// WithIframe Enable filling iframe contents into main. (violates standards)
+	//
+	// - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithIframe *PostReadJSONBody_WithIframe `json:"withIframe,omitempty"`
 
-	// WithImagesSummary - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// WithImagesSummary Enable dedicated summary section for images on the page.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithImagesSummary *PseudoBooleanLoose0x0c `json:"withImagesSummary,omitempty"`
 
-	// WithLinksSummary - Cast to: &lt; **PseudoBoolean|string** &gt;
+	// WithLinksSummary Enable dedicated summary section for hyper links on the page.
+	//
+	// - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithLinksSummary *PostReadJSONBody_WithLinksSummary `json:"withLinksSummary,omitempty"`
 
-	// WithShadowDom - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// WithShadowDom Enable filling shadow dom contents into main. (violates standards)
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithShadowDom *PseudoBooleanLoose0x0c `json:"withShadowDom,omitempty"`
 
-	// ZeroDataRetention - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// ZeroDataRetention When set to 1, prevent the result of this request to be cached in the system.
+	//
+	//
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ZeroDataRetention *PseudoBooleanLoose0x0c `json:"zeroDataRetention,omitempty"`
@@ -5275,34 +6791,56 @@ type PostReadJSONBody struct {
 
 // PostReadFormdataBody defines parameters for PostRead.
 type PostReadFormdataBody struct {
-	// AssertStatusCode - Cast to: &lt; **number** &gt;
+	// AssertStatusCode Assert the HTTP status code of the crawled page. If the actual status code does not match the asserted one, the request is rejected with 422 Unprocessable Entity.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	AssertStatusCode *float64 `form:"assertStatusCode,omitempty" json:"assertStatusCode,omitempty"`
 
-	// Base - Cast to: &lt; **&quot;initial&quot; | &quot;final&quot;** &gt;
+	// Base Select base modes of relative URLs.
+	//
+	// Supported: initial, final
+	//
+	// - Cast to: &lt; **&quot;initial&quot; | &quot;final&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;final&#39;
 	Base *Enum0x0d `form:"base,omitempty" json:"base,omitempty"`
 
-	// CacheTolerance - Cast to: &lt; **number** &gt;
+	// CacheTolerance Sets internal cache tolerance in seconds if this header is specified with a integer.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	CacheTolerance *float64 `form:"cacheTolerance,omitempty" json:"cacheTolerance,omitempty"`
 
-	// DetachInvisibles - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// DetachInvisibles Temporarily detach elements with computed `display:none` before snapshotting, then restore them.
+	//
+	// Requires the browser engine and disables caching.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	DetachInvisibles *PseudoBooleanLoose0x0c `form:"detachInvisibles,omitempty" json:"detachInvisibles,omitempty"`
 
-	// Engine - Cast to: &lt; **&quot;auto&quot; | &quot;browser&quot; | &quot;curl&quot; | &quot;cf-browser-rendering&quot;|string** &gt;
+	// Engine Specify the engine to use for crawling.
+	//
+	// Supported: browser, direct, cf-browser-rendering
+	//
+	// - Cast to: &lt; **&quot;auto&quot; | &quot;browser&quot; | &quot;curl&quot; | &quot;cf-browser-rendering&quot;|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Engine *PostReadFormdataBody_Engine `form:"engine,omitempty" json:"engine,omitempty"`
 
-	// ExportStorageState - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// ExportStorageState Export the browser storage state (cookies and per-origin localStorage) accumulated during the crawl.
+	//
+	// When enabled, the JSON response includes a `storageState` field whose shape mirrors the `storageState` request option, so it can be fed back into a subsequent request.
+	//
+	// Requires the browser engine and disables caching.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ExportStorageState *PseudoBooleanLoose0x0c `form:"exportStorageState,omitempty" json:"exportStorageState,omitempty"`
@@ -5341,29 +6879,61 @@ type PostReadFormdataBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	JsonSchema interface{} `form:"jsonSchema,omitempty" json:"jsonSchema,omitempty"`
 
-	// KeepImgDataUrl - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// KeepImgDataUrl Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Img-Data-Url: true`
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	KeepImgDataUrl *PseudoBooleanLoose0x0c `form:"keepImgDataUrl,omitempty" json:"keepImgDataUrl,omitempty"`
 
-	// Locale - Cast to: &lt; **string** &gt;
+	// Locale Specify browser locale for the page.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Locale *string `form:"locale,omitempty" json:"locale,omitempty"`
 
-	// MarkdownChunking - Cast to: &lt; **&quot;true&quot; | &quot;h1&quot; | &quot;h2&quot; | &quot;h3&quot; | &quot;h4&quot; | &quot;h5&quot; | &quot;structured&quot; | &quot;s1&quot; | &quot;s2&quot; | &quot;s3&quot; | &quot;s4&quot; | &quot;s5&quot;|string** &gt;
+	// MarkdownChunking Opt-in markdown chunking.
+	//
+	// Supported values:
+	// - true
+	// - h1
+	// - h2
+	// - h3
+	// - h4
+	// - h5
+	// - structured
+	// - s1
+	// - s2
+	// - s3
+	// - s4
+	// - s5
+	//
+	// Note if you are expecting text return, the chunking is done by injecting character \u001D
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;true&quot; | &quot;h1&quot; | &quot;h2&quot; | &quot;h3&quot; | &quot;h4&quot; | &quot;h5&quot; | &quot;structured&quot; | &quot;s1&quot; | &quot;s2&quot; | &quot;s3&quot; | &quot;s4&quot; | &quot;s5&quot;|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	MarkdownChunking *PostReadFormdataBody_MarkdownChunking `form:"markdownChunking,omitempty" json:"markdownChunking,omitempty"`
 
-	// MaxTokens - Cast to: &lt; **number** &gt;
+	// MaxTokens Trim the response content at a maximum number of tokens.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Some validators will be applied on value(s): (v) =&gt; v &gt;= 500
 	MaxTokens *float64 `form:"maxTokens,omitempty" json:"maxTokens,omitempty"`
 
-	// NoCache - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// NoCache Ignores internal cache if this header is specified with a value.
+	//
+	// Equivalent to X-Cache-Tolerance: 0
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	NoCache *PseudoBooleanLoose0x0c `form:"noCache,omitempty" json:"noCache,omitempty"`
@@ -5373,12 +6943,22 @@ type PostReadFormdataBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	NoGfm *PostReadFormdataBody_NoGfm `form:"noGfm,omitempty" json:"noGfm,omitempty"`
 
-	// NoServiceWorker - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// NoServiceWorker Disable service workers when running the browser.
+	//
+	// Useful for bypassing service-worker-based caching or interception.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	NoServiceWorker *PseudoBooleanLoose0x0c `form:"noServiceWorker,omitempty" json:"noServiceWorker,omitempty"`
 
-	// Page Steer which page(s) to return for document files. See PageSelection.
+	// Page Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).
+	//
+	// 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.
+	//
+	// At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.
+	//
+	// Ignored when the target is not a document.
 	//
 	// - Cast to: &lt; **PageSelection** &gt;
 	//
@@ -5392,107 +6972,235 @@ type PostReadFormdataBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Pdf *PostReadFormdataBody_Pdf `form:"pdf,omitempty" json:"pdf,omitempty"`
 
-	// PreloadUrl - Cast to: &lt; **string** &gt;
+	// PreloadUrl URL to preload before scraping.
+	//
+	// Ignored when no URL is provided.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	PreloadUrl *string `form:"preloadUrl,omitempty" json:"preloadUrl,omitempty"`
 
-	// Preset - Cast to: &lt; **&quot;reader&quot; | &quot;index&quot; | &quot;research&quot; | &quot;agent&quot; | &quot;spider&quot; | &quot;ocr&quot; | &quot;ocr+&quot; | &quot;ocr++&quot; | &quot;pdf&quot; | &quot;pdf+&quot; | &quot;pdf++&quot;** &gt;
+	// Preset Apply a preset configuration for common scenarios.
+	//
+	// Supported presets:
+	// - reader: optimized for display to human users
+	// - index: optimized for semantic indexing
+	// - research: optimized for academic/research AI agents
+	// - agent: optimized for day-to-day AI agents
+	// - spider: optimized for recursive site crawling
+	//
+	// Preset values are applied only to options not explicitly set by the caller.
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;reader&quot; | &quot;index&quot; | &quot;research&quot; | &quot;agent&quot; | &quot;spider&quot; | &quot;ocr&quot; | &quot;ocr+&quot; | &quot;ocr++&quot; | &quot;pdf&quot; | &quot;pdf+&quot; | &quot;pdf++&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Preset *Enum0x14 `form:"preset,omitempty" json:"preset,omitempty"`
 
-	// Proxy - Cast to: &lt; **string** &gt;
+	// Proxy Use a proxy server provided by us.
+	//
+	// Optionally specify two-letter country code.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Proxy *string `form:"proxy,omitempty" json:"proxy,omitempty"`
 
-	// ProxyResources - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// ProxyResources Whether to load resources like image/style/scripts via the proxy server.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ProxyResources *PseudoBooleanLoose0x0c `form:"proxyResources,omitempty" json:"proxyResources,omitempty"`
 
-	// ProxyUrl - Cast to: &lt; **string** &gt;
+	// ProxyUrl Specifies your custom proxy if you prefer to use one.
+	//
+	// Supported protocols:
+	// - http
+	// - https
+	// - socks4
+	// - socks5
+	//
+	// For authentication, https://user:pass@host:port
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ProxyUrl *string `form:"proxyUrl,omitempty" json:"proxyUrl,omitempty"`
 
-	// Referer - Cast to: &lt; **string** &gt;
+	// Referer Specify referer for the page.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Referer *string `form:"referer,omitempty" json:"referer,omitempty"`
 
-	// RemoveOverlay - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// RemoveOverlay Specify whether to remove overlay elements from the page.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RemoveOverlay *PseudoBooleanLoose0x0c `form:"removeOverlay,omitempty" json:"removeOverlay,omitempty"`
 
-	// RemoveSelector - Cast to: &lt; **Array&lt;string&gt;** &gt;
+	// RemoveSelector Specifies a CSS selector to remove elements from the full html.
+	//
+	// Example `X-Remove-Selector: nav`
+	//
+	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RemoveSelector *string `form:"removeSelector,omitempty" json:"removeSelector,omitempty"`
 
-	// RespondTiming - Cast to: &lt; **&quot;html&quot; | &quot;visible-content&quot; | &quot;mutation-idle&quot; | &quot;resource-idle&quot; | &quot;media-idle&quot; | &quot;network-idle&quot;** &gt;
+	// RespondTiming Explicitly specify the respond timing. One of the following:
+	//
+	// - html: directly return unrendered HTML
+	// - visible-content: return immediately when any content becomes available
+	// - mutation-idle: wait for DOM mutations to settle and remain unchanged for at least 0.2s
+	// - resource-idle: wait for no additional resources that would affect page logic and content has SUCCEEDED loading in 0.5s
+	// - media-idle: wait for no additional resources, including media resources, has SUCCEEDED loading in 0.5s
+	// - network-idle: wait for full load of webpage, also known as networkidle0.
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;html&quot; | &quot;visible-content&quot; | &quot;mutation-idle&quot; | &quot;resource-idle&quot; | &quot;media-idle&quot; | &quot;network-idle&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RespondTiming *Enum0x26 `form:"respondTiming,omitempty" json:"respondTiming,omitempty"`
 
-	// RespondWith - Cast to: &lt; **&quot;content&quot; | &quot;markdown&quot; | &quot;html&quot; | &quot;text&quot; | &quot;pageshot&quot; | &quot;screenshot&quot; | &quot;vlm&quot; | &quot;readerlm-v2&quot; | &quot;frontmatter&quot; | &quot;readability&quot; | &quot;...|string** &gt;
+	// RespondWith Specifies the (non-default) form of the crawled data you prefer.
+	//
+	// Supported formats:
+	// - markdown
+	// - html
+	// - text
+	// - pageshot
+	// - screenshot
+	// - content
+	// - frontmatter
+	// - any combination of the above
+	// - vlm
+	// - jina-ocr-v1
+	// - jina-ocr
+	// - readerlm-v2
+	//
+	//
+	// Default: content
+	//
+	//
+	// - Cast to: &lt; **&quot;content&quot; | &quot;markdown&quot; | &quot;html&quot; | &quot;text&quot; | &quot;pageshot&quot; | &quot;screenshot&quot; | &quot;vlm&quot; | &quot;readerlm-v2&quot; | &quot;frontmatter&quot; | &quot;readability&quot; | &quot;...|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;content&#39;
 	RespondWith *PostReadFormdataBody_RespondWith `form:"respondWith,omitempty" json:"respondWith,omitempty"`
 
-	// RetainImages - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;alt&quot; | &quot;all_p&quot; | &quot;alt_p&quot;** &gt;
+	// RetainImages Image retention modes.
+	//
+	// Supported modes:
+	// - all: all images
+	// - none: no images
+	// - alt: only alt text
+	// - all_p: all images and with generated alt text
+	// - alt_p: only alt text and with generated alt
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;alt&quot; | &quot;all_p&quot; | &quot;alt_p&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;all&#39;
 	RetainImages *Enum0x12 `form:"retainImages,omitempty" json:"retainImages,omitempty"`
 
-	// RetainLinks - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;text&quot; | &quot;gpt-oss&quot;** &gt;
+	// RetainLinks Link retention modes.
+	//
+	// Supported modes:
+	// - all: all links
+	// - none: no links
+	// - text: only link text
+	// - gpt-oss: gpt-oss link citation format `【{id}†.*】`
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;text&quot; | &quot;gpt-oss&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;all&#39;
 	RetainLinks *Enum0x15 `form:"retainLinks,omitempty" json:"retainLinks,omitempty"`
 
-	// RetainMedia - Cast to: &lt; **&quot;none&quot; | &quot;text&quot; | &quot;link&quot; | &quot;image&quot; | &quot;html&quot;** &gt;
+	// RetainMedia Media retention modes for video, audio, and embedded video iframes.
+	//
+	// Supported modes:
+	// - none: no media
+	// - text: plain label, e.g. `Video 1`
+	// - link: markdown link, e.g. `[Video 1](url)` (default)
+	// - image: markdown image syntax, e.g. `![Video 1](url)`
+	// - html: original HTML with irrelevant attributes (class, id, style, data-*, aria-*) stripped
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;none&quot; | &quot;text&quot; | &quot;link&quot; | &quot;image&quot; | &quot;html&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;link&#39;
 	RetainMedia *Enum0x13 `form:"retainMedia,omitempty" json:"retainMedia,omitempty"`
 
-	// RobotsTxt - Cast to: &lt; **PseudoBoolean|string** &gt;
+	// RobotsTxt Load and conform to the respective robot.txt on the target origin.
+	//
+	// Optionally specify a bot UA to check against.
+	//
+	//
+	//
+	// - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RobotsTxt *PostReadFormdataBody_RobotsTxt `form:"robotsTxt,omitempty" json:"robotsTxt,omitempty"`
 
-	// SetCookies - Cast to: &lt; **Array&lt;object|string&gt;** &gt;
+	// SetCookies Sets cookie(s) to the headless browser for your request.
+	//
+	// Syntax is the same with standard Set-Cookie
+	//
+	// - Cast to: &lt; **Array&lt;object|string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	SetCookies *PostReadFormdataBody_SetCookies `form:"setCookies,omitempty" json:"setCookies,omitempty"`
 
-	// SkipCertVerification - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// SkipCertVerification Enable skipping SSL certificate verification. (violates security best practices)
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	SkipCertVerification *PseudoBooleanLoose0x0c `form:"skipCertVerification,omitempty" json:"skipCertVerification,omitempty"`
 
-	// TargetSelector - Cast to: &lt; **Array&lt;string&gt;** &gt;
+	// TargetSelector Specifies a CSS selector for return target instead of the full html.
+	//
+	// Implies `X-Wait-For-Selector: (same selector)`
+	//
+	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	TargetSelector *string `form:"targetSelector,omitempty" json:"targetSelector,omitempty"`
 
-	// Timeout - Cast to: &lt; **number** &gt;
+	// Timeout Specify timeout in seconds. Max 180.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Some validators will be applied on value(s): (v) =&gt; v &gt; 0 &amp;&amp; v &lt;= 180
 	Timeout *float64 `form:"timeout,omitempty" json:"timeout,omitempty"`
 
-	// TokenBudget - Cast to: &lt; **number** &gt;
+	// TokenBudget Specify a budget in tokens.
+	//
+	// If the resulting token cost exceeds the budget, the request is rejected.
+	//
+	// Note this parameter is ignored for the search endpoint.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	TokenBudget *float64 `form:"tokenBudget,omitempty" json:"tokenBudget,omitempty"`
@@ -5502,12 +7210,32 @@ type PostReadFormdataBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Url *string `form:"url,omitempty" json:"url,omitempty"`
 
-	// UserAgent - Cast to: &lt; **string** &gt;
+	// UserAgent Override User-Agent.
+	//
+	// Several special values:
+	// - browser: use the internal browser UA
+	// - auto: pass-through your UA if it starts with `Mozilla/5.0`, otherwise use the internal browser UA
+	// - inherit / pass-through: use the User-Agent from the request context if applicable
+	// - bot: Use a pre-defined bot User-Agent from this service
+	// - diversify: Use a diversified browser User-Agent
+	//
+	// Or specify your own user agent string.
+	//
+	// Note: anonymous users specifying a browser UA will have no effect and will fall back to the internal browser UA.
+	//
+	// Default: browser
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	UserAgent *string `form:"userAgent,omitempty" json:"userAgent,omitempty"`
 
-	// WaitForSelector - Cast to: &lt; **Array&lt;string&gt;** &gt;
+	// WaitForSelector Specifies a CSS selector to wait for the appearance of such an element before returning.
+	//
+	// Example: `X-Wait-For-Selector: .content-block`
+	//
+	//
+	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WaitForSelector *string `form:"waitForSelector,omitempty" json:"waitForSelector,omitempty"`
@@ -5517,32 +7245,48 @@ type PostReadFormdataBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	WebBotAuth *PostReadFormdataBody_WebBotAuth `form:"webBotAuth,omitempty" json:"webBotAuth,omitempty"`
 
-	// WithGeneratedAlt - Cast to: &lt; **PseudoBoolean** &gt;
+	// WithGeneratedAlt Enable automatic alt-text generating for images without an meaningful alt-text.
+	//
+	// Note: Does not work when `X-Respond-With` is specified
+	//
+	// - Cast to: &lt; **PseudoBoolean** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithGeneratedAlt *PseudoBoolean0x11 `form:"withGeneratedAlt,omitempty" json:"withGeneratedAlt,omitempty"`
 
-	// WithIframe - Cast to: &lt; **PseudoBoolean|string** &gt;
+	// WithIframe Enable filling iframe contents into main. (violates standards)
+	//
+	// - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithIframe *PostReadFormdataBody_WithIframe `form:"withIframe,omitempty" json:"withIframe,omitempty"`
 
-	// WithImagesSummary - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// WithImagesSummary Enable dedicated summary section for images on the page.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithImagesSummary *PseudoBooleanLoose0x0c `form:"withImagesSummary,omitempty" json:"withImagesSummary,omitempty"`
 
-	// WithLinksSummary - Cast to: &lt; **PseudoBoolean|string** &gt;
+	// WithLinksSummary Enable dedicated summary section for hyper links on the page.
+	//
+	// - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithLinksSummary *PostReadFormdataBody_WithLinksSummary `form:"withLinksSummary,omitempty" json:"withLinksSummary,omitempty"`
 
-	// WithShadowDom - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// WithShadowDom Enable filling shadow dom contents into main. (violates standards)
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithShadowDom *PseudoBooleanLoose0x0c `form:"withShadowDom,omitempty" json:"withShadowDom,omitempty"`
 
-	// ZeroDataRetention - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// ZeroDataRetention When set to 1, prevent the result of this request to be cached in the system.
+	//
+	//
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ZeroDataRetention *PseudoBooleanLoose0x0c `form:"zeroDataRetention,omitempty" json:"zeroDataRetention,omitempty"`
@@ -5550,19 +7294,27 @@ type PostReadFormdataBody struct {
 
 // PostReadMultipartBody defines parameters for PostRead.
 type PostReadMultipartBody struct {
-	// AssertStatusCode - Cast to: &lt; **number** &gt;
+	// AssertStatusCode Assert the HTTP status code of the crawled page. If the actual status code does not match the asserted one, the request is rejected with 422 Unprocessable Entity.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	AssertStatusCode *float64 `json:"assertStatusCode,omitempty"`
 
-	// Base - Cast to: &lt; **&quot;initial&quot; | &quot;final&quot;** &gt;
+	// Base Select base modes of relative URLs.
+	//
+	// Supported: initial, final
+	//
+	// - Cast to: &lt; **&quot;initial&quot; | &quot;final&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;final&#39;
 	Base *Enum0x0d `json:"base,omitempty"`
 
-	// CacheTolerance - Cast to: &lt; **number** &gt;
+	// CacheTolerance Sets internal cache tolerance in seconds if this header is specified with a integer.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	CacheTolerance *float64 `json:"cacheTolerance,omitempty"`
@@ -5572,17 +7324,31 @@ type PostReadMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	CustomHeader *map[string]string `json:"customHeader,omitempty"`
 
-	// DetachInvisibles - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// DetachInvisibles Temporarily detach elements with computed `display:none` before snapshotting, then restore them.
+	//
+	// Requires the browser engine and disables caching.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	DetachInvisibles *PseudoBooleanLoose0x0c `json:"detachInvisibles,omitempty"`
 
-	// Engine - Cast to: &lt; **&quot;auto&quot; | &quot;browser&quot; | &quot;curl&quot; | &quot;cf-browser-rendering&quot;|string** &gt;
+	// Engine Specify the engine to use for crawling.
+	//
+	// Supported: browser, direct, cf-browser-rendering
+	//
+	// - Cast to: &lt; **&quot;auto&quot; | &quot;browser&quot; | &quot;curl&quot; | &quot;cf-browser-rendering&quot;|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Engine *PostReadMultipartBody_Engine `json:"engine,omitempty"`
 
-	// ExportStorageState - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// ExportStorageState Export the browser storage state (cookies and per-origin localStorage) accumulated during the crawl.
+	//
+	// When enabled, the JSON response includes a `storageState` field whose shape mirrors the `storageState` request option, so it can be fed back into a subsequent request.
+	//
+	// Requires the browser engine and disables caching.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ExportStorageState *PseudoBooleanLoose0x0c `json:"exportStorageState,omitempty"`
@@ -5621,12 +7387,18 @@ type PostReadMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	JsonSchema interface{} `json:"jsonSchema,omitempty"`
 
-	// KeepImgDataUrl - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// KeepImgDataUrl Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Img-Data-Url: true`
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	KeepImgDataUrl *PseudoBooleanLoose0x0c `json:"keepImgDataUrl,omitempty"`
 
-	// Locale - Cast to: &lt; **string** &gt;
+	// Locale Specify browser locale for the page.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Locale *string `json:"locale,omitempty"`
@@ -5636,19 +7408,45 @@ type PostReadMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Markdown *TurnDownTweakableOptions0x24 `json:"markdown,omitempty"`
 
-	// MarkdownChunking - Cast to: &lt; **&quot;true&quot; | &quot;h1&quot; | &quot;h2&quot; | &quot;h3&quot; | &quot;h4&quot; | &quot;h5&quot; | &quot;structured&quot; | &quot;s1&quot; | &quot;s2&quot; | &quot;s3&quot; | &quot;s4&quot; | &quot;s5&quot;|string** &gt;
+	// MarkdownChunking Opt-in markdown chunking.
+	//
+	// Supported values:
+	// - true
+	// - h1
+	// - h2
+	// - h3
+	// - h4
+	// - h5
+	// - structured
+	// - s1
+	// - s2
+	// - s3
+	// - s4
+	// - s5
+	//
+	// Note if you are expecting text return, the chunking is done by injecting character \u001D
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;true&quot; | &quot;h1&quot; | &quot;h2&quot; | &quot;h3&quot; | &quot;h4&quot; | &quot;h5&quot; | &quot;structured&quot; | &quot;s1&quot; | &quot;s2&quot; | &quot;s3&quot; | &quot;s4&quot; | &quot;s5&quot;|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	MarkdownChunking *PostReadMultipartBody_MarkdownChunking `json:"markdownChunking,omitempty"`
 
-	// MaxTokens - Cast to: &lt; **number** &gt;
+	// MaxTokens Trim the response content at a maximum number of tokens.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Some validators will be applied on value(s): (v) =&gt; v &gt;= 500
 	MaxTokens *float64 `json:"maxTokens,omitempty"`
 
-	// NoCache - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// NoCache Ignores internal cache if this header is specified with a value.
+	//
+	// Equivalent to X-Cache-Tolerance: 0
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	NoCache *PseudoBooleanLoose0x0c `json:"noCache,omitempty"`
@@ -5658,7 +7456,11 @@ type PostReadMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	NoGfm *PostReadMultipartBody_NoGfm `json:"noGfm,omitempty"`
 
-	// NoServiceWorker - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// NoServiceWorker Disable service workers when running the browser.
+	//
+	// Useful for bypassing service-worker-based caching or interception.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	NoServiceWorker *PseudoBooleanLoose0x0c `json:"noServiceWorker,omitempty"`
@@ -5668,7 +7470,13 @@ type PostReadMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Ocr *OCRPreferences0x25 `json:"ocr,omitempty"`
 
-	// Page Steer which page(s) to return for document files. See PageSelection.
+	// Page Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).
+	//
+	// 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.
+	//
+	// At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.
+	//
+	// Ignored when the target is not a document.
 	//
 	// - Cast to: &lt; **PageSelection** &gt;
 	//
@@ -5682,90 +7490,206 @@ type PostReadMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Pdf *PostReadMultipartBody_Pdf `json:"pdf,omitempty"`
 
-	// PreloadUrl - Cast to: &lt; **string** &gt;
+	// PreloadUrl URL to preload before scraping.
+	//
+	// Ignored when no URL is provided.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	PreloadUrl *string `json:"preloadUrl,omitempty"`
 
-	// Preset - Cast to: &lt; **&quot;reader&quot; | &quot;index&quot; | &quot;research&quot; | &quot;agent&quot; | &quot;spider&quot; | &quot;ocr&quot; | &quot;ocr+&quot; | &quot;ocr++&quot; | &quot;pdf&quot; | &quot;pdf+&quot; | &quot;pdf++&quot;** &gt;
+	// Preset Apply a preset configuration for common scenarios.
+	//
+	// Supported presets:
+	// - reader: optimized for display to human users
+	// - index: optimized for semantic indexing
+	// - research: optimized for academic/research AI agents
+	// - agent: optimized for day-to-day AI agents
+	// - spider: optimized for recursive site crawling
+	//
+	// Preset values are applied only to options not explicitly set by the caller.
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;reader&quot; | &quot;index&quot; | &quot;research&quot; | &quot;agent&quot; | &quot;spider&quot; | &quot;ocr&quot; | &quot;ocr+&quot; | &quot;ocr++&quot; | &quot;pdf&quot; | &quot;pdf+&quot; | &quot;pdf++&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Preset *Enum0x14 `json:"preset,omitempty"`
 
-	// Proxy - Cast to: &lt; **string** &gt;
+	// Proxy Use a proxy server provided by us.
+	//
+	// Optionally specify two-letter country code.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Proxy *string `json:"proxy,omitempty"`
 
-	// ProxyResources - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// ProxyResources Whether to load resources like image/style/scripts via the proxy server.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ProxyResources *PseudoBooleanLoose0x0c `json:"proxyResources,omitempty"`
 
-	// ProxyUrl - Cast to: &lt; **string** &gt;
+	// ProxyUrl Specifies your custom proxy if you prefer to use one.
+	//
+	// Supported protocols:
+	// - http
+	// - https
+	// - socks4
+	// - socks5
+	//
+	// For authentication, https://user:pass@host:port
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ProxyUrl *string `json:"proxyUrl,omitempty"`
 
-	// Referer - Cast to: &lt; **string** &gt;
+	// Referer Specify referer for the page.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Referer *string `json:"referer,omitempty"`
 
-	// RemoveOverlay - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// RemoveOverlay Specify whether to remove overlay elements from the page.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RemoveOverlay *PseudoBooleanLoose0x0c `json:"removeOverlay,omitempty"`
 
-	// RemoveSelector - Cast to: &lt; **Array&lt;string&gt;** &gt;
+	// RemoveSelector Specifies a CSS selector to remove elements from the full html.
+	//
+	// Example `X-Remove-Selector: nav`
+	//
+	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RemoveSelector *[]string `json:"removeSelector,omitempty"`
 
-	// RespondTiming - Cast to: &lt; **&quot;html&quot; | &quot;visible-content&quot; | &quot;mutation-idle&quot; | &quot;resource-idle&quot; | &quot;media-idle&quot; | &quot;network-idle&quot;** &gt;
+	// RespondTiming Explicitly specify the respond timing. One of the following:
+	//
+	// - html: directly return unrendered HTML
+	// - visible-content: return immediately when any content becomes available
+	// - mutation-idle: wait for DOM mutations to settle and remain unchanged for at least 0.2s
+	// - resource-idle: wait for no additional resources that would affect page logic and content has SUCCEEDED loading in 0.5s
+	// - media-idle: wait for no additional resources, including media resources, has SUCCEEDED loading in 0.5s
+	// - network-idle: wait for full load of webpage, also known as networkidle0.
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;html&quot; | &quot;visible-content&quot; | &quot;mutation-idle&quot; | &quot;resource-idle&quot; | &quot;media-idle&quot; | &quot;network-idle&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RespondTiming *Enum0x26 `json:"respondTiming,omitempty"`
 
-	// RespondWith - Cast to: &lt; **&quot;content&quot; | &quot;markdown&quot; | &quot;html&quot; | &quot;text&quot; | &quot;pageshot&quot; | &quot;screenshot&quot; | &quot;vlm&quot; | &quot;readerlm-v2&quot; | &quot;frontmatter&quot; | &quot;readability&quot; | &quot;...|string** &gt;
+	// RespondWith Specifies the (non-default) form of the crawled data you prefer.
+	//
+	// Supported formats:
+	// - markdown
+	// - html
+	// - text
+	// - pageshot
+	// - screenshot
+	// - content
+	// - frontmatter
+	// - any combination of the above
+	// - vlm
+	// - jina-ocr-v1
+	// - jina-ocr
+	// - readerlm-v2
+	//
+	//
+	// Default: content
+	//
+	//
+	// - Cast to: &lt; **&quot;content&quot; | &quot;markdown&quot; | &quot;html&quot; | &quot;text&quot; | &quot;pageshot&quot; | &quot;screenshot&quot; | &quot;vlm&quot; | &quot;readerlm-v2&quot; | &quot;frontmatter&quot; | &quot;readability&quot; | &quot;...|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;content&#39;
 	RespondWith *PostReadMultipartBody_RespondWith `json:"respondWith,omitempty"`
 
-	// RetainImages - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;alt&quot; | &quot;all_p&quot; | &quot;alt_p&quot;** &gt;
+	// RetainImages Image retention modes.
+	//
+	// Supported modes:
+	// - all: all images
+	// - none: no images
+	// - alt: only alt text
+	// - all_p: all images and with generated alt text
+	// - alt_p: only alt text and with generated alt
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;alt&quot; | &quot;all_p&quot; | &quot;alt_p&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;all&#39;
 	RetainImages *Enum0x12 `json:"retainImages,omitempty"`
 
-	// RetainLinks - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;text&quot; | &quot;gpt-oss&quot;** &gt;
+	// RetainLinks Link retention modes.
+	//
+	// Supported modes:
+	// - all: all links
+	// - none: no links
+	// - text: only link text
+	// - gpt-oss: gpt-oss link citation format `【{id}†.*】`
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;text&quot; | &quot;gpt-oss&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;all&#39;
 	RetainLinks *Enum0x15 `json:"retainLinks,omitempty"`
 
-	// RetainMedia - Cast to: &lt; **&quot;none&quot; | &quot;text&quot; | &quot;link&quot; | &quot;image&quot; | &quot;html&quot;** &gt;
+	// RetainMedia Media retention modes for video, audio, and embedded video iframes.
+	//
+	// Supported modes:
+	// - none: no media
+	// - text: plain label, e.g. `Video 1`
+	// - link: markdown link, e.g. `[Video 1](url)` (default)
+	// - image: markdown image syntax, e.g. `![Video 1](url)`
+	// - html: original HTML with irrelevant attributes (class, id, style, data-*, aria-*) stripped
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;none&quot; | &quot;text&quot; | &quot;link&quot; | &quot;image&quot; | &quot;html&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;link&#39;
 	RetainMedia *Enum0x13 `json:"retainMedia,omitempty"`
 
-	// RobotsTxt - Cast to: &lt; **PseudoBoolean|string** &gt;
+	// RobotsTxt Load and conform to the respective robot.txt on the target origin.
+	//
+	// Optionally specify a bot UA to check against.
+	//
+	//
+	//
+	// - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RobotsTxt *PostReadMultipartBody_RobotsTxt `json:"robotsTxt,omitempty"`
 
-	// SetCookies - Cast to: &lt; **Array&lt;object|string&gt;** &gt;
+	// SetCookies Sets cookie(s) to the headless browser for your request.
+	//
+	// Syntax is the same with standard Set-Cookie
+	//
+	// - Cast to: &lt; **Array&lt;object|string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	SetCookies *[]PostReadMultipartBody_SetCookies_Item `json:"setCookies,omitempty"`
 
-	// SkipCertVerification - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// SkipCertVerification Enable skipping SSL certificate verification. (violates security best practices)
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	SkipCertVerification *PseudoBooleanLoose0x0c `json:"skipCertVerification,omitempty"`
@@ -5775,19 +7699,31 @@ type PostReadMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	StorageState *StorageState0x1b `json:"storageState,omitempty"`
 
-	// TargetSelector - Cast to: &lt; **Array&lt;string&gt;** &gt;
+	// TargetSelector Specifies a CSS selector for return target instead of the full html.
+	//
+	// Implies `X-Wait-For-Selector: (same selector)`
+	//
+	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	TargetSelector *[]string `json:"targetSelector,omitempty"`
 
-	// Timeout - Cast to: &lt; **number** &gt;
+	// Timeout Specify timeout in seconds. Max 180.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Some validators will be applied on value(s): (v) =&gt; v &gt; 0 &amp;&amp; v &lt;= 180
 	Timeout *float64 `json:"timeout,omitempty"`
 
-	// TokenBudget - Cast to: &lt; **number** &gt;
+	// TokenBudget Specify a budget in tokens.
+	//
+	// If the resulting token cost exceeds the budget, the request is rejected.
+	//
+	// Note this parameter is ignored for the search endpoint.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	TokenBudget *float64 `json:"tokenBudget,omitempty"`
@@ -5797,7 +7733,22 @@ type PostReadMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Url *string `json:"url,omitempty"`
 
-	// UserAgent - Cast to: &lt; **string** &gt;
+	// UserAgent Override User-Agent.
+	//
+	// Several special values:
+	// - browser: use the internal browser UA
+	// - auto: pass-through your UA if it starts with `Mozilla/5.0`, otherwise use the internal browser UA
+	// - inherit / pass-through: use the User-Agent from the request context if applicable
+	// - bot: Use a pre-defined bot User-Agent from this service
+	// - diversify: Use a diversified browser User-Agent
+	//
+	// Or specify your own user agent string.
+	//
+	// Note: anonymous users specifying a browser UA will have no effect and will fall back to the internal browser UA.
+	//
+	// Default: browser
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	UserAgent *string `json:"userAgent,omitempty"`
@@ -5807,7 +7758,12 @@ type PostReadMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Viewport *Viewport0x1d `json:"viewport,omitempty"`
 
-	// WaitForSelector - Cast to: &lt; **Array&lt;string&gt;** &gt;
+	// WaitForSelector Specifies a CSS selector to wait for the appearance of such an element before returning.
+	//
+	// Example: `X-Wait-For-Selector: .content-block`
+	//
+	//
+	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WaitForSelector *[]string `json:"waitForSelector,omitempty"`
@@ -5817,32 +7773,48 @@ type PostReadMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	WebBotAuth *PostReadMultipartBody_WebBotAuth `json:"webBotAuth,omitempty"`
 
-	// WithGeneratedAlt - Cast to: &lt; **PseudoBoolean** &gt;
+	// WithGeneratedAlt Enable automatic alt-text generating for images without an meaningful alt-text.
+	//
+	// Note: Does not work when `X-Respond-With` is specified
+	//
+	// - Cast to: &lt; **PseudoBoolean** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithGeneratedAlt *PseudoBoolean0x11 `json:"withGeneratedAlt,omitempty"`
 
-	// WithIframe - Cast to: &lt; **PseudoBoolean|string** &gt;
+	// WithIframe Enable filling iframe contents into main. (violates standards)
+	//
+	// - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithIframe *PostReadMultipartBody_WithIframe `json:"withIframe,omitempty"`
 
-	// WithImagesSummary - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// WithImagesSummary Enable dedicated summary section for images on the page.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithImagesSummary *PseudoBooleanLoose0x0c `json:"withImagesSummary,omitempty"`
 
-	// WithLinksSummary - Cast to: &lt; **PseudoBoolean|string** &gt;
+	// WithLinksSummary Enable dedicated summary section for hyper links on the page.
+	//
+	// - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithLinksSummary *PostReadMultipartBody_WithLinksSummary `json:"withLinksSummary,omitempty"`
 
-	// WithShadowDom - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// WithShadowDom Enable filling shadow dom contents into main. (violates standards)
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithShadowDom *PseudoBooleanLoose0x0c `json:"withShadowDom,omitempty"`
 
-	// ZeroDataRetention - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// ZeroDataRetention When set to 1, prevent the result of this request to be cached in the system.
+	//
+	//
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ZeroDataRetention *PseudoBooleanLoose0x0c `json:"zeroDataRetention,omitempty"`
@@ -5940,13 +7912,29 @@ type PostReadParams struct {
 	// - text/plain
 	Accept *string `json:"Accept,omitempty"`
 
-	// XCacheTolerance Sets internal cache tolerance in seconds if this header is specified with a integer.
-	XCacheTolerance *string `json:"X-Cache-Tolerance,omitempty"`
-
-	// XNoCache Ignores internal cache if this header is specified with a value.
+	// XPreloadUrl URL to preload before scraping.
 	//
-	// Equivalent to X-Cache-Tolerance: 0
-	XNoCache *string `json:"X-No-Cache,omitempty"`
+	// Ignored when no URL is provided.
+	XPreloadUrl *string `json:"X-Preload-Url,omitempty"`
+
+	// XNoServiceWorker Disable service workers when running the browser.
+	//
+	// Useful for bypassing service-worker-based caching or interception.
+	XNoServiceWorker *string `json:"X-No-Service-Worker,omitempty"`
+
+	// XBase Select base modes of relative URLs.
+	//
+	// Supported: initial, final
+	XBase *string `json:"X-Base,omitempty"`
+
+	// XPage Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).
+	//
+	// 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.
+	//
+	// At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.
+	//
+	// Ignored when the target is not a document.
+	XPage *string `json:"X-Page,omitempty"`
 
 	// XRespondWith Specifies the (non-default) form of the crawled data you prefer.
 	//
@@ -5968,87 +7956,10 @@ type PostReadParams struct {
 	// Default: content
 	XRespondWith *string `json:"X-Respond-With,omitempty"`
 
-	// XWaitForSelector Specifies a CSS selector to wait for the appearance of such an element before returning.
-	//
-	// Example: `X-Wait-For-Selector: .content-block`
-	XWaitForSelector *string `json:"X-Wait-For-Selector,omitempty"`
-
-	// XTargetSelector Specifies a CSS selector for return target instead of the full html.
-	//
-	// Implies `X-Wait-For-Selector: (same selector)`
-	XTargetSelector *string `json:"X-Target-Selector,omitempty"`
-
-	// XRemoveSelector Specifies a CSS selector to remove elements from the full html.
-	//
-	// Example `X-Remove-Selector: nav`
-	XRemoveSelector *string `json:"X-Remove-Selector,omitempty"`
-
-	// XKeepImgDataUrl Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)
-	//
-	// Example `X-Keep-Img-Data-Url: true`
-	XKeepImgDataUrl *string `json:"X-Keep-Img-Data-Url,omitempty"`
-
-	// XProxyUrl Specifies your custom proxy if you prefer to use one.
-	//
-	// Supported protocols:
-	// - http
-	// - https
-	// - socks4
-	// - socks5
-	//
-	// For authentication, https://user:pass@host:port
-	XProxyUrl *string `json:"X-Proxy-Url,omitempty"`
-
-	// XProxyResources Whether to load resources like image/style/scripts via the proxy server.
-	XProxyResources *string `json:"X-Proxy-Resources,omitempty"`
-
-	// XProxy Use a proxy server provided by us.
-	//
-	// Optionally specify two-letter country code.
-	XProxy *string `json:"X-Proxy,omitempty"`
-
-	// XRobotsTxt Load and conform to the respective robot.txt on the target origin.
-	//
-	// Optionally specify a bot UA to check against.
-	//
-	XRobotsTxt *string `json:"X-Robots-Txt,omitempty"`
-
-	// DNT When set to 1, prevent the result of this request to be cached in the system.
-	//
-	DNT *string `json:"DNT,omitempty"`
-
-	// XSetCookie Sets cookie(s) to the headless browser for your request.
-	//
-	// Syntax is the same with standard Set-Cookie
-	XSetCookie *string `json:"X-Set-Cookie,omitempty"`
-
-	// XExportStorageState Export the browser storage state (cookies and per-origin localStorage) accumulated during the crawl.
-	//
-	// When enabled, the JSON response includes a `storageState` field whose shape mirrors the `storageState` request option, so it can be fed back into a subsequent request.
-	//
-	// Requires the browser engine and disables caching.
-	XExportStorageState *string `json:"X-Export-Storage-State,omitempty"`
-
 	// XWithGeneratedAlt Enable automatic alt-text generating for images without an meaningful alt-text.
 	//
 	// Note: Does not work when `X-Respond-With` is specified
 	XWithGeneratedAlt *string `json:"X-With-Generated-Alt,omitempty"`
-
-	// XWithImagesSummary Enable dedicated summary section for images on the page.
-	XWithImagesSummary *string `json:"X-With-Images-Summary,omitempty"`
-
-	// XWithLinksSummary Enable dedicated summary section for hyper links on the page.
-	XWithLinksSummary *string `json:"X-With-links-Summary,omitempty"`
-
-	// XRetainLinks Link retention modes.
-	//
-	// Supported modes:
-	// - all: all links
-	// - none: no links
-	// - text: only link text
-	// - gpt-oss: gpt-oss link citation format `【{id}†.*】`
-	//
-	XRetainLinks *string `json:"X-Retain-Links,omitempty"`
 
 	// XRetainImages Image retention modes.
 	//
@@ -6085,6 +7996,58 @@ type PostReadParams struct {
 	//
 	XPreset *string `json:"X-Preset,omitempty"`
 
+	// XRetainLinks Link retention modes.
+	//
+	// Supported modes:
+	// - all: all links
+	// - none: no links
+	// - text: only link text
+	// - gpt-oss: gpt-oss link citation format `【{id}†.*】`
+	//
+	XRetainLinks *string `json:"X-Retain-Links,omitempty"`
+
+	// XWithLinksSummary Enable dedicated summary section for hyper links on the page.
+	XWithLinksSummary *string `json:"X-With-Links-Summary,omitempty"`
+
+	// XWithImagesSummary Enable dedicated summary section for images on the page.
+	XWithImagesSummary *string `json:"X-With-Images-Summary,omitempty"`
+
+	// XNoCache Ignores internal cache if this header is specified with a value.
+	//
+	// Equivalent to X-Cache-Tolerance: 0
+	XNoCache *string `json:"X-No-Cache,omitempty"`
+
+	// XRemoveOverlay Specify whether to remove overlay elements from the page.
+	XRemoveOverlay *string `json:"X-Remove-Overlay,omitempty"`
+
+	// XDetachInvisibles Temporarily detach elements with computed `display:none` before snapshotting, then restore them.
+	//
+	// Requires the browser engine and disables caching.
+	XDetachInvisibles *string `json:"X-Detach-Invisibles,omitempty"`
+
+	// XCacheTolerance Sets internal cache tolerance in seconds if this header is specified with a integer.
+	XCacheTolerance *string `json:"X-Cache-Tolerance,omitempty"`
+
+	// XTargetSelector Specifies a CSS selector for return target instead of the full html.
+	//
+	// Implies `X-Wait-For-Selector: (same selector)`
+	XTargetSelector *string `json:"X-Target-Selector,omitempty"`
+
+	// XWaitForSelector Specifies a CSS selector to wait for the appearance of such an element before returning.
+	//
+	// Example: `X-Wait-For-Selector: .content-block`
+	XWaitForSelector *string `json:"X-Wait-For-Selector,omitempty"`
+
+	// XRemoveSelector Specifies a CSS selector to remove elements from the full html.
+	//
+	// Example `X-Remove-Selector: nav`
+	XRemoveSelector *string `json:"X-Remove-Selector,omitempty"`
+
+	// XKeepImgDataUrl Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Img-Data-Url: true`
+	XKeepImgDataUrl *string `json:"X-Keep-Img-Data-Url,omitempty"`
+
 	// XWithIframe Enable filling iframe contents into main. (violates standards)
 	XWithIframe *string `json:"X-With-Iframe,omitempty"`
 
@@ -6093,6 +8056,40 @@ type PostReadParams struct {
 
 	// XSkipCertVerification Enable skipping SSL certificate verification. (violates security best practices)
 	XSkipCertVerification *string `json:"X-Skip-Cert-Verification,omitempty"`
+
+	// XWebBotAuth Sign outgoing requests with HTTP Message Signatures
+	XWebBotAuth *string `json:"X-Web-Bot-Auth,omitempty"`
+
+	// XSetCookie Sets cookie(s) to the headless browser for your request.
+	//
+	// Syntax is the same with standard Set-Cookie
+	XSetCookie *string `json:"X-Set-Cookie,omitempty"`
+
+	// XExportStorageState Export the browser storage state (cookies and per-origin localStorage) accumulated during the crawl.
+	//
+	// When enabled, the JSON response includes a `storageState` field whose shape mirrors the `storageState` request option, so it can be fed back into a subsequent request.
+	//
+	// Requires the browser engine and disables caching.
+	XExportStorageState *string `json:"X-Export-Storage-State,omitempty"`
+
+	// XProxyUrl Specifies your custom proxy if you prefer to use one.
+	//
+	// Supported protocols:
+	// - http
+	// - https
+	// - socks4
+	// - socks5
+	//
+	// For authentication, https://user:pass@host:port
+	XProxyUrl *string `json:"X-Proxy-Url,omitempty"`
+
+	// XProxyResources Whether to load resources like image/style/scripts via the proxy server.
+	XProxyResources *string `json:"X-Proxy-Resources,omitempty"`
+
+	// XProxy Use a proxy server provided by us.
+	//
+	// Optionally specify two-letter country code.
+	XProxy *string `json:"X-Proxy,omitempty"`
 
 	// XUserAgent Override User-Agent.
 	//
@@ -6110,6 +8107,11 @@ type PostReadParams struct {
 	// Default: browser
 	XUserAgent *string `json:"X-User-Agent,omitempty"`
 
+	// XEngine Specify the engine to use for crawling.
+	//
+	// Supported: browser, direct, cf-browser-rendering
+	XEngine *string `json:"X-Engine,omitempty"`
+
 	// XTimeout Specify timeout in seconds. Max 180.
 	XTimeout *string `json:"X-Timeout,omitempty"`
 
@@ -6126,11 +8128,18 @@ type PostReadParams struct {
 	// Note this parameter is ignored for the search endpoint.
 	XTokenBudget *string `json:"X-Token-Budget,omitempty"`
 
-	// XMaxTokens Trim the response content at a maximum number of tokens.
-	XMaxTokens *string `json:"X-Max-Tokens,omitempty"`
-
 	// XAssertStatusCode Assert the HTTP status code of the crawled page. If the actual status code does not match the asserted one, the request is rejected with 422 Unprocessable Entity.
 	XAssertStatusCode *string `json:"X-Assert-Status-Code,omitempty"`
+
+	// XRobotsTxt Load and conform to the respective robot.txt on the target origin.
+	//
+	// Optionally specify a bot UA to check against.
+	//
+	XRobotsTxt *string `json:"X-Robots-Txt,omitempty"`
+
+	// DNT When set to 1, prevent the result of this request to be cached in the system.
+	//
+	DNT *string `json:"DNT,omitempty"`
 
 	// XRespondTiming Explicitly specify the respond timing. One of the following:
 	//
@@ -6142,24 +8151,6 @@ type PostReadParams struct {
 	// - network-idle: wait for full load of webpage, also known as networkidle0.
 	//
 	XRespondTiming *string `json:"X-Respond-Timing,omitempty"`
-
-	// XEngine Specify the engine to use for crawling.
-	//
-	// Supported: browser, direct, cf-browser-rendering
-	XEngine *string `json:"X-Engine,omitempty"`
-
-	// XBase Select base modes of relative URLs.
-	//
-	// Supported: initial, final
-	XBase *string `json:"X-Base,omitempty"`
-
-	// XRemoveOverlay Specify whether to remove overlay elements from the page.
-	XRemoveOverlay *string `json:"X-Remove-Overlay,omitempty"`
-
-	// XDetachInvisibles Temporarily detach elements with computed `display:none` before snapshotting, then restore them.
-	//
-	// Requires the browser engine and disables caching.
-	XDetachInvisibles *string `json:"X-Detach-Invisibles,omitempty"`
 
 	// XMarkdownChunking Opt-in markdown chunking.
 	//
@@ -6180,6 +8171,9 @@ type PostReadParams struct {
 	// Note if you are expecting text return, the chunking is done by injecting character \u001D
 	//
 	XMarkdownChunking *string `json:"X-Markdown-Chunking,omitempty"`
+
+	// XMaxTokens Trim the response content at a maximum number of tokens.
+	XMaxTokens *string `json:"X-Max-Tokens,omitempty"`
 
 	// XMdHeadingStyle Heading style of the generated markdown.
 	//
@@ -6227,25 +8221,6 @@ type PostReadParams struct {
 	//
 	// Supported: full, collapsed, shortcut, discarded
 	XMdLinkReferenceStyle *string `json:"X-Md-Link-Reference-Style,omitempty"`
-
-	// XPage Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).
-	//
-	// 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.
-	//
-	// At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.
-	//
-	// Ignored when the target is not a document.
-	XPage *string `json:"X-Page,omitempty"`
-
-	// XPreloadUrl URL to preload before scraping.
-	//
-	// Ignored when no URL is provided.
-	XPreloadUrl *string `json:"X-Preload-Url,omitempty"`
-
-	// XNoServiceWorker Disable service workers when running the browser.
-	//
-	// Useful for bypassing service-worker-based caching or interception.
-	XNoServiceWorker *string `json:"X-No-Service-Worker,omitempty"`
 }
 
 // PostReadParamsPdf1 defines parameters for PostRead.
@@ -6669,13 +8644,29 @@ type GetTargetUrlParams struct {
 	// - text/plain
 	Accept *string `json:"Accept,omitempty"`
 
-	// XCacheTolerance Sets internal cache tolerance in seconds if this header is specified with a integer.
-	XCacheTolerance *string `json:"X-Cache-Tolerance,omitempty"`
-
-	// XNoCache Ignores internal cache if this header is specified with a value.
+	// XPreloadUrl URL to preload before scraping.
 	//
-	// Equivalent to X-Cache-Tolerance: 0
-	XNoCache *string `json:"X-No-Cache,omitempty"`
+	// Ignored when no URL is provided.
+	XPreloadUrl *string `json:"X-Preload-Url,omitempty"`
+
+	// XNoServiceWorker Disable service workers when running the browser.
+	//
+	// Useful for bypassing service-worker-based caching or interception.
+	XNoServiceWorker *string `json:"X-No-Service-Worker,omitempty"`
+
+	// XBase Select base modes of relative URLs.
+	//
+	// Supported: initial, final
+	XBase *string `json:"X-Base,omitempty"`
+
+	// XPage Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).
+	//
+	// 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.
+	//
+	// At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.
+	//
+	// Ignored when the target is not a document.
+	XPage *string `json:"X-Page,omitempty"`
 
 	// XRespondWith Specifies the (non-default) form of the crawled data you prefer.
 	//
@@ -6697,87 +8688,10 @@ type GetTargetUrlParams struct {
 	// Default: content
 	XRespondWith *string `json:"X-Respond-With,omitempty"`
 
-	// XWaitForSelector Specifies a CSS selector to wait for the appearance of such an element before returning.
-	//
-	// Example: `X-Wait-For-Selector: .content-block`
-	XWaitForSelector *string `json:"X-Wait-For-Selector,omitempty"`
-
-	// XTargetSelector Specifies a CSS selector for return target instead of the full html.
-	//
-	// Implies `X-Wait-For-Selector: (same selector)`
-	XTargetSelector *string `json:"X-Target-Selector,omitempty"`
-
-	// XRemoveSelector Specifies a CSS selector to remove elements from the full html.
-	//
-	// Example `X-Remove-Selector: nav`
-	XRemoveSelector *string `json:"X-Remove-Selector,omitempty"`
-
-	// XKeepImgDataUrl Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)
-	//
-	// Example `X-Keep-Img-Data-Url: true`
-	XKeepImgDataUrl *string `json:"X-Keep-Img-Data-Url,omitempty"`
-
-	// XProxyUrl Specifies your custom proxy if you prefer to use one.
-	//
-	// Supported protocols:
-	// - http
-	// - https
-	// - socks4
-	// - socks5
-	//
-	// For authentication, https://user:pass@host:port
-	XProxyUrl *string `json:"X-Proxy-Url,omitempty"`
-
-	// XProxyResources Whether to load resources like image/style/scripts via the proxy server.
-	XProxyResources *string `json:"X-Proxy-Resources,omitempty"`
-
-	// XProxy Use a proxy server provided by us.
-	//
-	// Optionally specify two-letter country code.
-	XProxy *string `json:"X-Proxy,omitempty"`
-
-	// XRobotsTxt Load and conform to the respective robot.txt on the target origin.
-	//
-	// Optionally specify a bot UA to check against.
-	//
-	XRobotsTxt *string `json:"X-Robots-Txt,omitempty"`
-
-	// DNT When set to 1, prevent the result of this request to be cached in the system.
-	//
-	DNT *string `json:"DNT,omitempty"`
-
-	// XSetCookie Sets cookie(s) to the headless browser for your request.
-	//
-	// Syntax is the same with standard Set-Cookie
-	XSetCookie *string `json:"X-Set-Cookie,omitempty"`
-
-	// XExportStorageState Export the browser storage state (cookies and per-origin localStorage) accumulated during the crawl.
-	//
-	// When enabled, the JSON response includes a `storageState` field whose shape mirrors the `storageState` request option, so it can be fed back into a subsequent request.
-	//
-	// Requires the browser engine and disables caching.
-	XExportStorageState *string `json:"X-Export-Storage-State,omitempty"`
-
 	// XWithGeneratedAlt Enable automatic alt-text generating for images without an meaningful alt-text.
 	//
 	// Note: Does not work when `X-Respond-With` is specified
 	XWithGeneratedAlt *string `json:"X-With-Generated-Alt,omitempty"`
-
-	// XWithImagesSummary Enable dedicated summary section for images on the page.
-	XWithImagesSummary *string `json:"X-With-Images-Summary,omitempty"`
-
-	// XWithLinksSummary Enable dedicated summary section for hyper links on the page.
-	XWithLinksSummary *string `json:"X-With-links-Summary,omitempty"`
-
-	// XRetainLinks Link retention modes.
-	//
-	// Supported modes:
-	// - all: all links
-	// - none: no links
-	// - text: only link text
-	// - gpt-oss: gpt-oss link citation format `【{id}†.*】`
-	//
-	XRetainLinks *string `json:"X-Retain-Links,omitempty"`
 
 	// XRetainImages Image retention modes.
 	//
@@ -6814,6 +8728,58 @@ type GetTargetUrlParams struct {
 	//
 	XPreset *string `json:"X-Preset,omitempty"`
 
+	// XRetainLinks Link retention modes.
+	//
+	// Supported modes:
+	// - all: all links
+	// - none: no links
+	// - text: only link text
+	// - gpt-oss: gpt-oss link citation format `【{id}†.*】`
+	//
+	XRetainLinks *string `json:"X-Retain-Links,omitempty"`
+
+	// XWithLinksSummary Enable dedicated summary section for hyper links on the page.
+	XWithLinksSummary *string `json:"X-With-Links-Summary,omitempty"`
+
+	// XWithImagesSummary Enable dedicated summary section for images on the page.
+	XWithImagesSummary *string `json:"X-With-Images-Summary,omitempty"`
+
+	// XNoCache Ignores internal cache if this header is specified with a value.
+	//
+	// Equivalent to X-Cache-Tolerance: 0
+	XNoCache *string `json:"X-No-Cache,omitempty"`
+
+	// XRemoveOverlay Specify whether to remove overlay elements from the page.
+	XRemoveOverlay *string `json:"X-Remove-Overlay,omitempty"`
+
+	// XDetachInvisibles Temporarily detach elements with computed `display:none` before snapshotting, then restore them.
+	//
+	// Requires the browser engine and disables caching.
+	XDetachInvisibles *string `json:"X-Detach-Invisibles,omitempty"`
+
+	// XCacheTolerance Sets internal cache tolerance in seconds if this header is specified with a integer.
+	XCacheTolerance *string `json:"X-Cache-Tolerance,omitempty"`
+
+	// XTargetSelector Specifies a CSS selector for return target instead of the full html.
+	//
+	// Implies `X-Wait-For-Selector: (same selector)`
+	XTargetSelector *string `json:"X-Target-Selector,omitempty"`
+
+	// XWaitForSelector Specifies a CSS selector to wait for the appearance of such an element before returning.
+	//
+	// Example: `X-Wait-For-Selector: .content-block`
+	XWaitForSelector *string `json:"X-Wait-For-Selector,omitempty"`
+
+	// XRemoveSelector Specifies a CSS selector to remove elements from the full html.
+	//
+	// Example `X-Remove-Selector: nav`
+	XRemoveSelector *string `json:"X-Remove-Selector,omitempty"`
+
+	// XKeepImgDataUrl Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Img-Data-Url: true`
+	XKeepImgDataUrl *string `json:"X-Keep-Img-Data-Url,omitempty"`
+
 	// XWithIframe Enable filling iframe contents into main. (violates standards)
 	XWithIframe *string `json:"X-With-Iframe,omitempty"`
 
@@ -6822,6 +8788,40 @@ type GetTargetUrlParams struct {
 
 	// XSkipCertVerification Enable skipping SSL certificate verification. (violates security best practices)
 	XSkipCertVerification *string `json:"X-Skip-Cert-Verification,omitempty"`
+
+	// XWebBotAuth Sign outgoing requests with HTTP Message Signatures
+	XWebBotAuth *string `json:"X-Web-Bot-Auth,omitempty"`
+
+	// XSetCookie Sets cookie(s) to the headless browser for your request.
+	//
+	// Syntax is the same with standard Set-Cookie
+	XSetCookie *string `json:"X-Set-Cookie,omitempty"`
+
+	// XExportStorageState Export the browser storage state (cookies and per-origin localStorage) accumulated during the crawl.
+	//
+	// When enabled, the JSON response includes a `storageState` field whose shape mirrors the `storageState` request option, so it can be fed back into a subsequent request.
+	//
+	// Requires the browser engine and disables caching.
+	XExportStorageState *string `json:"X-Export-Storage-State,omitempty"`
+
+	// XProxyUrl Specifies your custom proxy if you prefer to use one.
+	//
+	// Supported protocols:
+	// - http
+	// - https
+	// - socks4
+	// - socks5
+	//
+	// For authentication, https://user:pass@host:port
+	XProxyUrl *string `json:"X-Proxy-Url,omitempty"`
+
+	// XProxyResources Whether to load resources like image/style/scripts via the proxy server.
+	XProxyResources *string `json:"X-Proxy-Resources,omitempty"`
+
+	// XProxy Use a proxy server provided by us.
+	//
+	// Optionally specify two-letter country code.
+	XProxy *string `json:"X-Proxy,omitempty"`
 
 	// XUserAgent Override User-Agent.
 	//
@@ -6839,6 +8839,11 @@ type GetTargetUrlParams struct {
 	// Default: browser
 	XUserAgent *string `json:"X-User-Agent,omitempty"`
 
+	// XEngine Specify the engine to use for crawling.
+	//
+	// Supported: browser, direct, cf-browser-rendering
+	XEngine *string `json:"X-Engine,omitempty"`
+
 	// XTimeout Specify timeout in seconds. Max 180.
 	XTimeout *string `json:"X-Timeout,omitempty"`
 
@@ -6855,11 +8860,18 @@ type GetTargetUrlParams struct {
 	// Note this parameter is ignored for the search endpoint.
 	XTokenBudget *string `json:"X-Token-Budget,omitempty"`
 
-	// XMaxTokens Trim the response content at a maximum number of tokens.
-	XMaxTokens *string `json:"X-Max-Tokens,omitempty"`
-
 	// XAssertStatusCode Assert the HTTP status code of the crawled page. If the actual status code does not match the asserted one, the request is rejected with 422 Unprocessable Entity.
 	XAssertStatusCode *string `json:"X-Assert-Status-Code,omitempty"`
+
+	// XRobotsTxt Load and conform to the respective robot.txt on the target origin.
+	//
+	// Optionally specify a bot UA to check against.
+	//
+	XRobotsTxt *string `json:"X-Robots-Txt,omitempty"`
+
+	// DNT When set to 1, prevent the result of this request to be cached in the system.
+	//
+	DNT *string `json:"DNT,omitempty"`
 
 	// XRespondTiming Explicitly specify the respond timing. One of the following:
 	//
@@ -6871,24 +8883,6 @@ type GetTargetUrlParams struct {
 	// - network-idle: wait for full load of webpage, also known as networkidle0.
 	//
 	XRespondTiming *string `json:"X-Respond-Timing,omitempty"`
-
-	// XEngine Specify the engine to use for crawling.
-	//
-	// Supported: browser, direct, cf-browser-rendering
-	XEngine *string `json:"X-Engine,omitempty"`
-
-	// XBase Select base modes of relative URLs.
-	//
-	// Supported: initial, final
-	XBase *string `json:"X-Base,omitempty"`
-
-	// XRemoveOverlay Specify whether to remove overlay elements from the page.
-	XRemoveOverlay *string `json:"X-Remove-Overlay,omitempty"`
-
-	// XDetachInvisibles Temporarily detach elements with computed `display:none` before snapshotting, then restore them.
-	//
-	// Requires the browser engine and disables caching.
-	XDetachInvisibles *string `json:"X-Detach-Invisibles,omitempty"`
 
 	// XMarkdownChunking Opt-in markdown chunking.
 	//
@@ -6909,6 +8903,9 @@ type GetTargetUrlParams struct {
 	// Note if you are expecting text return, the chunking is done by injecting character \u001D
 	//
 	XMarkdownChunking *string `json:"X-Markdown-Chunking,omitempty"`
+
+	// XMaxTokens Trim the response content at a maximum number of tokens.
+	XMaxTokens *string `json:"X-Max-Tokens,omitempty"`
 
 	// XMdHeadingStyle Heading style of the generated markdown.
 	//
@@ -6956,25 +8953,6 @@ type GetTargetUrlParams struct {
 	//
 	// Supported: full, collapsed, shortcut, discarded
 	XMdLinkReferenceStyle *string `json:"X-Md-Link-Reference-Style,omitempty"`
-
-	// XPage Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).
-	//
-	// 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.
-	//
-	// At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.
-	//
-	// Ignored when the target is not a document.
-	XPage *string `json:"X-Page,omitempty"`
-
-	// XPreloadUrl URL to preload before scraping.
-	//
-	// Ignored when no URL is provided.
-	XPreloadUrl *string `json:"X-Preload-Url,omitempty"`
-
-	// XNoServiceWorker Disable service workers when running the browser.
-	//
-	// Useful for bypassing service-worker-based caching or interception.
-	XNoServiceWorker *string `json:"X-No-Service-Worker,omitempty"`
 }
 
 // GetTargetUrlParamsPdf1 defines parameters for GetTargetUrl.
@@ -7045,19 +9023,27 @@ type GetTargetUrl422JSONResponseBody struct {
 
 // PostTargetUrlJSONBody defines parameters for PostTargetUrl.
 type PostTargetUrlJSONBody struct {
-	// AssertStatusCode - Cast to: &lt; **number** &gt;
+	// AssertStatusCode Assert the HTTP status code of the crawled page. If the actual status code does not match the asserted one, the request is rejected with 422 Unprocessable Entity.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	AssertStatusCode *float64 `json:"assertStatusCode,omitempty"`
 
-	// Base - Cast to: &lt; **&quot;initial&quot; | &quot;final&quot;** &gt;
+	// Base Select base modes of relative URLs.
+	//
+	// Supported: initial, final
+	//
+	// - Cast to: &lt; **&quot;initial&quot; | &quot;final&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;final&#39;
 	Base *Enum0x0d `json:"base,omitempty"`
 
-	// CacheTolerance - Cast to: &lt; **number** &gt;
+	// CacheTolerance Sets internal cache tolerance in seconds if this header is specified with a integer.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	CacheTolerance *float64 `json:"cacheTolerance,omitempty"`
@@ -7067,17 +9053,31 @@ type PostTargetUrlJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	CustomHeader *map[string]string `json:"customHeader,omitempty"`
 
-	// DetachInvisibles - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// DetachInvisibles Temporarily detach elements with computed `display:none` before snapshotting, then restore them.
+	//
+	// Requires the browser engine and disables caching.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	DetachInvisibles *PseudoBooleanLoose0x0c `json:"detachInvisibles,omitempty"`
 
-	// Engine - Cast to: &lt; **&quot;auto&quot; | &quot;browser&quot; | &quot;curl&quot; | &quot;cf-browser-rendering&quot;|string** &gt;
+	// Engine Specify the engine to use for crawling.
+	//
+	// Supported: browser, direct, cf-browser-rendering
+	//
+	// - Cast to: &lt; **&quot;auto&quot; | &quot;browser&quot; | &quot;curl&quot; | &quot;cf-browser-rendering&quot;|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Engine *PostTargetUrlJSONBody_Engine `json:"engine,omitempty"`
 
-	// ExportStorageState - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// ExportStorageState Export the browser storage state (cookies and per-origin localStorage) accumulated during the crawl.
+	//
+	// When enabled, the JSON response includes a `storageState` field whose shape mirrors the `storageState` request option, so it can be fed back into a subsequent request.
+	//
+	// Requires the browser engine and disables caching.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ExportStorageState *PseudoBooleanLoose0x0c `json:"exportStorageState,omitempty"`
@@ -7116,12 +9116,18 @@ type PostTargetUrlJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	JsonSchema interface{} `json:"jsonSchema,omitempty"`
 
-	// KeepImgDataUrl - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// KeepImgDataUrl Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Img-Data-Url: true`
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	KeepImgDataUrl *PseudoBooleanLoose0x0c `json:"keepImgDataUrl,omitempty"`
 
-	// Locale - Cast to: &lt; **string** &gt;
+	// Locale Specify browser locale for the page.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Locale *string `json:"locale,omitempty"`
@@ -7131,19 +9137,45 @@ type PostTargetUrlJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Markdown *TurnDownTweakableOptions0x24 `json:"markdown,omitempty"`
 
-	// MarkdownChunking - Cast to: &lt; **&quot;true&quot; | &quot;h1&quot; | &quot;h2&quot; | &quot;h3&quot; | &quot;h4&quot; | &quot;h5&quot; | &quot;structured&quot; | &quot;s1&quot; | &quot;s2&quot; | &quot;s3&quot; | &quot;s4&quot; | &quot;s5&quot;|string** &gt;
+	// MarkdownChunking Opt-in markdown chunking.
+	//
+	// Supported values:
+	// - true
+	// - h1
+	// - h2
+	// - h3
+	// - h4
+	// - h5
+	// - structured
+	// - s1
+	// - s2
+	// - s3
+	// - s4
+	// - s5
+	//
+	// Note if you are expecting text return, the chunking is done by injecting character \u001D
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;true&quot; | &quot;h1&quot; | &quot;h2&quot; | &quot;h3&quot; | &quot;h4&quot; | &quot;h5&quot; | &quot;structured&quot; | &quot;s1&quot; | &quot;s2&quot; | &quot;s3&quot; | &quot;s4&quot; | &quot;s5&quot;|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	MarkdownChunking *PostTargetUrlJSONBody_MarkdownChunking `json:"markdownChunking,omitempty"`
 
-	// MaxTokens - Cast to: &lt; **number** &gt;
+	// MaxTokens Trim the response content at a maximum number of tokens.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Some validators will be applied on value(s): (v) =&gt; v &gt;= 500
 	MaxTokens *float64 `json:"maxTokens,omitempty"`
 
-	// NoCache - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// NoCache Ignores internal cache if this header is specified with a value.
+	//
+	// Equivalent to X-Cache-Tolerance: 0
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	NoCache *PseudoBooleanLoose0x0c `json:"noCache,omitempty"`
@@ -7153,7 +9185,11 @@ type PostTargetUrlJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	NoGfm *PostTargetUrlJSONBody_NoGfm `json:"noGfm,omitempty"`
 
-	// NoServiceWorker - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// NoServiceWorker Disable service workers when running the browser.
+	//
+	// Useful for bypassing service-worker-based caching or interception.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	NoServiceWorker *PseudoBooleanLoose0x0c `json:"noServiceWorker,omitempty"`
@@ -7163,7 +9199,13 @@ type PostTargetUrlJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Ocr *OCRPreferences0x25 `json:"ocr,omitempty"`
 
-	// Page Steer which page(s) to return for document files. See PageSelection.
+	// Page Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).
+	//
+	// 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.
+	//
+	// At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.
+	//
+	// Ignored when the target is not a document.
 	//
 	// - Cast to: &lt; **PageSelection** &gt;
 	//
@@ -7177,90 +9219,206 @@ type PostTargetUrlJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Pdf *PostTargetUrlJSONBody_Pdf `json:"pdf,omitempty"`
 
-	// PreloadUrl - Cast to: &lt; **string** &gt;
+	// PreloadUrl URL to preload before scraping.
+	//
+	// Ignored when no URL is provided.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	PreloadUrl *string `json:"preloadUrl,omitempty"`
 
-	// Preset - Cast to: &lt; **&quot;reader&quot; | &quot;index&quot; | &quot;research&quot; | &quot;agent&quot; | &quot;spider&quot; | &quot;ocr&quot; | &quot;ocr+&quot; | &quot;ocr++&quot; | &quot;pdf&quot; | &quot;pdf+&quot; | &quot;pdf++&quot;** &gt;
+	// Preset Apply a preset configuration for common scenarios.
+	//
+	// Supported presets:
+	// - reader: optimized for display to human users
+	// - index: optimized for semantic indexing
+	// - research: optimized for academic/research AI agents
+	// - agent: optimized for day-to-day AI agents
+	// - spider: optimized for recursive site crawling
+	//
+	// Preset values are applied only to options not explicitly set by the caller.
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;reader&quot; | &quot;index&quot; | &quot;research&quot; | &quot;agent&quot; | &quot;spider&quot; | &quot;ocr&quot; | &quot;ocr+&quot; | &quot;ocr++&quot; | &quot;pdf&quot; | &quot;pdf+&quot; | &quot;pdf++&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Preset *Enum0x14 `json:"preset,omitempty"`
 
-	// Proxy - Cast to: &lt; **string** &gt;
+	// Proxy Use a proxy server provided by us.
+	//
+	// Optionally specify two-letter country code.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Proxy *string `json:"proxy,omitempty"`
 
-	// ProxyResources - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// ProxyResources Whether to load resources like image/style/scripts via the proxy server.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ProxyResources *PseudoBooleanLoose0x0c `json:"proxyResources,omitempty"`
 
-	// ProxyUrl - Cast to: &lt; **string** &gt;
+	// ProxyUrl Specifies your custom proxy if you prefer to use one.
+	//
+	// Supported protocols:
+	// - http
+	// - https
+	// - socks4
+	// - socks5
+	//
+	// For authentication, https://user:pass@host:port
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ProxyUrl *string `json:"proxyUrl,omitempty"`
 
-	// Referer - Cast to: &lt; **string** &gt;
+	// Referer Specify referer for the page.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Referer *string `json:"referer,omitempty"`
 
-	// RemoveOverlay - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// RemoveOverlay Specify whether to remove overlay elements from the page.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RemoveOverlay *PseudoBooleanLoose0x0c `json:"removeOverlay,omitempty"`
 
-	// RemoveSelector - Cast to: &lt; **Array&lt;string&gt;** &gt;
+	// RemoveSelector Specifies a CSS selector to remove elements from the full html.
+	//
+	// Example `X-Remove-Selector: nav`
+	//
+	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RemoveSelector *[]string `json:"removeSelector,omitempty"`
 
-	// RespondTiming - Cast to: &lt; **&quot;html&quot; | &quot;visible-content&quot; | &quot;mutation-idle&quot; | &quot;resource-idle&quot; | &quot;media-idle&quot; | &quot;network-idle&quot;** &gt;
+	// RespondTiming Explicitly specify the respond timing. One of the following:
+	//
+	// - html: directly return unrendered HTML
+	// - visible-content: return immediately when any content becomes available
+	// - mutation-idle: wait for DOM mutations to settle and remain unchanged for at least 0.2s
+	// - resource-idle: wait for no additional resources that would affect page logic and content has SUCCEEDED loading in 0.5s
+	// - media-idle: wait for no additional resources, including media resources, has SUCCEEDED loading in 0.5s
+	// - network-idle: wait for full load of webpage, also known as networkidle0.
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;html&quot; | &quot;visible-content&quot; | &quot;mutation-idle&quot; | &quot;resource-idle&quot; | &quot;media-idle&quot; | &quot;network-idle&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RespondTiming *Enum0x26 `json:"respondTiming,omitempty"`
 
-	// RespondWith - Cast to: &lt; **&quot;content&quot; | &quot;markdown&quot; | &quot;html&quot; | &quot;text&quot; | &quot;pageshot&quot; | &quot;screenshot&quot; | &quot;vlm&quot; | &quot;readerlm-v2&quot; | &quot;frontmatter&quot; | &quot;readability&quot; | &quot;...|string** &gt;
+	// RespondWith Specifies the (non-default) form of the crawled data you prefer.
+	//
+	// Supported formats:
+	// - markdown
+	// - html
+	// - text
+	// - pageshot
+	// - screenshot
+	// - content
+	// - frontmatter
+	// - any combination of the above
+	// - vlm
+	// - jina-ocr-v1
+	// - jina-ocr
+	// - readerlm-v2
+	//
+	//
+	// Default: content
+	//
+	//
+	// - Cast to: &lt; **&quot;content&quot; | &quot;markdown&quot; | &quot;html&quot; | &quot;text&quot; | &quot;pageshot&quot; | &quot;screenshot&quot; | &quot;vlm&quot; | &quot;readerlm-v2&quot; | &quot;frontmatter&quot; | &quot;readability&quot; | &quot;...|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;content&#39;
 	RespondWith *PostTargetUrlJSONBody_RespondWith `json:"respondWith,omitempty"`
 
-	// RetainImages - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;alt&quot; | &quot;all_p&quot; | &quot;alt_p&quot;** &gt;
+	// RetainImages Image retention modes.
+	//
+	// Supported modes:
+	// - all: all images
+	// - none: no images
+	// - alt: only alt text
+	// - all_p: all images and with generated alt text
+	// - alt_p: only alt text and with generated alt
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;alt&quot; | &quot;all_p&quot; | &quot;alt_p&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;all&#39;
 	RetainImages *Enum0x12 `json:"retainImages,omitempty"`
 
-	// RetainLinks - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;text&quot; | &quot;gpt-oss&quot;** &gt;
+	// RetainLinks Link retention modes.
+	//
+	// Supported modes:
+	// - all: all links
+	// - none: no links
+	// - text: only link text
+	// - gpt-oss: gpt-oss link citation format `【{id}†.*】`
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;text&quot; | &quot;gpt-oss&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;all&#39;
 	RetainLinks *Enum0x15 `json:"retainLinks,omitempty"`
 
-	// RetainMedia - Cast to: &lt; **&quot;none&quot; | &quot;text&quot; | &quot;link&quot; | &quot;image&quot; | &quot;html&quot;** &gt;
+	// RetainMedia Media retention modes for video, audio, and embedded video iframes.
+	//
+	// Supported modes:
+	// - none: no media
+	// - text: plain label, e.g. `Video 1`
+	// - link: markdown link, e.g. `[Video 1](url)` (default)
+	// - image: markdown image syntax, e.g. `![Video 1](url)`
+	// - html: original HTML with irrelevant attributes (class, id, style, data-*, aria-*) stripped
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;none&quot; | &quot;text&quot; | &quot;link&quot; | &quot;image&quot; | &quot;html&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;link&#39;
 	RetainMedia *Enum0x13 `json:"retainMedia,omitempty"`
 
-	// RobotsTxt - Cast to: &lt; **PseudoBoolean|string** &gt;
+	// RobotsTxt Load and conform to the respective robot.txt on the target origin.
+	//
+	// Optionally specify a bot UA to check against.
+	//
+	//
+	//
+	// - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RobotsTxt *PostTargetUrlJSONBody_RobotsTxt `json:"robotsTxt,omitempty"`
 
-	// SetCookies - Cast to: &lt; **Array&lt;object|string&gt;** &gt;
+	// SetCookies Sets cookie(s) to the headless browser for your request.
+	//
+	// Syntax is the same with standard Set-Cookie
+	//
+	// - Cast to: &lt; **Array&lt;object|string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	SetCookies *[]PostTargetUrlJSONBody_SetCookies_Item `json:"setCookies,omitempty"`
 
-	// SkipCertVerification - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// SkipCertVerification Enable skipping SSL certificate verification. (violates security best practices)
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	SkipCertVerification *PseudoBooleanLoose0x0c `json:"skipCertVerification,omitempty"`
@@ -7270,19 +9428,31 @@ type PostTargetUrlJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	StorageState *StorageState0x1b `json:"storageState,omitempty"`
 
-	// TargetSelector - Cast to: &lt; **Array&lt;string&gt;** &gt;
+	// TargetSelector Specifies a CSS selector for return target instead of the full html.
+	//
+	// Implies `X-Wait-For-Selector: (same selector)`
+	//
+	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	TargetSelector *[]string `json:"targetSelector,omitempty"`
 
-	// Timeout - Cast to: &lt; **number** &gt;
+	// Timeout Specify timeout in seconds. Max 180.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Some validators will be applied on value(s): (v) =&gt; v &gt; 0 &amp;&amp; v &lt;= 180
 	Timeout *float64 `json:"timeout,omitempty"`
 
-	// TokenBudget - Cast to: &lt; **number** &gt;
+	// TokenBudget Specify a budget in tokens.
+	//
+	// If the resulting token cost exceeds the budget, the request is rejected.
+	//
+	// Note this parameter is ignored for the search endpoint.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	TokenBudget *float64 `json:"tokenBudget,omitempty"`
@@ -7292,7 +9462,22 @@ type PostTargetUrlJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Url *string `json:"url,omitempty"`
 
-	// UserAgent - Cast to: &lt; **string** &gt;
+	// UserAgent Override User-Agent.
+	//
+	// Several special values:
+	// - browser: use the internal browser UA
+	// - auto: pass-through your UA if it starts with `Mozilla/5.0`, otherwise use the internal browser UA
+	// - inherit / pass-through: use the User-Agent from the request context if applicable
+	// - bot: Use a pre-defined bot User-Agent from this service
+	// - diversify: Use a diversified browser User-Agent
+	//
+	// Or specify your own user agent string.
+	//
+	// Note: anonymous users specifying a browser UA will have no effect and will fall back to the internal browser UA.
+	//
+	// Default: browser
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	UserAgent *string `json:"userAgent,omitempty"`
@@ -7302,7 +9487,12 @@ type PostTargetUrlJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Viewport *Viewport0x1d `json:"viewport,omitempty"`
 
-	// WaitForSelector - Cast to: &lt; **Array&lt;string&gt;** &gt;
+	// WaitForSelector Specifies a CSS selector to wait for the appearance of such an element before returning.
+	//
+	// Example: `X-Wait-For-Selector: .content-block`
+	//
+	//
+	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WaitForSelector *[]string `json:"waitForSelector,omitempty"`
@@ -7312,32 +9502,48 @@ type PostTargetUrlJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	WebBotAuth *PostTargetUrlJSONBody_WebBotAuth `json:"webBotAuth,omitempty"`
 
-	// WithGeneratedAlt - Cast to: &lt; **PseudoBoolean** &gt;
+	// WithGeneratedAlt Enable automatic alt-text generating for images without an meaningful alt-text.
+	//
+	// Note: Does not work when `X-Respond-With` is specified
+	//
+	// - Cast to: &lt; **PseudoBoolean** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithGeneratedAlt *PseudoBoolean0x11 `json:"withGeneratedAlt,omitempty"`
 
-	// WithIframe - Cast to: &lt; **PseudoBoolean|string** &gt;
+	// WithIframe Enable filling iframe contents into main. (violates standards)
+	//
+	// - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithIframe *PostTargetUrlJSONBody_WithIframe `json:"withIframe,omitempty"`
 
-	// WithImagesSummary - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// WithImagesSummary Enable dedicated summary section for images on the page.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithImagesSummary *PseudoBooleanLoose0x0c `json:"withImagesSummary,omitempty"`
 
-	// WithLinksSummary - Cast to: &lt; **PseudoBoolean|string** &gt;
+	// WithLinksSummary Enable dedicated summary section for hyper links on the page.
+	//
+	// - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithLinksSummary *PostTargetUrlJSONBody_WithLinksSummary `json:"withLinksSummary,omitempty"`
 
-	// WithShadowDom - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// WithShadowDom Enable filling shadow dom contents into main. (violates standards)
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithShadowDom *PseudoBooleanLoose0x0c `json:"withShadowDom,omitempty"`
 
-	// ZeroDataRetention - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// ZeroDataRetention When set to 1, prevent the result of this request to be cached in the system.
+	//
+	//
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ZeroDataRetention *PseudoBooleanLoose0x0c `json:"zeroDataRetention,omitempty"`
@@ -7345,34 +9551,56 @@ type PostTargetUrlJSONBody struct {
 
 // PostTargetUrlFormdataBody defines parameters for PostTargetUrl.
 type PostTargetUrlFormdataBody struct {
-	// AssertStatusCode - Cast to: &lt; **number** &gt;
+	// AssertStatusCode Assert the HTTP status code of the crawled page. If the actual status code does not match the asserted one, the request is rejected with 422 Unprocessable Entity.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	AssertStatusCode *float64 `form:"assertStatusCode,omitempty" json:"assertStatusCode,omitempty"`
 
-	// Base - Cast to: &lt; **&quot;initial&quot; | &quot;final&quot;** &gt;
+	// Base Select base modes of relative URLs.
+	//
+	// Supported: initial, final
+	//
+	// - Cast to: &lt; **&quot;initial&quot; | &quot;final&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;final&#39;
 	Base *Enum0x0d `form:"base,omitempty" json:"base,omitempty"`
 
-	// CacheTolerance - Cast to: &lt; **number** &gt;
+	// CacheTolerance Sets internal cache tolerance in seconds if this header is specified with a integer.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	CacheTolerance *float64 `form:"cacheTolerance,omitempty" json:"cacheTolerance,omitempty"`
 
-	// DetachInvisibles - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// DetachInvisibles Temporarily detach elements with computed `display:none` before snapshotting, then restore them.
+	//
+	// Requires the browser engine and disables caching.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	DetachInvisibles *PseudoBooleanLoose0x0c `form:"detachInvisibles,omitempty" json:"detachInvisibles,omitempty"`
 
-	// Engine - Cast to: &lt; **&quot;auto&quot; | &quot;browser&quot; | &quot;curl&quot; | &quot;cf-browser-rendering&quot;|string** &gt;
+	// Engine Specify the engine to use for crawling.
+	//
+	// Supported: browser, direct, cf-browser-rendering
+	//
+	// - Cast to: &lt; **&quot;auto&quot; | &quot;browser&quot; | &quot;curl&quot; | &quot;cf-browser-rendering&quot;|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Engine *PostTargetUrlFormdataBody_Engine `form:"engine,omitempty" json:"engine,omitempty"`
 
-	// ExportStorageState - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// ExportStorageState Export the browser storage state (cookies and per-origin localStorage) accumulated during the crawl.
+	//
+	// When enabled, the JSON response includes a `storageState` field whose shape mirrors the `storageState` request option, so it can be fed back into a subsequent request.
+	//
+	// Requires the browser engine and disables caching.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ExportStorageState *PseudoBooleanLoose0x0c `form:"exportStorageState,omitempty" json:"exportStorageState,omitempty"`
@@ -7411,29 +9639,61 @@ type PostTargetUrlFormdataBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	JsonSchema interface{} `form:"jsonSchema,omitempty" json:"jsonSchema,omitempty"`
 
-	// KeepImgDataUrl - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// KeepImgDataUrl Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Img-Data-Url: true`
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	KeepImgDataUrl *PseudoBooleanLoose0x0c `form:"keepImgDataUrl,omitempty" json:"keepImgDataUrl,omitempty"`
 
-	// Locale - Cast to: &lt; **string** &gt;
+	// Locale Specify browser locale for the page.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Locale *string `form:"locale,omitempty" json:"locale,omitempty"`
 
-	// MarkdownChunking - Cast to: &lt; **&quot;true&quot; | &quot;h1&quot; | &quot;h2&quot; | &quot;h3&quot; | &quot;h4&quot; | &quot;h5&quot; | &quot;structured&quot; | &quot;s1&quot; | &quot;s2&quot; | &quot;s3&quot; | &quot;s4&quot; | &quot;s5&quot;|string** &gt;
+	// MarkdownChunking Opt-in markdown chunking.
+	//
+	// Supported values:
+	// - true
+	// - h1
+	// - h2
+	// - h3
+	// - h4
+	// - h5
+	// - structured
+	// - s1
+	// - s2
+	// - s3
+	// - s4
+	// - s5
+	//
+	// Note if you are expecting text return, the chunking is done by injecting character \u001D
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;true&quot; | &quot;h1&quot; | &quot;h2&quot; | &quot;h3&quot; | &quot;h4&quot; | &quot;h5&quot; | &quot;structured&quot; | &quot;s1&quot; | &quot;s2&quot; | &quot;s3&quot; | &quot;s4&quot; | &quot;s5&quot;|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	MarkdownChunking *PostTargetUrlFormdataBody_MarkdownChunking `form:"markdownChunking,omitempty" json:"markdownChunking,omitempty"`
 
-	// MaxTokens - Cast to: &lt; **number** &gt;
+	// MaxTokens Trim the response content at a maximum number of tokens.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Some validators will be applied on value(s): (v) =&gt; v &gt;= 500
 	MaxTokens *float64 `form:"maxTokens,omitempty" json:"maxTokens,omitempty"`
 
-	// NoCache - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// NoCache Ignores internal cache if this header is specified with a value.
+	//
+	// Equivalent to X-Cache-Tolerance: 0
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	NoCache *PseudoBooleanLoose0x0c `form:"noCache,omitempty" json:"noCache,omitempty"`
@@ -7443,12 +9703,22 @@ type PostTargetUrlFormdataBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	NoGfm *PostTargetUrlFormdataBody_NoGfm `form:"noGfm,omitempty" json:"noGfm,omitempty"`
 
-	// NoServiceWorker - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// NoServiceWorker Disable service workers when running the browser.
+	//
+	// Useful for bypassing service-worker-based caching or interception.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	NoServiceWorker *PseudoBooleanLoose0x0c `form:"noServiceWorker,omitempty" json:"noServiceWorker,omitempty"`
 
-	// Page Steer which page(s) to return for document files. See PageSelection.
+	// Page Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).
+	//
+	// 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.
+	//
+	// At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.
+	//
+	// Ignored when the target is not a document.
 	//
 	// - Cast to: &lt; **PageSelection** &gt;
 	//
@@ -7462,107 +9732,235 @@ type PostTargetUrlFormdataBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Pdf *PostTargetUrlFormdataBody_Pdf `form:"pdf,omitempty" json:"pdf,omitempty"`
 
-	// PreloadUrl - Cast to: &lt; **string** &gt;
+	// PreloadUrl URL to preload before scraping.
+	//
+	// Ignored when no URL is provided.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	PreloadUrl *string `form:"preloadUrl,omitempty" json:"preloadUrl,omitempty"`
 
-	// Preset - Cast to: &lt; **&quot;reader&quot; | &quot;index&quot; | &quot;research&quot; | &quot;agent&quot; | &quot;spider&quot; | &quot;ocr&quot; | &quot;ocr+&quot; | &quot;ocr++&quot; | &quot;pdf&quot; | &quot;pdf+&quot; | &quot;pdf++&quot;** &gt;
+	// Preset Apply a preset configuration for common scenarios.
+	//
+	// Supported presets:
+	// - reader: optimized for display to human users
+	// - index: optimized for semantic indexing
+	// - research: optimized for academic/research AI agents
+	// - agent: optimized for day-to-day AI agents
+	// - spider: optimized for recursive site crawling
+	//
+	// Preset values are applied only to options not explicitly set by the caller.
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;reader&quot; | &quot;index&quot; | &quot;research&quot; | &quot;agent&quot; | &quot;spider&quot; | &quot;ocr&quot; | &quot;ocr+&quot; | &quot;ocr++&quot; | &quot;pdf&quot; | &quot;pdf+&quot; | &quot;pdf++&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Preset *Enum0x14 `form:"preset,omitempty" json:"preset,omitempty"`
 
-	// Proxy - Cast to: &lt; **string** &gt;
+	// Proxy Use a proxy server provided by us.
+	//
+	// Optionally specify two-letter country code.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Proxy *string `form:"proxy,omitempty" json:"proxy,omitempty"`
 
-	// ProxyResources - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// ProxyResources Whether to load resources like image/style/scripts via the proxy server.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ProxyResources *PseudoBooleanLoose0x0c `form:"proxyResources,omitempty" json:"proxyResources,omitempty"`
 
-	// ProxyUrl - Cast to: &lt; **string** &gt;
+	// ProxyUrl Specifies your custom proxy if you prefer to use one.
+	//
+	// Supported protocols:
+	// - http
+	// - https
+	// - socks4
+	// - socks5
+	//
+	// For authentication, https://user:pass@host:port
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ProxyUrl *string `form:"proxyUrl,omitempty" json:"proxyUrl,omitempty"`
 
-	// Referer - Cast to: &lt; **string** &gt;
+	// Referer Specify referer for the page.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Referer *string `form:"referer,omitempty" json:"referer,omitempty"`
 
-	// RemoveOverlay - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// RemoveOverlay Specify whether to remove overlay elements from the page.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RemoveOverlay *PseudoBooleanLoose0x0c `form:"removeOverlay,omitempty" json:"removeOverlay,omitempty"`
 
-	// RemoveSelector - Cast to: &lt; **Array&lt;string&gt;** &gt;
+	// RemoveSelector Specifies a CSS selector to remove elements from the full html.
+	//
+	// Example `X-Remove-Selector: nav`
+	//
+	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RemoveSelector *string `form:"removeSelector,omitempty" json:"removeSelector,omitempty"`
 
-	// RespondTiming - Cast to: &lt; **&quot;html&quot; | &quot;visible-content&quot; | &quot;mutation-idle&quot; | &quot;resource-idle&quot; | &quot;media-idle&quot; | &quot;network-idle&quot;** &gt;
+	// RespondTiming Explicitly specify the respond timing. One of the following:
+	//
+	// - html: directly return unrendered HTML
+	// - visible-content: return immediately when any content becomes available
+	// - mutation-idle: wait for DOM mutations to settle and remain unchanged for at least 0.2s
+	// - resource-idle: wait for no additional resources that would affect page logic and content has SUCCEEDED loading in 0.5s
+	// - media-idle: wait for no additional resources, including media resources, has SUCCEEDED loading in 0.5s
+	// - network-idle: wait for full load of webpage, also known as networkidle0.
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;html&quot; | &quot;visible-content&quot; | &quot;mutation-idle&quot; | &quot;resource-idle&quot; | &quot;media-idle&quot; | &quot;network-idle&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RespondTiming *Enum0x26 `form:"respondTiming,omitempty" json:"respondTiming,omitempty"`
 
-	// RespondWith - Cast to: &lt; **&quot;content&quot; | &quot;markdown&quot; | &quot;html&quot; | &quot;text&quot; | &quot;pageshot&quot; | &quot;screenshot&quot; | &quot;vlm&quot; | &quot;readerlm-v2&quot; | &quot;frontmatter&quot; | &quot;readability&quot; | &quot;...|string** &gt;
+	// RespondWith Specifies the (non-default) form of the crawled data you prefer.
+	//
+	// Supported formats:
+	// - markdown
+	// - html
+	// - text
+	// - pageshot
+	// - screenshot
+	// - content
+	// - frontmatter
+	// - any combination of the above
+	// - vlm
+	// - jina-ocr-v1
+	// - jina-ocr
+	// - readerlm-v2
+	//
+	//
+	// Default: content
+	//
+	//
+	// - Cast to: &lt; **&quot;content&quot; | &quot;markdown&quot; | &quot;html&quot; | &quot;text&quot; | &quot;pageshot&quot; | &quot;screenshot&quot; | &quot;vlm&quot; | &quot;readerlm-v2&quot; | &quot;frontmatter&quot; | &quot;readability&quot; | &quot;...|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;content&#39;
 	RespondWith *PostTargetUrlFormdataBody_RespondWith `form:"respondWith,omitempty" json:"respondWith,omitempty"`
 
-	// RetainImages - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;alt&quot; | &quot;all_p&quot; | &quot;alt_p&quot;** &gt;
+	// RetainImages Image retention modes.
+	//
+	// Supported modes:
+	// - all: all images
+	// - none: no images
+	// - alt: only alt text
+	// - all_p: all images and with generated alt text
+	// - alt_p: only alt text and with generated alt
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;alt&quot; | &quot;all_p&quot; | &quot;alt_p&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;all&#39;
 	RetainImages *Enum0x12 `form:"retainImages,omitempty" json:"retainImages,omitempty"`
 
-	// RetainLinks - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;text&quot; | &quot;gpt-oss&quot;** &gt;
+	// RetainLinks Link retention modes.
+	//
+	// Supported modes:
+	// - all: all links
+	// - none: no links
+	// - text: only link text
+	// - gpt-oss: gpt-oss link citation format `【{id}†.*】`
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;text&quot; | &quot;gpt-oss&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;all&#39;
 	RetainLinks *Enum0x15 `form:"retainLinks,omitempty" json:"retainLinks,omitempty"`
 
-	// RetainMedia - Cast to: &lt; **&quot;none&quot; | &quot;text&quot; | &quot;link&quot; | &quot;image&quot; | &quot;html&quot;** &gt;
+	// RetainMedia Media retention modes for video, audio, and embedded video iframes.
+	//
+	// Supported modes:
+	// - none: no media
+	// - text: plain label, e.g. `Video 1`
+	// - link: markdown link, e.g. `[Video 1](url)` (default)
+	// - image: markdown image syntax, e.g. `![Video 1](url)`
+	// - html: original HTML with irrelevant attributes (class, id, style, data-*, aria-*) stripped
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;none&quot; | &quot;text&quot; | &quot;link&quot; | &quot;image&quot; | &quot;html&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;link&#39;
 	RetainMedia *Enum0x13 `form:"retainMedia,omitempty" json:"retainMedia,omitempty"`
 
-	// RobotsTxt - Cast to: &lt; **PseudoBoolean|string** &gt;
+	// RobotsTxt Load and conform to the respective robot.txt on the target origin.
+	//
+	// Optionally specify a bot UA to check against.
+	//
+	//
+	//
+	// - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RobotsTxt *PostTargetUrlFormdataBody_RobotsTxt `form:"robotsTxt,omitempty" json:"robotsTxt,omitempty"`
 
-	// SetCookies - Cast to: &lt; **Array&lt;object|string&gt;** &gt;
+	// SetCookies Sets cookie(s) to the headless browser for your request.
+	//
+	// Syntax is the same with standard Set-Cookie
+	//
+	// - Cast to: &lt; **Array&lt;object|string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	SetCookies *PostTargetUrlFormdataBody_SetCookies `form:"setCookies,omitempty" json:"setCookies,omitempty"`
 
-	// SkipCertVerification - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// SkipCertVerification Enable skipping SSL certificate verification. (violates security best practices)
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	SkipCertVerification *PseudoBooleanLoose0x0c `form:"skipCertVerification,omitempty" json:"skipCertVerification,omitempty"`
 
-	// TargetSelector - Cast to: &lt; **Array&lt;string&gt;** &gt;
+	// TargetSelector Specifies a CSS selector for return target instead of the full html.
+	//
+	// Implies `X-Wait-For-Selector: (same selector)`
+	//
+	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	TargetSelector *string `form:"targetSelector,omitempty" json:"targetSelector,omitempty"`
 
-	// Timeout - Cast to: &lt; **number** &gt;
+	// Timeout Specify timeout in seconds. Max 180.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Some validators will be applied on value(s): (v) =&gt; v &gt; 0 &amp;&amp; v &lt;= 180
 	Timeout *float64 `form:"timeout,omitempty" json:"timeout,omitempty"`
 
-	// TokenBudget - Cast to: &lt; **number** &gt;
+	// TokenBudget Specify a budget in tokens.
+	//
+	// If the resulting token cost exceeds the budget, the request is rejected.
+	//
+	// Note this parameter is ignored for the search endpoint.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	TokenBudget *float64 `form:"tokenBudget,omitempty" json:"tokenBudget,omitempty"`
@@ -7572,12 +9970,32 @@ type PostTargetUrlFormdataBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Url *string `form:"url,omitempty" json:"url,omitempty"`
 
-	// UserAgent - Cast to: &lt; **string** &gt;
+	// UserAgent Override User-Agent.
+	//
+	// Several special values:
+	// - browser: use the internal browser UA
+	// - auto: pass-through your UA if it starts with `Mozilla/5.0`, otherwise use the internal browser UA
+	// - inherit / pass-through: use the User-Agent from the request context if applicable
+	// - bot: Use a pre-defined bot User-Agent from this service
+	// - diversify: Use a diversified browser User-Agent
+	//
+	// Or specify your own user agent string.
+	//
+	// Note: anonymous users specifying a browser UA will have no effect and will fall back to the internal browser UA.
+	//
+	// Default: browser
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	UserAgent *string `form:"userAgent,omitempty" json:"userAgent,omitempty"`
 
-	// WaitForSelector - Cast to: &lt; **Array&lt;string&gt;** &gt;
+	// WaitForSelector Specifies a CSS selector to wait for the appearance of such an element before returning.
+	//
+	// Example: `X-Wait-For-Selector: .content-block`
+	//
+	//
+	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WaitForSelector *string `form:"waitForSelector,omitempty" json:"waitForSelector,omitempty"`
@@ -7587,32 +10005,48 @@ type PostTargetUrlFormdataBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	WebBotAuth *PostTargetUrlFormdataBody_WebBotAuth `form:"webBotAuth,omitempty" json:"webBotAuth,omitempty"`
 
-	// WithGeneratedAlt - Cast to: &lt; **PseudoBoolean** &gt;
+	// WithGeneratedAlt Enable automatic alt-text generating for images without an meaningful alt-text.
+	//
+	// Note: Does not work when `X-Respond-With` is specified
+	//
+	// - Cast to: &lt; **PseudoBoolean** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithGeneratedAlt *PseudoBoolean0x11 `form:"withGeneratedAlt,omitempty" json:"withGeneratedAlt,omitempty"`
 
-	// WithIframe - Cast to: &lt; **PseudoBoolean|string** &gt;
+	// WithIframe Enable filling iframe contents into main. (violates standards)
+	//
+	// - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithIframe *PostTargetUrlFormdataBody_WithIframe `form:"withIframe,omitempty" json:"withIframe,omitempty"`
 
-	// WithImagesSummary - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// WithImagesSummary Enable dedicated summary section for images on the page.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithImagesSummary *PseudoBooleanLoose0x0c `form:"withImagesSummary,omitempty" json:"withImagesSummary,omitempty"`
 
-	// WithLinksSummary - Cast to: &lt; **PseudoBoolean|string** &gt;
+	// WithLinksSummary Enable dedicated summary section for hyper links on the page.
+	//
+	// - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithLinksSummary *PostTargetUrlFormdataBody_WithLinksSummary `form:"withLinksSummary,omitempty" json:"withLinksSummary,omitempty"`
 
-	// WithShadowDom - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// WithShadowDom Enable filling shadow dom contents into main. (violates standards)
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithShadowDom *PseudoBooleanLoose0x0c `form:"withShadowDom,omitempty" json:"withShadowDom,omitempty"`
 
-	// ZeroDataRetention - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// ZeroDataRetention When set to 1, prevent the result of this request to be cached in the system.
+	//
+	//
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ZeroDataRetention *PseudoBooleanLoose0x0c `form:"zeroDataRetention,omitempty" json:"zeroDataRetention,omitempty"`
@@ -7620,19 +10054,27 @@ type PostTargetUrlFormdataBody struct {
 
 // PostTargetUrlMultipartBody defines parameters for PostTargetUrl.
 type PostTargetUrlMultipartBody struct {
-	// AssertStatusCode - Cast to: &lt; **number** &gt;
+	// AssertStatusCode Assert the HTTP status code of the crawled page. If the actual status code does not match the asserted one, the request is rejected with 422 Unprocessable Entity.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	AssertStatusCode *float64 `json:"assertStatusCode,omitempty"`
 
-	// Base - Cast to: &lt; **&quot;initial&quot; | &quot;final&quot;** &gt;
+	// Base Select base modes of relative URLs.
+	//
+	// Supported: initial, final
+	//
+	// - Cast to: &lt; **&quot;initial&quot; | &quot;final&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;final&#39;
 	Base *Enum0x0d `json:"base,omitempty"`
 
-	// CacheTolerance - Cast to: &lt; **number** &gt;
+	// CacheTolerance Sets internal cache tolerance in seconds if this header is specified with a integer.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	CacheTolerance *float64 `json:"cacheTolerance,omitempty"`
@@ -7642,17 +10084,31 @@ type PostTargetUrlMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	CustomHeader *map[string]string `json:"customHeader,omitempty"`
 
-	// DetachInvisibles - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// DetachInvisibles Temporarily detach elements with computed `display:none` before snapshotting, then restore them.
+	//
+	// Requires the browser engine and disables caching.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	DetachInvisibles *PseudoBooleanLoose0x0c `json:"detachInvisibles,omitempty"`
 
-	// Engine - Cast to: &lt; **&quot;auto&quot; | &quot;browser&quot; | &quot;curl&quot; | &quot;cf-browser-rendering&quot;|string** &gt;
+	// Engine Specify the engine to use for crawling.
+	//
+	// Supported: browser, direct, cf-browser-rendering
+	//
+	// - Cast to: &lt; **&quot;auto&quot; | &quot;browser&quot; | &quot;curl&quot; | &quot;cf-browser-rendering&quot;|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Engine *PostTargetUrlMultipartBody_Engine `json:"engine,omitempty"`
 
-	// ExportStorageState - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// ExportStorageState Export the browser storage state (cookies and per-origin localStorage) accumulated during the crawl.
+	//
+	// When enabled, the JSON response includes a `storageState` field whose shape mirrors the `storageState` request option, so it can be fed back into a subsequent request.
+	//
+	// Requires the browser engine and disables caching.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ExportStorageState *PseudoBooleanLoose0x0c `json:"exportStorageState,omitempty"`
@@ -7691,12 +10147,18 @@ type PostTargetUrlMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	JsonSchema interface{} `json:"jsonSchema,omitempty"`
 
-	// KeepImgDataUrl - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// KeepImgDataUrl Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Img-Data-Url: true`
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	KeepImgDataUrl *PseudoBooleanLoose0x0c `json:"keepImgDataUrl,omitempty"`
 
-	// Locale - Cast to: &lt; **string** &gt;
+	// Locale Specify browser locale for the page.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Locale *string `json:"locale,omitempty"`
@@ -7706,19 +10168,45 @@ type PostTargetUrlMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Markdown *TurnDownTweakableOptions0x24 `json:"markdown,omitempty"`
 
-	// MarkdownChunking - Cast to: &lt; **&quot;true&quot; | &quot;h1&quot; | &quot;h2&quot; | &quot;h3&quot; | &quot;h4&quot; | &quot;h5&quot; | &quot;structured&quot; | &quot;s1&quot; | &quot;s2&quot; | &quot;s3&quot; | &quot;s4&quot; | &quot;s5&quot;|string** &gt;
+	// MarkdownChunking Opt-in markdown chunking.
+	//
+	// Supported values:
+	// - true
+	// - h1
+	// - h2
+	// - h3
+	// - h4
+	// - h5
+	// - structured
+	// - s1
+	// - s2
+	// - s3
+	// - s4
+	// - s5
+	//
+	// Note if you are expecting text return, the chunking is done by injecting character \u001D
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;true&quot; | &quot;h1&quot; | &quot;h2&quot; | &quot;h3&quot; | &quot;h4&quot; | &quot;h5&quot; | &quot;structured&quot; | &quot;s1&quot; | &quot;s2&quot; | &quot;s3&quot; | &quot;s4&quot; | &quot;s5&quot;|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	MarkdownChunking *PostTargetUrlMultipartBody_MarkdownChunking `json:"markdownChunking,omitempty"`
 
-	// MaxTokens - Cast to: &lt; **number** &gt;
+	// MaxTokens Trim the response content at a maximum number of tokens.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Some validators will be applied on value(s): (v) =&gt; v &gt;= 500
 	MaxTokens *float64 `json:"maxTokens,omitempty"`
 
-	// NoCache - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// NoCache Ignores internal cache if this header is specified with a value.
+	//
+	// Equivalent to X-Cache-Tolerance: 0
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	NoCache *PseudoBooleanLoose0x0c `json:"noCache,omitempty"`
@@ -7728,7 +10216,11 @@ type PostTargetUrlMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	NoGfm *PostTargetUrlMultipartBody_NoGfm `json:"noGfm,omitempty"`
 
-	// NoServiceWorker - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// NoServiceWorker Disable service workers when running the browser.
+	//
+	// Useful for bypassing service-worker-based caching or interception.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	NoServiceWorker *PseudoBooleanLoose0x0c `json:"noServiceWorker,omitempty"`
@@ -7738,7 +10230,13 @@ type PostTargetUrlMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Ocr *OCRPreferences0x25 `json:"ocr,omitempty"`
 
-	// Page Steer which page(s) to return for document files. See PageSelection.
+	// Page Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).
+	//
+	// 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.
+	//
+	// At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.
+	//
+	// Ignored when the target is not a document.
 	//
 	// - Cast to: &lt; **PageSelection** &gt;
 	//
@@ -7752,90 +10250,206 @@ type PostTargetUrlMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Pdf *PostTargetUrlMultipartBody_Pdf `json:"pdf,omitempty"`
 
-	// PreloadUrl - Cast to: &lt; **string** &gt;
+	// PreloadUrl URL to preload before scraping.
+	//
+	// Ignored when no URL is provided.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	PreloadUrl *string `json:"preloadUrl,omitempty"`
 
-	// Preset - Cast to: &lt; **&quot;reader&quot; | &quot;index&quot; | &quot;research&quot; | &quot;agent&quot; | &quot;spider&quot; | &quot;ocr&quot; | &quot;ocr+&quot; | &quot;ocr++&quot; | &quot;pdf&quot; | &quot;pdf+&quot; | &quot;pdf++&quot;** &gt;
+	// Preset Apply a preset configuration for common scenarios.
+	//
+	// Supported presets:
+	// - reader: optimized for display to human users
+	// - index: optimized for semantic indexing
+	// - research: optimized for academic/research AI agents
+	// - agent: optimized for day-to-day AI agents
+	// - spider: optimized for recursive site crawling
+	//
+	// Preset values are applied only to options not explicitly set by the caller.
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;reader&quot; | &quot;index&quot; | &quot;research&quot; | &quot;agent&quot; | &quot;spider&quot; | &quot;ocr&quot; | &quot;ocr+&quot; | &quot;ocr++&quot; | &quot;pdf&quot; | &quot;pdf+&quot; | &quot;pdf++&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Preset *Enum0x14 `json:"preset,omitempty"`
 
-	// Proxy - Cast to: &lt; **string** &gt;
+	// Proxy Use a proxy server provided by us.
+	//
+	// Optionally specify two-letter country code.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Proxy *string `json:"proxy,omitempty"`
 
-	// ProxyResources - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// ProxyResources Whether to load resources like image/style/scripts via the proxy server.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ProxyResources *PseudoBooleanLoose0x0c `json:"proxyResources,omitempty"`
 
-	// ProxyUrl - Cast to: &lt; **string** &gt;
+	// ProxyUrl Specifies your custom proxy if you prefer to use one.
+	//
+	// Supported protocols:
+	// - http
+	// - https
+	// - socks4
+	// - socks5
+	//
+	// For authentication, https://user:pass@host:port
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ProxyUrl *string `json:"proxyUrl,omitempty"`
 
-	// Referer - Cast to: &lt; **string** &gt;
+	// Referer Specify referer for the page.
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	Referer *string `json:"referer,omitempty"`
 
-	// RemoveOverlay - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// RemoveOverlay Specify whether to remove overlay elements from the page.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RemoveOverlay *PseudoBooleanLoose0x0c `json:"removeOverlay,omitempty"`
 
-	// RemoveSelector - Cast to: &lt; **Array&lt;string&gt;** &gt;
+	// RemoveSelector Specifies a CSS selector to remove elements from the full html.
+	//
+	// Example `X-Remove-Selector: nav`
+	//
+	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RemoveSelector *[]string `json:"removeSelector,omitempty"`
 
-	// RespondTiming - Cast to: &lt; **&quot;html&quot; | &quot;visible-content&quot; | &quot;mutation-idle&quot; | &quot;resource-idle&quot; | &quot;media-idle&quot; | &quot;network-idle&quot;** &gt;
+	// RespondTiming Explicitly specify the respond timing. One of the following:
+	//
+	// - html: directly return unrendered HTML
+	// - visible-content: return immediately when any content becomes available
+	// - mutation-idle: wait for DOM mutations to settle and remain unchanged for at least 0.2s
+	// - resource-idle: wait for no additional resources that would affect page logic and content has SUCCEEDED loading in 0.5s
+	// - media-idle: wait for no additional resources, including media resources, has SUCCEEDED loading in 0.5s
+	// - network-idle: wait for full load of webpage, also known as networkidle0.
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;html&quot; | &quot;visible-content&quot; | &quot;mutation-idle&quot; | &quot;resource-idle&quot; | &quot;media-idle&quot; | &quot;network-idle&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RespondTiming *Enum0x26 `json:"respondTiming,omitempty"`
 
-	// RespondWith - Cast to: &lt; **&quot;content&quot; | &quot;markdown&quot; | &quot;html&quot; | &quot;text&quot; | &quot;pageshot&quot; | &quot;screenshot&quot; | &quot;vlm&quot; | &quot;readerlm-v2&quot; | &quot;frontmatter&quot; | &quot;readability&quot; | &quot;...|string** &gt;
+	// RespondWith Specifies the (non-default) form of the crawled data you prefer.
+	//
+	// Supported formats:
+	// - markdown
+	// - html
+	// - text
+	// - pageshot
+	// - screenshot
+	// - content
+	// - frontmatter
+	// - any combination of the above
+	// - vlm
+	// - jina-ocr-v1
+	// - jina-ocr
+	// - readerlm-v2
+	//
+	//
+	// Default: content
+	//
+	//
+	// - Cast to: &lt; **&quot;content&quot; | &quot;markdown&quot; | &quot;html&quot; | &quot;text&quot; | &quot;pageshot&quot; | &quot;screenshot&quot; | &quot;vlm&quot; | &quot;readerlm-v2&quot; | &quot;frontmatter&quot; | &quot;readability&quot; | &quot;...|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;content&#39;
 	RespondWith *PostTargetUrlMultipartBody_RespondWith `json:"respondWith,omitempty"`
 
-	// RetainImages - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;alt&quot; | &quot;all_p&quot; | &quot;alt_p&quot;** &gt;
+	// RetainImages Image retention modes.
+	//
+	// Supported modes:
+	// - all: all images
+	// - none: no images
+	// - alt: only alt text
+	// - all_p: all images and with generated alt text
+	// - alt_p: only alt text and with generated alt
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;alt&quot; | &quot;all_p&quot; | &quot;alt_p&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;all&#39;
 	RetainImages *Enum0x12 `json:"retainImages,omitempty"`
 
-	// RetainLinks - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;text&quot; | &quot;gpt-oss&quot;** &gt;
+	// RetainLinks Link retention modes.
+	//
+	// Supported modes:
+	// - all: all links
+	// - none: no links
+	// - text: only link text
+	// - gpt-oss: gpt-oss link citation format `【{id}†.*】`
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;text&quot; | &quot;gpt-oss&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;all&#39;
 	RetainLinks *Enum0x15 `json:"retainLinks,omitempty"`
 
-	// RetainMedia - Cast to: &lt; **&quot;none&quot; | &quot;text&quot; | &quot;link&quot; | &quot;image&quot; | &quot;html&quot;** &gt;
+	// RetainMedia Media retention modes for video, audio, and embedded video iframes.
+	//
+	// Supported modes:
+	// - none: no media
+	// - text: plain label, e.g. `Video 1`
+	// - link: markdown link, e.g. `[Video 1](url)` (default)
+	// - image: markdown image syntax, e.g. `![Video 1](url)`
+	// - html: original HTML with irrelevant attributes (class, id, style, data-*, aria-*) stripped
+	//
+	//
+	//
+	// - Cast to: &lt; **&quot;none&quot; | &quot;text&quot; | &quot;link&quot; | &quot;image&quot; | &quot;html&quot;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Defaults to: &#39;link&#39;
 	RetainMedia *Enum0x13 `json:"retainMedia,omitempty"`
 
-	// RobotsTxt - Cast to: &lt; **PseudoBoolean|string** &gt;
+	// RobotsTxt Load and conform to the respective robot.txt on the target origin.
+	//
+	// Optionally specify a bot UA to check against.
+	//
+	//
+	//
+	// - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	RobotsTxt *PostTargetUrlMultipartBody_RobotsTxt `json:"robotsTxt,omitempty"`
 
-	// SetCookies - Cast to: &lt; **Array&lt;object|string&gt;** &gt;
+	// SetCookies Sets cookie(s) to the headless browser for your request.
+	//
+	// Syntax is the same with standard Set-Cookie
+	//
+	// - Cast to: &lt; **Array&lt;object|string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	SetCookies *[]PostTargetUrlMultipartBody_SetCookies_Item `json:"setCookies,omitempty"`
 
-	// SkipCertVerification - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// SkipCertVerification Enable skipping SSL certificate verification. (violates security best practices)
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	SkipCertVerification *PseudoBooleanLoose0x0c `json:"skipCertVerification,omitempty"`
@@ -7845,19 +10459,31 @@ type PostTargetUrlMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	StorageState *StorageState0x1b `json:"storageState,omitempty"`
 
-	// TargetSelector - Cast to: &lt; **Array&lt;string&gt;** &gt;
+	// TargetSelector Specifies a CSS selector for return target instead of the full html.
+	//
+	// Implies `X-Wait-For-Selector: (same selector)`
+	//
+	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	TargetSelector *[]string `json:"targetSelector,omitempty"`
 
-	// Timeout - Cast to: &lt; **number** &gt;
+	// Timeout Specify timeout in seconds. Max 180.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	//
 	// - Some validators will be applied on value(s): (v) =&gt; v &gt; 0 &amp;&amp; v &lt;= 180
 	Timeout *float64 `json:"timeout,omitempty"`
 
-	// TokenBudget - Cast to: &lt; **number** &gt;
+	// TokenBudget Specify a budget in tokens.
+	//
+	// If the resulting token cost exceeds the budget, the request is rejected.
+	//
+	// Note this parameter is ignored for the search endpoint.
+	//
+	// - Cast to: &lt; **number** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	TokenBudget *float64 `json:"tokenBudget,omitempty"`
@@ -7867,7 +10493,22 @@ type PostTargetUrlMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Url *string `json:"url,omitempty"`
 
-	// UserAgent - Cast to: &lt; **string** &gt;
+	// UserAgent Override User-Agent.
+	//
+	// Several special values:
+	// - browser: use the internal browser UA
+	// - auto: pass-through your UA if it starts with `Mozilla/5.0`, otherwise use the internal browser UA
+	// - inherit / pass-through: use the User-Agent from the request context if applicable
+	// - bot: Use a pre-defined bot User-Agent from this service
+	// - diversify: Use a diversified browser User-Agent
+	//
+	// Or specify your own user agent string.
+	//
+	// Note: anonymous users specifying a browser UA will have no effect and will fall back to the internal browser UA.
+	//
+	// Default: browser
+	//
+	// - Cast to: &lt; **string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	UserAgent *string `json:"userAgent,omitempty"`
@@ -7877,7 +10518,12 @@ type PostTargetUrlMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	Viewport *Viewport0x1d `json:"viewport,omitempty"`
 
-	// WaitForSelector - Cast to: &lt; **Array&lt;string&gt;** &gt;
+	// WaitForSelector Specifies a CSS selector to wait for the appearance of such an element before returning.
+	//
+	// Example: `X-Wait-For-Selector: .content-block`
+	//
+	//
+	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WaitForSelector *[]string `json:"waitForSelector,omitempty"`
@@ -7887,32 +10533,48 @@ type PostTargetUrlMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	WebBotAuth *PostTargetUrlMultipartBody_WebBotAuth `json:"webBotAuth,omitempty"`
 
-	// WithGeneratedAlt - Cast to: &lt; **PseudoBoolean** &gt;
+	// WithGeneratedAlt Enable automatic alt-text generating for images without an meaningful alt-text.
+	//
+	// Note: Does not work when `X-Respond-With` is specified
+	//
+	// - Cast to: &lt; **PseudoBoolean** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithGeneratedAlt *PseudoBoolean0x11 `json:"withGeneratedAlt,omitempty"`
 
-	// WithIframe - Cast to: &lt; **PseudoBoolean|string** &gt;
+	// WithIframe Enable filling iframe contents into main. (violates standards)
+	//
+	// - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithIframe *PostTargetUrlMultipartBody_WithIframe `json:"withIframe,omitempty"`
 
-	// WithImagesSummary - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// WithImagesSummary Enable dedicated summary section for images on the page.
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithImagesSummary *PseudoBooleanLoose0x0c `json:"withImagesSummary,omitempty"`
 
-	// WithLinksSummary - Cast to: &lt; **PseudoBoolean|string** &gt;
+	// WithLinksSummary Enable dedicated summary section for hyper links on the page.
+	//
+	// - Cast to: &lt; **PseudoBoolean|string** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithLinksSummary *PostTargetUrlMultipartBody_WithLinksSummary `json:"withLinksSummary,omitempty"`
 
-	// WithShadowDom - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// WithShadowDom Enable filling shadow dom contents into main. (violates standards)
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	WithShadowDom *PseudoBooleanLoose0x0c `json:"withShadowDom,omitempty"`
 
-	// ZeroDataRetention - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	// ZeroDataRetention When set to 1, prevent the result of this request to be cached in the system.
+	//
+	//
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	ZeroDataRetention *PseudoBooleanLoose0x0c `json:"zeroDataRetention,omitempty"`
@@ -8009,13 +10671,29 @@ type PostTargetUrlParams struct {
 	// - text/plain
 	Accept *string `json:"Accept,omitempty"`
 
-	// XCacheTolerance Sets internal cache tolerance in seconds if this header is specified with a integer.
-	XCacheTolerance *string `json:"X-Cache-Tolerance,omitempty"`
-
-	// XNoCache Ignores internal cache if this header is specified with a value.
+	// XPreloadUrl URL to preload before scraping.
 	//
-	// Equivalent to X-Cache-Tolerance: 0
-	XNoCache *string `json:"X-No-Cache,omitempty"`
+	// Ignored when no URL is provided.
+	XPreloadUrl *string `json:"X-Preload-Url,omitempty"`
+
+	// XNoServiceWorker Disable service workers when running the browser.
+	//
+	// Useful for bypassing service-worker-based caching or interception.
+	XNoServiceWorker *string `json:"X-No-Service-Worker,omitempty"`
+
+	// XBase Select base modes of relative URLs.
+	//
+	// Supported: initial, final
+	XBase *string `json:"X-Base,omitempty"`
+
+	// XPage Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).
+	//
+	// 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.
+	//
+	// At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.
+	//
+	// Ignored when the target is not a document.
+	XPage *string `json:"X-Page,omitempty"`
 
 	// XRespondWith Specifies the (non-default) form of the crawled data you prefer.
 	//
@@ -8037,87 +10715,10 @@ type PostTargetUrlParams struct {
 	// Default: content
 	XRespondWith *string `json:"X-Respond-With,omitempty"`
 
-	// XWaitForSelector Specifies a CSS selector to wait for the appearance of such an element before returning.
-	//
-	// Example: `X-Wait-For-Selector: .content-block`
-	XWaitForSelector *string `json:"X-Wait-For-Selector,omitempty"`
-
-	// XTargetSelector Specifies a CSS selector for return target instead of the full html.
-	//
-	// Implies `X-Wait-For-Selector: (same selector)`
-	XTargetSelector *string `json:"X-Target-Selector,omitempty"`
-
-	// XRemoveSelector Specifies a CSS selector to remove elements from the full html.
-	//
-	// Example `X-Remove-Selector: nav`
-	XRemoveSelector *string `json:"X-Remove-Selector,omitempty"`
-
-	// XKeepImgDataUrl Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)
-	//
-	// Example `X-Keep-Img-Data-Url: true`
-	XKeepImgDataUrl *string `json:"X-Keep-Img-Data-Url,omitempty"`
-
-	// XProxyUrl Specifies your custom proxy if you prefer to use one.
-	//
-	// Supported protocols:
-	// - http
-	// - https
-	// - socks4
-	// - socks5
-	//
-	// For authentication, https://user:pass@host:port
-	XProxyUrl *string `json:"X-Proxy-Url,omitempty"`
-
-	// XProxyResources Whether to load resources like image/style/scripts via the proxy server.
-	XProxyResources *string `json:"X-Proxy-Resources,omitempty"`
-
-	// XProxy Use a proxy server provided by us.
-	//
-	// Optionally specify two-letter country code.
-	XProxy *string `json:"X-Proxy,omitempty"`
-
-	// XRobotsTxt Load and conform to the respective robot.txt on the target origin.
-	//
-	// Optionally specify a bot UA to check against.
-	//
-	XRobotsTxt *string `json:"X-Robots-Txt,omitempty"`
-
-	// DNT When set to 1, prevent the result of this request to be cached in the system.
-	//
-	DNT *string `json:"DNT,omitempty"`
-
-	// XSetCookie Sets cookie(s) to the headless browser for your request.
-	//
-	// Syntax is the same with standard Set-Cookie
-	XSetCookie *string `json:"X-Set-Cookie,omitempty"`
-
-	// XExportStorageState Export the browser storage state (cookies and per-origin localStorage) accumulated during the crawl.
-	//
-	// When enabled, the JSON response includes a `storageState` field whose shape mirrors the `storageState` request option, so it can be fed back into a subsequent request.
-	//
-	// Requires the browser engine and disables caching.
-	XExportStorageState *string `json:"X-Export-Storage-State,omitempty"`
-
 	// XWithGeneratedAlt Enable automatic alt-text generating for images without an meaningful alt-text.
 	//
 	// Note: Does not work when `X-Respond-With` is specified
 	XWithGeneratedAlt *string `json:"X-With-Generated-Alt,omitempty"`
-
-	// XWithImagesSummary Enable dedicated summary section for images on the page.
-	XWithImagesSummary *string `json:"X-With-Images-Summary,omitempty"`
-
-	// XWithLinksSummary Enable dedicated summary section for hyper links on the page.
-	XWithLinksSummary *string `json:"X-With-links-Summary,omitempty"`
-
-	// XRetainLinks Link retention modes.
-	//
-	// Supported modes:
-	// - all: all links
-	// - none: no links
-	// - text: only link text
-	// - gpt-oss: gpt-oss link citation format `【{id}†.*】`
-	//
-	XRetainLinks *string `json:"X-Retain-Links,omitempty"`
 
 	// XRetainImages Image retention modes.
 	//
@@ -8154,6 +10755,58 @@ type PostTargetUrlParams struct {
 	//
 	XPreset *string `json:"X-Preset,omitempty"`
 
+	// XRetainLinks Link retention modes.
+	//
+	// Supported modes:
+	// - all: all links
+	// - none: no links
+	// - text: only link text
+	// - gpt-oss: gpt-oss link citation format `【{id}†.*】`
+	//
+	XRetainLinks *string `json:"X-Retain-Links,omitempty"`
+
+	// XWithLinksSummary Enable dedicated summary section for hyper links on the page.
+	XWithLinksSummary *string `json:"X-With-Links-Summary,omitempty"`
+
+	// XWithImagesSummary Enable dedicated summary section for images on the page.
+	XWithImagesSummary *string `json:"X-With-Images-Summary,omitempty"`
+
+	// XNoCache Ignores internal cache if this header is specified with a value.
+	//
+	// Equivalent to X-Cache-Tolerance: 0
+	XNoCache *string `json:"X-No-Cache,omitempty"`
+
+	// XRemoveOverlay Specify whether to remove overlay elements from the page.
+	XRemoveOverlay *string `json:"X-Remove-Overlay,omitempty"`
+
+	// XDetachInvisibles Temporarily detach elements with computed `display:none` before snapshotting, then restore them.
+	//
+	// Requires the browser engine and disables caching.
+	XDetachInvisibles *string `json:"X-Detach-Invisibles,omitempty"`
+
+	// XCacheTolerance Sets internal cache tolerance in seconds if this header is specified with a integer.
+	XCacheTolerance *string `json:"X-Cache-Tolerance,omitempty"`
+
+	// XTargetSelector Specifies a CSS selector for return target instead of the full html.
+	//
+	// Implies `X-Wait-For-Selector: (same selector)`
+	XTargetSelector *string `json:"X-Target-Selector,omitempty"`
+
+	// XWaitForSelector Specifies a CSS selector to wait for the appearance of such an element before returning.
+	//
+	// Example: `X-Wait-For-Selector: .content-block`
+	XWaitForSelector *string `json:"X-Wait-For-Selector,omitempty"`
+
+	// XRemoveSelector Specifies a CSS selector to remove elements from the full html.
+	//
+	// Example `X-Remove-Selector: nav`
+	XRemoveSelector *string `json:"X-Remove-Selector,omitempty"`
+
+	// XKeepImgDataUrl Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Img-Data-Url: true`
+	XKeepImgDataUrl *string `json:"X-Keep-Img-Data-Url,omitempty"`
+
 	// XWithIframe Enable filling iframe contents into main. (violates standards)
 	XWithIframe *string `json:"X-With-Iframe,omitempty"`
 
@@ -8162,6 +10815,40 @@ type PostTargetUrlParams struct {
 
 	// XSkipCertVerification Enable skipping SSL certificate verification. (violates security best practices)
 	XSkipCertVerification *string `json:"X-Skip-Cert-Verification,omitempty"`
+
+	// XWebBotAuth Sign outgoing requests with HTTP Message Signatures
+	XWebBotAuth *string `json:"X-Web-Bot-Auth,omitempty"`
+
+	// XSetCookie Sets cookie(s) to the headless browser for your request.
+	//
+	// Syntax is the same with standard Set-Cookie
+	XSetCookie *string `json:"X-Set-Cookie,omitempty"`
+
+	// XExportStorageState Export the browser storage state (cookies and per-origin localStorage) accumulated during the crawl.
+	//
+	// When enabled, the JSON response includes a `storageState` field whose shape mirrors the `storageState` request option, so it can be fed back into a subsequent request.
+	//
+	// Requires the browser engine and disables caching.
+	XExportStorageState *string `json:"X-Export-Storage-State,omitempty"`
+
+	// XProxyUrl Specifies your custom proxy if you prefer to use one.
+	//
+	// Supported protocols:
+	// - http
+	// - https
+	// - socks4
+	// - socks5
+	//
+	// For authentication, https://user:pass@host:port
+	XProxyUrl *string `json:"X-Proxy-Url,omitempty"`
+
+	// XProxyResources Whether to load resources like image/style/scripts via the proxy server.
+	XProxyResources *string `json:"X-Proxy-Resources,omitempty"`
+
+	// XProxy Use a proxy server provided by us.
+	//
+	// Optionally specify two-letter country code.
+	XProxy *string `json:"X-Proxy,omitempty"`
 
 	// XUserAgent Override User-Agent.
 	//
@@ -8179,6 +10866,11 @@ type PostTargetUrlParams struct {
 	// Default: browser
 	XUserAgent *string `json:"X-User-Agent,omitempty"`
 
+	// XEngine Specify the engine to use for crawling.
+	//
+	// Supported: browser, direct, cf-browser-rendering
+	XEngine *string `json:"X-Engine,omitempty"`
+
 	// XTimeout Specify timeout in seconds. Max 180.
 	XTimeout *string `json:"X-Timeout,omitempty"`
 
@@ -8195,11 +10887,18 @@ type PostTargetUrlParams struct {
 	// Note this parameter is ignored for the search endpoint.
 	XTokenBudget *string `json:"X-Token-Budget,omitempty"`
 
-	// XMaxTokens Trim the response content at a maximum number of tokens.
-	XMaxTokens *string `json:"X-Max-Tokens,omitempty"`
-
 	// XAssertStatusCode Assert the HTTP status code of the crawled page. If the actual status code does not match the asserted one, the request is rejected with 422 Unprocessable Entity.
 	XAssertStatusCode *string `json:"X-Assert-Status-Code,omitempty"`
+
+	// XRobotsTxt Load and conform to the respective robot.txt on the target origin.
+	//
+	// Optionally specify a bot UA to check against.
+	//
+	XRobotsTxt *string `json:"X-Robots-Txt,omitempty"`
+
+	// DNT When set to 1, prevent the result of this request to be cached in the system.
+	//
+	DNT *string `json:"DNT,omitempty"`
 
 	// XRespondTiming Explicitly specify the respond timing. One of the following:
 	//
@@ -8211,24 +10910,6 @@ type PostTargetUrlParams struct {
 	// - network-idle: wait for full load of webpage, also known as networkidle0.
 	//
 	XRespondTiming *string `json:"X-Respond-Timing,omitempty"`
-
-	// XEngine Specify the engine to use for crawling.
-	//
-	// Supported: browser, direct, cf-browser-rendering
-	XEngine *string `json:"X-Engine,omitempty"`
-
-	// XBase Select base modes of relative URLs.
-	//
-	// Supported: initial, final
-	XBase *string `json:"X-Base,omitempty"`
-
-	// XRemoveOverlay Specify whether to remove overlay elements from the page.
-	XRemoveOverlay *string `json:"X-Remove-Overlay,omitempty"`
-
-	// XDetachInvisibles Temporarily detach elements with computed `display:none` before snapshotting, then restore them.
-	//
-	// Requires the browser engine and disables caching.
-	XDetachInvisibles *string `json:"X-Detach-Invisibles,omitempty"`
 
 	// XMarkdownChunking Opt-in markdown chunking.
 	//
@@ -8249,6 +10930,9 @@ type PostTargetUrlParams struct {
 	// Note if you are expecting text return, the chunking is done by injecting character \u001D
 	//
 	XMarkdownChunking *string `json:"X-Markdown-Chunking,omitempty"`
+
+	// XMaxTokens Trim the response content at a maximum number of tokens.
+	XMaxTokens *string `json:"X-Max-Tokens,omitempty"`
 
 	// XMdHeadingStyle Heading style of the generated markdown.
 	//
@@ -8296,25 +10980,6 @@ type PostTargetUrlParams struct {
 	//
 	// Supported: full, collapsed, shortcut, discarded
 	XMdLinkReferenceStyle *string `json:"X-Md-Link-Reference-Style,omitempty"`
-
-	// XPage Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).
-	//
-	// 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.
-	//
-	// At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.
-	//
-	// Ignored when the target is not a document.
-	XPage *string `json:"X-Page,omitempty"`
-
-	// XPreloadUrl URL to preload before scraping.
-	//
-	// Ignored when no URL is provided.
-	XPreloadUrl *string `json:"X-Preload-Url,omitempty"`
-
-	// XNoServiceWorker Disable service workers when running the browser.
-	//
-	// Useful for bypassing service-worker-based caching or interception.
-	XNoServiceWorker *string `json:"X-No-Service-Worker,omitempty"`
 }
 
 // PostTargetUrlParamsPdf1 defines parameters for PostTargetUrl.
@@ -8718,6 +11383,24 @@ type PostEphemeralEncodedFidFormdataRequestBody PostEphemeralEncodedFidFormdataB
 
 // PostEphemeralEncodedFidMultipartRequestBody defines body for PostEphemeralEncodedFid for multipart/form-data ContentType.
 type PostEphemeralEncodedFidMultipartRequestBody PostEphemeralEncodedFidMultipartBody
+
+// PostMcpJSONRequestBody defines body for PostMcp for application/json ContentType.
+type PostMcpJSONRequestBody PostMcpJSONBody
+
+// PostMcpFormdataRequestBody defines body for PostMcp for application/x-www-form-urlencoded ContentType.
+type PostMcpFormdataRequestBody = PostMcpFormdataBody
+
+// PostMcpMultipartRequestBody defines body for PostMcp for multipart/form-data ContentType.
+type PostMcpMultipartRequestBody PostMcpMultipartBody
+
+// PostMcpSlashJSONRequestBody defines body for PostMcpSlash for application/json ContentType.
+type PostMcpSlashJSONRequestBody PostMcpSlashJSONBody
+
+// PostMcpSlashFormdataRequestBody defines body for PostMcpSlash for application/x-www-form-urlencoded ContentType.
+type PostMcpSlashFormdataRequestBody = PostMcpSlashFormdataBody
+
+// PostMcpSlashMultipartRequestBody defines body for PostMcpSlash for multipart/form-data ContentType.
+type PostMcpSlashMultipartRequestBody PostMcpSlashMultipartBody
 
 // PostReadJSONRequestBody defines body for PostRead for application/json ContentType.
 type PostReadJSONRequestBody PostReadJSONBody

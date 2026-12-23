@@ -124,12 +124,236 @@ type ClientInterface interface {
 	// Corresponds with POST / (the `Post` operationId).
 	PostWithFormdataBody(ctx context.Context, params *PostParams, body PostFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetWellKnownAgentCardJson wellKnownAgentCard
+	//
+	// A2A Agent Card describing Jina Reader and Search capabilities.
+	//
+	// Corresponds with GET /.well-known/agent-card.json (the `GetWellKnownAgentCardJson` operationId).
+	GetWellKnownAgentCardJson(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HeadWellKnownAgentCardJson wellKnownAgentCard
+	//
+	// A2A Agent Card describing Jina Reader and Search capabilities.
+	//
+	// Corresponds with HEAD /.well-known/agent-card.json (the `HeadWellKnownAgentCardJson` operationId).
+	HeadWellKnownAgentCardJson(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetWellKnownAgentSkillsIndexJson wellKnownAgentSkillsIndex
+	//
+	// Agent Skills Discovery Index (0.2.0) listing this service skill with SHA-256 digest.
+	//
+	// Corresponds with GET /.well-known/agent-skills/index.json (the `GetWellKnownAgentSkillsIndexJson` operationId).
+	GetWellKnownAgentSkillsIndexJson(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HeadWellKnownAgentSkillsIndexJson wellKnownAgentSkillsIndex
+	//
+	// Agent Skills Discovery Index (0.2.0) listing this service skill with SHA-256 digest.
+	//
+	// Corresponds with HEAD /.well-known/agent-skills/index.json (the `HeadWellKnownAgentSkillsIndexJson` operationId).
+	HeadWellKnownAgentSkillsIndexJson(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetWellKnownAgentJson wellKnownAgentJson
+	//
+	// Alias for /.well-known/agent-card.json.
+	//
+	// Corresponds with GET /.well-known/agent.json (the `GetWellKnownAgentJson` operationId).
+	GetWellKnownAgentJson(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HeadWellKnownAgentJson wellKnownAgentJson
+	//
+	// Alias for /.well-known/agent-card.json.
+	//
+	// Corresponds with HEAD /.well-known/agent.json (the `HeadWellKnownAgentJson` operationId).
+	HeadWellKnownAgentJson(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetWellKnownAiCatalogJson wellKnownAiCatalog
+	//
+	// Unified AI discovery catalog for Jina Reader, Search, MCP and companion APIs.
+	//
+	// Corresponds with GET /.well-known/ai-catalog.json (the `GetWellKnownAiCatalogJson` operationId).
+	GetWellKnownAiCatalogJson(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HeadWellKnownAiCatalogJson wellKnownAiCatalog
+	//
+	// Unified AI discovery catalog for Jina Reader, Search, MCP and companion APIs.
+	//
+	// Corresponds with HEAD /.well-known/ai-catalog.json (the `HeadWellKnownAiCatalogJson` operationId).
+	HeadWellKnownAiCatalogJson(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetWellKnownApiCatalog wellKnownApiCatalog
+	//
+	// RFC 9727 API Catalog linkset describing this service.
+	//
+	// Corresponds with GET /.well-known/api-catalog (the `GetWellKnownApiCatalog` operationId).
+	GetWellKnownApiCatalog(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HeadWellKnownApiCatalog wellKnownApiCatalog
+	//
+	// RFC 9727 API Catalog linkset describing this service.
+	//
+	// Corresponds with HEAD /.well-known/api-catalog (the `HeadWellKnownApiCatalog` operationId).
+	HeadWellKnownApiCatalog(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetWellKnownHttpMessageSignaturesDirectory webBotAuthDirectory
 	//
 	// Web Bot Auth key directory: the public keys Reader signs its outgoing requests with.
 	//
 	// Corresponds with GET /.well-known/http-message-signatures-directory (the `GetWellKnownHttpMessageSignaturesDirectory` operationId).
 	GetWellKnownHttpMessageSignaturesDirectory(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetWellKnownMcpJson wellKnownMcpJson
+	//
+	// MCP discovery manifest pointing to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+	//
+	// Corresponds with GET /.well-known/mcp.json (the `GetWellKnownMcpJson` operationId).
+	GetWellKnownMcpJson(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HeadWellKnownMcpJson wellKnownMcpJson
+	//
+	// MCP discovery manifest pointing to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+	//
+	// Corresponds with HEAD /.well-known/mcp.json (the `HeadWellKnownMcpJson` operationId).
+	HeadWellKnownMcpJson(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetWellKnownMcpServerCardJson wellKnownMcpServerCard
+	//
+	// MCP Server Card pointing to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+	//
+	// Corresponds with GET /.well-known/mcp/server-card.json (the `GetWellKnownMcpServerCardJson` operationId).
+	GetWellKnownMcpServerCardJson(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HeadWellKnownMcpServerCardJson wellKnownMcpServerCard
+	//
+	// MCP Server Card pointing to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+	//
+	// Corresponds with HEAD /.well-known/mcp/server-card.json (the `HeadWellKnownMcpServerCardJson` operationId).
+	HeadWellKnownMcpServerCardJson(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetWellKnownOauthAuthorizationServer wellKnownOAuthAuthServer
+	//
+	// Explains that OAuth 2.1 is not supported and directs clients to Bearer API key authentication.
+	//
+	// Corresponds with GET /.well-known/oauth-authorization-server (the `GetWellKnownOauthAuthorizationServer` operationId).
+	GetWellKnownOauthAuthorizationServer(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HeadWellKnownOauthAuthorizationServer wellKnownOAuthAuthServer
+	//
+	// Explains that OAuth 2.1 is not supported and directs clients to Bearer API key authentication.
+	//
+	// Corresponds with HEAD /.well-known/oauth-authorization-server (the `HeadWellKnownOauthAuthorizationServer` operationId).
+	HeadWellKnownOauthAuthorizationServer(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetWellKnownOauthAuthorizationServerMcp wellKnownOAuthAuthServerMcp
+	//
+	// OAuth 2.1 not-supported response for /mcp sub-path discovery.
+	//
+	// Corresponds with GET /.well-known/oauth-authorization-server/mcp (the `GetWellKnownOauthAuthorizationServerMcp` operationId).
+	GetWellKnownOauthAuthorizationServerMcp(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HeadWellKnownOauthAuthorizationServerMcp wellKnownOAuthAuthServerMcp
+	//
+	// OAuth 2.1 not-supported response for /mcp sub-path discovery.
+	//
+	// Corresponds with HEAD /.well-known/oauth-authorization-server/mcp (the `HeadWellKnownOauthAuthorizationServerMcp` operationId).
+	HeadWellKnownOauthAuthorizationServerMcp(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetWellKnownOauthProtectedResource wellKnownOAuthProtectedResource
+	//
+	// RFC 9728 OAuth Protected Resource metadata declaring Bearer API key authentication.
+	//
+	// Corresponds with GET /.well-known/oauth-protected-resource (the `GetWellKnownOauthProtectedResource` operationId).
+	GetWellKnownOauthProtectedResource(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HeadWellKnownOauthProtectedResource wellKnownOAuthProtectedResource
+	//
+	// RFC 9728 OAuth Protected Resource metadata declaring Bearer API key authentication.
+	//
+	// Corresponds with HEAD /.well-known/oauth-protected-resource (the `HeadWellKnownOauthProtectedResource` operationId).
+	HeadWellKnownOauthProtectedResource(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetWellKnownOauthProtectedResourceMcp wellKnownOAuthProtectedResourceMcp
+	//
+	// RFC 9728 OAuth Protected Resource metadata for MCP clients probing /mcp.
+	//
+	// Corresponds with GET /.well-known/oauth-protected-resource/mcp (the `GetWellKnownOauthProtectedResourceMcp` operationId).
+	GetWellKnownOauthProtectedResourceMcp(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HeadWellKnownOauthProtectedResourceMcp wellKnownOAuthProtectedResourceMcp
+	//
+	// RFC 9728 OAuth Protected Resource metadata for MCP clients probing /mcp.
+	//
+	// Corresponds with HEAD /.well-known/oauth-protected-resource/mcp (the `HeadWellKnownOauthProtectedResourceMcp` operationId).
+	HeadWellKnownOauthProtectedResourceMcp(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetWellKnownOpenidConfiguration wellKnownOpenIdConfig
+	//
+	// OIDC not-supported response directing clients to Bearer API key authentication.
+	//
+	// Corresponds with GET /.well-known/openid-configuration (the `GetWellKnownOpenidConfiguration` operationId).
+	GetWellKnownOpenidConfiguration(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HeadWellKnownOpenidConfiguration wellKnownOpenIdConfig
+	//
+	// OIDC not-supported response directing clients to Bearer API key authentication.
+	//
+	// Corresponds with HEAD /.well-known/openid-configuration (the `HeadWellKnownOpenidConfiguration` operationId).
+	HeadWellKnownOpenidConfiguration(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetWellKnownOpenidConfigurationMcp wellKnownOpenIdConfigMcp
+	//
+	// OIDC not-supported response for /mcp sub-path discovery.
+	//
+	// Corresponds with GET /.well-known/openid-configuration/mcp (the `GetWellKnownOpenidConfigurationMcp` operationId).
+	GetWellKnownOpenidConfigurationMcp(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HeadWellKnownOpenidConfigurationMcp wellKnownOpenIdConfigMcp
+	//
+	// OIDC not-supported response for /mcp sub-path discovery.
+	//
+	// Corresponds with HEAD /.well-known/openid-configuration/mcp (the `HeadWellKnownOpenidConfigurationMcp` operationId).
+	HeadWellKnownOpenidConfigurationMcp(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetAGENTSMd agentsMd
+	//
+	// Concise integration instructions for coding agents (AGENTS.md).
+	//
+	// Corresponds with GET /AGENTS.md (the `GetAGENTSMd` operationId).
+	GetAGENTSMd(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HeadAGENTSMd agentsMd
+	//
+	// Concise integration instructions for coding agents (AGENTS.md).
+	//
+	// Corresponds with HEAD /AGENTS.md (the `HeadAGENTSMd` operationId).
+	HeadAGENTSMd(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetSKILLMd agentSkillMd
+	//
+	// Installable Agent Skill document (SKILL.md) for coding and research agents.
+	//
+	// Corresponds with GET /SKILL.md (the `GetSKILLMd` operationId).
+	GetSKILLMd(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HeadSKILLMd agentSkillMd
+	//
+	// Installable Agent Skill document (SKILL.md) for coding and research agents.
+	//
+	// Corresponds with HEAD /SKILL.md (the `HeadSKILLMd` operationId).
+	HeadSKILLMd(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetAgentsMd agentsMdLower
+	//
+	// Lowercase alias for AGENTS.md.
+	//
+	// Corresponds with GET /agents.md (the `GetAgentsMd` operationId).
+	GetAgentsMd(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HeadAgentsMd agentsMdLower
+	//
+	// Lowercase alias for AGENTS.md.
+	//
+	// Corresponds with HEAD /agents.md (the `HeadAgentsMd` operationId).
+	HeadAgentsMd(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetBot jinaReaderBotInfo
 	//
@@ -362,6 +586,130 @@ type ClientInterface interface {
 	// Corresponds with POST /ephemeral/{encodedFid} (the `PostEphemeralEncodedFid` operationId).
 	PostEphemeralEncodedFidWithFormdataBody(ctx context.Context, encodedFid string, params *PostEphemeralEncodedFidParams, body PostEphemeralEncodedFidFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetLlmsFullTxt llmsFullTxt
+	//
+	// Complete Markdown reference for AI agents covering endpoints, headers, MCP setup and error recovery.
+	//
+	// Corresponds with GET /llms-full.txt (the `GetLlmsFullTxt` operationId).
+	GetLlmsFullTxt(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HeadLlmsFullTxt llmsFullTxt
+	//
+	// Complete Markdown reference for AI agents covering endpoints, headers, MCP setup and error recovery.
+	//
+	// Corresponds with HEAD /llms-full.txt (the `HeadLlmsFullTxt` operationId).
+	HeadLlmsFullTxt(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetLlmsTxt llmsTxt
+	//
+	// Concise Markdown index for LLMs and AI agents (llmstxt.org).
+	//
+	// Corresponds with GET /llms.txt (the `GetLlmsTxt` operationId).
+	GetLlmsTxt(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HeadLlmsTxt llmsTxt
+	//
+	// Concise Markdown index for LLMs and AI agents (llmstxt.org).
+	//
+	// Corresponds with HEAD /llms.txt (the `HeadLlmsTxt` operationId).
+	HeadLlmsTxt(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteMcp mcpRedirect
+	//
+	// Permanent method-preserving redirect (308) to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+	//
+	// Corresponds with DELETE /mcp (the `DeleteMcp` operationId).
+	DeleteMcp(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetMcp mcpRedirect
+	//
+	// Permanent method-preserving redirect (308) to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+	//
+	// Corresponds with GET /mcp (the `GetMcp` operationId).
+	GetMcp(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HeadMcp mcpRedirect
+	//
+	// Permanent method-preserving redirect (308) to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+	//
+	// Corresponds with HEAD /mcp (the `HeadMcp` operationId).
+	HeadMcp(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostMcpWithBody mcpRedirect
+	//
+	// Permanent method-preserving redirect (308) to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /mcp (the `PostMcp` operationId).
+	PostMcpWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostMcp mcpRedirect
+	//
+	// Permanent method-preserving redirect (308) to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /mcp (the `PostMcp` operationId).
+	PostMcp(ctx context.Context, body PostMcpJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostMcpWithFormdataBody mcpRedirect
+	//
+	// Permanent method-preserving redirect (308) to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+	//
+	// Takes a body of the `application/x-www-form-urlencoded` content type.
+	//
+	// Corresponds with POST /mcp (the `PostMcp` operationId).
+	PostMcpWithFormdataBody(ctx context.Context, body PostMcpFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteMcpSlash mcpRedirectSlash
+	//
+	// Trailing-slash alias redirecting (308) to https://mcp.jina.ai/v1.
+	//
+	// Corresponds with DELETE /mcp/ (the `DeleteMcpSlash` operationId).
+	DeleteMcpSlash(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetMcpSlash mcpRedirectSlash
+	//
+	// Trailing-slash alias redirecting (308) to https://mcp.jina.ai/v1.
+	//
+	// Corresponds with GET /mcp/ (the `GetMcpSlash` operationId).
+	GetMcpSlash(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HeadMcpSlash mcpRedirectSlash
+	//
+	// Trailing-slash alias redirecting (308) to https://mcp.jina.ai/v1.
+	//
+	// Corresponds with HEAD /mcp/ (the `HeadMcpSlash` operationId).
+	HeadMcpSlash(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostMcpSlashWithBody mcpRedirectSlash
+	//
+	// Trailing-slash alias redirecting (308) to https://mcp.jina.ai/v1.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /mcp/ (the `PostMcpSlash` operationId).
+	PostMcpSlashWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostMcpSlash mcpRedirectSlash
+	//
+	// Trailing-slash alias redirecting (308) to https://mcp.jina.ai/v1.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /mcp/ (the `PostMcpSlash` operationId).
+	PostMcpSlash(ctx context.Context, body PostMcpSlashJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostMcpSlashWithFormdataBody mcpRedirectSlash
+	//
+	// Trailing-slash alias redirecting (308) to https://mcp.jina.ai/v1.
+	//
+	// Takes a body of the `application/x-www-form-urlencoded` content type.
+	//
+	// Corresponds with POST /mcp/ (the `PostMcpSlash` operationId).
+	PostMcpSlashWithFormdataBody(ctx context.Context, body PostMcpSlashFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// PostReadWithBody readDedicatedEntrypoint
 	//
 	// Dedicated entrypoint for the read service.
@@ -388,6 +736,20 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /read (the `PostRead` operationId).
 	PostReadWithFormdataBody(ctx context.Context, params *PostReadParams, body PostReadFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetSkillMd agentSkillMdLower
+	//
+	// Lowercase alias for SKILL.md.
+	//
+	// Corresponds with GET /skill.md (the `GetSkillMd` operationId).
+	GetSkillMd(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// HeadSkillMd agentSkillMdLower
+	//
+	// Lowercase alias for SKILL.md.
+	//
+	// Corresponds with HEAD /skill.md (the `HeadSkillMd` operationId).
+	HeadSkillMd(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetTargetUrl read
 	//
@@ -498,6 +860,176 @@ func (c *Client) PostWithFormdataBody(ctx context.Context, params *PostParams, b
 	return c.Client.Do(req)
 }
 
+// GetWellKnownAgentCardJson wellKnownAgentCard
+//
+// A2A Agent Card describing Jina Reader and Search capabilities.
+//
+// Corresponds with GET /.well-known/agent-card.json (the `GetWellKnownAgentCardJson` operationId).
+func (c *Client) GetWellKnownAgentCardJson(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetWellKnownAgentCardJsonRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HeadWellKnownAgentCardJson wellKnownAgentCard
+//
+// A2A Agent Card describing Jina Reader and Search capabilities.
+//
+// Corresponds with HEAD /.well-known/agent-card.json (the `HeadWellKnownAgentCardJson` operationId).
+func (c *Client) HeadWellKnownAgentCardJson(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHeadWellKnownAgentCardJsonRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetWellKnownAgentSkillsIndexJson wellKnownAgentSkillsIndex
+//
+// Agent Skills Discovery Index (0.2.0) listing this service skill with SHA-256 digest.
+//
+// Corresponds with GET /.well-known/agent-skills/index.json (the `GetWellKnownAgentSkillsIndexJson` operationId).
+func (c *Client) GetWellKnownAgentSkillsIndexJson(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetWellKnownAgentSkillsIndexJsonRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HeadWellKnownAgentSkillsIndexJson wellKnownAgentSkillsIndex
+//
+// Agent Skills Discovery Index (0.2.0) listing this service skill with SHA-256 digest.
+//
+// Corresponds with HEAD /.well-known/agent-skills/index.json (the `HeadWellKnownAgentSkillsIndexJson` operationId).
+func (c *Client) HeadWellKnownAgentSkillsIndexJson(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHeadWellKnownAgentSkillsIndexJsonRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetWellKnownAgentJson wellKnownAgentJson
+//
+// Alias for /.well-known/agent-card.json.
+//
+// Corresponds with GET /.well-known/agent.json (the `GetWellKnownAgentJson` operationId).
+func (c *Client) GetWellKnownAgentJson(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetWellKnownAgentJsonRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HeadWellKnownAgentJson wellKnownAgentJson
+//
+// Alias for /.well-known/agent-card.json.
+//
+// Corresponds with HEAD /.well-known/agent.json (the `HeadWellKnownAgentJson` operationId).
+func (c *Client) HeadWellKnownAgentJson(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHeadWellKnownAgentJsonRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetWellKnownAiCatalogJson wellKnownAiCatalog
+//
+// Unified AI discovery catalog for Jina Reader, Search, MCP and companion APIs.
+//
+// Corresponds with GET /.well-known/ai-catalog.json (the `GetWellKnownAiCatalogJson` operationId).
+func (c *Client) GetWellKnownAiCatalogJson(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetWellKnownAiCatalogJsonRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HeadWellKnownAiCatalogJson wellKnownAiCatalog
+//
+// Unified AI discovery catalog for Jina Reader, Search, MCP and companion APIs.
+//
+// Corresponds with HEAD /.well-known/ai-catalog.json (the `HeadWellKnownAiCatalogJson` operationId).
+func (c *Client) HeadWellKnownAiCatalogJson(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHeadWellKnownAiCatalogJsonRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetWellKnownApiCatalog wellKnownApiCatalog
+//
+// RFC 9727 API Catalog linkset describing this service.
+//
+// Corresponds with GET /.well-known/api-catalog (the `GetWellKnownApiCatalog` operationId).
+func (c *Client) GetWellKnownApiCatalog(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetWellKnownApiCatalogRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HeadWellKnownApiCatalog wellKnownApiCatalog
+//
+// RFC 9727 API Catalog linkset describing this service.
+//
+// Corresponds with HEAD /.well-known/api-catalog (the `HeadWellKnownApiCatalog` operationId).
+func (c *Client) HeadWellKnownApiCatalog(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHeadWellKnownApiCatalogRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetWellKnownHttpMessageSignaturesDirectory webBotAuthDirectory
 //
 // Web Bot Auth key directory: the public keys Reader signs its outgoing requests with.
@@ -505,6 +1037,380 @@ func (c *Client) PostWithFormdataBody(ctx context.Context, params *PostParams, b
 // Corresponds with GET /.well-known/http-message-signatures-directory (the `GetWellKnownHttpMessageSignaturesDirectory` operationId).
 func (c *Client) GetWellKnownHttpMessageSignaturesDirectory(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetWellKnownHttpMessageSignaturesDirectoryRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetWellKnownMcpJson wellKnownMcpJson
+//
+// MCP discovery manifest pointing to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+//
+// Corresponds with GET /.well-known/mcp.json (the `GetWellKnownMcpJson` operationId).
+func (c *Client) GetWellKnownMcpJson(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetWellKnownMcpJsonRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HeadWellKnownMcpJson wellKnownMcpJson
+//
+// MCP discovery manifest pointing to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+//
+// Corresponds with HEAD /.well-known/mcp.json (the `HeadWellKnownMcpJson` operationId).
+func (c *Client) HeadWellKnownMcpJson(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHeadWellKnownMcpJsonRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetWellKnownMcpServerCardJson wellKnownMcpServerCard
+//
+// MCP Server Card pointing to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+//
+// Corresponds with GET /.well-known/mcp/server-card.json (the `GetWellKnownMcpServerCardJson` operationId).
+func (c *Client) GetWellKnownMcpServerCardJson(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetWellKnownMcpServerCardJsonRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HeadWellKnownMcpServerCardJson wellKnownMcpServerCard
+//
+// MCP Server Card pointing to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+//
+// Corresponds with HEAD /.well-known/mcp/server-card.json (the `HeadWellKnownMcpServerCardJson` operationId).
+func (c *Client) HeadWellKnownMcpServerCardJson(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHeadWellKnownMcpServerCardJsonRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetWellKnownOauthAuthorizationServer wellKnownOAuthAuthServer
+//
+// Explains that OAuth 2.1 is not supported and directs clients to Bearer API key authentication.
+//
+// Corresponds with GET /.well-known/oauth-authorization-server (the `GetWellKnownOauthAuthorizationServer` operationId).
+func (c *Client) GetWellKnownOauthAuthorizationServer(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetWellKnownOauthAuthorizationServerRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HeadWellKnownOauthAuthorizationServer wellKnownOAuthAuthServer
+//
+// Explains that OAuth 2.1 is not supported and directs clients to Bearer API key authentication.
+//
+// Corresponds with HEAD /.well-known/oauth-authorization-server (the `HeadWellKnownOauthAuthorizationServer` operationId).
+func (c *Client) HeadWellKnownOauthAuthorizationServer(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHeadWellKnownOauthAuthorizationServerRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetWellKnownOauthAuthorizationServerMcp wellKnownOAuthAuthServerMcp
+//
+// OAuth 2.1 not-supported response for /mcp sub-path discovery.
+//
+// Corresponds with GET /.well-known/oauth-authorization-server/mcp (the `GetWellKnownOauthAuthorizationServerMcp` operationId).
+func (c *Client) GetWellKnownOauthAuthorizationServerMcp(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetWellKnownOauthAuthorizationServerMcpRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HeadWellKnownOauthAuthorizationServerMcp wellKnownOAuthAuthServerMcp
+//
+// OAuth 2.1 not-supported response for /mcp sub-path discovery.
+//
+// Corresponds with HEAD /.well-known/oauth-authorization-server/mcp (the `HeadWellKnownOauthAuthorizationServerMcp` operationId).
+func (c *Client) HeadWellKnownOauthAuthorizationServerMcp(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHeadWellKnownOauthAuthorizationServerMcpRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetWellKnownOauthProtectedResource wellKnownOAuthProtectedResource
+//
+// RFC 9728 OAuth Protected Resource metadata declaring Bearer API key authentication.
+//
+// Corresponds with GET /.well-known/oauth-protected-resource (the `GetWellKnownOauthProtectedResource` operationId).
+func (c *Client) GetWellKnownOauthProtectedResource(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetWellKnownOauthProtectedResourceRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HeadWellKnownOauthProtectedResource wellKnownOAuthProtectedResource
+//
+// RFC 9728 OAuth Protected Resource metadata declaring Bearer API key authentication.
+//
+// Corresponds with HEAD /.well-known/oauth-protected-resource (the `HeadWellKnownOauthProtectedResource` operationId).
+func (c *Client) HeadWellKnownOauthProtectedResource(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHeadWellKnownOauthProtectedResourceRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetWellKnownOauthProtectedResourceMcp wellKnownOAuthProtectedResourceMcp
+//
+// RFC 9728 OAuth Protected Resource metadata for MCP clients probing /mcp.
+//
+// Corresponds with GET /.well-known/oauth-protected-resource/mcp (the `GetWellKnownOauthProtectedResourceMcp` operationId).
+func (c *Client) GetWellKnownOauthProtectedResourceMcp(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetWellKnownOauthProtectedResourceMcpRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HeadWellKnownOauthProtectedResourceMcp wellKnownOAuthProtectedResourceMcp
+//
+// RFC 9728 OAuth Protected Resource metadata for MCP clients probing /mcp.
+//
+// Corresponds with HEAD /.well-known/oauth-protected-resource/mcp (the `HeadWellKnownOauthProtectedResourceMcp` operationId).
+func (c *Client) HeadWellKnownOauthProtectedResourceMcp(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHeadWellKnownOauthProtectedResourceMcpRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetWellKnownOpenidConfiguration wellKnownOpenIdConfig
+//
+// OIDC not-supported response directing clients to Bearer API key authentication.
+//
+// Corresponds with GET /.well-known/openid-configuration (the `GetWellKnownOpenidConfiguration` operationId).
+func (c *Client) GetWellKnownOpenidConfiguration(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetWellKnownOpenidConfigurationRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HeadWellKnownOpenidConfiguration wellKnownOpenIdConfig
+//
+// OIDC not-supported response directing clients to Bearer API key authentication.
+//
+// Corresponds with HEAD /.well-known/openid-configuration (the `HeadWellKnownOpenidConfiguration` operationId).
+func (c *Client) HeadWellKnownOpenidConfiguration(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHeadWellKnownOpenidConfigurationRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetWellKnownOpenidConfigurationMcp wellKnownOpenIdConfigMcp
+//
+// OIDC not-supported response for /mcp sub-path discovery.
+//
+// Corresponds with GET /.well-known/openid-configuration/mcp (the `GetWellKnownOpenidConfigurationMcp` operationId).
+func (c *Client) GetWellKnownOpenidConfigurationMcp(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetWellKnownOpenidConfigurationMcpRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HeadWellKnownOpenidConfigurationMcp wellKnownOpenIdConfigMcp
+//
+// OIDC not-supported response for /mcp sub-path discovery.
+//
+// Corresponds with HEAD /.well-known/openid-configuration/mcp (the `HeadWellKnownOpenidConfigurationMcp` operationId).
+func (c *Client) HeadWellKnownOpenidConfigurationMcp(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHeadWellKnownOpenidConfigurationMcpRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetAGENTSMd agentsMd
+//
+// Concise integration instructions for coding agents (AGENTS.md).
+//
+// Corresponds with GET /AGENTS.md (the `GetAGENTSMd` operationId).
+func (c *Client) GetAGENTSMd(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetAGENTSMdRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HeadAGENTSMd agentsMd
+//
+// Concise integration instructions for coding agents (AGENTS.md).
+//
+// Corresponds with HEAD /AGENTS.md (the `HeadAGENTSMd` operationId).
+func (c *Client) HeadAGENTSMd(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHeadAGENTSMdRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetSKILLMd agentSkillMd
+//
+// Installable Agent Skill document (SKILL.md) for coding and research agents.
+//
+// Corresponds with GET /SKILL.md (the `GetSKILLMd` operationId).
+func (c *Client) GetSKILLMd(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetSKILLMdRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HeadSKILLMd agentSkillMd
+//
+// Installable Agent Skill document (SKILL.md) for coding and research agents.
+//
+// Corresponds with HEAD /SKILL.md (the `HeadSKILLMd` operationId).
+func (c *Client) HeadSKILLMd(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHeadSKILLMdRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetAgentsMd agentsMdLower
+//
+// Lowercase alias for AGENTS.md.
+//
+// Corresponds with GET /agents.md (the `GetAgentsMd` operationId).
+func (c *Client) GetAgentsMd(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetAgentsMdRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HeadAgentsMd agentsMdLower
+//
+// Lowercase alias for AGENTS.md.
+//
+// Corresponds with HEAD /agents.md (the `HeadAgentsMd` operationId).
+func (c *Client) HeadAgentsMd(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHeadAgentsMdRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -1016,6 +1922,290 @@ func (c *Client) PostEphemeralEncodedFidWithFormdataBody(ctx context.Context, en
 	return c.Client.Do(req)
 }
 
+// GetLlmsFullTxt llmsFullTxt
+//
+// Complete Markdown reference for AI agents covering endpoints, headers, MCP setup and error recovery.
+//
+// Corresponds with GET /llms-full.txt (the `GetLlmsFullTxt` operationId).
+func (c *Client) GetLlmsFullTxt(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetLlmsFullTxtRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HeadLlmsFullTxt llmsFullTxt
+//
+// Complete Markdown reference for AI agents covering endpoints, headers, MCP setup and error recovery.
+//
+// Corresponds with HEAD /llms-full.txt (the `HeadLlmsFullTxt` operationId).
+func (c *Client) HeadLlmsFullTxt(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHeadLlmsFullTxtRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetLlmsTxt llmsTxt
+//
+// Concise Markdown index for LLMs and AI agents (llmstxt.org).
+//
+// Corresponds with GET /llms.txt (the `GetLlmsTxt` operationId).
+func (c *Client) GetLlmsTxt(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetLlmsTxtRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HeadLlmsTxt llmsTxt
+//
+// Concise Markdown index for LLMs and AI agents (llmstxt.org).
+//
+// Corresponds with HEAD /llms.txt (the `HeadLlmsTxt` operationId).
+func (c *Client) HeadLlmsTxt(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHeadLlmsTxtRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteMcp mcpRedirect
+//
+// Permanent method-preserving redirect (308) to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+//
+// Corresponds with DELETE /mcp (the `DeleteMcp` operationId).
+func (c *Client) DeleteMcp(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteMcpRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetMcp mcpRedirect
+//
+// Permanent method-preserving redirect (308) to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+//
+// Corresponds with GET /mcp (the `GetMcp` operationId).
+func (c *Client) GetMcp(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetMcpRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HeadMcp mcpRedirect
+//
+// Permanent method-preserving redirect (308) to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+//
+// Corresponds with HEAD /mcp (the `HeadMcp` operationId).
+func (c *Client) HeadMcp(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHeadMcpRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostMcpWithBody mcpRedirect
+//
+// Permanent method-preserving redirect (308) to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /mcp (the `PostMcp` operationId).
+func (c *Client) PostMcpWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostMcpRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostMcp mcpRedirect
+//
+// Permanent method-preserving redirect (308) to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /mcp (the `PostMcp` operationId).
+func (c *Client) PostMcp(ctx context.Context, body PostMcpJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostMcpRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostMcpWithFormdataBody mcpRedirect
+//
+// Permanent method-preserving redirect (308) to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+//
+// Takes a body of the `application/x-www-form-urlencoded` content type.
+//
+// Corresponds with POST /mcp (the `PostMcp` operationId).
+func (c *Client) PostMcpWithFormdataBody(ctx context.Context, body PostMcpFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostMcpRequestWithFormdataBody(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteMcpSlash mcpRedirectSlash
+//
+// Trailing-slash alias redirecting (308) to https://mcp.jina.ai/v1.
+//
+// Corresponds with DELETE /mcp/ (the `DeleteMcpSlash` operationId).
+func (c *Client) DeleteMcpSlash(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteMcpSlashRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetMcpSlash mcpRedirectSlash
+//
+// Trailing-slash alias redirecting (308) to https://mcp.jina.ai/v1.
+//
+// Corresponds with GET /mcp/ (the `GetMcpSlash` operationId).
+func (c *Client) GetMcpSlash(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetMcpSlashRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HeadMcpSlash mcpRedirectSlash
+//
+// Trailing-slash alias redirecting (308) to https://mcp.jina.ai/v1.
+//
+// Corresponds with HEAD /mcp/ (the `HeadMcpSlash` operationId).
+func (c *Client) HeadMcpSlash(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHeadMcpSlashRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostMcpSlashWithBody mcpRedirectSlash
+//
+// Trailing-slash alias redirecting (308) to https://mcp.jina.ai/v1.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /mcp/ (the `PostMcpSlash` operationId).
+func (c *Client) PostMcpSlashWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostMcpSlashRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostMcpSlash mcpRedirectSlash
+//
+// Trailing-slash alias redirecting (308) to https://mcp.jina.ai/v1.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /mcp/ (the `PostMcpSlash` operationId).
+func (c *Client) PostMcpSlash(ctx context.Context, body PostMcpSlashJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostMcpSlashRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostMcpSlashWithFormdataBody mcpRedirectSlash
+//
+// Trailing-slash alias redirecting (308) to https://mcp.jina.ai/v1.
+//
+// Takes a body of the `application/x-www-form-urlencoded` content type.
+//
+// Corresponds with POST /mcp/ (the `PostMcpSlash` operationId).
+func (c *Client) PostMcpSlashWithFormdataBody(ctx context.Context, body PostMcpSlashFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostMcpSlashRequestWithFormdataBody(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // PostReadWithBody readDedicatedEntrypoint
 //
 // Dedicated entrypoint for the read service.
@@ -1063,6 +2253,40 @@ func (c *Client) PostRead(ctx context.Context, params *PostReadParams, body Post
 // Corresponds with POST /read (the `PostRead` operationId).
 func (c *Client) PostReadWithFormdataBody(ctx context.Context, params *PostReadParams, body PostReadFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPostReadRequestWithFormdataBody(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetSkillMd agentSkillMdLower
+//
+// Lowercase alias for SKILL.md.
+//
+// Corresponds with GET /skill.md (the `GetSkillMd` operationId).
+func (c *Client) GetSkillMd(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetSkillMdRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// HeadSkillMd agentSkillMdLower
+//
+// Lowercase alias for SKILL.md.
+//
+// Corresponds with HEAD /skill.md (the `HeadSkillMd` operationId).
+func (c *Client) HeadSkillMd(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewHeadSkillMdRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -1810,521 +3034,532 @@ func NewGetRequest(server string, params *GetParams) (*http.Request, error) {
 			req.Header.Set("Accept", headerParam1)
 		}
 
-		if params.XCacheTolerance != nil {
+		if params.XPreloadUrl != nil {
 			var headerParam2 string
 
-			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Cache-Tolerance", *params.XCacheTolerance, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Preload-Url", *params.XPreloadUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Cache-Tolerance", headerParam2)
-		}
-
-		if params.XNoCache != nil {
-			var headerParam3 string
-
-			headerParam3, err = runtime.StyleParamWithOptions("simple", false, "X-No-Cache", *params.XNoCache, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-No-Cache", headerParam3)
-		}
-
-		if params.XRespondWith != nil {
-			var headerParam4 string
-
-			headerParam4, err = runtime.StyleParamWithOptions("simple", false, "X-Respond-With", *params.XRespondWith, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Respond-With", headerParam4)
-		}
-
-		if params.XWaitForSelector != nil {
-			var headerParam5 string
-
-			headerParam5, err = runtime.StyleParamWithOptions("simple", false, "X-Wait-For-Selector", *params.XWaitForSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Wait-For-Selector", headerParam5)
-		}
-
-		if params.XTargetSelector != nil {
-			var headerParam6 string
-
-			headerParam6, err = runtime.StyleParamWithOptions("simple", false, "X-Target-Selector", *params.XTargetSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Target-Selector", headerParam6)
-		}
-
-		if params.XRemoveSelector != nil {
-			var headerParam7 string
-
-			headerParam7, err = runtime.StyleParamWithOptions("simple", false, "X-Remove-Selector", *params.XRemoveSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Remove-Selector", headerParam7)
-		}
-
-		if params.XKeepImgDataUrl != nil {
-			var headerParam8 string
-
-			headerParam8, err = runtime.StyleParamWithOptions("simple", false, "X-Keep-Img-Data-Url", *params.XKeepImgDataUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Keep-Img-Data-Url", headerParam8)
-		}
-
-		if params.XProxyUrl != nil {
-			var headerParam9 string
-
-			headerParam9, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Url", *params.XProxyUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Proxy-Url", headerParam9)
-		}
-
-		if params.XProxyResources != nil {
-			var headerParam10 string
-
-			headerParam10, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Resources", *params.XProxyResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Proxy-Resources", headerParam10)
-		}
-
-		if params.XProxy != nil {
-			var headerParam11 string
-
-			headerParam11, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy", *params.XProxy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Proxy", headerParam11)
-		}
-
-		if params.XRobotsTxt != nil {
-			var headerParam12 string
-
-			headerParam12, err = runtime.StyleParamWithOptions("simple", false, "X-Robots-Txt", *params.XRobotsTxt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Robots-Txt", headerParam12)
-		}
-
-		if params.DNT != nil {
-			var headerParam13 string
-
-			headerParam13, err = runtime.StyleParamWithOptions("simple", false, "DNT", *params.DNT, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("DNT", headerParam13)
-		}
-
-		if params.XSetCookie != nil {
-			var headerParam14 string
-
-			headerParam14, err = runtime.StyleParamWithOptions("simple", false, "X-Set-Cookie", *params.XSetCookie, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Set-Cookie", headerParam14)
-		}
-
-		if params.XExportStorageState != nil {
-			var headerParam15 string
-
-			headerParam15, err = runtime.StyleParamWithOptions("simple", false, "X-Export-Storage-State", *params.XExportStorageState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Export-Storage-State", headerParam15)
-		}
-
-		if params.XWithGeneratedAlt != nil {
-			var headerParam16 string
-
-			headerParam16, err = runtime.StyleParamWithOptions("simple", false, "X-With-Generated-Alt", *params.XWithGeneratedAlt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-With-Generated-Alt", headerParam16)
-		}
-
-		if params.XWithImagesSummary != nil {
-			var headerParam17 string
-
-			headerParam17, err = runtime.StyleParamWithOptions("simple", false, "X-With-Images-Summary", *params.XWithImagesSummary, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-With-Images-Summary", headerParam17)
-		}
-
-		if params.XWithLinksSummary != nil {
-			var headerParam18 string
-
-			headerParam18, err = runtime.StyleParamWithOptions("simple", false, "X-With-links-Summary", *params.XWithLinksSummary, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-With-links-Summary", headerParam18)
-		}
-
-		if params.XRetainLinks != nil {
-			var headerParam19 string
-
-			headerParam19, err = runtime.StyleParamWithOptions("simple", false, "X-Retain-Links", *params.XRetainLinks, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Retain-Links", headerParam19)
-		}
-
-		if params.XRetainImages != nil {
-			var headerParam20 string
-
-			headerParam20, err = runtime.StyleParamWithOptions("simple", false, "X-Retain-Images", *params.XRetainImages, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Retain-Images", headerParam20)
-		}
-
-		if params.XRetainMedia != nil {
-			var headerParam21 string
-
-			headerParam21, err = runtime.StyleParamWithOptions("simple", false, "X-Retain-Media", *params.XRetainMedia, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Retain-Media", headerParam21)
-		}
-
-		if params.XPreset != nil {
-			var headerParam22 string
-
-			headerParam22, err = runtime.StyleParamWithOptions("simple", false, "X-Preset", *params.XPreset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Preset", headerParam22)
-		}
-
-		if params.XWithIframe != nil {
-			var headerParam23 string
-
-			headerParam23, err = runtime.StyleParamWithOptions("simple", false, "X-With-Iframe", *params.XWithIframe, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-With-Iframe", headerParam23)
-		}
-
-		if params.XWithShadowDom != nil {
-			var headerParam24 string
-
-			headerParam24, err = runtime.StyleParamWithOptions("simple", false, "X-With-Shadow-Dom", *params.XWithShadowDom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-With-Shadow-Dom", headerParam24)
-		}
-
-		if params.XSkipCertVerification != nil {
-			var headerParam25 string
-
-			headerParam25, err = runtime.StyleParamWithOptions("simple", false, "X-Skip-Cert-Verification", *params.XSkipCertVerification, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Skip-Cert-Verification", headerParam25)
-		}
-
-		if params.XUserAgent != nil {
-			var headerParam26 string
-
-			headerParam26, err = runtime.StyleParamWithOptions("simple", false, "X-User-Agent", *params.XUserAgent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-User-Agent", headerParam26)
-		}
-
-		if params.XTimeout != nil {
-			var headerParam27 string
-
-			headerParam27, err = runtime.StyleParamWithOptions("simple", false, "X-Timeout", *params.XTimeout, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Timeout", headerParam27)
-		}
-
-		if params.XLocale != nil {
-			var headerParam28 string
-
-			headerParam28, err = runtime.StyleParamWithOptions("simple", false, "X-Locale", *params.XLocale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Locale", headerParam28)
-		}
-
-		if params.XReferer != nil {
-			var headerParam29 string
-
-			headerParam29, err = runtime.StyleParamWithOptions("simple", false, "X-Referer", *params.XReferer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Referer", headerParam29)
-		}
-
-		if params.XTokenBudget != nil {
-			var headerParam30 string
-
-			headerParam30, err = runtime.StyleParamWithOptions("simple", false, "X-Token-Budget", *params.XTokenBudget, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Token-Budget", headerParam30)
-		}
-
-		if params.XMaxTokens != nil {
-			var headerParam31 string
-
-			headerParam31, err = runtime.StyleParamWithOptions("simple", false, "X-Max-Tokens", *params.XMaxTokens, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Max-Tokens", headerParam31)
-		}
-
-		if params.XAssertStatusCode != nil {
-			var headerParam32 string
-
-			headerParam32, err = runtime.StyleParamWithOptions("simple", false, "X-Assert-Status-Code", *params.XAssertStatusCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Assert-Status-Code", headerParam32)
-		}
-
-		if params.XRespondTiming != nil {
-			var headerParam33 string
-
-			headerParam33, err = runtime.StyleParamWithOptions("simple", false, "X-Respond-Timing", *params.XRespondTiming, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Respond-Timing", headerParam33)
-		}
-
-		if params.XEngine != nil {
-			var headerParam34 string
-
-			headerParam34, err = runtime.StyleParamWithOptions("simple", false, "X-Engine", *params.XEngine, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Engine", headerParam34)
-		}
-
-		if params.XBase != nil {
-			var headerParam35 string
-
-			headerParam35, err = runtime.StyleParamWithOptions("simple", false, "X-Base", *params.XBase, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Base", headerParam35)
-		}
-
-		if params.XRemoveOverlay != nil {
-			var headerParam36 string
-
-			headerParam36, err = runtime.StyleParamWithOptions("simple", false, "X-Remove-Overlay", *params.XRemoveOverlay, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Remove-Overlay", headerParam36)
-		}
-
-		if params.XDetachInvisibles != nil {
-			var headerParam37 string
-
-			headerParam37, err = runtime.StyleParamWithOptions("simple", false, "X-Detach-Invisibles", *params.XDetachInvisibles, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Detach-Invisibles", headerParam37)
-		}
-
-		if params.XMarkdownChunking != nil {
-			var headerParam38 string
-
-			headerParam38, err = runtime.StyleParamWithOptions("simple", false, "X-Markdown-Chunking", *params.XMarkdownChunking, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Markdown-Chunking", headerParam38)
-		}
-
-		if params.XMdHeadingStyle != nil {
-			var headerParam39 string
-
-			headerParam39, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Heading-Style", *params.XMdHeadingStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Heading-Style", headerParam39)
-		}
-
-		if params.XMdHr != nil {
-			var headerParam40 string
-
-			headerParam40, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Hr", *params.XMdHr, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Hr", headerParam40)
-		}
-
-		if params.XMdBulletListMarker != nil {
-			var headerParam41 string
-
-			headerParam41, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Bullet-List-Marker", *params.XMdBulletListMarker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Bullet-List-Marker", headerParam41)
-		}
-
-		if params.XMdEmDelimiter != nil {
-			var headerParam42 string
-
-			headerParam42, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Em-Delimiter", *params.XMdEmDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Em-Delimiter", headerParam42)
-		}
-
-		if params.XMdStrongDelimiter != nil {
-			var headerParam43 string
-
-			headerParam43, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Strong-Delimiter", *params.XMdStrongDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Strong-Delimiter", headerParam43)
-		}
-
-		if params.XMdLinkStyle != nil {
-			var headerParam44 string
-
-			headerParam44, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Style", *params.XMdLinkStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Link-Style", headerParam44)
-		}
-
-		if params.XMdLinkReferenceStyle != nil {
-			var headerParam45 string
-
-			headerParam45, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Reference-Style", *params.XMdLinkReferenceStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Link-Reference-Style", headerParam45)
-		}
-
-		if params.XPage != nil {
-			var headerParam46 string
-
-			headerParam46, err = runtime.StyleParamWithOptions("simple", false, "X-Page", *params.XPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Page", headerParam46)
-		}
-
-		if params.XPreloadUrl != nil {
-			var headerParam47 string
-
-			headerParam47, err = runtime.StyleParamWithOptions("simple", false, "X-Preload-Url", *params.XPreloadUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Preload-Url", headerParam47)
+			req.Header.Set("X-Preload-Url", headerParam2)
 		}
 
 		if params.XNoServiceWorker != nil {
-			var headerParam48 string
+			var headerParam3 string
 
-			headerParam48, err = runtime.StyleParamWithOptions("simple", false, "X-No-Service-Worker", *params.XNoServiceWorker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam3, err = runtime.StyleParamWithOptions("simple", false, "X-No-Service-Worker", *params.XNoServiceWorker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-No-Service-Worker", headerParam48)
+			req.Header.Set("X-No-Service-Worker", headerParam3)
+		}
+
+		if params.XBase != nil {
+			var headerParam4 string
+
+			headerParam4, err = runtime.StyleParamWithOptions("simple", false, "X-Base", *params.XBase, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Base", headerParam4)
+		}
+
+		if params.XPage != nil {
+			var headerParam5 string
+
+			headerParam5, err = runtime.StyleParamWithOptions("simple", false, "X-Page", *params.XPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Page", headerParam5)
+		}
+
+		if params.XRespondWith != nil {
+			var headerParam6 string
+
+			headerParam6, err = runtime.StyleParamWithOptions("simple", false, "X-Respond-With", *params.XRespondWith, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Respond-With", headerParam6)
+		}
+
+		if params.XWithGeneratedAlt != nil {
+			var headerParam7 string
+
+			headerParam7, err = runtime.StyleParamWithOptions("simple", false, "X-With-Generated-Alt", *params.XWithGeneratedAlt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Generated-Alt", headerParam7)
+		}
+
+		if params.XRetainImages != nil {
+			var headerParam8 string
+
+			headerParam8, err = runtime.StyleParamWithOptions("simple", false, "X-Retain-Images", *params.XRetainImages, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Retain-Images", headerParam8)
+		}
+
+		if params.XRetainMedia != nil {
+			var headerParam9 string
+
+			headerParam9, err = runtime.StyleParamWithOptions("simple", false, "X-Retain-Media", *params.XRetainMedia, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Retain-Media", headerParam9)
+		}
+
+		if params.XPreset != nil {
+			var headerParam10 string
+
+			headerParam10, err = runtime.StyleParamWithOptions("simple", false, "X-Preset", *params.XPreset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Preset", headerParam10)
+		}
+
+		if params.XRetainLinks != nil {
+			var headerParam11 string
+
+			headerParam11, err = runtime.StyleParamWithOptions("simple", false, "X-Retain-Links", *params.XRetainLinks, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Retain-Links", headerParam11)
+		}
+
+		if params.XWithLinksSummary != nil {
+			var headerParam12 string
+
+			headerParam12, err = runtime.StyleParamWithOptions("simple", false, "X-With-Links-Summary", *params.XWithLinksSummary, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Links-Summary", headerParam12)
+		}
+
+		if params.XWithImagesSummary != nil {
+			var headerParam13 string
+
+			headerParam13, err = runtime.StyleParamWithOptions("simple", false, "X-With-Images-Summary", *params.XWithImagesSummary, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Images-Summary", headerParam13)
+		}
+
+		if params.XNoCache != nil {
+			var headerParam14 string
+
+			headerParam14, err = runtime.StyleParamWithOptions("simple", false, "X-No-Cache", *params.XNoCache, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-No-Cache", headerParam14)
+		}
+
+		if params.XRemoveOverlay != nil {
+			var headerParam15 string
+
+			headerParam15, err = runtime.StyleParamWithOptions("simple", false, "X-Remove-Overlay", *params.XRemoveOverlay, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Remove-Overlay", headerParam15)
+		}
+
+		if params.XDetachInvisibles != nil {
+			var headerParam16 string
+
+			headerParam16, err = runtime.StyleParamWithOptions("simple", false, "X-Detach-Invisibles", *params.XDetachInvisibles, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Detach-Invisibles", headerParam16)
+		}
+
+		if params.XCacheTolerance != nil {
+			var headerParam17 string
+
+			headerParam17, err = runtime.StyleParamWithOptions("simple", false, "X-Cache-Tolerance", *params.XCacheTolerance, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Cache-Tolerance", headerParam17)
+		}
+
+		if params.XTargetSelector != nil {
+			var headerParam18 string
+
+			headerParam18, err = runtime.StyleParamWithOptions("simple", false, "X-Target-Selector", *params.XTargetSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Target-Selector", headerParam18)
+		}
+
+		if params.XWaitForSelector != nil {
+			var headerParam19 string
+
+			headerParam19, err = runtime.StyleParamWithOptions("simple", false, "X-Wait-For-Selector", *params.XWaitForSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Wait-For-Selector", headerParam19)
+		}
+
+		if params.XRemoveSelector != nil {
+			var headerParam20 string
+
+			headerParam20, err = runtime.StyleParamWithOptions("simple", false, "X-Remove-Selector", *params.XRemoveSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Remove-Selector", headerParam20)
+		}
+
+		if params.XKeepImgDataUrl != nil {
+			var headerParam21 string
+
+			headerParam21, err = runtime.StyleParamWithOptions("simple", false, "X-Keep-Img-Data-Url", *params.XKeepImgDataUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keep-Img-Data-Url", headerParam21)
+		}
+
+		if params.XWithIframe != nil {
+			var headerParam22 string
+
+			headerParam22, err = runtime.StyleParamWithOptions("simple", false, "X-With-Iframe", *params.XWithIframe, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Iframe", headerParam22)
+		}
+
+		if params.XWithShadowDom != nil {
+			var headerParam23 string
+
+			headerParam23, err = runtime.StyleParamWithOptions("simple", false, "X-With-Shadow-Dom", *params.XWithShadowDom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Shadow-Dom", headerParam23)
+		}
+
+		if params.XSkipCertVerification != nil {
+			var headerParam24 string
+
+			headerParam24, err = runtime.StyleParamWithOptions("simple", false, "X-Skip-Cert-Verification", *params.XSkipCertVerification, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Skip-Cert-Verification", headerParam24)
+		}
+
+		if params.XWebBotAuth != nil {
+			var headerParam25 string
+
+			headerParam25, err = runtime.StyleParamWithOptions("simple", false, "X-Web-Bot-Auth", *params.XWebBotAuth, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Web-Bot-Auth", headerParam25)
+		}
+
+		if params.XSetCookie != nil {
+			var headerParam26 string
+
+			headerParam26, err = runtime.StyleParamWithOptions("simple", false, "X-Set-Cookie", *params.XSetCookie, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Set-Cookie", headerParam26)
+		}
+
+		if params.XExportStorageState != nil {
+			var headerParam27 string
+
+			headerParam27, err = runtime.StyleParamWithOptions("simple", false, "X-Export-Storage-State", *params.XExportStorageState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Export-Storage-State", headerParam27)
+		}
+
+		if params.XProxyUrl != nil {
+			var headerParam28 string
+
+			headerParam28, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Url", *params.XProxyUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Proxy-Url", headerParam28)
+		}
+
+		if params.XProxyResources != nil {
+			var headerParam29 string
+
+			headerParam29, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Resources", *params.XProxyResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Proxy-Resources", headerParam29)
+		}
+
+		if params.XProxy != nil {
+			var headerParam30 string
+
+			headerParam30, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy", *params.XProxy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Proxy", headerParam30)
+		}
+
+		if params.XUserAgent != nil {
+			var headerParam31 string
+
+			headerParam31, err = runtime.StyleParamWithOptions("simple", false, "X-User-Agent", *params.XUserAgent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-User-Agent", headerParam31)
+		}
+
+		if params.XEngine != nil {
+			var headerParam32 string
+
+			headerParam32, err = runtime.StyleParamWithOptions("simple", false, "X-Engine", *params.XEngine, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Engine", headerParam32)
+		}
+
+		if params.XTimeout != nil {
+			var headerParam33 string
+
+			headerParam33, err = runtime.StyleParamWithOptions("simple", false, "X-Timeout", *params.XTimeout, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Timeout", headerParam33)
+		}
+
+		if params.XLocale != nil {
+			var headerParam34 string
+
+			headerParam34, err = runtime.StyleParamWithOptions("simple", false, "X-Locale", *params.XLocale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Locale", headerParam34)
+		}
+
+		if params.XReferer != nil {
+			var headerParam35 string
+
+			headerParam35, err = runtime.StyleParamWithOptions("simple", false, "X-Referer", *params.XReferer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Referer", headerParam35)
+		}
+
+		if params.XTokenBudget != nil {
+			var headerParam36 string
+
+			headerParam36, err = runtime.StyleParamWithOptions("simple", false, "X-Token-Budget", *params.XTokenBudget, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Token-Budget", headerParam36)
+		}
+
+		if params.XAssertStatusCode != nil {
+			var headerParam37 string
+
+			headerParam37, err = runtime.StyleParamWithOptions("simple", false, "X-Assert-Status-Code", *params.XAssertStatusCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Assert-Status-Code", headerParam37)
+		}
+
+		if params.XRobotsTxt != nil {
+			var headerParam38 string
+
+			headerParam38, err = runtime.StyleParamWithOptions("simple", false, "X-Robots-Txt", *params.XRobotsTxt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Robots-Txt", headerParam38)
+		}
+
+		if params.DNT != nil {
+			var headerParam39 string
+
+			headerParam39, err = runtime.StyleParamWithOptions("simple", false, "DNT", *params.DNT, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("DNT", headerParam39)
+		}
+
+		if params.XRespondTiming != nil {
+			var headerParam40 string
+
+			headerParam40, err = runtime.StyleParamWithOptions("simple", false, "X-Respond-Timing", *params.XRespondTiming, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Respond-Timing", headerParam40)
+		}
+
+		if params.XMarkdownChunking != nil {
+			var headerParam41 string
+
+			headerParam41, err = runtime.StyleParamWithOptions("simple", false, "X-Markdown-Chunking", *params.XMarkdownChunking, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Markdown-Chunking", headerParam41)
+		}
+
+		if params.XMaxTokens != nil {
+			var headerParam42 string
+
+			headerParam42, err = runtime.StyleParamWithOptions("simple", false, "X-Max-Tokens", *params.XMaxTokens, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Max-Tokens", headerParam42)
+		}
+
+		if params.XMdHeadingStyle != nil {
+			var headerParam43 string
+
+			headerParam43, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Heading-Style", *params.XMdHeadingStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Heading-Style", headerParam43)
+		}
+
+		if params.XMdHr != nil {
+			var headerParam44 string
+
+			headerParam44, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Hr", *params.XMdHr, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Hr", headerParam44)
+		}
+
+		if params.XMdBulletListMarker != nil {
+			var headerParam45 string
+
+			headerParam45, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Bullet-List-Marker", *params.XMdBulletListMarker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Bullet-List-Marker", headerParam45)
+		}
+
+		if params.XMdEmDelimiter != nil {
+			var headerParam46 string
+
+			headerParam46, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Em-Delimiter", *params.XMdEmDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Em-Delimiter", headerParam46)
+		}
+
+		if params.XMdStrongDelimiter != nil {
+			var headerParam47 string
+
+			headerParam47, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Strong-Delimiter", *params.XMdStrongDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Strong-Delimiter", headerParam47)
+		}
+
+		if params.XMdLinkStyle != nil {
+			var headerParam48 string
+
+			headerParam48, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Style", *params.XMdLinkStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Link-Style", headerParam48)
+		}
+
+		if params.XMdLinkReferenceStyle != nil {
+			var headerParam49 string
+
+			headerParam49, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Reference-Style", *params.XMdLinkReferenceStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Link-Reference-Style", headerParam49)
 		}
 
 	}
@@ -3019,523 +4254,804 @@ func NewPostRequestWithBody(server string, params *PostParams, contentType strin
 			req.Header.Set("Accept", headerParam1)
 		}
 
-		if params.XCacheTolerance != nil {
+		if params.XPreloadUrl != nil {
 			var headerParam2 string
 
-			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Cache-Tolerance", *params.XCacheTolerance, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Preload-Url", *params.XPreloadUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Cache-Tolerance", headerParam2)
-		}
-
-		if params.XNoCache != nil {
-			var headerParam3 string
-
-			headerParam3, err = runtime.StyleParamWithOptions("simple", false, "X-No-Cache", *params.XNoCache, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-No-Cache", headerParam3)
-		}
-
-		if params.XRespondWith != nil {
-			var headerParam4 string
-
-			headerParam4, err = runtime.StyleParamWithOptions("simple", false, "X-Respond-With", *params.XRespondWith, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Respond-With", headerParam4)
-		}
-
-		if params.XWaitForSelector != nil {
-			var headerParam5 string
-
-			headerParam5, err = runtime.StyleParamWithOptions("simple", false, "X-Wait-For-Selector", *params.XWaitForSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Wait-For-Selector", headerParam5)
-		}
-
-		if params.XTargetSelector != nil {
-			var headerParam6 string
-
-			headerParam6, err = runtime.StyleParamWithOptions("simple", false, "X-Target-Selector", *params.XTargetSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Target-Selector", headerParam6)
-		}
-
-		if params.XRemoveSelector != nil {
-			var headerParam7 string
-
-			headerParam7, err = runtime.StyleParamWithOptions("simple", false, "X-Remove-Selector", *params.XRemoveSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Remove-Selector", headerParam7)
-		}
-
-		if params.XKeepImgDataUrl != nil {
-			var headerParam8 string
-
-			headerParam8, err = runtime.StyleParamWithOptions("simple", false, "X-Keep-Img-Data-Url", *params.XKeepImgDataUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Keep-Img-Data-Url", headerParam8)
-		}
-
-		if params.XProxyUrl != nil {
-			var headerParam9 string
-
-			headerParam9, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Url", *params.XProxyUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Proxy-Url", headerParam9)
-		}
-
-		if params.XProxyResources != nil {
-			var headerParam10 string
-
-			headerParam10, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Resources", *params.XProxyResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Proxy-Resources", headerParam10)
-		}
-
-		if params.XProxy != nil {
-			var headerParam11 string
-
-			headerParam11, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy", *params.XProxy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Proxy", headerParam11)
-		}
-
-		if params.XRobotsTxt != nil {
-			var headerParam12 string
-
-			headerParam12, err = runtime.StyleParamWithOptions("simple", false, "X-Robots-Txt", *params.XRobotsTxt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Robots-Txt", headerParam12)
-		}
-
-		if params.DNT != nil {
-			var headerParam13 string
-
-			headerParam13, err = runtime.StyleParamWithOptions("simple", false, "DNT", *params.DNT, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("DNT", headerParam13)
-		}
-
-		if params.XSetCookie != nil {
-			var headerParam14 string
-
-			headerParam14, err = runtime.StyleParamWithOptions("simple", false, "X-Set-Cookie", *params.XSetCookie, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Set-Cookie", headerParam14)
-		}
-
-		if params.XExportStorageState != nil {
-			var headerParam15 string
-
-			headerParam15, err = runtime.StyleParamWithOptions("simple", false, "X-Export-Storage-State", *params.XExportStorageState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Export-Storage-State", headerParam15)
-		}
-
-		if params.XWithGeneratedAlt != nil {
-			var headerParam16 string
-
-			headerParam16, err = runtime.StyleParamWithOptions("simple", false, "X-With-Generated-Alt", *params.XWithGeneratedAlt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-With-Generated-Alt", headerParam16)
-		}
-
-		if params.XWithImagesSummary != nil {
-			var headerParam17 string
-
-			headerParam17, err = runtime.StyleParamWithOptions("simple", false, "X-With-Images-Summary", *params.XWithImagesSummary, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-With-Images-Summary", headerParam17)
-		}
-
-		if params.XWithLinksSummary != nil {
-			var headerParam18 string
-
-			headerParam18, err = runtime.StyleParamWithOptions("simple", false, "X-With-links-Summary", *params.XWithLinksSummary, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-With-links-Summary", headerParam18)
-		}
-
-		if params.XRetainLinks != nil {
-			var headerParam19 string
-
-			headerParam19, err = runtime.StyleParamWithOptions("simple", false, "X-Retain-Links", *params.XRetainLinks, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Retain-Links", headerParam19)
-		}
-
-		if params.XRetainImages != nil {
-			var headerParam20 string
-
-			headerParam20, err = runtime.StyleParamWithOptions("simple", false, "X-Retain-Images", *params.XRetainImages, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Retain-Images", headerParam20)
-		}
-
-		if params.XRetainMedia != nil {
-			var headerParam21 string
-
-			headerParam21, err = runtime.StyleParamWithOptions("simple", false, "X-Retain-Media", *params.XRetainMedia, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Retain-Media", headerParam21)
-		}
-
-		if params.XPreset != nil {
-			var headerParam22 string
-
-			headerParam22, err = runtime.StyleParamWithOptions("simple", false, "X-Preset", *params.XPreset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Preset", headerParam22)
-		}
-
-		if params.XWithIframe != nil {
-			var headerParam23 string
-
-			headerParam23, err = runtime.StyleParamWithOptions("simple", false, "X-With-Iframe", *params.XWithIframe, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-With-Iframe", headerParam23)
-		}
-
-		if params.XWithShadowDom != nil {
-			var headerParam24 string
-
-			headerParam24, err = runtime.StyleParamWithOptions("simple", false, "X-With-Shadow-Dom", *params.XWithShadowDom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-With-Shadow-Dom", headerParam24)
-		}
-
-		if params.XSkipCertVerification != nil {
-			var headerParam25 string
-
-			headerParam25, err = runtime.StyleParamWithOptions("simple", false, "X-Skip-Cert-Verification", *params.XSkipCertVerification, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Skip-Cert-Verification", headerParam25)
-		}
-
-		if params.XUserAgent != nil {
-			var headerParam26 string
-
-			headerParam26, err = runtime.StyleParamWithOptions("simple", false, "X-User-Agent", *params.XUserAgent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-User-Agent", headerParam26)
-		}
-
-		if params.XTimeout != nil {
-			var headerParam27 string
-
-			headerParam27, err = runtime.StyleParamWithOptions("simple", false, "X-Timeout", *params.XTimeout, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Timeout", headerParam27)
-		}
-
-		if params.XLocale != nil {
-			var headerParam28 string
-
-			headerParam28, err = runtime.StyleParamWithOptions("simple", false, "X-Locale", *params.XLocale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Locale", headerParam28)
-		}
-
-		if params.XReferer != nil {
-			var headerParam29 string
-
-			headerParam29, err = runtime.StyleParamWithOptions("simple", false, "X-Referer", *params.XReferer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Referer", headerParam29)
-		}
-
-		if params.XTokenBudget != nil {
-			var headerParam30 string
-
-			headerParam30, err = runtime.StyleParamWithOptions("simple", false, "X-Token-Budget", *params.XTokenBudget, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Token-Budget", headerParam30)
-		}
-
-		if params.XMaxTokens != nil {
-			var headerParam31 string
-
-			headerParam31, err = runtime.StyleParamWithOptions("simple", false, "X-Max-Tokens", *params.XMaxTokens, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Max-Tokens", headerParam31)
-		}
-
-		if params.XAssertStatusCode != nil {
-			var headerParam32 string
-
-			headerParam32, err = runtime.StyleParamWithOptions("simple", false, "X-Assert-Status-Code", *params.XAssertStatusCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Assert-Status-Code", headerParam32)
-		}
-
-		if params.XRespondTiming != nil {
-			var headerParam33 string
-
-			headerParam33, err = runtime.StyleParamWithOptions("simple", false, "X-Respond-Timing", *params.XRespondTiming, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Respond-Timing", headerParam33)
-		}
-
-		if params.XEngine != nil {
-			var headerParam34 string
-
-			headerParam34, err = runtime.StyleParamWithOptions("simple", false, "X-Engine", *params.XEngine, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Engine", headerParam34)
-		}
-
-		if params.XBase != nil {
-			var headerParam35 string
-
-			headerParam35, err = runtime.StyleParamWithOptions("simple", false, "X-Base", *params.XBase, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Base", headerParam35)
-		}
-
-		if params.XRemoveOverlay != nil {
-			var headerParam36 string
-
-			headerParam36, err = runtime.StyleParamWithOptions("simple", false, "X-Remove-Overlay", *params.XRemoveOverlay, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Remove-Overlay", headerParam36)
-		}
-
-		if params.XDetachInvisibles != nil {
-			var headerParam37 string
-
-			headerParam37, err = runtime.StyleParamWithOptions("simple", false, "X-Detach-Invisibles", *params.XDetachInvisibles, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Detach-Invisibles", headerParam37)
-		}
-
-		if params.XMarkdownChunking != nil {
-			var headerParam38 string
-
-			headerParam38, err = runtime.StyleParamWithOptions("simple", false, "X-Markdown-Chunking", *params.XMarkdownChunking, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Markdown-Chunking", headerParam38)
-		}
-
-		if params.XMdHeadingStyle != nil {
-			var headerParam39 string
-
-			headerParam39, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Heading-Style", *params.XMdHeadingStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Heading-Style", headerParam39)
-		}
-
-		if params.XMdHr != nil {
-			var headerParam40 string
-
-			headerParam40, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Hr", *params.XMdHr, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Hr", headerParam40)
-		}
-
-		if params.XMdBulletListMarker != nil {
-			var headerParam41 string
-
-			headerParam41, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Bullet-List-Marker", *params.XMdBulletListMarker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Bullet-List-Marker", headerParam41)
-		}
-
-		if params.XMdEmDelimiter != nil {
-			var headerParam42 string
-
-			headerParam42, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Em-Delimiter", *params.XMdEmDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Em-Delimiter", headerParam42)
-		}
-
-		if params.XMdStrongDelimiter != nil {
-			var headerParam43 string
-
-			headerParam43, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Strong-Delimiter", *params.XMdStrongDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Strong-Delimiter", headerParam43)
-		}
-
-		if params.XMdLinkStyle != nil {
-			var headerParam44 string
-
-			headerParam44, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Style", *params.XMdLinkStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Link-Style", headerParam44)
-		}
-
-		if params.XMdLinkReferenceStyle != nil {
-			var headerParam45 string
-
-			headerParam45, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Reference-Style", *params.XMdLinkReferenceStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Link-Reference-Style", headerParam45)
-		}
-
-		if params.XPage != nil {
-			var headerParam46 string
-
-			headerParam46, err = runtime.StyleParamWithOptions("simple", false, "X-Page", *params.XPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Page", headerParam46)
-		}
-
-		if params.XPreloadUrl != nil {
-			var headerParam47 string
-
-			headerParam47, err = runtime.StyleParamWithOptions("simple", false, "X-Preload-Url", *params.XPreloadUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Preload-Url", headerParam47)
+			req.Header.Set("X-Preload-Url", headerParam2)
 		}
 
 		if params.XNoServiceWorker != nil {
-			var headerParam48 string
+			var headerParam3 string
 
-			headerParam48, err = runtime.StyleParamWithOptions("simple", false, "X-No-Service-Worker", *params.XNoServiceWorker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam3, err = runtime.StyleParamWithOptions("simple", false, "X-No-Service-Worker", *params.XNoServiceWorker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-No-Service-Worker", headerParam48)
+			req.Header.Set("X-No-Service-Worker", headerParam3)
 		}
 
+		if params.XBase != nil {
+			var headerParam4 string
+
+			headerParam4, err = runtime.StyleParamWithOptions("simple", false, "X-Base", *params.XBase, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Base", headerParam4)
+		}
+
+		if params.XPage != nil {
+			var headerParam5 string
+
+			headerParam5, err = runtime.StyleParamWithOptions("simple", false, "X-Page", *params.XPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Page", headerParam5)
+		}
+
+		if params.XRespondWith != nil {
+			var headerParam6 string
+
+			headerParam6, err = runtime.StyleParamWithOptions("simple", false, "X-Respond-With", *params.XRespondWith, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Respond-With", headerParam6)
+		}
+
+		if params.XWithGeneratedAlt != nil {
+			var headerParam7 string
+
+			headerParam7, err = runtime.StyleParamWithOptions("simple", false, "X-With-Generated-Alt", *params.XWithGeneratedAlt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Generated-Alt", headerParam7)
+		}
+
+		if params.XRetainImages != nil {
+			var headerParam8 string
+
+			headerParam8, err = runtime.StyleParamWithOptions("simple", false, "X-Retain-Images", *params.XRetainImages, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Retain-Images", headerParam8)
+		}
+
+		if params.XRetainMedia != nil {
+			var headerParam9 string
+
+			headerParam9, err = runtime.StyleParamWithOptions("simple", false, "X-Retain-Media", *params.XRetainMedia, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Retain-Media", headerParam9)
+		}
+
+		if params.XPreset != nil {
+			var headerParam10 string
+
+			headerParam10, err = runtime.StyleParamWithOptions("simple", false, "X-Preset", *params.XPreset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Preset", headerParam10)
+		}
+
+		if params.XRetainLinks != nil {
+			var headerParam11 string
+
+			headerParam11, err = runtime.StyleParamWithOptions("simple", false, "X-Retain-Links", *params.XRetainLinks, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Retain-Links", headerParam11)
+		}
+
+		if params.XWithLinksSummary != nil {
+			var headerParam12 string
+
+			headerParam12, err = runtime.StyleParamWithOptions("simple", false, "X-With-Links-Summary", *params.XWithLinksSummary, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Links-Summary", headerParam12)
+		}
+
+		if params.XWithImagesSummary != nil {
+			var headerParam13 string
+
+			headerParam13, err = runtime.StyleParamWithOptions("simple", false, "X-With-Images-Summary", *params.XWithImagesSummary, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Images-Summary", headerParam13)
+		}
+
+		if params.XNoCache != nil {
+			var headerParam14 string
+
+			headerParam14, err = runtime.StyleParamWithOptions("simple", false, "X-No-Cache", *params.XNoCache, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-No-Cache", headerParam14)
+		}
+
+		if params.XRemoveOverlay != nil {
+			var headerParam15 string
+
+			headerParam15, err = runtime.StyleParamWithOptions("simple", false, "X-Remove-Overlay", *params.XRemoveOverlay, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Remove-Overlay", headerParam15)
+		}
+
+		if params.XDetachInvisibles != nil {
+			var headerParam16 string
+
+			headerParam16, err = runtime.StyleParamWithOptions("simple", false, "X-Detach-Invisibles", *params.XDetachInvisibles, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Detach-Invisibles", headerParam16)
+		}
+
+		if params.XCacheTolerance != nil {
+			var headerParam17 string
+
+			headerParam17, err = runtime.StyleParamWithOptions("simple", false, "X-Cache-Tolerance", *params.XCacheTolerance, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Cache-Tolerance", headerParam17)
+		}
+
+		if params.XTargetSelector != nil {
+			var headerParam18 string
+
+			headerParam18, err = runtime.StyleParamWithOptions("simple", false, "X-Target-Selector", *params.XTargetSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Target-Selector", headerParam18)
+		}
+
+		if params.XWaitForSelector != nil {
+			var headerParam19 string
+
+			headerParam19, err = runtime.StyleParamWithOptions("simple", false, "X-Wait-For-Selector", *params.XWaitForSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Wait-For-Selector", headerParam19)
+		}
+
+		if params.XRemoveSelector != nil {
+			var headerParam20 string
+
+			headerParam20, err = runtime.StyleParamWithOptions("simple", false, "X-Remove-Selector", *params.XRemoveSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Remove-Selector", headerParam20)
+		}
+
+		if params.XKeepImgDataUrl != nil {
+			var headerParam21 string
+
+			headerParam21, err = runtime.StyleParamWithOptions("simple", false, "X-Keep-Img-Data-Url", *params.XKeepImgDataUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keep-Img-Data-Url", headerParam21)
+		}
+
+		if params.XWithIframe != nil {
+			var headerParam22 string
+
+			headerParam22, err = runtime.StyleParamWithOptions("simple", false, "X-With-Iframe", *params.XWithIframe, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Iframe", headerParam22)
+		}
+
+		if params.XWithShadowDom != nil {
+			var headerParam23 string
+
+			headerParam23, err = runtime.StyleParamWithOptions("simple", false, "X-With-Shadow-Dom", *params.XWithShadowDom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Shadow-Dom", headerParam23)
+		}
+
+		if params.XSkipCertVerification != nil {
+			var headerParam24 string
+
+			headerParam24, err = runtime.StyleParamWithOptions("simple", false, "X-Skip-Cert-Verification", *params.XSkipCertVerification, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Skip-Cert-Verification", headerParam24)
+		}
+
+		if params.XWebBotAuth != nil {
+			var headerParam25 string
+
+			headerParam25, err = runtime.StyleParamWithOptions("simple", false, "X-Web-Bot-Auth", *params.XWebBotAuth, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Web-Bot-Auth", headerParam25)
+		}
+
+		if params.XSetCookie != nil {
+			var headerParam26 string
+
+			headerParam26, err = runtime.StyleParamWithOptions("simple", false, "X-Set-Cookie", *params.XSetCookie, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Set-Cookie", headerParam26)
+		}
+
+		if params.XExportStorageState != nil {
+			var headerParam27 string
+
+			headerParam27, err = runtime.StyleParamWithOptions("simple", false, "X-Export-Storage-State", *params.XExportStorageState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Export-Storage-State", headerParam27)
+		}
+
+		if params.XProxyUrl != nil {
+			var headerParam28 string
+
+			headerParam28, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Url", *params.XProxyUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Proxy-Url", headerParam28)
+		}
+
+		if params.XProxyResources != nil {
+			var headerParam29 string
+
+			headerParam29, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Resources", *params.XProxyResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Proxy-Resources", headerParam29)
+		}
+
+		if params.XProxy != nil {
+			var headerParam30 string
+
+			headerParam30, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy", *params.XProxy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Proxy", headerParam30)
+		}
+
+		if params.XUserAgent != nil {
+			var headerParam31 string
+
+			headerParam31, err = runtime.StyleParamWithOptions("simple", false, "X-User-Agent", *params.XUserAgent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-User-Agent", headerParam31)
+		}
+
+		if params.XEngine != nil {
+			var headerParam32 string
+
+			headerParam32, err = runtime.StyleParamWithOptions("simple", false, "X-Engine", *params.XEngine, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Engine", headerParam32)
+		}
+
+		if params.XTimeout != nil {
+			var headerParam33 string
+
+			headerParam33, err = runtime.StyleParamWithOptions("simple", false, "X-Timeout", *params.XTimeout, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Timeout", headerParam33)
+		}
+
+		if params.XLocale != nil {
+			var headerParam34 string
+
+			headerParam34, err = runtime.StyleParamWithOptions("simple", false, "X-Locale", *params.XLocale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Locale", headerParam34)
+		}
+
+		if params.XReferer != nil {
+			var headerParam35 string
+
+			headerParam35, err = runtime.StyleParamWithOptions("simple", false, "X-Referer", *params.XReferer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Referer", headerParam35)
+		}
+
+		if params.XTokenBudget != nil {
+			var headerParam36 string
+
+			headerParam36, err = runtime.StyleParamWithOptions("simple", false, "X-Token-Budget", *params.XTokenBudget, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Token-Budget", headerParam36)
+		}
+
+		if params.XAssertStatusCode != nil {
+			var headerParam37 string
+
+			headerParam37, err = runtime.StyleParamWithOptions("simple", false, "X-Assert-Status-Code", *params.XAssertStatusCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Assert-Status-Code", headerParam37)
+		}
+
+		if params.XRobotsTxt != nil {
+			var headerParam38 string
+
+			headerParam38, err = runtime.StyleParamWithOptions("simple", false, "X-Robots-Txt", *params.XRobotsTxt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Robots-Txt", headerParam38)
+		}
+
+		if params.DNT != nil {
+			var headerParam39 string
+
+			headerParam39, err = runtime.StyleParamWithOptions("simple", false, "DNT", *params.DNT, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("DNT", headerParam39)
+		}
+
+		if params.XRespondTiming != nil {
+			var headerParam40 string
+
+			headerParam40, err = runtime.StyleParamWithOptions("simple", false, "X-Respond-Timing", *params.XRespondTiming, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Respond-Timing", headerParam40)
+		}
+
+		if params.XMarkdownChunking != nil {
+			var headerParam41 string
+
+			headerParam41, err = runtime.StyleParamWithOptions("simple", false, "X-Markdown-Chunking", *params.XMarkdownChunking, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Markdown-Chunking", headerParam41)
+		}
+
+		if params.XMaxTokens != nil {
+			var headerParam42 string
+
+			headerParam42, err = runtime.StyleParamWithOptions("simple", false, "X-Max-Tokens", *params.XMaxTokens, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Max-Tokens", headerParam42)
+		}
+
+		if params.XMdHeadingStyle != nil {
+			var headerParam43 string
+
+			headerParam43, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Heading-Style", *params.XMdHeadingStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Heading-Style", headerParam43)
+		}
+
+		if params.XMdHr != nil {
+			var headerParam44 string
+
+			headerParam44, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Hr", *params.XMdHr, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Hr", headerParam44)
+		}
+
+		if params.XMdBulletListMarker != nil {
+			var headerParam45 string
+
+			headerParam45, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Bullet-List-Marker", *params.XMdBulletListMarker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Bullet-List-Marker", headerParam45)
+		}
+
+		if params.XMdEmDelimiter != nil {
+			var headerParam46 string
+
+			headerParam46, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Em-Delimiter", *params.XMdEmDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Em-Delimiter", headerParam46)
+		}
+
+		if params.XMdStrongDelimiter != nil {
+			var headerParam47 string
+
+			headerParam47, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Strong-Delimiter", *params.XMdStrongDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Strong-Delimiter", headerParam47)
+		}
+
+		if params.XMdLinkStyle != nil {
+			var headerParam48 string
+
+			headerParam48, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Style", *params.XMdLinkStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Link-Style", headerParam48)
+		}
+
+		if params.XMdLinkReferenceStyle != nil {
+			var headerParam49 string
+
+			headerParam49, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Reference-Style", *params.XMdLinkReferenceStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Link-Reference-Style", headerParam49)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetWellKnownAgentCardJsonRequest constructs an http.Request for the GetWellKnownAgentCardJson method
+func NewGetWellKnownAgentCardJsonRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/.well-known/agent-card.json")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHeadWellKnownAgentCardJsonRequest constructs an http.Request for the HeadWellKnownAgentCardJson method
+func NewHeadWellKnownAgentCardJsonRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/.well-known/agent-card.json")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetWellKnownAgentSkillsIndexJsonRequest constructs an http.Request for the GetWellKnownAgentSkillsIndexJson method
+func NewGetWellKnownAgentSkillsIndexJsonRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/.well-known/agent-skills/index.json")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHeadWellKnownAgentSkillsIndexJsonRequest constructs an http.Request for the HeadWellKnownAgentSkillsIndexJson method
+func NewHeadWellKnownAgentSkillsIndexJsonRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/.well-known/agent-skills/index.json")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetWellKnownAgentJsonRequest constructs an http.Request for the GetWellKnownAgentJson method
+func NewGetWellKnownAgentJsonRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/.well-known/agent.json")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHeadWellKnownAgentJsonRequest constructs an http.Request for the HeadWellKnownAgentJson method
+func NewHeadWellKnownAgentJsonRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/.well-known/agent.json")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetWellKnownAiCatalogJsonRequest constructs an http.Request for the GetWellKnownAiCatalogJson method
+func NewGetWellKnownAiCatalogJsonRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/.well-known/ai-catalog.json")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHeadWellKnownAiCatalogJsonRequest constructs an http.Request for the HeadWellKnownAiCatalogJson method
+func NewHeadWellKnownAiCatalogJsonRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/.well-known/ai-catalog.json")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetWellKnownApiCatalogRequest constructs an http.Request for the GetWellKnownApiCatalog method
+func NewGetWellKnownApiCatalogRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/.well-known/api-catalog")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHeadWellKnownApiCatalogRequest constructs an http.Request for the HeadWellKnownApiCatalog method
+func NewHeadWellKnownApiCatalogRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/.well-known/api-catalog")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
 	}
 
 	return req, nil
@@ -3561,6 +5077,600 @@ func NewGetWellKnownHttpMessageSignaturesDirectoryRequest(server string) (*http.
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetWellKnownMcpJsonRequest constructs an http.Request for the GetWellKnownMcpJson method
+func NewGetWellKnownMcpJsonRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/.well-known/mcp.json")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHeadWellKnownMcpJsonRequest constructs an http.Request for the HeadWellKnownMcpJson method
+func NewHeadWellKnownMcpJsonRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/.well-known/mcp.json")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetWellKnownMcpServerCardJsonRequest constructs an http.Request for the GetWellKnownMcpServerCardJson method
+func NewGetWellKnownMcpServerCardJsonRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/.well-known/mcp/server-card.json")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHeadWellKnownMcpServerCardJsonRequest constructs an http.Request for the HeadWellKnownMcpServerCardJson method
+func NewHeadWellKnownMcpServerCardJsonRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/.well-known/mcp/server-card.json")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetWellKnownOauthAuthorizationServerRequest constructs an http.Request for the GetWellKnownOauthAuthorizationServer method
+func NewGetWellKnownOauthAuthorizationServerRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/.well-known/oauth-authorization-server")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHeadWellKnownOauthAuthorizationServerRequest constructs an http.Request for the HeadWellKnownOauthAuthorizationServer method
+func NewHeadWellKnownOauthAuthorizationServerRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/.well-known/oauth-authorization-server")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetWellKnownOauthAuthorizationServerMcpRequest constructs an http.Request for the GetWellKnownOauthAuthorizationServerMcp method
+func NewGetWellKnownOauthAuthorizationServerMcpRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/.well-known/oauth-authorization-server/mcp")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHeadWellKnownOauthAuthorizationServerMcpRequest constructs an http.Request for the HeadWellKnownOauthAuthorizationServerMcp method
+func NewHeadWellKnownOauthAuthorizationServerMcpRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/.well-known/oauth-authorization-server/mcp")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetWellKnownOauthProtectedResourceRequest constructs an http.Request for the GetWellKnownOauthProtectedResource method
+func NewGetWellKnownOauthProtectedResourceRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/.well-known/oauth-protected-resource")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHeadWellKnownOauthProtectedResourceRequest constructs an http.Request for the HeadWellKnownOauthProtectedResource method
+func NewHeadWellKnownOauthProtectedResourceRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/.well-known/oauth-protected-resource")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetWellKnownOauthProtectedResourceMcpRequest constructs an http.Request for the GetWellKnownOauthProtectedResourceMcp method
+func NewGetWellKnownOauthProtectedResourceMcpRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/.well-known/oauth-protected-resource/mcp")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHeadWellKnownOauthProtectedResourceMcpRequest constructs an http.Request for the HeadWellKnownOauthProtectedResourceMcp method
+func NewHeadWellKnownOauthProtectedResourceMcpRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/.well-known/oauth-protected-resource/mcp")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetWellKnownOpenidConfigurationRequest constructs an http.Request for the GetWellKnownOpenidConfiguration method
+func NewGetWellKnownOpenidConfigurationRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/.well-known/openid-configuration")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHeadWellKnownOpenidConfigurationRequest constructs an http.Request for the HeadWellKnownOpenidConfiguration method
+func NewHeadWellKnownOpenidConfigurationRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/.well-known/openid-configuration")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetWellKnownOpenidConfigurationMcpRequest constructs an http.Request for the GetWellKnownOpenidConfigurationMcp method
+func NewGetWellKnownOpenidConfigurationMcpRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/.well-known/openid-configuration/mcp")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHeadWellKnownOpenidConfigurationMcpRequest constructs an http.Request for the HeadWellKnownOpenidConfigurationMcp method
+func NewHeadWellKnownOpenidConfigurationMcpRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/.well-known/openid-configuration/mcp")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetAGENTSMdRequest constructs an http.Request for the GetAGENTSMd method
+func NewGetAGENTSMdRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/AGENTS.md")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHeadAGENTSMdRequest constructs an http.Request for the HeadAGENTSMd method
+func NewHeadAGENTSMdRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/AGENTS.md")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetSKILLMdRequest constructs an http.Request for the GetSKILLMd method
+func NewGetSKILLMdRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/SKILL.md")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHeadSKILLMdRequest constructs an http.Request for the HeadSKILLMd method
+func NewHeadSKILLMdRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/SKILL.md")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetAgentsMdRequest constructs an http.Request for the GetAgentsMd method
+func NewGetAgentsMdRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/agents.md")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHeadAgentsMdRequest constructs an http.Request for the HeadAgentsMd method
+func NewHeadAgentsMdRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/agents.md")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -4226,6 +6336,378 @@ func NewPostEphemeralEncodedFidRequestWithBody(server string, encodedFid string,
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
 		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetLlmsFullTxtRequest constructs an http.Request for the GetLlmsFullTxt method
+func NewGetLlmsFullTxtRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/llms-full.txt")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHeadLlmsFullTxtRequest constructs an http.Request for the HeadLlmsFullTxt method
+func NewHeadLlmsFullTxtRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/llms-full.txt")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetLlmsTxtRequest constructs an http.Request for the GetLlmsTxt method
+func NewGetLlmsTxtRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/llms.txt")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHeadLlmsTxtRequest constructs an http.Request for the HeadLlmsTxt method
+func NewHeadLlmsTxtRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/llms.txt")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDeleteMcpRequest constructs an http.Request for the DeleteMcp method
+func NewDeleteMcpRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/mcp")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetMcpRequest constructs an http.Request for the GetMcp method
+func NewGetMcpRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/mcp")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHeadMcpRequest constructs an http.Request for the HeadMcp method
+func NewHeadMcpRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/mcp")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPostMcpRequest calls the generic PostMcp builder with application/json body
+func NewPostMcpRequest(server string, body PostMcpJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPostMcpRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPostMcpRequestWithFormdataBody calls the generic PostMcp builder with application/x-www-form-urlencoded body
+func NewPostMcpRequestWithFormdataBody(server string, body PostMcpFormdataRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	bodyStr, err := runtime.MarshalForm(body, nil)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = strings.NewReader(bodyStr.Encode())
+	return NewPostMcpRequestWithBody(server, "application/x-www-form-urlencoded", bodyReader)
+}
+
+// NewPostMcpRequestWithBody constructs an http.Request for the PostMcp method, with any body, and a specified content type
+func NewPostMcpRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/mcp")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteMcpSlashRequest constructs an http.Request for the DeleteMcpSlash method
+func NewDeleteMcpSlashRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/mcp/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetMcpSlashRequest constructs an http.Request for the GetMcpSlash method
+func NewGetMcpSlashRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/mcp/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHeadMcpSlashRequest constructs an http.Request for the HeadMcpSlash method
+func NewHeadMcpSlashRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/mcp/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPostMcpSlashRequest calls the generic PostMcpSlash builder with application/json body
+func NewPostMcpSlashRequest(server string, body PostMcpSlashJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPostMcpSlashRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPostMcpSlashRequestWithFormdataBody calls the generic PostMcpSlash builder with application/x-www-form-urlencoded body
+func NewPostMcpSlashRequestWithFormdataBody(server string, body PostMcpSlashFormdataRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	bodyStr, err := runtime.MarshalForm(body, nil)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = strings.NewReader(bodyStr.Encode())
+	return NewPostMcpSlashRequestWithBody(server, "application/x-www-form-urlencoded", bodyReader)
+}
+
+// NewPostMcpSlashRequestWithBody constructs an http.Request for the PostMcpSlash method, with any body, and a specified content type
+func NewPostMcpSlashRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/mcp/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
@@ -4925,523 +7407,588 @@ func NewPostReadRequestWithBody(server string, params *PostReadParams, contentTy
 			req.Header.Set("Accept", headerParam1)
 		}
 
-		if params.XCacheTolerance != nil {
+		if params.XPreloadUrl != nil {
 			var headerParam2 string
 
-			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Cache-Tolerance", *params.XCacheTolerance, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Preload-Url", *params.XPreloadUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Cache-Tolerance", headerParam2)
-		}
-
-		if params.XNoCache != nil {
-			var headerParam3 string
-
-			headerParam3, err = runtime.StyleParamWithOptions("simple", false, "X-No-Cache", *params.XNoCache, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-No-Cache", headerParam3)
-		}
-
-		if params.XRespondWith != nil {
-			var headerParam4 string
-
-			headerParam4, err = runtime.StyleParamWithOptions("simple", false, "X-Respond-With", *params.XRespondWith, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Respond-With", headerParam4)
-		}
-
-		if params.XWaitForSelector != nil {
-			var headerParam5 string
-
-			headerParam5, err = runtime.StyleParamWithOptions("simple", false, "X-Wait-For-Selector", *params.XWaitForSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Wait-For-Selector", headerParam5)
-		}
-
-		if params.XTargetSelector != nil {
-			var headerParam6 string
-
-			headerParam6, err = runtime.StyleParamWithOptions("simple", false, "X-Target-Selector", *params.XTargetSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Target-Selector", headerParam6)
-		}
-
-		if params.XRemoveSelector != nil {
-			var headerParam7 string
-
-			headerParam7, err = runtime.StyleParamWithOptions("simple", false, "X-Remove-Selector", *params.XRemoveSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Remove-Selector", headerParam7)
-		}
-
-		if params.XKeepImgDataUrl != nil {
-			var headerParam8 string
-
-			headerParam8, err = runtime.StyleParamWithOptions("simple", false, "X-Keep-Img-Data-Url", *params.XKeepImgDataUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Keep-Img-Data-Url", headerParam8)
-		}
-
-		if params.XProxyUrl != nil {
-			var headerParam9 string
-
-			headerParam9, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Url", *params.XProxyUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Proxy-Url", headerParam9)
-		}
-
-		if params.XProxyResources != nil {
-			var headerParam10 string
-
-			headerParam10, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Resources", *params.XProxyResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Proxy-Resources", headerParam10)
-		}
-
-		if params.XProxy != nil {
-			var headerParam11 string
-
-			headerParam11, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy", *params.XProxy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Proxy", headerParam11)
-		}
-
-		if params.XRobotsTxt != nil {
-			var headerParam12 string
-
-			headerParam12, err = runtime.StyleParamWithOptions("simple", false, "X-Robots-Txt", *params.XRobotsTxt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Robots-Txt", headerParam12)
-		}
-
-		if params.DNT != nil {
-			var headerParam13 string
-
-			headerParam13, err = runtime.StyleParamWithOptions("simple", false, "DNT", *params.DNT, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("DNT", headerParam13)
-		}
-
-		if params.XSetCookie != nil {
-			var headerParam14 string
-
-			headerParam14, err = runtime.StyleParamWithOptions("simple", false, "X-Set-Cookie", *params.XSetCookie, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Set-Cookie", headerParam14)
-		}
-
-		if params.XExportStorageState != nil {
-			var headerParam15 string
-
-			headerParam15, err = runtime.StyleParamWithOptions("simple", false, "X-Export-Storage-State", *params.XExportStorageState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Export-Storage-State", headerParam15)
-		}
-
-		if params.XWithGeneratedAlt != nil {
-			var headerParam16 string
-
-			headerParam16, err = runtime.StyleParamWithOptions("simple", false, "X-With-Generated-Alt", *params.XWithGeneratedAlt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-With-Generated-Alt", headerParam16)
-		}
-
-		if params.XWithImagesSummary != nil {
-			var headerParam17 string
-
-			headerParam17, err = runtime.StyleParamWithOptions("simple", false, "X-With-Images-Summary", *params.XWithImagesSummary, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-With-Images-Summary", headerParam17)
-		}
-
-		if params.XWithLinksSummary != nil {
-			var headerParam18 string
-
-			headerParam18, err = runtime.StyleParamWithOptions("simple", false, "X-With-links-Summary", *params.XWithLinksSummary, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-With-links-Summary", headerParam18)
-		}
-
-		if params.XRetainLinks != nil {
-			var headerParam19 string
-
-			headerParam19, err = runtime.StyleParamWithOptions("simple", false, "X-Retain-Links", *params.XRetainLinks, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Retain-Links", headerParam19)
-		}
-
-		if params.XRetainImages != nil {
-			var headerParam20 string
-
-			headerParam20, err = runtime.StyleParamWithOptions("simple", false, "X-Retain-Images", *params.XRetainImages, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Retain-Images", headerParam20)
-		}
-
-		if params.XRetainMedia != nil {
-			var headerParam21 string
-
-			headerParam21, err = runtime.StyleParamWithOptions("simple", false, "X-Retain-Media", *params.XRetainMedia, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Retain-Media", headerParam21)
-		}
-
-		if params.XPreset != nil {
-			var headerParam22 string
-
-			headerParam22, err = runtime.StyleParamWithOptions("simple", false, "X-Preset", *params.XPreset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Preset", headerParam22)
-		}
-
-		if params.XWithIframe != nil {
-			var headerParam23 string
-
-			headerParam23, err = runtime.StyleParamWithOptions("simple", false, "X-With-Iframe", *params.XWithIframe, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-With-Iframe", headerParam23)
-		}
-
-		if params.XWithShadowDom != nil {
-			var headerParam24 string
-
-			headerParam24, err = runtime.StyleParamWithOptions("simple", false, "X-With-Shadow-Dom", *params.XWithShadowDom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-With-Shadow-Dom", headerParam24)
-		}
-
-		if params.XSkipCertVerification != nil {
-			var headerParam25 string
-
-			headerParam25, err = runtime.StyleParamWithOptions("simple", false, "X-Skip-Cert-Verification", *params.XSkipCertVerification, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Skip-Cert-Verification", headerParam25)
-		}
-
-		if params.XUserAgent != nil {
-			var headerParam26 string
-
-			headerParam26, err = runtime.StyleParamWithOptions("simple", false, "X-User-Agent", *params.XUserAgent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-User-Agent", headerParam26)
-		}
-
-		if params.XTimeout != nil {
-			var headerParam27 string
-
-			headerParam27, err = runtime.StyleParamWithOptions("simple", false, "X-Timeout", *params.XTimeout, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Timeout", headerParam27)
-		}
-
-		if params.XLocale != nil {
-			var headerParam28 string
-
-			headerParam28, err = runtime.StyleParamWithOptions("simple", false, "X-Locale", *params.XLocale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Locale", headerParam28)
-		}
-
-		if params.XReferer != nil {
-			var headerParam29 string
-
-			headerParam29, err = runtime.StyleParamWithOptions("simple", false, "X-Referer", *params.XReferer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Referer", headerParam29)
-		}
-
-		if params.XTokenBudget != nil {
-			var headerParam30 string
-
-			headerParam30, err = runtime.StyleParamWithOptions("simple", false, "X-Token-Budget", *params.XTokenBudget, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Token-Budget", headerParam30)
-		}
-
-		if params.XMaxTokens != nil {
-			var headerParam31 string
-
-			headerParam31, err = runtime.StyleParamWithOptions("simple", false, "X-Max-Tokens", *params.XMaxTokens, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Max-Tokens", headerParam31)
-		}
-
-		if params.XAssertStatusCode != nil {
-			var headerParam32 string
-
-			headerParam32, err = runtime.StyleParamWithOptions("simple", false, "X-Assert-Status-Code", *params.XAssertStatusCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Assert-Status-Code", headerParam32)
-		}
-
-		if params.XRespondTiming != nil {
-			var headerParam33 string
-
-			headerParam33, err = runtime.StyleParamWithOptions("simple", false, "X-Respond-Timing", *params.XRespondTiming, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Respond-Timing", headerParam33)
-		}
-
-		if params.XEngine != nil {
-			var headerParam34 string
-
-			headerParam34, err = runtime.StyleParamWithOptions("simple", false, "X-Engine", *params.XEngine, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Engine", headerParam34)
-		}
-
-		if params.XBase != nil {
-			var headerParam35 string
-
-			headerParam35, err = runtime.StyleParamWithOptions("simple", false, "X-Base", *params.XBase, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Base", headerParam35)
-		}
-
-		if params.XRemoveOverlay != nil {
-			var headerParam36 string
-
-			headerParam36, err = runtime.StyleParamWithOptions("simple", false, "X-Remove-Overlay", *params.XRemoveOverlay, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Remove-Overlay", headerParam36)
-		}
-
-		if params.XDetachInvisibles != nil {
-			var headerParam37 string
-
-			headerParam37, err = runtime.StyleParamWithOptions("simple", false, "X-Detach-Invisibles", *params.XDetachInvisibles, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Detach-Invisibles", headerParam37)
-		}
-
-		if params.XMarkdownChunking != nil {
-			var headerParam38 string
-
-			headerParam38, err = runtime.StyleParamWithOptions("simple", false, "X-Markdown-Chunking", *params.XMarkdownChunking, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Markdown-Chunking", headerParam38)
-		}
-
-		if params.XMdHeadingStyle != nil {
-			var headerParam39 string
-
-			headerParam39, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Heading-Style", *params.XMdHeadingStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Heading-Style", headerParam39)
-		}
-
-		if params.XMdHr != nil {
-			var headerParam40 string
-
-			headerParam40, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Hr", *params.XMdHr, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Hr", headerParam40)
-		}
-
-		if params.XMdBulletListMarker != nil {
-			var headerParam41 string
-
-			headerParam41, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Bullet-List-Marker", *params.XMdBulletListMarker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Bullet-List-Marker", headerParam41)
-		}
-
-		if params.XMdEmDelimiter != nil {
-			var headerParam42 string
-
-			headerParam42, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Em-Delimiter", *params.XMdEmDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Em-Delimiter", headerParam42)
-		}
-
-		if params.XMdStrongDelimiter != nil {
-			var headerParam43 string
-
-			headerParam43, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Strong-Delimiter", *params.XMdStrongDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Strong-Delimiter", headerParam43)
-		}
-
-		if params.XMdLinkStyle != nil {
-			var headerParam44 string
-
-			headerParam44, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Style", *params.XMdLinkStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Link-Style", headerParam44)
-		}
-
-		if params.XMdLinkReferenceStyle != nil {
-			var headerParam45 string
-
-			headerParam45, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Reference-Style", *params.XMdLinkReferenceStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Link-Reference-Style", headerParam45)
-		}
-
-		if params.XPage != nil {
-			var headerParam46 string
-
-			headerParam46, err = runtime.StyleParamWithOptions("simple", false, "X-Page", *params.XPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Page", headerParam46)
-		}
-
-		if params.XPreloadUrl != nil {
-			var headerParam47 string
-
-			headerParam47, err = runtime.StyleParamWithOptions("simple", false, "X-Preload-Url", *params.XPreloadUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Preload-Url", headerParam47)
+			req.Header.Set("X-Preload-Url", headerParam2)
 		}
 
 		if params.XNoServiceWorker != nil {
-			var headerParam48 string
+			var headerParam3 string
 
-			headerParam48, err = runtime.StyleParamWithOptions("simple", false, "X-No-Service-Worker", *params.XNoServiceWorker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam3, err = runtime.StyleParamWithOptions("simple", false, "X-No-Service-Worker", *params.XNoServiceWorker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-No-Service-Worker", headerParam48)
+			req.Header.Set("X-No-Service-Worker", headerParam3)
 		}
 
+		if params.XBase != nil {
+			var headerParam4 string
+
+			headerParam4, err = runtime.StyleParamWithOptions("simple", false, "X-Base", *params.XBase, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Base", headerParam4)
+		}
+
+		if params.XPage != nil {
+			var headerParam5 string
+
+			headerParam5, err = runtime.StyleParamWithOptions("simple", false, "X-Page", *params.XPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Page", headerParam5)
+		}
+
+		if params.XRespondWith != nil {
+			var headerParam6 string
+
+			headerParam6, err = runtime.StyleParamWithOptions("simple", false, "X-Respond-With", *params.XRespondWith, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Respond-With", headerParam6)
+		}
+
+		if params.XWithGeneratedAlt != nil {
+			var headerParam7 string
+
+			headerParam7, err = runtime.StyleParamWithOptions("simple", false, "X-With-Generated-Alt", *params.XWithGeneratedAlt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Generated-Alt", headerParam7)
+		}
+
+		if params.XRetainImages != nil {
+			var headerParam8 string
+
+			headerParam8, err = runtime.StyleParamWithOptions("simple", false, "X-Retain-Images", *params.XRetainImages, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Retain-Images", headerParam8)
+		}
+
+		if params.XRetainMedia != nil {
+			var headerParam9 string
+
+			headerParam9, err = runtime.StyleParamWithOptions("simple", false, "X-Retain-Media", *params.XRetainMedia, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Retain-Media", headerParam9)
+		}
+
+		if params.XPreset != nil {
+			var headerParam10 string
+
+			headerParam10, err = runtime.StyleParamWithOptions("simple", false, "X-Preset", *params.XPreset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Preset", headerParam10)
+		}
+
+		if params.XRetainLinks != nil {
+			var headerParam11 string
+
+			headerParam11, err = runtime.StyleParamWithOptions("simple", false, "X-Retain-Links", *params.XRetainLinks, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Retain-Links", headerParam11)
+		}
+
+		if params.XWithLinksSummary != nil {
+			var headerParam12 string
+
+			headerParam12, err = runtime.StyleParamWithOptions("simple", false, "X-With-Links-Summary", *params.XWithLinksSummary, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Links-Summary", headerParam12)
+		}
+
+		if params.XWithImagesSummary != nil {
+			var headerParam13 string
+
+			headerParam13, err = runtime.StyleParamWithOptions("simple", false, "X-With-Images-Summary", *params.XWithImagesSummary, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Images-Summary", headerParam13)
+		}
+
+		if params.XNoCache != nil {
+			var headerParam14 string
+
+			headerParam14, err = runtime.StyleParamWithOptions("simple", false, "X-No-Cache", *params.XNoCache, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-No-Cache", headerParam14)
+		}
+
+		if params.XRemoveOverlay != nil {
+			var headerParam15 string
+
+			headerParam15, err = runtime.StyleParamWithOptions("simple", false, "X-Remove-Overlay", *params.XRemoveOverlay, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Remove-Overlay", headerParam15)
+		}
+
+		if params.XDetachInvisibles != nil {
+			var headerParam16 string
+
+			headerParam16, err = runtime.StyleParamWithOptions("simple", false, "X-Detach-Invisibles", *params.XDetachInvisibles, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Detach-Invisibles", headerParam16)
+		}
+
+		if params.XCacheTolerance != nil {
+			var headerParam17 string
+
+			headerParam17, err = runtime.StyleParamWithOptions("simple", false, "X-Cache-Tolerance", *params.XCacheTolerance, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Cache-Tolerance", headerParam17)
+		}
+
+		if params.XTargetSelector != nil {
+			var headerParam18 string
+
+			headerParam18, err = runtime.StyleParamWithOptions("simple", false, "X-Target-Selector", *params.XTargetSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Target-Selector", headerParam18)
+		}
+
+		if params.XWaitForSelector != nil {
+			var headerParam19 string
+
+			headerParam19, err = runtime.StyleParamWithOptions("simple", false, "X-Wait-For-Selector", *params.XWaitForSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Wait-For-Selector", headerParam19)
+		}
+
+		if params.XRemoveSelector != nil {
+			var headerParam20 string
+
+			headerParam20, err = runtime.StyleParamWithOptions("simple", false, "X-Remove-Selector", *params.XRemoveSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Remove-Selector", headerParam20)
+		}
+
+		if params.XKeepImgDataUrl != nil {
+			var headerParam21 string
+
+			headerParam21, err = runtime.StyleParamWithOptions("simple", false, "X-Keep-Img-Data-Url", *params.XKeepImgDataUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keep-Img-Data-Url", headerParam21)
+		}
+
+		if params.XWithIframe != nil {
+			var headerParam22 string
+
+			headerParam22, err = runtime.StyleParamWithOptions("simple", false, "X-With-Iframe", *params.XWithIframe, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Iframe", headerParam22)
+		}
+
+		if params.XWithShadowDom != nil {
+			var headerParam23 string
+
+			headerParam23, err = runtime.StyleParamWithOptions("simple", false, "X-With-Shadow-Dom", *params.XWithShadowDom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Shadow-Dom", headerParam23)
+		}
+
+		if params.XSkipCertVerification != nil {
+			var headerParam24 string
+
+			headerParam24, err = runtime.StyleParamWithOptions("simple", false, "X-Skip-Cert-Verification", *params.XSkipCertVerification, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Skip-Cert-Verification", headerParam24)
+		}
+
+		if params.XWebBotAuth != nil {
+			var headerParam25 string
+
+			headerParam25, err = runtime.StyleParamWithOptions("simple", false, "X-Web-Bot-Auth", *params.XWebBotAuth, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Web-Bot-Auth", headerParam25)
+		}
+
+		if params.XSetCookie != nil {
+			var headerParam26 string
+
+			headerParam26, err = runtime.StyleParamWithOptions("simple", false, "X-Set-Cookie", *params.XSetCookie, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Set-Cookie", headerParam26)
+		}
+
+		if params.XExportStorageState != nil {
+			var headerParam27 string
+
+			headerParam27, err = runtime.StyleParamWithOptions("simple", false, "X-Export-Storage-State", *params.XExportStorageState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Export-Storage-State", headerParam27)
+		}
+
+		if params.XProxyUrl != nil {
+			var headerParam28 string
+
+			headerParam28, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Url", *params.XProxyUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Proxy-Url", headerParam28)
+		}
+
+		if params.XProxyResources != nil {
+			var headerParam29 string
+
+			headerParam29, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Resources", *params.XProxyResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Proxy-Resources", headerParam29)
+		}
+
+		if params.XProxy != nil {
+			var headerParam30 string
+
+			headerParam30, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy", *params.XProxy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Proxy", headerParam30)
+		}
+
+		if params.XUserAgent != nil {
+			var headerParam31 string
+
+			headerParam31, err = runtime.StyleParamWithOptions("simple", false, "X-User-Agent", *params.XUserAgent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-User-Agent", headerParam31)
+		}
+
+		if params.XEngine != nil {
+			var headerParam32 string
+
+			headerParam32, err = runtime.StyleParamWithOptions("simple", false, "X-Engine", *params.XEngine, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Engine", headerParam32)
+		}
+
+		if params.XTimeout != nil {
+			var headerParam33 string
+
+			headerParam33, err = runtime.StyleParamWithOptions("simple", false, "X-Timeout", *params.XTimeout, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Timeout", headerParam33)
+		}
+
+		if params.XLocale != nil {
+			var headerParam34 string
+
+			headerParam34, err = runtime.StyleParamWithOptions("simple", false, "X-Locale", *params.XLocale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Locale", headerParam34)
+		}
+
+		if params.XReferer != nil {
+			var headerParam35 string
+
+			headerParam35, err = runtime.StyleParamWithOptions("simple", false, "X-Referer", *params.XReferer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Referer", headerParam35)
+		}
+
+		if params.XTokenBudget != nil {
+			var headerParam36 string
+
+			headerParam36, err = runtime.StyleParamWithOptions("simple", false, "X-Token-Budget", *params.XTokenBudget, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Token-Budget", headerParam36)
+		}
+
+		if params.XAssertStatusCode != nil {
+			var headerParam37 string
+
+			headerParam37, err = runtime.StyleParamWithOptions("simple", false, "X-Assert-Status-Code", *params.XAssertStatusCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Assert-Status-Code", headerParam37)
+		}
+
+		if params.XRobotsTxt != nil {
+			var headerParam38 string
+
+			headerParam38, err = runtime.StyleParamWithOptions("simple", false, "X-Robots-Txt", *params.XRobotsTxt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Robots-Txt", headerParam38)
+		}
+
+		if params.DNT != nil {
+			var headerParam39 string
+
+			headerParam39, err = runtime.StyleParamWithOptions("simple", false, "DNT", *params.DNT, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("DNT", headerParam39)
+		}
+
+		if params.XRespondTiming != nil {
+			var headerParam40 string
+
+			headerParam40, err = runtime.StyleParamWithOptions("simple", false, "X-Respond-Timing", *params.XRespondTiming, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Respond-Timing", headerParam40)
+		}
+
+		if params.XMarkdownChunking != nil {
+			var headerParam41 string
+
+			headerParam41, err = runtime.StyleParamWithOptions("simple", false, "X-Markdown-Chunking", *params.XMarkdownChunking, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Markdown-Chunking", headerParam41)
+		}
+
+		if params.XMaxTokens != nil {
+			var headerParam42 string
+
+			headerParam42, err = runtime.StyleParamWithOptions("simple", false, "X-Max-Tokens", *params.XMaxTokens, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Max-Tokens", headerParam42)
+		}
+
+		if params.XMdHeadingStyle != nil {
+			var headerParam43 string
+
+			headerParam43, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Heading-Style", *params.XMdHeadingStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Heading-Style", headerParam43)
+		}
+
+		if params.XMdHr != nil {
+			var headerParam44 string
+
+			headerParam44, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Hr", *params.XMdHr, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Hr", headerParam44)
+		}
+
+		if params.XMdBulletListMarker != nil {
+			var headerParam45 string
+
+			headerParam45, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Bullet-List-Marker", *params.XMdBulletListMarker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Bullet-List-Marker", headerParam45)
+		}
+
+		if params.XMdEmDelimiter != nil {
+			var headerParam46 string
+
+			headerParam46, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Em-Delimiter", *params.XMdEmDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Em-Delimiter", headerParam46)
+		}
+
+		if params.XMdStrongDelimiter != nil {
+			var headerParam47 string
+
+			headerParam47, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Strong-Delimiter", *params.XMdStrongDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Strong-Delimiter", headerParam47)
+		}
+
+		if params.XMdLinkStyle != nil {
+			var headerParam48 string
+
+			headerParam48, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Style", *params.XMdLinkStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Link-Style", headerParam48)
+		}
+
+		if params.XMdLinkReferenceStyle != nil {
+			var headerParam49 string
+
+			headerParam49, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Reference-Style", *params.XMdLinkReferenceStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Link-Reference-Style", headerParam49)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetSkillMdRequest constructs an http.Request for the GetSkillMd method
+func NewGetSkillMdRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/skill.md")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewHeadSkillMdRequest constructs an http.Request for the HeadSkillMd method
+func NewHeadSkillMdRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/skill.md")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
 	}
 
 	return req, nil
@@ -6105,521 +8652,532 @@ func NewGetTargetUrlRequest(server string, targetUrl string, params *GetTargetUr
 			req.Header.Set("Accept", headerParam1)
 		}
 
-		if params.XCacheTolerance != nil {
+		if params.XPreloadUrl != nil {
 			var headerParam2 string
 
-			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Cache-Tolerance", *params.XCacheTolerance, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Preload-Url", *params.XPreloadUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Cache-Tolerance", headerParam2)
-		}
-
-		if params.XNoCache != nil {
-			var headerParam3 string
-
-			headerParam3, err = runtime.StyleParamWithOptions("simple", false, "X-No-Cache", *params.XNoCache, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-No-Cache", headerParam3)
-		}
-
-		if params.XRespondWith != nil {
-			var headerParam4 string
-
-			headerParam4, err = runtime.StyleParamWithOptions("simple", false, "X-Respond-With", *params.XRespondWith, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Respond-With", headerParam4)
-		}
-
-		if params.XWaitForSelector != nil {
-			var headerParam5 string
-
-			headerParam5, err = runtime.StyleParamWithOptions("simple", false, "X-Wait-For-Selector", *params.XWaitForSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Wait-For-Selector", headerParam5)
-		}
-
-		if params.XTargetSelector != nil {
-			var headerParam6 string
-
-			headerParam6, err = runtime.StyleParamWithOptions("simple", false, "X-Target-Selector", *params.XTargetSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Target-Selector", headerParam6)
-		}
-
-		if params.XRemoveSelector != nil {
-			var headerParam7 string
-
-			headerParam7, err = runtime.StyleParamWithOptions("simple", false, "X-Remove-Selector", *params.XRemoveSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Remove-Selector", headerParam7)
-		}
-
-		if params.XKeepImgDataUrl != nil {
-			var headerParam8 string
-
-			headerParam8, err = runtime.StyleParamWithOptions("simple", false, "X-Keep-Img-Data-Url", *params.XKeepImgDataUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Keep-Img-Data-Url", headerParam8)
-		}
-
-		if params.XProxyUrl != nil {
-			var headerParam9 string
-
-			headerParam9, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Url", *params.XProxyUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Proxy-Url", headerParam9)
-		}
-
-		if params.XProxyResources != nil {
-			var headerParam10 string
-
-			headerParam10, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Resources", *params.XProxyResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Proxy-Resources", headerParam10)
-		}
-
-		if params.XProxy != nil {
-			var headerParam11 string
-
-			headerParam11, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy", *params.XProxy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Proxy", headerParam11)
-		}
-
-		if params.XRobotsTxt != nil {
-			var headerParam12 string
-
-			headerParam12, err = runtime.StyleParamWithOptions("simple", false, "X-Robots-Txt", *params.XRobotsTxt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Robots-Txt", headerParam12)
-		}
-
-		if params.DNT != nil {
-			var headerParam13 string
-
-			headerParam13, err = runtime.StyleParamWithOptions("simple", false, "DNT", *params.DNT, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("DNT", headerParam13)
-		}
-
-		if params.XSetCookie != nil {
-			var headerParam14 string
-
-			headerParam14, err = runtime.StyleParamWithOptions("simple", false, "X-Set-Cookie", *params.XSetCookie, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Set-Cookie", headerParam14)
-		}
-
-		if params.XExportStorageState != nil {
-			var headerParam15 string
-
-			headerParam15, err = runtime.StyleParamWithOptions("simple", false, "X-Export-Storage-State", *params.XExportStorageState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Export-Storage-State", headerParam15)
-		}
-
-		if params.XWithGeneratedAlt != nil {
-			var headerParam16 string
-
-			headerParam16, err = runtime.StyleParamWithOptions("simple", false, "X-With-Generated-Alt", *params.XWithGeneratedAlt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-With-Generated-Alt", headerParam16)
-		}
-
-		if params.XWithImagesSummary != nil {
-			var headerParam17 string
-
-			headerParam17, err = runtime.StyleParamWithOptions("simple", false, "X-With-Images-Summary", *params.XWithImagesSummary, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-With-Images-Summary", headerParam17)
-		}
-
-		if params.XWithLinksSummary != nil {
-			var headerParam18 string
-
-			headerParam18, err = runtime.StyleParamWithOptions("simple", false, "X-With-links-Summary", *params.XWithLinksSummary, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-With-links-Summary", headerParam18)
-		}
-
-		if params.XRetainLinks != nil {
-			var headerParam19 string
-
-			headerParam19, err = runtime.StyleParamWithOptions("simple", false, "X-Retain-Links", *params.XRetainLinks, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Retain-Links", headerParam19)
-		}
-
-		if params.XRetainImages != nil {
-			var headerParam20 string
-
-			headerParam20, err = runtime.StyleParamWithOptions("simple", false, "X-Retain-Images", *params.XRetainImages, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Retain-Images", headerParam20)
-		}
-
-		if params.XRetainMedia != nil {
-			var headerParam21 string
-
-			headerParam21, err = runtime.StyleParamWithOptions("simple", false, "X-Retain-Media", *params.XRetainMedia, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Retain-Media", headerParam21)
-		}
-
-		if params.XPreset != nil {
-			var headerParam22 string
-
-			headerParam22, err = runtime.StyleParamWithOptions("simple", false, "X-Preset", *params.XPreset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Preset", headerParam22)
-		}
-
-		if params.XWithIframe != nil {
-			var headerParam23 string
-
-			headerParam23, err = runtime.StyleParamWithOptions("simple", false, "X-With-Iframe", *params.XWithIframe, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-With-Iframe", headerParam23)
-		}
-
-		if params.XWithShadowDom != nil {
-			var headerParam24 string
-
-			headerParam24, err = runtime.StyleParamWithOptions("simple", false, "X-With-Shadow-Dom", *params.XWithShadowDom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-With-Shadow-Dom", headerParam24)
-		}
-
-		if params.XSkipCertVerification != nil {
-			var headerParam25 string
-
-			headerParam25, err = runtime.StyleParamWithOptions("simple", false, "X-Skip-Cert-Verification", *params.XSkipCertVerification, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Skip-Cert-Verification", headerParam25)
-		}
-
-		if params.XUserAgent != nil {
-			var headerParam26 string
-
-			headerParam26, err = runtime.StyleParamWithOptions("simple", false, "X-User-Agent", *params.XUserAgent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-User-Agent", headerParam26)
-		}
-
-		if params.XTimeout != nil {
-			var headerParam27 string
-
-			headerParam27, err = runtime.StyleParamWithOptions("simple", false, "X-Timeout", *params.XTimeout, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Timeout", headerParam27)
-		}
-
-		if params.XLocale != nil {
-			var headerParam28 string
-
-			headerParam28, err = runtime.StyleParamWithOptions("simple", false, "X-Locale", *params.XLocale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Locale", headerParam28)
-		}
-
-		if params.XReferer != nil {
-			var headerParam29 string
-
-			headerParam29, err = runtime.StyleParamWithOptions("simple", false, "X-Referer", *params.XReferer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Referer", headerParam29)
-		}
-
-		if params.XTokenBudget != nil {
-			var headerParam30 string
-
-			headerParam30, err = runtime.StyleParamWithOptions("simple", false, "X-Token-Budget", *params.XTokenBudget, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Token-Budget", headerParam30)
-		}
-
-		if params.XMaxTokens != nil {
-			var headerParam31 string
-
-			headerParam31, err = runtime.StyleParamWithOptions("simple", false, "X-Max-Tokens", *params.XMaxTokens, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Max-Tokens", headerParam31)
-		}
-
-		if params.XAssertStatusCode != nil {
-			var headerParam32 string
-
-			headerParam32, err = runtime.StyleParamWithOptions("simple", false, "X-Assert-Status-Code", *params.XAssertStatusCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Assert-Status-Code", headerParam32)
-		}
-
-		if params.XRespondTiming != nil {
-			var headerParam33 string
-
-			headerParam33, err = runtime.StyleParamWithOptions("simple", false, "X-Respond-Timing", *params.XRespondTiming, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Respond-Timing", headerParam33)
-		}
-
-		if params.XEngine != nil {
-			var headerParam34 string
-
-			headerParam34, err = runtime.StyleParamWithOptions("simple", false, "X-Engine", *params.XEngine, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Engine", headerParam34)
-		}
-
-		if params.XBase != nil {
-			var headerParam35 string
-
-			headerParam35, err = runtime.StyleParamWithOptions("simple", false, "X-Base", *params.XBase, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Base", headerParam35)
-		}
-
-		if params.XRemoveOverlay != nil {
-			var headerParam36 string
-
-			headerParam36, err = runtime.StyleParamWithOptions("simple", false, "X-Remove-Overlay", *params.XRemoveOverlay, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Remove-Overlay", headerParam36)
-		}
-
-		if params.XDetachInvisibles != nil {
-			var headerParam37 string
-
-			headerParam37, err = runtime.StyleParamWithOptions("simple", false, "X-Detach-Invisibles", *params.XDetachInvisibles, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Detach-Invisibles", headerParam37)
-		}
-
-		if params.XMarkdownChunking != nil {
-			var headerParam38 string
-
-			headerParam38, err = runtime.StyleParamWithOptions("simple", false, "X-Markdown-Chunking", *params.XMarkdownChunking, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Markdown-Chunking", headerParam38)
-		}
-
-		if params.XMdHeadingStyle != nil {
-			var headerParam39 string
-
-			headerParam39, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Heading-Style", *params.XMdHeadingStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Heading-Style", headerParam39)
-		}
-
-		if params.XMdHr != nil {
-			var headerParam40 string
-
-			headerParam40, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Hr", *params.XMdHr, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Hr", headerParam40)
-		}
-
-		if params.XMdBulletListMarker != nil {
-			var headerParam41 string
-
-			headerParam41, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Bullet-List-Marker", *params.XMdBulletListMarker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Bullet-List-Marker", headerParam41)
-		}
-
-		if params.XMdEmDelimiter != nil {
-			var headerParam42 string
-
-			headerParam42, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Em-Delimiter", *params.XMdEmDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Em-Delimiter", headerParam42)
-		}
-
-		if params.XMdStrongDelimiter != nil {
-			var headerParam43 string
-
-			headerParam43, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Strong-Delimiter", *params.XMdStrongDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Strong-Delimiter", headerParam43)
-		}
-
-		if params.XMdLinkStyle != nil {
-			var headerParam44 string
-
-			headerParam44, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Style", *params.XMdLinkStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Link-Style", headerParam44)
-		}
-
-		if params.XMdLinkReferenceStyle != nil {
-			var headerParam45 string
-
-			headerParam45, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Reference-Style", *params.XMdLinkReferenceStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Link-Reference-Style", headerParam45)
-		}
-
-		if params.XPage != nil {
-			var headerParam46 string
-
-			headerParam46, err = runtime.StyleParamWithOptions("simple", false, "X-Page", *params.XPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Page", headerParam46)
-		}
-
-		if params.XPreloadUrl != nil {
-			var headerParam47 string
-
-			headerParam47, err = runtime.StyleParamWithOptions("simple", false, "X-Preload-Url", *params.XPreloadUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Preload-Url", headerParam47)
+			req.Header.Set("X-Preload-Url", headerParam2)
 		}
 
 		if params.XNoServiceWorker != nil {
-			var headerParam48 string
+			var headerParam3 string
 
-			headerParam48, err = runtime.StyleParamWithOptions("simple", false, "X-No-Service-Worker", *params.XNoServiceWorker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam3, err = runtime.StyleParamWithOptions("simple", false, "X-No-Service-Worker", *params.XNoServiceWorker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-No-Service-Worker", headerParam48)
+			req.Header.Set("X-No-Service-Worker", headerParam3)
+		}
+
+		if params.XBase != nil {
+			var headerParam4 string
+
+			headerParam4, err = runtime.StyleParamWithOptions("simple", false, "X-Base", *params.XBase, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Base", headerParam4)
+		}
+
+		if params.XPage != nil {
+			var headerParam5 string
+
+			headerParam5, err = runtime.StyleParamWithOptions("simple", false, "X-Page", *params.XPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Page", headerParam5)
+		}
+
+		if params.XRespondWith != nil {
+			var headerParam6 string
+
+			headerParam6, err = runtime.StyleParamWithOptions("simple", false, "X-Respond-With", *params.XRespondWith, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Respond-With", headerParam6)
+		}
+
+		if params.XWithGeneratedAlt != nil {
+			var headerParam7 string
+
+			headerParam7, err = runtime.StyleParamWithOptions("simple", false, "X-With-Generated-Alt", *params.XWithGeneratedAlt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Generated-Alt", headerParam7)
+		}
+
+		if params.XRetainImages != nil {
+			var headerParam8 string
+
+			headerParam8, err = runtime.StyleParamWithOptions("simple", false, "X-Retain-Images", *params.XRetainImages, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Retain-Images", headerParam8)
+		}
+
+		if params.XRetainMedia != nil {
+			var headerParam9 string
+
+			headerParam9, err = runtime.StyleParamWithOptions("simple", false, "X-Retain-Media", *params.XRetainMedia, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Retain-Media", headerParam9)
+		}
+
+		if params.XPreset != nil {
+			var headerParam10 string
+
+			headerParam10, err = runtime.StyleParamWithOptions("simple", false, "X-Preset", *params.XPreset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Preset", headerParam10)
+		}
+
+		if params.XRetainLinks != nil {
+			var headerParam11 string
+
+			headerParam11, err = runtime.StyleParamWithOptions("simple", false, "X-Retain-Links", *params.XRetainLinks, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Retain-Links", headerParam11)
+		}
+
+		if params.XWithLinksSummary != nil {
+			var headerParam12 string
+
+			headerParam12, err = runtime.StyleParamWithOptions("simple", false, "X-With-Links-Summary", *params.XWithLinksSummary, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Links-Summary", headerParam12)
+		}
+
+		if params.XWithImagesSummary != nil {
+			var headerParam13 string
+
+			headerParam13, err = runtime.StyleParamWithOptions("simple", false, "X-With-Images-Summary", *params.XWithImagesSummary, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Images-Summary", headerParam13)
+		}
+
+		if params.XNoCache != nil {
+			var headerParam14 string
+
+			headerParam14, err = runtime.StyleParamWithOptions("simple", false, "X-No-Cache", *params.XNoCache, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-No-Cache", headerParam14)
+		}
+
+		if params.XRemoveOverlay != nil {
+			var headerParam15 string
+
+			headerParam15, err = runtime.StyleParamWithOptions("simple", false, "X-Remove-Overlay", *params.XRemoveOverlay, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Remove-Overlay", headerParam15)
+		}
+
+		if params.XDetachInvisibles != nil {
+			var headerParam16 string
+
+			headerParam16, err = runtime.StyleParamWithOptions("simple", false, "X-Detach-Invisibles", *params.XDetachInvisibles, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Detach-Invisibles", headerParam16)
+		}
+
+		if params.XCacheTolerance != nil {
+			var headerParam17 string
+
+			headerParam17, err = runtime.StyleParamWithOptions("simple", false, "X-Cache-Tolerance", *params.XCacheTolerance, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Cache-Tolerance", headerParam17)
+		}
+
+		if params.XTargetSelector != nil {
+			var headerParam18 string
+
+			headerParam18, err = runtime.StyleParamWithOptions("simple", false, "X-Target-Selector", *params.XTargetSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Target-Selector", headerParam18)
+		}
+
+		if params.XWaitForSelector != nil {
+			var headerParam19 string
+
+			headerParam19, err = runtime.StyleParamWithOptions("simple", false, "X-Wait-For-Selector", *params.XWaitForSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Wait-For-Selector", headerParam19)
+		}
+
+		if params.XRemoveSelector != nil {
+			var headerParam20 string
+
+			headerParam20, err = runtime.StyleParamWithOptions("simple", false, "X-Remove-Selector", *params.XRemoveSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Remove-Selector", headerParam20)
+		}
+
+		if params.XKeepImgDataUrl != nil {
+			var headerParam21 string
+
+			headerParam21, err = runtime.StyleParamWithOptions("simple", false, "X-Keep-Img-Data-Url", *params.XKeepImgDataUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keep-Img-Data-Url", headerParam21)
+		}
+
+		if params.XWithIframe != nil {
+			var headerParam22 string
+
+			headerParam22, err = runtime.StyleParamWithOptions("simple", false, "X-With-Iframe", *params.XWithIframe, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Iframe", headerParam22)
+		}
+
+		if params.XWithShadowDom != nil {
+			var headerParam23 string
+
+			headerParam23, err = runtime.StyleParamWithOptions("simple", false, "X-With-Shadow-Dom", *params.XWithShadowDom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Shadow-Dom", headerParam23)
+		}
+
+		if params.XSkipCertVerification != nil {
+			var headerParam24 string
+
+			headerParam24, err = runtime.StyleParamWithOptions("simple", false, "X-Skip-Cert-Verification", *params.XSkipCertVerification, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Skip-Cert-Verification", headerParam24)
+		}
+
+		if params.XWebBotAuth != nil {
+			var headerParam25 string
+
+			headerParam25, err = runtime.StyleParamWithOptions("simple", false, "X-Web-Bot-Auth", *params.XWebBotAuth, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Web-Bot-Auth", headerParam25)
+		}
+
+		if params.XSetCookie != nil {
+			var headerParam26 string
+
+			headerParam26, err = runtime.StyleParamWithOptions("simple", false, "X-Set-Cookie", *params.XSetCookie, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Set-Cookie", headerParam26)
+		}
+
+		if params.XExportStorageState != nil {
+			var headerParam27 string
+
+			headerParam27, err = runtime.StyleParamWithOptions("simple", false, "X-Export-Storage-State", *params.XExportStorageState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Export-Storage-State", headerParam27)
+		}
+
+		if params.XProxyUrl != nil {
+			var headerParam28 string
+
+			headerParam28, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Url", *params.XProxyUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Proxy-Url", headerParam28)
+		}
+
+		if params.XProxyResources != nil {
+			var headerParam29 string
+
+			headerParam29, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Resources", *params.XProxyResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Proxy-Resources", headerParam29)
+		}
+
+		if params.XProxy != nil {
+			var headerParam30 string
+
+			headerParam30, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy", *params.XProxy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Proxy", headerParam30)
+		}
+
+		if params.XUserAgent != nil {
+			var headerParam31 string
+
+			headerParam31, err = runtime.StyleParamWithOptions("simple", false, "X-User-Agent", *params.XUserAgent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-User-Agent", headerParam31)
+		}
+
+		if params.XEngine != nil {
+			var headerParam32 string
+
+			headerParam32, err = runtime.StyleParamWithOptions("simple", false, "X-Engine", *params.XEngine, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Engine", headerParam32)
+		}
+
+		if params.XTimeout != nil {
+			var headerParam33 string
+
+			headerParam33, err = runtime.StyleParamWithOptions("simple", false, "X-Timeout", *params.XTimeout, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Timeout", headerParam33)
+		}
+
+		if params.XLocale != nil {
+			var headerParam34 string
+
+			headerParam34, err = runtime.StyleParamWithOptions("simple", false, "X-Locale", *params.XLocale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Locale", headerParam34)
+		}
+
+		if params.XReferer != nil {
+			var headerParam35 string
+
+			headerParam35, err = runtime.StyleParamWithOptions("simple", false, "X-Referer", *params.XReferer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Referer", headerParam35)
+		}
+
+		if params.XTokenBudget != nil {
+			var headerParam36 string
+
+			headerParam36, err = runtime.StyleParamWithOptions("simple", false, "X-Token-Budget", *params.XTokenBudget, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Token-Budget", headerParam36)
+		}
+
+		if params.XAssertStatusCode != nil {
+			var headerParam37 string
+
+			headerParam37, err = runtime.StyleParamWithOptions("simple", false, "X-Assert-Status-Code", *params.XAssertStatusCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Assert-Status-Code", headerParam37)
+		}
+
+		if params.XRobotsTxt != nil {
+			var headerParam38 string
+
+			headerParam38, err = runtime.StyleParamWithOptions("simple", false, "X-Robots-Txt", *params.XRobotsTxt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Robots-Txt", headerParam38)
+		}
+
+		if params.DNT != nil {
+			var headerParam39 string
+
+			headerParam39, err = runtime.StyleParamWithOptions("simple", false, "DNT", *params.DNT, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("DNT", headerParam39)
+		}
+
+		if params.XRespondTiming != nil {
+			var headerParam40 string
+
+			headerParam40, err = runtime.StyleParamWithOptions("simple", false, "X-Respond-Timing", *params.XRespondTiming, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Respond-Timing", headerParam40)
+		}
+
+		if params.XMarkdownChunking != nil {
+			var headerParam41 string
+
+			headerParam41, err = runtime.StyleParamWithOptions("simple", false, "X-Markdown-Chunking", *params.XMarkdownChunking, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Markdown-Chunking", headerParam41)
+		}
+
+		if params.XMaxTokens != nil {
+			var headerParam42 string
+
+			headerParam42, err = runtime.StyleParamWithOptions("simple", false, "X-Max-Tokens", *params.XMaxTokens, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Max-Tokens", headerParam42)
+		}
+
+		if params.XMdHeadingStyle != nil {
+			var headerParam43 string
+
+			headerParam43, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Heading-Style", *params.XMdHeadingStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Heading-Style", headerParam43)
+		}
+
+		if params.XMdHr != nil {
+			var headerParam44 string
+
+			headerParam44, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Hr", *params.XMdHr, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Hr", headerParam44)
+		}
+
+		if params.XMdBulletListMarker != nil {
+			var headerParam45 string
+
+			headerParam45, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Bullet-List-Marker", *params.XMdBulletListMarker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Bullet-List-Marker", headerParam45)
+		}
+
+		if params.XMdEmDelimiter != nil {
+			var headerParam46 string
+
+			headerParam46, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Em-Delimiter", *params.XMdEmDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Em-Delimiter", headerParam46)
+		}
+
+		if params.XMdStrongDelimiter != nil {
+			var headerParam47 string
+
+			headerParam47, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Strong-Delimiter", *params.XMdStrongDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Strong-Delimiter", headerParam47)
+		}
+
+		if params.XMdLinkStyle != nil {
+			var headerParam48 string
+
+			headerParam48, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Style", *params.XMdLinkStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Link-Style", headerParam48)
+		}
+
+		if params.XMdLinkReferenceStyle != nil {
+			var headerParam49 string
+
+			headerParam49, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Reference-Style", *params.XMdLinkReferenceStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Link-Reference-Style", headerParam49)
 		}
 
 	}
@@ -7309,521 +9867,532 @@ func NewPostTargetUrlRequestWithBody(server string, targetUrl string, params *Po
 			req.Header.Set("Accept", headerParam1)
 		}
 
-		if params.XCacheTolerance != nil {
+		if params.XPreloadUrl != nil {
 			var headerParam2 string
 
-			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Cache-Tolerance", *params.XCacheTolerance, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Preload-Url", *params.XPreloadUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Cache-Tolerance", headerParam2)
-		}
-
-		if params.XNoCache != nil {
-			var headerParam3 string
-
-			headerParam3, err = runtime.StyleParamWithOptions("simple", false, "X-No-Cache", *params.XNoCache, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-No-Cache", headerParam3)
-		}
-
-		if params.XRespondWith != nil {
-			var headerParam4 string
-
-			headerParam4, err = runtime.StyleParamWithOptions("simple", false, "X-Respond-With", *params.XRespondWith, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Respond-With", headerParam4)
-		}
-
-		if params.XWaitForSelector != nil {
-			var headerParam5 string
-
-			headerParam5, err = runtime.StyleParamWithOptions("simple", false, "X-Wait-For-Selector", *params.XWaitForSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Wait-For-Selector", headerParam5)
-		}
-
-		if params.XTargetSelector != nil {
-			var headerParam6 string
-
-			headerParam6, err = runtime.StyleParamWithOptions("simple", false, "X-Target-Selector", *params.XTargetSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Target-Selector", headerParam6)
-		}
-
-		if params.XRemoveSelector != nil {
-			var headerParam7 string
-
-			headerParam7, err = runtime.StyleParamWithOptions("simple", false, "X-Remove-Selector", *params.XRemoveSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Remove-Selector", headerParam7)
-		}
-
-		if params.XKeepImgDataUrl != nil {
-			var headerParam8 string
-
-			headerParam8, err = runtime.StyleParamWithOptions("simple", false, "X-Keep-Img-Data-Url", *params.XKeepImgDataUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Keep-Img-Data-Url", headerParam8)
-		}
-
-		if params.XProxyUrl != nil {
-			var headerParam9 string
-
-			headerParam9, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Url", *params.XProxyUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Proxy-Url", headerParam9)
-		}
-
-		if params.XProxyResources != nil {
-			var headerParam10 string
-
-			headerParam10, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Resources", *params.XProxyResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Proxy-Resources", headerParam10)
-		}
-
-		if params.XProxy != nil {
-			var headerParam11 string
-
-			headerParam11, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy", *params.XProxy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Proxy", headerParam11)
-		}
-
-		if params.XRobotsTxt != nil {
-			var headerParam12 string
-
-			headerParam12, err = runtime.StyleParamWithOptions("simple", false, "X-Robots-Txt", *params.XRobotsTxt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Robots-Txt", headerParam12)
-		}
-
-		if params.DNT != nil {
-			var headerParam13 string
-
-			headerParam13, err = runtime.StyleParamWithOptions("simple", false, "DNT", *params.DNT, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("DNT", headerParam13)
-		}
-
-		if params.XSetCookie != nil {
-			var headerParam14 string
-
-			headerParam14, err = runtime.StyleParamWithOptions("simple", false, "X-Set-Cookie", *params.XSetCookie, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Set-Cookie", headerParam14)
-		}
-
-		if params.XExportStorageState != nil {
-			var headerParam15 string
-
-			headerParam15, err = runtime.StyleParamWithOptions("simple", false, "X-Export-Storage-State", *params.XExportStorageState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Export-Storage-State", headerParam15)
-		}
-
-		if params.XWithGeneratedAlt != nil {
-			var headerParam16 string
-
-			headerParam16, err = runtime.StyleParamWithOptions("simple", false, "X-With-Generated-Alt", *params.XWithGeneratedAlt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-With-Generated-Alt", headerParam16)
-		}
-
-		if params.XWithImagesSummary != nil {
-			var headerParam17 string
-
-			headerParam17, err = runtime.StyleParamWithOptions("simple", false, "X-With-Images-Summary", *params.XWithImagesSummary, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-With-Images-Summary", headerParam17)
-		}
-
-		if params.XWithLinksSummary != nil {
-			var headerParam18 string
-
-			headerParam18, err = runtime.StyleParamWithOptions("simple", false, "X-With-links-Summary", *params.XWithLinksSummary, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-With-links-Summary", headerParam18)
-		}
-
-		if params.XRetainLinks != nil {
-			var headerParam19 string
-
-			headerParam19, err = runtime.StyleParamWithOptions("simple", false, "X-Retain-Links", *params.XRetainLinks, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Retain-Links", headerParam19)
-		}
-
-		if params.XRetainImages != nil {
-			var headerParam20 string
-
-			headerParam20, err = runtime.StyleParamWithOptions("simple", false, "X-Retain-Images", *params.XRetainImages, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Retain-Images", headerParam20)
-		}
-
-		if params.XRetainMedia != nil {
-			var headerParam21 string
-
-			headerParam21, err = runtime.StyleParamWithOptions("simple", false, "X-Retain-Media", *params.XRetainMedia, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Retain-Media", headerParam21)
-		}
-
-		if params.XPreset != nil {
-			var headerParam22 string
-
-			headerParam22, err = runtime.StyleParamWithOptions("simple", false, "X-Preset", *params.XPreset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Preset", headerParam22)
-		}
-
-		if params.XWithIframe != nil {
-			var headerParam23 string
-
-			headerParam23, err = runtime.StyleParamWithOptions("simple", false, "X-With-Iframe", *params.XWithIframe, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-With-Iframe", headerParam23)
-		}
-
-		if params.XWithShadowDom != nil {
-			var headerParam24 string
-
-			headerParam24, err = runtime.StyleParamWithOptions("simple", false, "X-With-Shadow-Dom", *params.XWithShadowDom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-With-Shadow-Dom", headerParam24)
-		}
-
-		if params.XSkipCertVerification != nil {
-			var headerParam25 string
-
-			headerParam25, err = runtime.StyleParamWithOptions("simple", false, "X-Skip-Cert-Verification", *params.XSkipCertVerification, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Skip-Cert-Verification", headerParam25)
-		}
-
-		if params.XUserAgent != nil {
-			var headerParam26 string
-
-			headerParam26, err = runtime.StyleParamWithOptions("simple", false, "X-User-Agent", *params.XUserAgent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-User-Agent", headerParam26)
-		}
-
-		if params.XTimeout != nil {
-			var headerParam27 string
-
-			headerParam27, err = runtime.StyleParamWithOptions("simple", false, "X-Timeout", *params.XTimeout, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Timeout", headerParam27)
-		}
-
-		if params.XLocale != nil {
-			var headerParam28 string
-
-			headerParam28, err = runtime.StyleParamWithOptions("simple", false, "X-Locale", *params.XLocale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Locale", headerParam28)
-		}
-
-		if params.XReferer != nil {
-			var headerParam29 string
-
-			headerParam29, err = runtime.StyleParamWithOptions("simple", false, "X-Referer", *params.XReferer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Referer", headerParam29)
-		}
-
-		if params.XTokenBudget != nil {
-			var headerParam30 string
-
-			headerParam30, err = runtime.StyleParamWithOptions("simple", false, "X-Token-Budget", *params.XTokenBudget, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Token-Budget", headerParam30)
-		}
-
-		if params.XMaxTokens != nil {
-			var headerParam31 string
-
-			headerParam31, err = runtime.StyleParamWithOptions("simple", false, "X-Max-Tokens", *params.XMaxTokens, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Max-Tokens", headerParam31)
-		}
-
-		if params.XAssertStatusCode != nil {
-			var headerParam32 string
-
-			headerParam32, err = runtime.StyleParamWithOptions("simple", false, "X-Assert-Status-Code", *params.XAssertStatusCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Assert-Status-Code", headerParam32)
-		}
-
-		if params.XRespondTiming != nil {
-			var headerParam33 string
-
-			headerParam33, err = runtime.StyleParamWithOptions("simple", false, "X-Respond-Timing", *params.XRespondTiming, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Respond-Timing", headerParam33)
-		}
-
-		if params.XEngine != nil {
-			var headerParam34 string
-
-			headerParam34, err = runtime.StyleParamWithOptions("simple", false, "X-Engine", *params.XEngine, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Engine", headerParam34)
-		}
-
-		if params.XBase != nil {
-			var headerParam35 string
-
-			headerParam35, err = runtime.StyleParamWithOptions("simple", false, "X-Base", *params.XBase, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Base", headerParam35)
-		}
-
-		if params.XRemoveOverlay != nil {
-			var headerParam36 string
-
-			headerParam36, err = runtime.StyleParamWithOptions("simple", false, "X-Remove-Overlay", *params.XRemoveOverlay, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Remove-Overlay", headerParam36)
-		}
-
-		if params.XDetachInvisibles != nil {
-			var headerParam37 string
-
-			headerParam37, err = runtime.StyleParamWithOptions("simple", false, "X-Detach-Invisibles", *params.XDetachInvisibles, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Detach-Invisibles", headerParam37)
-		}
-
-		if params.XMarkdownChunking != nil {
-			var headerParam38 string
-
-			headerParam38, err = runtime.StyleParamWithOptions("simple", false, "X-Markdown-Chunking", *params.XMarkdownChunking, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Markdown-Chunking", headerParam38)
-		}
-
-		if params.XMdHeadingStyle != nil {
-			var headerParam39 string
-
-			headerParam39, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Heading-Style", *params.XMdHeadingStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Heading-Style", headerParam39)
-		}
-
-		if params.XMdHr != nil {
-			var headerParam40 string
-
-			headerParam40, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Hr", *params.XMdHr, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Hr", headerParam40)
-		}
-
-		if params.XMdBulletListMarker != nil {
-			var headerParam41 string
-
-			headerParam41, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Bullet-List-Marker", *params.XMdBulletListMarker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Bullet-List-Marker", headerParam41)
-		}
-
-		if params.XMdEmDelimiter != nil {
-			var headerParam42 string
-
-			headerParam42, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Em-Delimiter", *params.XMdEmDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Em-Delimiter", headerParam42)
-		}
-
-		if params.XMdStrongDelimiter != nil {
-			var headerParam43 string
-
-			headerParam43, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Strong-Delimiter", *params.XMdStrongDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Strong-Delimiter", headerParam43)
-		}
-
-		if params.XMdLinkStyle != nil {
-			var headerParam44 string
-
-			headerParam44, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Style", *params.XMdLinkStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Link-Style", headerParam44)
-		}
-
-		if params.XMdLinkReferenceStyle != nil {
-			var headerParam45 string
-
-			headerParam45, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Reference-Style", *params.XMdLinkReferenceStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Md-Link-Reference-Style", headerParam45)
-		}
-
-		if params.XPage != nil {
-			var headerParam46 string
-
-			headerParam46, err = runtime.StyleParamWithOptions("simple", false, "X-Page", *params.XPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Page", headerParam46)
-		}
-
-		if params.XPreloadUrl != nil {
-			var headerParam47 string
-
-			headerParam47, err = runtime.StyleParamWithOptions("simple", false, "X-Preload-Url", *params.XPreloadUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Preload-Url", headerParam47)
+			req.Header.Set("X-Preload-Url", headerParam2)
 		}
 
 		if params.XNoServiceWorker != nil {
-			var headerParam48 string
+			var headerParam3 string
 
-			headerParam48, err = runtime.StyleParamWithOptions("simple", false, "X-No-Service-Worker", *params.XNoServiceWorker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam3, err = runtime.StyleParamWithOptions("simple", false, "X-No-Service-Worker", *params.XNoServiceWorker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-No-Service-Worker", headerParam48)
+			req.Header.Set("X-No-Service-Worker", headerParam3)
+		}
+
+		if params.XBase != nil {
+			var headerParam4 string
+
+			headerParam4, err = runtime.StyleParamWithOptions("simple", false, "X-Base", *params.XBase, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Base", headerParam4)
+		}
+
+		if params.XPage != nil {
+			var headerParam5 string
+
+			headerParam5, err = runtime.StyleParamWithOptions("simple", false, "X-Page", *params.XPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Page", headerParam5)
+		}
+
+		if params.XRespondWith != nil {
+			var headerParam6 string
+
+			headerParam6, err = runtime.StyleParamWithOptions("simple", false, "X-Respond-With", *params.XRespondWith, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Respond-With", headerParam6)
+		}
+
+		if params.XWithGeneratedAlt != nil {
+			var headerParam7 string
+
+			headerParam7, err = runtime.StyleParamWithOptions("simple", false, "X-With-Generated-Alt", *params.XWithGeneratedAlt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Generated-Alt", headerParam7)
+		}
+
+		if params.XRetainImages != nil {
+			var headerParam8 string
+
+			headerParam8, err = runtime.StyleParamWithOptions("simple", false, "X-Retain-Images", *params.XRetainImages, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Retain-Images", headerParam8)
+		}
+
+		if params.XRetainMedia != nil {
+			var headerParam9 string
+
+			headerParam9, err = runtime.StyleParamWithOptions("simple", false, "X-Retain-Media", *params.XRetainMedia, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Retain-Media", headerParam9)
+		}
+
+		if params.XPreset != nil {
+			var headerParam10 string
+
+			headerParam10, err = runtime.StyleParamWithOptions("simple", false, "X-Preset", *params.XPreset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Preset", headerParam10)
+		}
+
+		if params.XRetainLinks != nil {
+			var headerParam11 string
+
+			headerParam11, err = runtime.StyleParamWithOptions("simple", false, "X-Retain-Links", *params.XRetainLinks, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Retain-Links", headerParam11)
+		}
+
+		if params.XWithLinksSummary != nil {
+			var headerParam12 string
+
+			headerParam12, err = runtime.StyleParamWithOptions("simple", false, "X-With-Links-Summary", *params.XWithLinksSummary, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Links-Summary", headerParam12)
+		}
+
+		if params.XWithImagesSummary != nil {
+			var headerParam13 string
+
+			headerParam13, err = runtime.StyleParamWithOptions("simple", false, "X-With-Images-Summary", *params.XWithImagesSummary, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Images-Summary", headerParam13)
+		}
+
+		if params.XNoCache != nil {
+			var headerParam14 string
+
+			headerParam14, err = runtime.StyleParamWithOptions("simple", false, "X-No-Cache", *params.XNoCache, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-No-Cache", headerParam14)
+		}
+
+		if params.XRemoveOverlay != nil {
+			var headerParam15 string
+
+			headerParam15, err = runtime.StyleParamWithOptions("simple", false, "X-Remove-Overlay", *params.XRemoveOverlay, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Remove-Overlay", headerParam15)
+		}
+
+		if params.XDetachInvisibles != nil {
+			var headerParam16 string
+
+			headerParam16, err = runtime.StyleParamWithOptions("simple", false, "X-Detach-Invisibles", *params.XDetachInvisibles, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Detach-Invisibles", headerParam16)
+		}
+
+		if params.XCacheTolerance != nil {
+			var headerParam17 string
+
+			headerParam17, err = runtime.StyleParamWithOptions("simple", false, "X-Cache-Tolerance", *params.XCacheTolerance, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Cache-Tolerance", headerParam17)
+		}
+
+		if params.XTargetSelector != nil {
+			var headerParam18 string
+
+			headerParam18, err = runtime.StyleParamWithOptions("simple", false, "X-Target-Selector", *params.XTargetSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Target-Selector", headerParam18)
+		}
+
+		if params.XWaitForSelector != nil {
+			var headerParam19 string
+
+			headerParam19, err = runtime.StyleParamWithOptions("simple", false, "X-Wait-For-Selector", *params.XWaitForSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Wait-For-Selector", headerParam19)
+		}
+
+		if params.XRemoveSelector != nil {
+			var headerParam20 string
+
+			headerParam20, err = runtime.StyleParamWithOptions("simple", false, "X-Remove-Selector", *params.XRemoveSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Remove-Selector", headerParam20)
+		}
+
+		if params.XKeepImgDataUrl != nil {
+			var headerParam21 string
+
+			headerParam21, err = runtime.StyleParamWithOptions("simple", false, "X-Keep-Img-Data-Url", *params.XKeepImgDataUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keep-Img-Data-Url", headerParam21)
+		}
+
+		if params.XWithIframe != nil {
+			var headerParam22 string
+
+			headerParam22, err = runtime.StyleParamWithOptions("simple", false, "X-With-Iframe", *params.XWithIframe, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Iframe", headerParam22)
+		}
+
+		if params.XWithShadowDom != nil {
+			var headerParam23 string
+
+			headerParam23, err = runtime.StyleParamWithOptions("simple", false, "X-With-Shadow-Dom", *params.XWithShadowDom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Shadow-Dom", headerParam23)
+		}
+
+		if params.XSkipCertVerification != nil {
+			var headerParam24 string
+
+			headerParam24, err = runtime.StyleParamWithOptions("simple", false, "X-Skip-Cert-Verification", *params.XSkipCertVerification, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Skip-Cert-Verification", headerParam24)
+		}
+
+		if params.XWebBotAuth != nil {
+			var headerParam25 string
+
+			headerParam25, err = runtime.StyleParamWithOptions("simple", false, "X-Web-Bot-Auth", *params.XWebBotAuth, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Web-Bot-Auth", headerParam25)
+		}
+
+		if params.XSetCookie != nil {
+			var headerParam26 string
+
+			headerParam26, err = runtime.StyleParamWithOptions("simple", false, "X-Set-Cookie", *params.XSetCookie, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Set-Cookie", headerParam26)
+		}
+
+		if params.XExportStorageState != nil {
+			var headerParam27 string
+
+			headerParam27, err = runtime.StyleParamWithOptions("simple", false, "X-Export-Storage-State", *params.XExportStorageState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Export-Storage-State", headerParam27)
+		}
+
+		if params.XProxyUrl != nil {
+			var headerParam28 string
+
+			headerParam28, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Url", *params.XProxyUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Proxy-Url", headerParam28)
+		}
+
+		if params.XProxyResources != nil {
+			var headerParam29 string
+
+			headerParam29, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Resources", *params.XProxyResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Proxy-Resources", headerParam29)
+		}
+
+		if params.XProxy != nil {
+			var headerParam30 string
+
+			headerParam30, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy", *params.XProxy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Proxy", headerParam30)
+		}
+
+		if params.XUserAgent != nil {
+			var headerParam31 string
+
+			headerParam31, err = runtime.StyleParamWithOptions("simple", false, "X-User-Agent", *params.XUserAgent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-User-Agent", headerParam31)
+		}
+
+		if params.XEngine != nil {
+			var headerParam32 string
+
+			headerParam32, err = runtime.StyleParamWithOptions("simple", false, "X-Engine", *params.XEngine, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Engine", headerParam32)
+		}
+
+		if params.XTimeout != nil {
+			var headerParam33 string
+
+			headerParam33, err = runtime.StyleParamWithOptions("simple", false, "X-Timeout", *params.XTimeout, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Timeout", headerParam33)
+		}
+
+		if params.XLocale != nil {
+			var headerParam34 string
+
+			headerParam34, err = runtime.StyleParamWithOptions("simple", false, "X-Locale", *params.XLocale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Locale", headerParam34)
+		}
+
+		if params.XReferer != nil {
+			var headerParam35 string
+
+			headerParam35, err = runtime.StyleParamWithOptions("simple", false, "X-Referer", *params.XReferer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Referer", headerParam35)
+		}
+
+		if params.XTokenBudget != nil {
+			var headerParam36 string
+
+			headerParam36, err = runtime.StyleParamWithOptions("simple", false, "X-Token-Budget", *params.XTokenBudget, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Token-Budget", headerParam36)
+		}
+
+		if params.XAssertStatusCode != nil {
+			var headerParam37 string
+
+			headerParam37, err = runtime.StyleParamWithOptions("simple", false, "X-Assert-Status-Code", *params.XAssertStatusCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Assert-Status-Code", headerParam37)
+		}
+
+		if params.XRobotsTxt != nil {
+			var headerParam38 string
+
+			headerParam38, err = runtime.StyleParamWithOptions("simple", false, "X-Robots-Txt", *params.XRobotsTxt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Robots-Txt", headerParam38)
+		}
+
+		if params.DNT != nil {
+			var headerParam39 string
+
+			headerParam39, err = runtime.StyleParamWithOptions("simple", false, "DNT", *params.DNT, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("DNT", headerParam39)
+		}
+
+		if params.XRespondTiming != nil {
+			var headerParam40 string
+
+			headerParam40, err = runtime.StyleParamWithOptions("simple", false, "X-Respond-Timing", *params.XRespondTiming, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Respond-Timing", headerParam40)
+		}
+
+		if params.XMarkdownChunking != nil {
+			var headerParam41 string
+
+			headerParam41, err = runtime.StyleParamWithOptions("simple", false, "X-Markdown-Chunking", *params.XMarkdownChunking, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Markdown-Chunking", headerParam41)
+		}
+
+		if params.XMaxTokens != nil {
+			var headerParam42 string
+
+			headerParam42, err = runtime.StyleParamWithOptions("simple", false, "X-Max-Tokens", *params.XMaxTokens, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Max-Tokens", headerParam42)
+		}
+
+		if params.XMdHeadingStyle != nil {
+			var headerParam43 string
+
+			headerParam43, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Heading-Style", *params.XMdHeadingStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Heading-Style", headerParam43)
+		}
+
+		if params.XMdHr != nil {
+			var headerParam44 string
+
+			headerParam44, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Hr", *params.XMdHr, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Hr", headerParam44)
+		}
+
+		if params.XMdBulletListMarker != nil {
+			var headerParam45 string
+
+			headerParam45, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Bullet-List-Marker", *params.XMdBulletListMarker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Bullet-List-Marker", headerParam45)
+		}
+
+		if params.XMdEmDelimiter != nil {
+			var headerParam46 string
+
+			headerParam46, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Em-Delimiter", *params.XMdEmDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Em-Delimiter", headerParam46)
+		}
+
+		if params.XMdStrongDelimiter != nil {
+			var headerParam47 string
+
+			headerParam47, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Strong-Delimiter", *params.XMdStrongDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Strong-Delimiter", headerParam47)
+		}
+
+		if params.XMdLinkStyle != nil {
+			var headerParam48 string
+
+			headerParam48, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Style", *params.XMdLinkStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Link-Style", headerParam48)
+		}
+
+		if params.XMdLinkReferenceStyle != nil {
+			var headerParam49 string
+
+			headerParam49, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Reference-Style", *params.XMdLinkReferenceStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Link-Reference-Style", headerParam49)
 		}
 
 	}
@@ -7911,6 +10480,96 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST / (the `Post` operationId).
 	PostWithFormdataBodyWithResponse(ctx context.Context, params *PostParams, body PostFormdataRequestBody, reqEditors ...RequestEditorFn) (*PostResponse, error)
 
+	// GetWellKnownAgentCardJsonWithResponse wellKnownAgentCard
+	//
+	// A2A Agent Card describing Jina Reader and Search capabilities.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /.well-known/agent-card.json (the `GetWellKnownAgentCardJson` operationId).
+	GetWellKnownAgentCardJsonWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWellKnownAgentCardJsonResponse, error)
+
+	// HeadWellKnownAgentCardJsonWithResponse wellKnownAgentCard
+	//
+	// A2A Agent Card describing Jina Reader and Search capabilities.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with HEAD /.well-known/agent-card.json (the `HeadWellKnownAgentCardJson` operationId).
+	HeadWellKnownAgentCardJsonWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadWellKnownAgentCardJsonResponse, error)
+
+	// GetWellKnownAgentSkillsIndexJsonWithResponse wellKnownAgentSkillsIndex
+	//
+	// Agent Skills Discovery Index (0.2.0) listing this service skill with SHA-256 digest.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /.well-known/agent-skills/index.json (the `GetWellKnownAgentSkillsIndexJson` operationId).
+	GetWellKnownAgentSkillsIndexJsonWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWellKnownAgentSkillsIndexJsonResponse, error)
+
+	// HeadWellKnownAgentSkillsIndexJsonWithResponse wellKnownAgentSkillsIndex
+	//
+	// Agent Skills Discovery Index (0.2.0) listing this service skill with SHA-256 digest.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with HEAD /.well-known/agent-skills/index.json (the `HeadWellKnownAgentSkillsIndexJson` operationId).
+	HeadWellKnownAgentSkillsIndexJsonWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadWellKnownAgentSkillsIndexJsonResponse, error)
+
+	// GetWellKnownAgentJsonWithResponse wellKnownAgentJson
+	//
+	// Alias for /.well-known/agent-card.json.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /.well-known/agent.json (the `GetWellKnownAgentJson` operationId).
+	GetWellKnownAgentJsonWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWellKnownAgentJsonResponse, error)
+
+	// HeadWellKnownAgentJsonWithResponse wellKnownAgentJson
+	//
+	// Alias for /.well-known/agent-card.json.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with HEAD /.well-known/agent.json (the `HeadWellKnownAgentJson` operationId).
+	HeadWellKnownAgentJsonWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadWellKnownAgentJsonResponse, error)
+
+	// GetWellKnownAiCatalogJsonWithResponse wellKnownAiCatalog
+	//
+	// Unified AI discovery catalog for Jina Reader, Search, MCP and companion APIs.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /.well-known/ai-catalog.json (the `GetWellKnownAiCatalogJson` operationId).
+	GetWellKnownAiCatalogJsonWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWellKnownAiCatalogJsonResponse, error)
+
+	// HeadWellKnownAiCatalogJsonWithResponse wellKnownAiCatalog
+	//
+	// Unified AI discovery catalog for Jina Reader, Search, MCP and companion APIs.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with HEAD /.well-known/ai-catalog.json (the `HeadWellKnownAiCatalogJson` operationId).
+	HeadWellKnownAiCatalogJsonWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadWellKnownAiCatalogJsonResponse, error)
+
+	// GetWellKnownApiCatalogWithResponse wellKnownApiCatalog
+	//
+	// RFC 9727 API Catalog linkset describing this service.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /.well-known/api-catalog (the `GetWellKnownApiCatalog` operationId).
+	GetWellKnownApiCatalogWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWellKnownApiCatalogResponse, error)
+
+	// HeadWellKnownApiCatalogWithResponse wellKnownApiCatalog
+	//
+	// RFC 9727 API Catalog linkset describing this service.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with HEAD /.well-known/api-catalog (the `HeadWellKnownApiCatalog` operationId).
+	HeadWellKnownApiCatalogWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadWellKnownApiCatalogResponse, error)
+
 	// GetWellKnownHttpMessageSignaturesDirectoryWithResponse webBotAuthDirectory
 	//
 	// Web Bot Auth key directory: the public keys Reader signs its outgoing requests with.
@@ -7919,6 +10578,204 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /.well-known/http-message-signatures-directory (the `GetWellKnownHttpMessageSignaturesDirectory` operationId).
 	GetWellKnownHttpMessageSignaturesDirectoryWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWellKnownHttpMessageSignaturesDirectoryResponse, error)
+
+	// GetWellKnownMcpJsonWithResponse wellKnownMcpJson
+	//
+	// MCP discovery manifest pointing to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /.well-known/mcp.json (the `GetWellKnownMcpJson` operationId).
+	GetWellKnownMcpJsonWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWellKnownMcpJsonResponse, error)
+
+	// HeadWellKnownMcpJsonWithResponse wellKnownMcpJson
+	//
+	// MCP discovery manifest pointing to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with HEAD /.well-known/mcp.json (the `HeadWellKnownMcpJson` operationId).
+	HeadWellKnownMcpJsonWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadWellKnownMcpJsonResponse, error)
+
+	// GetWellKnownMcpServerCardJsonWithResponse wellKnownMcpServerCard
+	//
+	// MCP Server Card pointing to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /.well-known/mcp/server-card.json (the `GetWellKnownMcpServerCardJson` operationId).
+	GetWellKnownMcpServerCardJsonWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWellKnownMcpServerCardJsonResponse, error)
+
+	// HeadWellKnownMcpServerCardJsonWithResponse wellKnownMcpServerCard
+	//
+	// MCP Server Card pointing to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with HEAD /.well-known/mcp/server-card.json (the `HeadWellKnownMcpServerCardJson` operationId).
+	HeadWellKnownMcpServerCardJsonWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadWellKnownMcpServerCardJsonResponse, error)
+
+	// GetWellKnownOauthAuthorizationServerWithResponse wellKnownOAuthAuthServer
+	//
+	// Explains that OAuth 2.1 is not supported and directs clients to Bearer API key authentication.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /.well-known/oauth-authorization-server (the `GetWellKnownOauthAuthorizationServer` operationId).
+	GetWellKnownOauthAuthorizationServerWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWellKnownOauthAuthorizationServerResponse, error)
+
+	// HeadWellKnownOauthAuthorizationServerWithResponse wellKnownOAuthAuthServer
+	//
+	// Explains that OAuth 2.1 is not supported and directs clients to Bearer API key authentication.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with HEAD /.well-known/oauth-authorization-server (the `HeadWellKnownOauthAuthorizationServer` operationId).
+	HeadWellKnownOauthAuthorizationServerWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadWellKnownOauthAuthorizationServerResponse, error)
+
+	// GetWellKnownOauthAuthorizationServerMcpWithResponse wellKnownOAuthAuthServerMcp
+	//
+	// OAuth 2.1 not-supported response for /mcp sub-path discovery.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /.well-known/oauth-authorization-server/mcp (the `GetWellKnownOauthAuthorizationServerMcp` operationId).
+	GetWellKnownOauthAuthorizationServerMcpWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWellKnownOauthAuthorizationServerMcpResponse, error)
+
+	// HeadWellKnownOauthAuthorizationServerMcpWithResponse wellKnownOAuthAuthServerMcp
+	//
+	// OAuth 2.1 not-supported response for /mcp sub-path discovery.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with HEAD /.well-known/oauth-authorization-server/mcp (the `HeadWellKnownOauthAuthorizationServerMcp` operationId).
+	HeadWellKnownOauthAuthorizationServerMcpWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadWellKnownOauthAuthorizationServerMcpResponse, error)
+
+	// GetWellKnownOauthProtectedResourceWithResponse wellKnownOAuthProtectedResource
+	//
+	// RFC 9728 OAuth Protected Resource metadata declaring Bearer API key authentication.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /.well-known/oauth-protected-resource (the `GetWellKnownOauthProtectedResource` operationId).
+	GetWellKnownOauthProtectedResourceWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWellKnownOauthProtectedResourceResponse, error)
+
+	// HeadWellKnownOauthProtectedResourceWithResponse wellKnownOAuthProtectedResource
+	//
+	// RFC 9728 OAuth Protected Resource metadata declaring Bearer API key authentication.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with HEAD /.well-known/oauth-protected-resource (the `HeadWellKnownOauthProtectedResource` operationId).
+	HeadWellKnownOauthProtectedResourceWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadWellKnownOauthProtectedResourceResponse, error)
+
+	// GetWellKnownOauthProtectedResourceMcpWithResponse wellKnownOAuthProtectedResourceMcp
+	//
+	// RFC 9728 OAuth Protected Resource metadata for MCP clients probing /mcp.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /.well-known/oauth-protected-resource/mcp (the `GetWellKnownOauthProtectedResourceMcp` operationId).
+	GetWellKnownOauthProtectedResourceMcpWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWellKnownOauthProtectedResourceMcpResponse, error)
+
+	// HeadWellKnownOauthProtectedResourceMcpWithResponse wellKnownOAuthProtectedResourceMcp
+	//
+	// RFC 9728 OAuth Protected Resource metadata for MCP clients probing /mcp.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with HEAD /.well-known/oauth-protected-resource/mcp (the `HeadWellKnownOauthProtectedResourceMcp` operationId).
+	HeadWellKnownOauthProtectedResourceMcpWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadWellKnownOauthProtectedResourceMcpResponse, error)
+
+	// GetWellKnownOpenidConfigurationWithResponse wellKnownOpenIdConfig
+	//
+	// OIDC not-supported response directing clients to Bearer API key authentication.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /.well-known/openid-configuration (the `GetWellKnownOpenidConfiguration` operationId).
+	GetWellKnownOpenidConfigurationWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWellKnownOpenidConfigurationResponse, error)
+
+	// HeadWellKnownOpenidConfigurationWithResponse wellKnownOpenIdConfig
+	//
+	// OIDC not-supported response directing clients to Bearer API key authentication.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with HEAD /.well-known/openid-configuration (the `HeadWellKnownOpenidConfiguration` operationId).
+	HeadWellKnownOpenidConfigurationWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadWellKnownOpenidConfigurationResponse, error)
+
+	// GetWellKnownOpenidConfigurationMcpWithResponse wellKnownOpenIdConfigMcp
+	//
+	// OIDC not-supported response for /mcp sub-path discovery.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /.well-known/openid-configuration/mcp (the `GetWellKnownOpenidConfigurationMcp` operationId).
+	GetWellKnownOpenidConfigurationMcpWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWellKnownOpenidConfigurationMcpResponse, error)
+
+	// HeadWellKnownOpenidConfigurationMcpWithResponse wellKnownOpenIdConfigMcp
+	//
+	// OIDC not-supported response for /mcp sub-path discovery.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with HEAD /.well-known/openid-configuration/mcp (the `HeadWellKnownOpenidConfigurationMcp` operationId).
+	HeadWellKnownOpenidConfigurationMcpWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadWellKnownOpenidConfigurationMcpResponse, error)
+
+	// GetAGENTSMdWithResponse agentsMd
+	//
+	// Concise integration instructions for coding agents (AGENTS.md).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /AGENTS.md (the `GetAGENTSMd` operationId).
+	GetAGENTSMdWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetAGENTSMdResponse, error)
+
+	// HeadAGENTSMdWithResponse agentsMd
+	//
+	// Concise integration instructions for coding agents (AGENTS.md).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with HEAD /AGENTS.md (the `HeadAGENTSMd` operationId).
+	HeadAGENTSMdWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadAGENTSMdResponse, error)
+
+	// GetSKILLMdWithResponse agentSkillMd
+	//
+	// Installable Agent Skill document (SKILL.md) for coding and research agents.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /SKILL.md (the `GetSKILLMd` operationId).
+	GetSKILLMdWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetSKILLMdResponse, error)
+
+	// HeadSKILLMdWithResponse agentSkillMd
+	//
+	// Installable Agent Skill document (SKILL.md) for coding and research agents.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with HEAD /SKILL.md (the `HeadSKILLMd` operationId).
+	HeadSKILLMdWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadSKILLMdResponse, error)
+
+	// GetAgentsMdWithResponse agentsMdLower
+	//
+	// Lowercase alias for AGENTS.md.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /agents.md (the `GetAgentsMd` operationId).
+	GetAgentsMdWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetAgentsMdResponse, error)
+
+	// HeadAgentsMdWithResponse agentsMdLower
+	//
+	// Lowercase alias for AGENTS.md.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with HEAD /agents.md (the `HeadAgentsMd` operationId).
+	HeadAgentsMdWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadAgentsMdResponse, error)
 
 	// GetBotWithResponse jinaReaderBotInfo
 	//
@@ -8163,6 +11020,150 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /ephemeral/{encodedFid} (the `PostEphemeralEncodedFid` operationId).
 	PostEphemeralEncodedFidWithFormdataBodyWithResponse(ctx context.Context, encodedFid string, params *PostEphemeralEncodedFidParams, body PostEphemeralEncodedFidFormdataRequestBody, reqEditors ...RequestEditorFn) (*PostEphemeralEncodedFidResponse, error)
 
+	// GetLlmsFullTxtWithResponse llmsFullTxt
+	//
+	// Complete Markdown reference for AI agents covering endpoints, headers, MCP setup and error recovery.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /llms-full.txt (the `GetLlmsFullTxt` operationId).
+	GetLlmsFullTxtWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetLlmsFullTxtResponse, error)
+
+	// HeadLlmsFullTxtWithResponse llmsFullTxt
+	//
+	// Complete Markdown reference for AI agents covering endpoints, headers, MCP setup and error recovery.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with HEAD /llms-full.txt (the `HeadLlmsFullTxt` operationId).
+	HeadLlmsFullTxtWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadLlmsFullTxtResponse, error)
+
+	// GetLlmsTxtWithResponse llmsTxt
+	//
+	// Concise Markdown index for LLMs and AI agents (llmstxt.org).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /llms.txt (the `GetLlmsTxt` operationId).
+	GetLlmsTxtWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetLlmsTxtResponse, error)
+
+	// HeadLlmsTxtWithResponse llmsTxt
+	//
+	// Concise Markdown index for LLMs and AI agents (llmstxt.org).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with HEAD /llms.txt (the `HeadLlmsTxt` operationId).
+	HeadLlmsTxtWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadLlmsTxtResponse, error)
+
+	// DeleteMcpWithResponse mcpRedirect
+	//
+	// Permanent method-preserving redirect (308) to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /mcp (the `DeleteMcp` operationId).
+	DeleteMcpWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*DeleteMcpResponse, error)
+
+	// GetMcpWithResponse mcpRedirect
+	//
+	// Permanent method-preserving redirect (308) to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /mcp (the `GetMcp` operationId).
+	GetMcpWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetMcpResponse, error)
+
+	// HeadMcpWithResponse mcpRedirect
+	//
+	// Permanent method-preserving redirect (308) to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with HEAD /mcp (the `HeadMcp` operationId).
+	HeadMcpWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadMcpResponse, error)
+
+	// PostMcpWithBodyWithResponse mcpRedirect
+	//
+	// Permanent method-preserving redirect (308) to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /mcp (the `PostMcp` operationId).
+	PostMcpWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostMcpResponse, error)
+
+	// PostMcpWithResponse mcpRedirect
+	//
+	// Permanent method-preserving redirect (308) to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /mcp (the `PostMcp` operationId).
+	PostMcpWithResponse(ctx context.Context, body PostMcpJSONRequestBody, reqEditors ...RequestEditorFn) (*PostMcpResponse, error)
+
+	// PostMcpWithFormdataBodyWithResponse mcpRedirect
+	//
+	// Permanent method-preserving redirect (308) to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+	//
+	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /mcp (the `PostMcp` operationId).
+	PostMcpWithFormdataBodyWithResponse(ctx context.Context, body PostMcpFormdataRequestBody, reqEditors ...RequestEditorFn) (*PostMcpResponse, error)
+
+	// DeleteMcpSlashWithResponse mcpRedirectSlash
+	//
+	// Trailing-slash alias redirecting (308) to https://mcp.jina.ai/v1.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /mcp/ (the `DeleteMcpSlash` operationId).
+	DeleteMcpSlashWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*DeleteMcpSlashResponse, error)
+
+	// GetMcpSlashWithResponse mcpRedirectSlash
+	//
+	// Trailing-slash alias redirecting (308) to https://mcp.jina.ai/v1.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /mcp/ (the `GetMcpSlash` operationId).
+	GetMcpSlashWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetMcpSlashResponse, error)
+
+	// HeadMcpSlashWithResponse mcpRedirectSlash
+	//
+	// Trailing-slash alias redirecting (308) to https://mcp.jina.ai/v1.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with HEAD /mcp/ (the `HeadMcpSlash` operationId).
+	HeadMcpSlashWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadMcpSlashResponse, error)
+
+	// PostMcpSlashWithBodyWithResponse mcpRedirectSlash
+	//
+	// Trailing-slash alias redirecting (308) to https://mcp.jina.ai/v1.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /mcp/ (the `PostMcpSlash` operationId).
+	PostMcpSlashWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostMcpSlashResponse, error)
+
+	// PostMcpSlashWithResponse mcpRedirectSlash
+	//
+	// Trailing-slash alias redirecting (308) to https://mcp.jina.ai/v1.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /mcp/ (the `PostMcpSlash` operationId).
+	PostMcpSlashWithResponse(ctx context.Context, body PostMcpSlashJSONRequestBody, reqEditors ...RequestEditorFn) (*PostMcpSlashResponse, error)
+
+	// PostMcpSlashWithFormdataBodyWithResponse mcpRedirectSlash
+	//
+	// Trailing-slash alias redirecting (308) to https://mcp.jina.ai/v1.
+	//
+	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /mcp/ (the `PostMcpSlash` operationId).
+	PostMcpSlashWithFormdataBodyWithResponse(ctx context.Context, body PostMcpSlashFormdataRequestBody, reqEditors ...RequestEditorFn) (*PostMcpSlashResponse, error)
+
 	// PostReadWithBodyWithResponse readDedicatedEntrypoint
 	//
 	// Dedicated entrypoint for the read service.
@@ -8189,6 +11190,24 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /read (the `PostRead` operationId).
 	PostReadWithFormdataBodyWithResponse(ctx context.Context, params *PostReadParams, body PostReadFormdataRequestBody, reqEditors ...RequestEditorFn) (*PostReadResponse, error)
+
+	// GetSkillMdWithResponse agentSkillMdLower
+	//
+	// Lowercase alias for SKILL.md.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /skill.md (the `GetSkillMd` operationId).
+	GetSkillMdWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetSkillMdResponse, error)
+
+	// HeadSkillMdWithResponse agentSkillMdLower
+	//
+	// Lowercase alias for SKILL.md.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with HEAD /skill.md (the `HeadSkillMd` operationId).
+	HeadSkillMdWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadSkillMdResponse, error)
 
 	// GetTargetUrlWithResponse read
 	//
@@ -8557,6 +11576,1216 @@ func (r PostResponse) ContentType() string {
 	return ""
 }
 
+type GetWellKnownAgentCardJsonResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetWellKnownAgentCardJsonResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetWellKnownAgentCardJsonResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetWellKnownAgentCardJsonResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetWellKnownAgentCardJsonResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetWellKnownAgentCardJsonResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HeadWellKnownAgentCardJsonResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HeadWellKnownAgentCardJsonResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r HeadWellKnownAgentCardJsonResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HeadWellKnownAgentCardJsonResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HeadWellKnownAgentCardJsonResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HeadWellKnownAgentCardJsonResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetWellKnownAgentSkillsIndexJsonResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetWellKnownAgentSkillsIndexJsonResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetWellKnownAgentSkillsIndexJsonResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetWellKnownAgentSkillsIndexJsonResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetWellKnownAgentSkillsIndexJsonResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetWellKnownAgentSkillsIndexJsonResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HeadWellKnownAgentSkillsIndexJsonResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HeadWellKnownAgentSkillsIndexJsonResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r HeadWellKnownAgentSkillsIndexJsonResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HeadWellKnownAgentSkillsIndexJsonResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HeadWellKnownAgentSkillsIndexJsonResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HeadWellKnownAgentSkillsIndexJsonResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetWellKnownAgentJsonResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetWellKnownAgentJsonResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetWellKnownAgentJsonResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetWellKnownAgentJsonResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetWellKnownAgentJsonResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetWellKnownAgentJsonResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HeadWellKnownAgentJsonResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HeadWellKnownAgentJsonResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r HeadWellKnownAgentJsonResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HeadWellKnownAgentJsonResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HeadWellKnownAgentJsonResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HeadWellKnownAgentJsonResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetWellKnownAiCatalogJsonResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetWellKnownAiCatalogJsonResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetWellKnownAiCatalogJsonResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetWellKnownAiCatalogJsonResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetWellKnownAiCatalogJsonResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetWellKnownAiCatalogJsonResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HeadWellKnownAiCatalogJsonResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HeadWellKnownAiCatalogJsonResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r HeadWellKnownAiCatalogJsonResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HeadWellKnownAiCatalogJsonResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HeadWellKnownAiCatalogJsonResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HeadWellKnownAiCatalogJsonResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetWellKnownApiCatalogResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetWellKnownApiCatalogResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetWellKnownApiCatalogResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetWellKnownApiCatalogResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetWellKnownApiCatalogResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetWellKnownApiCatalogResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HeadWellKnownApiCatalogResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HeadWellKnownApiCatalogResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r HeadWellKnownApiCatalogResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HeadWellKnownApiCatalogResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HeadWellKnownApiCatalogResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HeadWellKnownApiCatalogResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetWellKnownHttpMessageSignaturesDirectoryResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -8585,6 +12814,2146 @@ func (r GetWellKnownHttpMessageSignaturesDirectoryResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetWellKnownHttpMessageSignaturesDirectoryResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetWellKnownMcpJsonResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetWellKnownMcpJsonResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetWellKnownMcpJsonResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetWellKnownMcpJsonResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetWellKnownMcpJsonResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetWellKnownMcpJsonResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HeadWellKnownMcpJsonResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HeadWellKnownMcpJsonResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r HeadWellKnownMcpJsonResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HeadWellKnownMcpJsonResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HeadWellKnownMcpJsonResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HeadWellKnownMcpJsonResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetWellKnownMcpServerCardJsonResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetWellKnownMcpServerCardJsonResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetWellKnownMcpServerCardJsonResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetWellKnownMcpServerCardJsonResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetWellKnownMcpServerCardJsonResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetWellKnownMcpServerCardJsonResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HeadWellKnownMcpServerCardJsonResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HeadWellKnownMcpServerCardJsonResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r HeadWellKnownMcpServerCardJsonResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HeadWellKnownMcpServerCardJsonResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HeadWellKnownMcpServerCardJsonResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HeadWellKnownMcpServerCardJsonResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetWellKnownOauthAuthorizationServerResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetWellKnownOauthAuthorizationServerResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetWellKnownOauthAuthorizationServerResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetWellKnownOauthAuthorizationServerResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetWellKnownOauthAuthorizationServerResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetWellKnownOauthAuthorizationServerResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HeadWellKnownOauthAuthorizationServerResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HeadWellKnownOauthAuthorizationServerResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r HeadWellKnownOauthAuthorizationServerResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HeadWellKnownOauthAuthorizationServerResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HeadWellKnownOauthAuthorizationServerResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HeadWellKnownOauthAuthorizationServerResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetWellKnownOauthAuthorizationServerMcpResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetWellKnownOauthAuthorizationServerMcpResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetWellKnownOauthAuthorizationServerMcpResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetWellKnownOauthAuthorizationServerMcpResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetWellKnownOauthAuthorizationServerMcpResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetWellKnownOauthAuthorizationServerMcpResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HeadWellKnownOauthAuthorizationServerMcpResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HeadWellKnownOauthAuthorizationServerMcpResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r HeadWellKnownOauthAuthorizationServerMcpResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HeadWellKnownOauthAuthorizationServerMcpResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HeadWellKnownOauthAuthorizationServerMcpResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HeadWellKnownOauthAuthorizationServerMcpResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetWellKnownOauthProtectedResourceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetWellKnownOauthProtectedResourceResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetWellKnownOauthProtectedResourceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetWellKnownOauthProtectedResourceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetWellKnownOauthProtectedResourceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetWellKnownOauthProtectedResourceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HeadWellKnownOauthProtectedResourceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HeadWellKnownOauthProtectedResourceResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r HeadWellKnownOauthProtectedResourceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HeadWellKnownOauthProtectedResourceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HeadWellKnownOauthProtectedResourceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HeadWellKnownOauthProtectedResourceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetWellKnownOauthProtectedResourceMcpResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetWellKnownOauthProtectedResourceMcpResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetWellKnownOauthProtectedResourceMcpResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetWellKnownOauthProtectedResourceMcpResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetWellKnownOauthProtectedResourceMcpResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetWellKnownOauthProtectedResourceMcpResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HeadWellKnownOauthProtectedResourceMcpResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HeadWellKnownOauthProtectedResourceMcpResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r HeadWellKnownOauthProtectedResourceMcpResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HeadWellKnownOauthProtectedResourceMcpResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HeadWellKnownOauthProtectedResourceMcpResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HeadWellKnownOauthProtectedResourceMcpResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetWellKnownOpenidConfigurationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetWellKnownOpenidConfigurationResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetWellKnownOpenidConfigurationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetWellKnownOpenidConfigurationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetWellKnownOpenidConfigurationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetWellKnownOpenidConfigurationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HeadWellKnownOpenidConfigurationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HeadWellKnownOpenidConfigurationResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r HeadWellKnownOpenidConfigurationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HeadWellKnownOpenidConfigurationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HeadWellKnownOpenidConfigurationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HeadWellKnownOpenidConfigurationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetWellKnownOpenidConfigurationMcpResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetWellKnownOpenidConfigurationMcpResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetWellKnownOpenidConfigurationMcpResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetWellKnownOpenidConfigurationMcpResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetWellKnownOpenidConfigurationMcpResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetWellKnownOpenidConfigurationMcpResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HeadWellKnownOpenidConfigurationMcpResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HeadWellKnownOpenidConfigurationMcpResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r HeadWellKnownOpenidConfigurationMcpResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HeadWellKnownOpenidConfigurationMcpResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HeadWellKnownOpenidConfigurationMcpResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HeadWellKnownOpenidConfigurationMcpResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetAGENTSMdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r GetAGENTSMdResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetAGENTSMdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetAGENTSMdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetAGENTSMdResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HeadAGENTSMdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r HeadAGENTSMdResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HeadAGENTSMdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HeadAGENTSMdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HeadAGENTSMdResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetSKILLMdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r GetSKILLMdResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetSKILLMdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetSKILLMdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetSKILLMdResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HeadSKILLMdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r HeadSKILLMdResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HeadSKILLMdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HeadSKILLMdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HeadSKILLMdResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetAgentsMdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r GetAgentsMdResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetAgentsMdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetAgentsMdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetAgentsMdResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HeadAgentsMdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r HeadAgentsMdResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HeadAgentsMdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HeadAgentsMdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HeadAgentsMdResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -10119,6 +16488,1110 @@ func (r PostEphemeralEncodedFidResponse) ContentType() string {
 	return ""
 }
 
+type GetLlmsFullTxtResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r GetLlmsFullTxtResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetLlmsFullTxtResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetLlmsFullTxtResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetLlmsFullTxtResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HeadLlmsFullTxtResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r HeadLlmsFullTxtResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HeadLlmsFullTxtResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HeadLlmsFullTxtResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HeadLlmsFullTxtResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetLlmsTxtResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r GetLlmsTxtResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetLlmsTxtResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetLlmsTxtResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetLlmsTxtResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HeadLlmsTxtResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r HeadLlmsTxtResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HeadLlmsTxtResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HeadLlmsTxtResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HeadLlmsTxtResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteMcpResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DeleteMcpResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteMcpResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteMcpResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteMcpResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteMcpResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetMcpResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetMcpResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetMcpResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetMcpResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetMcpResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetMcpResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HeadMcpResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HeadMcpResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r HeadMcpResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HeadMcpResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HeadMcpResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HeadMcpResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PostMcpResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PostMcpResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r PostMcpResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PostMcpResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PostMcpResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PostMcpResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteMcpSlashResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DeleteMcpSlashResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteMcpSlashResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteMcpSlashResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteMcpSlashResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteMcpSlashResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetMcpSlashResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetMcpSlashResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetMcpSlashResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetMcpSlashResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetMcpSlashResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetMcpSlashResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HeadMcpSlashResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r HeadMcpSlashResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r HeadMcpSlashResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HeadMcpSlashResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HeadMcpSlashResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HeadMcpSlashResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PostMcpSlashResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data interface{} `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PostMcpSlashResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data interface{} `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r PostMcpSlashResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PostMcpSlashResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PostMcpSlashResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PostMcpSlashResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type PostReadResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -10318,6 +17791,74 @@ func (r PostReadResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r PostReadResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetSkillMdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r GetSkillMdResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetSkillMdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetSkillMdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetSkillMdResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type HeadSkillMdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r HeadSkillMdResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r HeadSkillMdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r HeadSkillMdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r HeadSkillMdResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -10794,6 +18335,156 @@ func (c *ClientWithResponses) PostWithFormdataBodyWithResponse(ctx context.Conte
 	return ParsePostResponse(rsp)
 }
 
+// GetWellKnownAgentCardJsonWithResponse wellKnownAgentCard
+//
+// A2A Agent Card describing Jina Reader and Search capabilities.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /.well-known/agent-card.json (the `GetWellKnownAgentCardJson` operationId).
+func (c *ClientWithResponses) GetWellKnownAgentCardJsonWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWellKnownAgentCardJsonResponse, error) {
+	rsp, err := c.GetWellKnownAgentCardJson(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetWellKnownAgentCardJsonResponse(rsp)
+}
+
+// HeadWellKnownAgentCardJsonWithResponse wellKnownAgentCard
+//
+// A2A Agent Card describing Jina Reader and Search capabilities.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with HEAD /.well-known/agent-card.json (the `HeadWellKnownAgentCardJson` operationId).
+func (c *ClientWithResponses) HeadWellKnownAgentCardJsonWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadWellKnownAgentCardJsonResponse, error) {
+	rsp, err := c.HeadWellKnownAgentCardJson(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHeadWellKnownAgentCardJsonResponse(rsp)
+}
+
+// GetWellKnownAgentSkillsIndexJsonWithResponse wellKnownAgentSkillsIndex
+//
+// Agent Skills Discovery Index (0.2.0) listing this service skill with SHA-256 digest.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /.well-known/agent-skills/index.json (the `GetWellKnownAgentSkillsIndexJson` operationId).
+func (c *ClientWithResponses) GetWellKnownAgentSkillsIndexJsonWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWellKnownAgentSkillsIndexJsonResponse, error) {
+	rsp, err := c.GetWellKnownAgentSkillsIndexJson(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetWellKnownAgentSkillsIndexJsonResponse(rsp)
+}
+
+// HeadWellKnownAgentSkillsIndexJsonWithResponse wellKnownAgentSkillsIndex
+//
+// Agent Skills Discovery Index (0.2.0) listing this service skill with SHA-256 digest.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with HEAD /.well-known/agent-skills/index.json (the `HeadWellKnownAgentSkillsIndexJson` operationId).
+func (c *ClientWithResponses) HeadWellKnownAgentSkillsIndexJsonWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadWellKnownAgentSkillsIndexJsonResponse, error) {
+	rsp, err := c.HeadWellKnownAgentSkillsIndexJson(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHeadWellKnownAgentSkillsIndexJsonResponse(rsp)
+}
+
+// GetWellKnownAgentJsonWithResponse wellKnownAgentJson
+//
+// Alias for /.well-known/agent-card.json.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /.well-known/agent.json (the `GetWellKnownAgentJson` operationId).
+func (c *ClientWithResponses) GetWellKnownAgentJsonWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWellKnownAgentJsonResponse, error) {
+	rsp, err := c.GetWellKnownAgentJson(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetWellKnownAgentJsonResponse(rsp)
+}
+
+// HeadWellKnownAgentJsonWithResponse wellKnownAgentJson
+//
+// Alias for /.well-known/agent-card.json.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with HEAD /.well-known/agent.json (the `HeadWellKnownAgentJson` operationId).
+func (c *ClientWithResponses) HeadWellKnownAgentJsonWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadWellKnownAgentJsonResponse, error) {
+	rsp, err := c.HeadWellKnownAgentJson(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHeadWellKnownAgentJsonResponse(rsp)
+}
+
+// GetWellKnownAiCatalogJsonWithResponse wellKnownAiCatalog
+//
+// Unified AI discovery catalog for Jina Reader, Search, MCP and companion APIs.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /.well-known/ai-catalog.json (the `GetWellKnownAiCatalogJson` operationId).
+func (c *ClientWithResponses) GetWellKnownAiCatalogJsonWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWellKnownAiCatalogJsonResponse, error) {
+	rsp, err := c.GetWellKnownAiCatalogJson(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetWellKnownAiCatalogJsonResponse(rsp)
+}
+
+// HeadWellKnownAiCatalogJsonWithResponse wellKnownAiCatalog
+//
+// Unified AI discovery catalog for Jina Reader, Search, MCP and companion APIs.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with HEAD /.well-known/ai-catalog.json (the `HeadWellKnownAiCatalogJson` operationId).
+func (c *ClientWithResponses) HeadWellKnownAiCatalogJsonWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadWellKnownAiCatalogJsonResponse, error) {
+	rsp, err := c.HeadWellKnownAiCatalogJson(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHeadWellKnownAiCatalogJsonResponse(rsp)
+}
+
+// GetWellKnownApiCatalogWithResponse wellKnownApiCatalog
+//
+// RFC 9727 API Catalog linkset describing this service.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /.well-known/api-catalog (the `GetWellKnownApiCatalog` operationId).
+func (c *ClientWithResponses) GetWellKnownApiCatalogWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWellKnownApiCatalogResponse, error) {
+	rsp, err := c.GetWellKnownApiCatalog(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetWellKnownApiCatalogResponse(rsp)
+}
+
+// HeadWellKnownApiCatalogWithResponse wellKnownApiCatalog
+//
+// RFC 9727 API Catalog linkset describing this service.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with HEAD /.well-known/api-catalog (the `HeadWellKnownApiCatalog` operationId).
+func (c *ClientWithResponses) HeadWellKnownApiCatalogWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadWellKnownApiCatalogResponse, error) {
+	rsp, err := c.HeadWellKnownApiCatalog(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHeadWellKnownApiCatalogResponse(rsp)
+}
+
 // GetWellKnownHttpMessageSignaturesDirectoryWithResponse webBotAuthDirectory
 //
 // Web Bot Auth key directory: the public keys Reader signs its outgoing requests with.
@@ -10807,6 +18498,336 @@ func (c *ClientWithResponses) GetWellKnownHttpMessageSignaturesDirectoryWithResp
 		return nil, err
 	}
 	return ParseGetWellKnownHttpMessageSignaturesDirectoryResponse(rsp)
+}
+
+// GetWellKnownMcpJsonWithResponse wellKnownMcpJson
+//
+// MCP discovery manifest pointing to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /.well-known/mcp.json (the `GetWellKnownMcpJson` operationId).
+func (c *ClientWithResponses) GetWellKnownMcpJsonWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWellKnownMcpJsonResponse, error) {
+	rsp, err := c.GetWellKnownMcpJson(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetWellKnownMcpJsonResponse(rsp)
+}
+
+// HeadWellKnownMcpJsonWithResponse wellKnownMcpJson
+//
+// MCP discovery manifest pointing to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with HEAD /.well-known/mcp.json (the `HeadWellKnownMcpJson` operationId).
+func (c *ClientWithResponses) HeadWellKnownMcpJsonWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadWellKnownMcpJsonResponse, error) {
+	rsp, err := c.HeadWellKnownMcpJson(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHeadWellKnownMcpJsonResponse(rsp)
+}
+
+// GetWellKnownMcpServerCardJsonWithResponse wellKnownMcpServerCard
+//
+// MCP Server Card pointing to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /.well-known/mcp/server-card.json (the `GetWellKnownMcpServerCardJson` operationId).
+func (c *ClientWithResponses) GetWellKnownMcpServerCardJsonWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWellKnownMcpServerCardJsonResponse, error) {
+	rsp, err := c.GetWellKnownMcpServerCardJson(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetWellKnownMcpServerCardJsonResponse(rsp)
+}
+
+// HeadWellKnownMcpServerCardJsonWithResponse wellKnownMcpServerCard
+//
+// MCP Server Card pointing to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with HEAD /.well-known/mcp/server-card.json (the `HeadWellKnownMcpServerCardJson` operationId).
+func (c *ClientWithResponses) HeadWellKnownMcpServerCardJsonWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadWellKnownMcpServerCardJsonResponse, error) {
+	rsp, err := c.HeadWellKnownMcpServerCardJson(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHeadWellKnownMcpServerCardJsonResponse(rsp)
+}
+
+// GetWellKnownOauthAuthorizationServerWithResponse wellKnownOAuthAuthServer
+//
+// Explains that OAuth 2.1 is not supported and directs clients to Bearer API key authentication.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /.well-known/oauth-authorization-server (the `GetWellKnownOauthAuthorizationServer` operationId).
+func (c *ClientWithResponses) GetWellKnownOauthAuthorizationServerWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWellKnownOauthAuthorizationServerResponse, error) {
+	rsp, err := c.GetWellKnownOauthAuthorizationServer(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetWellKnownOauthAuthorizationServerResponse(rsp)
+}
+
+// HeadWellKnownOauthAuthorizationServerWithResponse wellKnownOAuthAuthServer
+//
+// Explains that OAuth 2.1 is not supported and directs clients to Bearer API key authentication.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with HEAD /.well-known/oauth-authorization-server (the `HeadWellKnownOauthAuthorizationServer` operationId).
+func (c *ClientWithResponses) HeadWellKnownOauthAuthorizationServerWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadWellKnownOauthAuthorizationServerResponse, error) {
+	rsp, err := c.HeadWellKnownOauthAuthorizationServer(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHeadWellKnownOauthAuthorizationServerResponse(rsp)
+}
+
+// GetWellKnownOauthAuthorizationServerMcpWithResponse wellKnownOAuthAuthServerMcp
+//
+// OAuth 2.1 not-supported response for /mcp sub-path discovery.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /.well-known/oauth-authorization-server/mcp (the `GetWellKnownOauthAuthorizationServerMcp` operationId).
+func (c *ClientWithResponses) GetWellKnownOauthAuthorizationServerMcpWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWellKnownOauthAuthorizationServerMcpResponse, error) {
+	rsp, err := c.GetWellKnownOauthAuthorizationServerMcp(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetWellKnownOauthAuthorizationServerMcpResponse(rsp)
+}
+
+// HeadWellKnownOauthAuthorizationServerMcpWithResponse wellKnownOAuthAuthServerMcp
+//
+// OAuth 2.1 not-supported response for /mcp sub-path discovery.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with HEAD /.well-known/oauth-authorization-server/mcp (the `HeadWellKnownOauthAuthorizationServerMcp` operationId).
+func (c *ClientWithResponses) HeadWellKnownOauthAuthorizationServerMcpWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadWellKnownOauthAuthorizationServerMcpResponse, error) {
+	rsp, err := c.HeadWellKnownOauthAuthorizationServerMcp(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHeadWellKnownOauthAuthorizationServerMcpResponse(rsp)
+}
+
+// GetWellKnownOauthProtectedResourceWithResponse wellKnownOAuthProtectedResource
+//
+// RFC 9728 OAuth Protected Resource metadata declaring Bearer API key authentication.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /.well-known/oauth-protected-resource (the `GetWellKnownOauthProtectedResource` operationId).
+func (c *ClientWithResponses) GetWellKnownOauthProtectedResourceWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWellKnownOauthProtectedResourceResponse, error) {
+	rsp, err := c.GetWellKnownOauthProtectedResource(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetWellKnownOauthProtectedResourceResponse(rsp)
+}
+
+// HeadWellKnownOauthProtectedResourceWithResponse wellKnownOAuthProtectedResource
+//
+// RFC 9728 OAuth Protected Resource metadata declaring Bearer API key authentication.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with HEAD /.well-known/oauth-protected-resource (the `HeadWellKnownOauthProtectedResource` operationId).
+func (c *ClientWithResponses) HeadWellKnownOauthProtectedResourceWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadWellKnownOauthProtectedResourceResponse, error) {
+	rsp, err := c.HeadWellKnownOauthProtectedResource(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHeadWellKnownOauthProtectedResourceResponse(rsp)
+}
+
+// GetWellKnownOauthProtectedResourceMcpWithResponse wellKnownOAuthProtectedResourceMcp
+//
+// RFC 9728 OAuth Protected Resource metadata for MCP clients probing /mcp.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /.well-known/oauth-protected-resource/mcp (the `GetWellKnownOauthProtectedResourceMcp` operationId).
+func (c *ClientWithResponses) GetWellKnownOauthProtectedResourceMcpWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWellKnownOauthProtectedResourceMcpResponse, error) {
+	rsp, err := c.GetWellKnownOauthProtectedResourceMcp(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetWellKnownOauthProtectedResourceMcpResponse(rsp)
+}
+
+// HeadWellKnownOauthProtectedResourceMcpWithResponse wellKnownOAuthProtectedResourceMcp
+//
+// RFC 9728 OAuth Protected Resource metadata for MCP clients probing /mcp.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with HEAD /.well-known/oauth-protected-resource/mcp (the `HeadWellKnownOauthProtectedResourceMcp` operationId).
+func (c *ClientWithResponses) HeadWellKnownOauthProtectedResourceMcpWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadWellKnownOauthProtectedResourceMcpResponse, error) {
+	rsp, err := c.HeadWellKnownOauthProtectedResourceMcp(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHeadWellKnownOauthProtectedResourceMcpResponse(rsp)
+}
+
+// GetWellKnownOpenidConfigurationWithResponse wellKnownOpenIdConfig
+//
+// OIDC not-supported response directing clients to Bearer API key authentication.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /.well-known/openid-configuration (the `GetWellKnownOpenidConfiguration` operationId).
+func (c *ClientWithResponses) GetWellKnownOpenidConfigurationWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWellKnownOpenidConfigurationResponse, error) {
+	rsp, err := c.GetWellKnownOpenidConfiguration(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetWellKnownOpenidConfigurationResponse(rsp)
+}
+
+// HeadWellKnownOpenidConfigurationWithResponse wellKnownOpenIdConfig
+//
+// OIDC not-supported response directing clients to Bearer API key authentication.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with HEAD /.well-known/openid-configuration (the `HeadWellKnownOpenidConfiguration` operationId).
+func (c *ClientWithResponses) HeadWellKnownOpenidConfigurationWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadWellKnownOpenidConfigurationResponse, error) {
+	rsp, err := c.HeadWellKnownOpenidConfiguration(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHeadWellKnownOpenidConfigurationResponse(rsp)
+}
+
+// GetWellKnownOpenidConfigurationMcpWithResponse wellKnownOpenIdConfigMcp
+//
+// OIDC not-supported response for /mcp sub-path discovery.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /.well-known/openid-configuration/mcp (the `GetWellKnownOpenidConfigurationMcp` operationId).
+func (c *ClientWithResponses) GetWellKnownOpenidConfigurationMcpWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWellKnownOpenidConfigurationMcpResponse, error) {
+	rsp, err := c.GetWellKnownOpenidConfigurationMcp(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetWellKnownOpenidConfigurationMcpResponse(rsp)
+}
+
+// HeadWellKnownOpenidConfigurationMcpWithResponse wellKnownOpenIdConfigMcp
+//
+// OIDC not-supported response for /mcp sub-path discovery.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with HEAD /.well-known/openid-configuration/mcp (the `HeadWellKnownOpenidConfigurationMcp` operationId).
+func (c *ClientWithResponses) HeadWellKnownOpenidConfigurationMcpWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadWellKnownOpenidConfigurationMcpResponse, error) {
+	rsp, err := c.HeadWellKnownOpenidConfigurationMcp(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHeadWellKnownOpenidConfigurationMcpResponse(rsp)
+}
+
+// GetAGENTSMdWithResponse agentsMd
+//
+// Concise integration instructions for coding agents (AGENTS.md).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /AGENTS.md (the `GetAGENTSMd` operationId).
+func (c *ClientWithResponses) GetAGENTSMdWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetAGENTSMdResponse, error) {
+	rsp, err := c.GetAGENTSMd(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetAGENTSMdResponse(rsp)
+}
+
+// HeadAGENTSMdWithResponse agentsMd
+//
+// Concise integration instructions for coding agents (AGENTS.md).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with HEAD /AGENTS.md (the `HeadAGENTSMd` operationId).
+func (c *ClientWithResponses) HeadAGENTSMdWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadAGENTSMdResponse, error) {
+	rsp, err := c.HeadAGENTSMd(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHeadAGENTSMdResponse(rsp)
+}
+
+// GetSKILLMdWithResponse agentSkillMd
+//
+// Installable Agent Skill document (SKILL.md) for coding and research agents.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /SKILL.md (the `GetSKILLMd` operationId).
+func (c *ClientWithResponses) GetSKILLMdWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetSKILLMdResponse, error) {
+	rsp, err := c.GetSKILLMd(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetSKILLMdResponse(rsp)
+}
+
+// HeadSKILLMdWithResponse agentSkillMd
+//
+// Installable Agent Skill document (SKILL.md) for coding and research agents.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with HEAD /SKILL.md (the `HeadSKILLMd` operationId).
+func (c *ClientWithResponses) HeadSKILLMdWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadSKILLMdResponse, error) {
+	rsp, err := c.HeadSKILLMd(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHeadSKILLMdResponse(rsp)
+}
+
+// GetAgentsMdWithResponse agentsMdLower
+//
+// Lowercase alias for AGENTS.md.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /agents.md (the `GetAgentsMd` operationId).
+func (c *ClientWithResponses) GetAgentsMdWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetAgentsMdResponse, error) {
+	rsp, err := c.GetAgentsMd(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetAgentsMdResponse(rsp)
+}
+
+// HeadAgentsMdWithResponse agentsMdLower
+//
+// Lowercase alias for AGENTS.md.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with HEAD /agents.md (the `HeadAgentsMd` operationId).
+func (c *ClientWithResponses) HeadAgentsMdWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadAgentsMdResponse, error) {
+	rsp, err := c.HeadAgentsMd(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHeadAgentsMdResponse(rsp)
 }
 
 // GetBotWithResponse jinaReaderBotInfo
@@ -11214,6 +19235,246 @@ func (c *ClientWithResponses) PostEphemeralEncodedFidWithFormdataBodyWithRespons
 	return ParsePostEphemeralEncodedFidResponse(rsp)
 }
 
+// GetLlmsFullTxtWithResponse llmsFullTxt
+//
+// Complete Markdown reference for AI agents covering endpoints, headers, MCP setup and error recovery.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /llms-full.txt (the `GetLlmsFullTxt` operationId).
+func (c *ClientWithResponses) GetLlmsFullTxtWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetLlmsFullTxtResponse, error) {
+	rsp, err := c.GetLlmsFullTxt(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetLlmsFullTxtResponse(rsp)
+}
+
+// HeadLlmsFullTxtWithResponse llmsFullTxt
+//
+// Complete Markdown reference for AI agents covering endpoints, headers, MCP setup and error recovery.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with HEAD /llms-full.txt (the `HeadLlmsFullTxt` operationId).
+func (c *ClientWithResponses) HeadLlmsFullTxtWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadLlmsFullTxtResponse, error) {
+	rsp, err := c.HeadLlmsFullTxt(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHeadLlmsFullTxtResponse(rsp)
+}
+
+// GetLlmsTxtWithResponse llmsTxt
+//
+// Concise Markdown index for LLMs and AI agents (llmstxt.org).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /llms.txt (the `GetLlmsTxt` operationId).
+func (c *ClientWithResponses) GetLlmsTxtWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetLlmsTxtResponse, error) {
+	rsp, err := c.GetLlmsTxt(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetLlmsTxtResponse(rsp)
+}
+
+// HeadLlmsTxtWithResponse llmsTxt
+//
+// Concise Markdown index for LLMs and AI agents (llmstxt.org).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with HEAD /llms.txt (the `HeadLlmsTxt` operationId).
+func (c *ClientWithResponses) HeadLlmsTxtWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadLlmsTxtResponse, error) {
+	rsp, err := c.HeadLlmsTxt(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHeadLlmsTxtResponse(rsp)
+}
+
+// DeleteMcpWithResponse mcpRedirect
+//
+// Permanent method-preserving redirect (308) to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /mcp (the `DeleteMcp` operationId).
+func (c *ClientWithResponses) DeleteMcpWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*DeleteMcpResponse, error) {
+	rsp, err := c.DeleteMcp(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteMcpResponse(rsp)
+}
+
+// GetMcpWithResponse mcpRedirect
+//
+// Permanent method-preserving redirect (308) to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /mcp (the `GetMcp` operationId).
+func (c *ClientWithResponses) GetMcpWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetMcpResponse, error) {
+	rsp, err := c.GetMcp(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetMcpResponse(rsp)
+}
+
+// HeadMcpWithResponse mcpRedirect
+//
+// Permanent method-preserving redirect (308) to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with HEAD /mcp (the `HeadMcp` operationId).
+func (c *ClientWithResponses) HeadMcpWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadMcpResponse, error) {
+	rsp, err := c.HeadMcp(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHeadMcpResponse(rsp)
+}
+
+// PostMcpWithBodyWithResponse mcpRedirect
+//
+// Permanent method-preserving redirect (308) to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /mcp (the `PostMcp` operationId).
+func (c *ClientWithResponses) PostMcpWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostMcpResponse, error) {
+	rsp, err := c.PostMcpWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostMcpResponse(rsp)
+}
+
+// PostMcpWithResponse mcpRedirect
+//
+// Permanent method-preserving redirect (308) to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /mcp (the `PostMcp` operationId).
+func (c *ClientWithResponses) PostMcpWithResponse(ctx context.Context, body PostMcpJSONRequestBody, reqEditors ...RequestEditorFn) (*PostMcpResponse, error) {
+	rsp, err := c.PostMcp(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostMcpResponse(rsp)
+}
+
+// PostMcpWithFormdataBodyWithResponse mcpRedirect
+//
+// Permanent method-preserving redirect (308) to the official Jina AI MCP server (https://mcp.jina.ai/v1).
+//
+// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /mcp (the `PostMcp` operationId).
+func (c *ClientWithResponses) PostMcpWithFormdataBodyWithResponse(ctx context.Context, body PostMcpFormdataRequestBody, reqEditors ...RequestEditorFn) (*PostMcpResponse, error) {
+	rsp, err := c.PostMcpWithFormdataBody(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostMcpResponse(rsp)
+}
+
+// DeleteMcpSlashWithResponse mcpRedirectSlash
+//
+// Trailing-slash alias redirecting (308) to https://mcp.jina.ai/v1.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /mcp/ (the `DeleteMcpSlash` operationId).
+func (c *ClientWithResponses) DeleteMcpSlashWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*DeleteMcpSlashResponse, error) {
+	rsp, err := c.DeleteMcpSlash(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteMcpSlashResponse(rsp)
+}
+
+// GetMcpSlashWithResponse mcpRedirectSlash
+//
+// Trailing-slash alias redirecting (308) to https://mcp.jina.ai/v1.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /mcp/ (the `GetMcpSlash` operationId).
+func (c *ClientWithResponses) GetMcpSlashWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetMcpSlashResponse, error) {
+	rsp, err := c.GetMcpSlash(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetMcpSlashResponse(rsp)
+}
+
+// HeadMcpSlashWithResponse mcpRedirectSlash
+//
+// Trailing-slash alias redirecting (308) to https://mcp.jina.ai/v1.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with HEAD /mcp/ (the `HeadMcpSlash` operationId).
+func (c *ClientWithResponses) HeadMcpSlashWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadMcpSlashResponse, error) {
+	rsp, err := c.HeadMcpSlash(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHeadMcpSlashResponse(rsp)
+}
+
+// PostMcpSlashWithBodyWithResponse mcpRedirectSlash
+//
+// Trailing-slash alias redirecting (308) to https://mcp.jina.ai/v1.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /mcp/ (the `PostMcpSlash` operationId).
+func (c *ClientWithResponses) PostMcpSlashWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostMcpSlashResponse, error) {
+	rsp, err := c.PostMcpSlashWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostMcpSlashResponse(rsp)
+}
+
+// PostMcpSlashWithResponse mcpRedirectSlash
+//
+// Trailing-slash alias redirecting (308) to https://mcp.jina.ai/v1.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /mcp/ (the `PostMcpSlash` operationId).
+func (c *ClientWithResponses) PostMcpSlashWithResponse(ctx context.Context, body PostMcpSlashJSONRequestBody, reqEditors ...RequestEditorFn) (*PostMcpSlashResponse, error) {
+	rsp, err := c.PostMcpSlash(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostMcpSlashResponse(rsp)
+}
+
+// PostMcpSlashWithFormdataBodyWithResponse mcpRedirectSlash
+//
+// Trailing-slash alias redirecting (308) to https://mcp.jina.ai/v1.
+//
+// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /mcp/ (the `PostMcpSlash` operationId).
+func (c *ClientWithResponses) PostMcpSlashWithFormdataBodyWithResponse(ctx context.Context, body PostMcpSlashFormdataRequestBody, reqEditors ...RequestEditorFn) (*PostMcpSlashResponse, error) {
+	rsp, err := c.PostMcpSlashWithFormdataBody(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostMcpSlashResponse(rsp)
+}
+
 // PostReadWithBodyWithResponse readDedicatedEntrypoint
 //
 // Dedicated entrypoint for the read service.
@@ -11257,6 +19518,36 @@ func (c *ClientWithResponses) PostReadWithFormdataBodyWithResponse(ctx context.C
 		return nil, err
 	}
 	return ParsePostReadResponse(rsp)
+}
+
+// GetSkillMdWithResponse agentSkillMdLower
+//
+// Lowercase alias for SKILL.md.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /skill.md (the `GetSkillMd` operationId).
+func (c *ClientWithResponses) GetSkillMdWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetSkillMdResponse, error) {
+	rsp, err := c.GetSkillMd(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetSkillMdResponse(rsp)
+}
+
+// HeadSkillMdWithResponse agentSkillMdLower
+//
+// Lowercase alias for SKILL.md.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with HEAD /skill.md (the `HeadSkillMd` operationId).
+func (c *ClientWithResponses) HeadSkillMdWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HeadSkillMdResponse, error) {
+	rsp, err := c.HeadSkillMd(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHeadSkillMdResponse(rsp)
 }
 
 // GetTargetUrlWithResponse read
@@ -11582,6 +19873,666 @@ func ParsePostResponse(rsp *http.Response) (*PostResponse, error) {
 	return response, nil
 }
 
+// ParseGetWellKnownAgentCardJsonResponse parses an HTTP response from a GetWellKnownAgentCardJsonWithResponse call
+func ParseGetWellKnownAgentCardJsonResponse(rsp *http.Response) (*GetWellKnownAgentCardJsonResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetWellKnownAgentCardJsonResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHeadWellKnownAgentCardJsonResponse parses an HTTP response from a HeadWellKnownAgentCardJsonWithResponse call
+func ParseHeadWellKnownAgentCardJsonResponse(rsp *http.Response) (*HeadWellKnownAgentCardJsonResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HeadWellKnownAgentCardJsonResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetWellKnownAgentSkillsIndexJsonResponse parses an HTTP response from a GetWellKnownAgentSkillsIndexJsonWithResponse call
+func ParseGetWellKnownAgentSkillsIndexJsonResponse(rsp *http.Response) (*GetWellKnownAgentSkillsIndexJsonResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetWellKnownAgentSkillsIndexJsonResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHeadWellKnownAgentSkillsIndexJsonResponse parses an HTTP response from a HeadWellKnownAgentSkillsIndexJsonWithResponse call
+func ParseHeadWellKnownAgentSkillsIndexJsonResponse(rsp *http.Response) (*HeadWellKnownAgentSkillsIndexJsonResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HeadWellKnownAgentSkillsIndexJsonResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetWellKnownAgentJsonResponse parses an HTTP response from a GetWellKnownAgentJsonWithResponse call
+func ParseGetWellKnownAgentJsonResponse(rsp *http.Response) (*GetWellKnownAgentJsonResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetWellKnownAgentJsonResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHeadWellKnownAgentJsonResponse parses an HTTP response from a HeadWellKnownAgentJsonWithResponse call
+func ParseHeadWellKnownAgentJsonResponse(rsp *http.Response) (*HeadWellKnownAgentJsonResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HeadWellKnownAgentJsonResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetWellKnownAiCatalogJsonResponse parses an HTTP response from a GetWellKnownAiCatalogJsonWithResponse call
+func ParseGetWellKnownAiCatalogJsonResponse(rsp *http.Response) (*GetWellKnownAiCatalogJsonResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetWellKnownAiCatalogJsonResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHeadWellKnownAiCatalogJsonResponse parses an HTTP response from a HeadWellKnownAiCatalogJsonWithResponse call
+func ParseHeadWellKnownAiCatalogJsonResponse(rsp *http.Response) (*HeadWellKnownAiCatalogJsonResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HeadWellKnownAiCatalogJsonResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetWellKnownApiCatalogResponse parses an HTTP response from a GetWellKnownApiCatalogWithResponse call
+func ParseGetWellKnownApiCatalogResponse(rsp *http.Response) (*GetWellKnownApiCatalogResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetWellKnownApiCatalogResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHeadWellKnownApiCatalogResponse parses an HTTP response from a HeadWellKnownApiCatalogWithResponse call
+func ParseHeadWellKnownApiCatalogResponse(rsp *http.Response) (*HeadWellKnownApiCatalogResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HeadWellKnownApiCatalogResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetWellKnownHttpMessageSignaturesDirectoryResponse parses an HTTP response from a GetWellKnownHttpMessageSignaturesDirectoryWithResponse call
 func ParseGetWellKnownHttpMessageSignaturesDirectoryResponse(rsp *http.Response) (*GetWellKnownHttpMessageSignaturesDirectoryResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -11591,6 +20542,1158 @@ func ParseGetWellKnownHttpMessageSignaturesDirectoryResponse(rsp *http.Response)
 	}
 
 	response := &GetWellKnownHttpMessageSignaturesDirectoryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseGetWellKnownMcpJsonResponse parses an HTTP response from a GetWellKnownMcpJsonWithResponse call
+func ParseGetWellKnownMcpJsonResponse(rsp *http.Response) (*GetWellKnownMcpJsonResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetWellKnownMcpJsonResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHeadWellKnownMcpJsonResponse parses an HTTP response from a HeadWellKnownMcpJsonWithResponse call
+func ParseHeadWellKnownMcpJsonResponse(rsp *http.Response) (*HeadWellKnownMcpJsonResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HeadWellKnownMcpJsonResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetWellKnownMcpServerCardJsonResponse parses an HTTP response from a GetWellKnownMcpServerCardJsonWithResponse call
+func ParseGetWellKnownMcpServerCardJsonResponse(rsp *http.Response) (*GetWellKnownMcpServerCardJsonResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetWellKnownMcpServerCardJsonResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHeadWellKnownMcpServerCardJsonResponse parses an HTTP response from a HeadWellKnownMcpServerCardJsonWithResponse call
+func ParseHeadWellKnownMcpServerCardJsonResponse(rsp *http.Response) (*HeadWellKnownMcpServerCardJsonResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HeadWellKnownMcpServerCardJsonResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetWellKnownOauthAuthorizationServerResponse parses an HTTP response from a GetWellKnownOauthAuthorizationServerWithResponse call
+func ParseGetWellKnownOauthAuthorizationServerResponse(rsp *http.Response) (*GetWellKnownOauthAuthorizationServerResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetWellKnownOauthAuthorizationServerResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHeadWellKnownOauthAuthorizationServerResponse parses an HTTP response from a HeadWellKnownOauthAuthorizationServerWithResponse call
+func ParseHeadWellKnownOauthAuthorizationServerResponse(rsp *http.Response) (*HeadWellKnownOauthAuthorizationServerResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HeadWellKnownOauthAuthorizationServerResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetWellKnownOauthAuthorizationServerMcpResponse parses an HTTP response from a GetWellKnownOauthAuthorizationServerMcpWithResponse call
+func ParseGetWellKnownOauthAuthorizationServerMcpResponse(rsp *http.Response) (*GetWellKnownOauthAuthorizationServerMcpResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetWellKnownOauthAuthorizationServerMcpResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHeadWellKnownOauthAuthorizationServerMcpResponse parses an HTTP response from a HeadWellKnownOauthAuthorizationServerMcpWithResponse call
+func ParseHeadWellKnownOauthAuthorizationServerMcpResponse(rsp *http.Response) (*HeadWellKnownOauthAuthorizationServerMcpResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HeadWellKnownOauthAuthorizationServerMcpResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetWellKnownOauthProtectedResourceResponse parses an HTTP response from a GetWellKnownOauthProtectedResourceWithResponse call
+func ParseGetWellKnownOauthProtectedResourceResponse(rsp *http.Response) (*GetWellKnownOauthProtectedResourceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetWellKnownOauthProtectedResourceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHeadWellKnownOauthProtectedResourceResponse parses an HTTP response from a HeadWellKnownOauthProtectedResourceWithResponse call
+func ParseHeadWellKnownOauthProtectedResourceResponse(rsp *http.Response) (*HeadWellKnownOauthProtectedResourceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HeadWellKnownOauthProtectedResourceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetWellKnownOauthProtectedResourceMcpResponse parses an HTTP response from a GetWellKnownOauthProtectedResourceMcpWithResponse call
+func ParseGetWellKnownOauthProtectedResourceMcpResponse(rsp *http.Response) (*GetWellKnownOauthProtectedResourceMcpResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetWellKnownOauthProtectedResourceMcpResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHeadWellKnownOauthProtectedResourceMcpResponse parses an HTTP response from a HeadWellKnownOauthProtectedResourceMcpWithResponse call
+func ParseHeadWellKnownOauthProtectedResourceMcpResponse(rsp *http.Response) (*HeadWellKnownOauthProtectedResourceMcpResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HeadWellKnownOauthProtectedResourceMcpResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetWellKnownOpenidConfigurationResponse parses an HTTP response from a GetWellKnownOpenidConfigurationWithResponse call
+func ParseGetWellKnownOpenidConfigurationResponse(rsp *http.Response) (*GetWellKnownOpenidConfigurationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetWellKnownOpenidConfigurationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHeadWellKnownOpenidConfigurationResponse parses an HTTP response from a HeadWellKnownOpenidConfigurationWithResponse call
+func ParseHeadWellKnownOpenidConfigurationResponse(rsp *http.Response) (*HeadWellKnownOpenidConfigurationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HeadWellKnownOpenidConfigurationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetWellKnownOpenidConfigurationMcpResponse parses an HTTP response from a GetWellKnownOpenidConfigurationMcpWithResponse call
+func ParseGetWellKnownOpenidConfigurationMcpResponse(rsp *http.Response) (*GetWellKnownOpenidConfigurationMcpResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetWellKnownOpenidConfigurationMcpResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHeadWellKnownOpenidConfigurationMcpResponse parses an HTTP response from a HeadWellKnownOpenidConfigurationMcpWithResponse call
+func ParseHeadWellKnownOpenidConfigurationMcpResponse(rsp *http.Response) (*HeadWellKnownOpenidConfigurationMcpResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HeadWellKnownOpenidConfigurationMcpResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetAGENTSMdResponse parses an HTTP response from a GetAGENTSMdWithResponse call
+func ParseGetAGENTSMdResponse(rsp *http.Response) (*GetAGENTSMdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetAGENTSMdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseHeadAGENTSMdResponse parses an HTTP response from a HeadAGENTSMdWithResponse call
+func ParseHeadAGENTSMdResponse(rsp *http.Response) (*HeadAGENTSMdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HeadAGENTSMdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseGetSKILLMdResponse parses an HTTP response from a GetSKILLMdWithResponse call
+func ParseGetSKILLMdResponse(rsp *http.Response) (*GetSKILLMdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetSKILLMdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseHeadSKILLMdResponse parses an HTTP response from a HeadSKILLMdWithResponse call
+func ParseHeadSKILLMdResponse(rsp *http.Response) (*HeadSKILLMdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HeadSKILLMdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseGetAgentsMdResponse parses an HTTP response from a GetAgentsMdWithResponse call
+func ParseGetAgentsMdResponse(rsp *http.Response) (*GetAgentsMdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetAgentsMdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseHeadAgentsMdResponse parses an HTTP response from a HeadAgentsMdWithResponse call
+func ParseHeadAgentsMdResponse(rsp *http.Response) (*HeadAgentsMdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HeadAgentsMdResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -12448,6 +22551,598 @@ func ParsePostEphemeralEncodedFidResponse(rsp *http.Response) (*PostEphemeralEnc
 	return response, nil
 }
 
+// ParseGetLlmsFullTxtResponse parses an HTTP response from a GetLlmsFullTxtWithResponse call
+func ParseGetLlmsFullTxtResponse(rsp *http.Response) (*GetLlmsFullTxtResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetLlmsFullTxtResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseHeadLlmsFullTxtResponse parses an HTTP response from a HeadLlmsFullTxtWithResponse call
+func ParseHeadLlmsFullTxtResponse(rsp *http.Response) (*HeadLlmsFullTxtResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HeadLlmsFullTxtResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseGetLlmsTxtResponse parses an HTTP response from a GetLlmsTxtWithResponse call
+func ParseGetLlmsTxtResponse(rsp *http.Response) (*GetLlmsTxtResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetLlmsTxtResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseHeadLlmsTxtResponse parses an HTTP response from a HeadLlmsTxtWithResponse call
+func ParseHeadLlmsTxtResponse(rsp *http.Response) (*HeadLlmsTxtResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HeadLlmsTxtResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseDeleteMcpResponse parses an HTTP response from a DeleteMcpWithResponse call
+func ParseDeleteMcpResponse(rsp *http.Response) (*DeleteMcpResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteMcpResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetMcpResponse parses an HTTP response from a GetMcpWithResponse call
+func ParseGetMcpResponse(rsp *http.Response) (*GetMcpResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetMcpResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHeadMcpResponse parses an HTTP response from a HeadMcpWithResponse call
+func ParseHeadMcpResponse(rsp *http.Response) (*HeadMcpResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HeadMcpResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostMcpResponse parses an HTTP response from a PostMcpWithResponse call
+func ParsePostMcpResponse(rsp *http.Response) (*PostMcpResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PostMcpResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteMcpSlashResponse parses an HTTP response from a DeleteMcpSlashWithResponse call
+func ParseDeleteMcpSlashResponse(rsp *http.Response) (*DeleteMcpSlashResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteMcpSlashResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetMcpSlashResponse parses an HTTP response from a GetMcpSlashWithResponse call
+func ParseGetMcpSlashResponse(rsp *http.Response) (*GetMcpSlashResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetMcpSlashResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseHeadMcpSlashResponse parses an HTTP response from a HeadMcpSlashWithResponse call
+func ParseHeadMcpSlashResponse(rsp *http.Response) (*HeadMcpSlashResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HeadMcpSlashResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostMcpSlashResponse parses an HTTP response from a PostMcpSlashWithResponse call
+func ParsePostMcpSlashResponse(rsp *http.Response) (*PostMcpSlashResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PostMcpSlashResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data interface{} `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParsePostReadResponse parses an HTTP response from a PostReadWithResponse call
 func ParsePostReadResponse(rsp *http.Response) (*PostReadResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -12596,6 +23291,38 @@ func ParsePostReadResponse(rsp *http.Response) (*PostReadResponse, error) {
 	case rsp.StatusCode == 200:
 		// Content-type (text/plain; charset=utf-8) unsupported
 
+	}
+
+	return response, nil
+}
+
+// ParseGetSkillMdResponse parses an HTTP response from a GetSkillMdWithResponse call
+func ParseGetSkillMdResponse(rsp *http.Response) (*GetSkillMdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetSkillMdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseHeadSkillMdResponse parses an HTTP response from a HeadSkillMdWithResponse call
+func ParseHeadSkillMdResponse(rsp *http.Response) (*HeadSkillMdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HeadSkillMdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
 	}
 
 	return response, nil

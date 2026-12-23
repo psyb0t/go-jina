@@ -25,6 +25,10 @@
 #    `$ref`. oapi-codegen otherwise declares an alias type per member, named
 #    after the property. For a property with "auth" in its name, the alias
 #    line looks like an API key assignment to the gitleaks generic rule.
+# 7. A path with a trailing slash that also exists without it (`/mcp/` and
+#    `/mcp`) gets explicit operation IDs. oapi-codegen derives the names from
+#    the path and drops the slash, so both would generate the same functions
+#    and the package would not compile.
 
 def untyped:
   (has("type") or has("$ref") or has("oneOf") or has("anyOf") or has("allOf")) | not;
@@ -95,7 +99,22 @@ def unwrap_member_refs(key):
 def unwrap_oneof_refs:
   unwrap_member_refs("oneOf") | unwrap_member_refs("anyOf");
 
+def name_slash_paths:
+  . as $doc
+  | .paths |= with_entries(
+      if (.key | length) > 1 and (.key | endswith("/"))
+        and (.key[:-1] as $bare | $doc.paths | has($bare)) then
+        (.key[:-1] | gsub("[^A-Za-z0-9]+"; "_")) as $base
+        | .value |= with_entries(
+            if (.value | type) == "object" and (.value | has("operationId") | not) then
+              .value.operationId = (.key + $base + "_slash")
+            else . end
+          )
+      else . end
+    );
+
 rename_url_param
+| name_slash_paths
 | drop_untyped_nullable_maps
 | type_untyped_params
 | drop_empty_allof

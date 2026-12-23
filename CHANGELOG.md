@@ -2,6 +2,15 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.9.0, 2026-12-23
+
+- Added Reader API discovery and agent endpoints to `jinareader`: `/llms.txt`, `/llms-full.txt`, `/AGENTS.md`, `/agents.md`, `/SKILL.md`, `/skill.md`, `/mcp` with its `/mcp/` alias, and the `/.well-known/` documents for the agent card, agent JSON, agent skills index, AI catalog, API catalog, MCP JSON, MCP server card, OAuth authorization server and protected resource metadata, and OpenID configuration.
+- Added `Client` methods for these operations, for example `GetLlmsTxt`, `HeadLlmsTxt`, `GetMcp`, `PostMcp`, `DeleteMcp`, `GetMcpSlash`, `PostMcpSlash`, `GetWellKnownAgentCardJson` and `GetWellKnownOpenidConfiguration`. Each has a matching `ClientWithResponses` method with the `WithResponse` suffix, plus request builders and `Parse...Response` functions.
+- Added body and response types for the new operations, for example `PostMcpSlashJSONRequestBody` and `PostMcpSlashFormdataRequestBody`. The model file `reader/models.gen.go` grew accordingly.
+- The `ClientInterface` and `ClientWithResponsesInterface` interfaces in `jinareader` gained all of these methods. Custom implementations or mocks of these interfaces must add them.
+- The Reader spec now has both `/mcp` and `/mcp/`, which oapi-codegen would name identically and the package would not compile. The spec rewrite in `scripts/fix-reader-spec.jq` now gives a trailing-slash path that also exists without the slash its own operation IDs, such as `get_mcp_slash`. The `/mcp/` operations are generated as `GetMcpSlash`, `PostMcpSlash` and so on.
+- `jinareader` generates from Reader spec version 1.0.5, and `jina` from spec version 2026.12.22.1811.
+
 ## v0.8.0, 2026-12-19
 
 - Added the models `EmbeddingsV5RequestModelJinaEmbeddingsV51OmniNano` ("jina-embeddings-v5.1-omni-nano") and `EmbeddingsV5RequestModelJinaEmbeddingsV51OmniSmall` ("jina-embeddings-v5.1-omni-small") to `jina`. `EmbeddingRequest.ValueByDiscriminator` and `EmbeddingsV5RequestModel.Valid` accept both.
