@@ -737,6 +737,13 @@ type ClientInterface interface {
 	// Corresponds with POST /read (the `PostRead` operationId).
 	PostReadWithFormdataBody(ctx context.Context, params *PostReadParams, body PostReadFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetSecurity readerSecurityInfo
+	//
+	// For website owners and operators: anonymous access to Reader, accountability, and keeping a site safe.
+	//
+	// Corresponds with GET /security (the `GetSecurity` operationId).
+	GetSecurity(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetSkillMd agentSkillMdLower
 	//
 	// Lowercase alias for SKILL.md.
@@ -2253,6 +2260,23 @@ func (c *Client) PostRead(ctx context.Context, params *PostReadParams, body Post
 // Corresponds with POST /read (the `PostRead` operationId).
 func (c *Client) PostReadWithFormdataBody(ctx context.Context, params *PostReadParams, body PostReadFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPostReadRequestWithFormdataBody(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetSecurity readerSecurityInfo
+//
+// For website owners and operators: anonymous access to Reader, accountability, and keeping a site safe.
+//
+// Corresponds with GET /security (the `GetSecurity` operationId).
+func (c *Client) GetSecurity(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetSecurityRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -7940,6 +7964,33 @@ func NewPostReadRequestWithBody(server string, params *PostReadParams, contentTy
 	return req, nil
 }
 
+// NewGetSecurityRequest constructs an http.Request for the GetSecurity method
+func NewGetSecurityRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/security")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetSkillMdRequest constructs an http.Request for the GetSkillMd method
 func NewGetSkillMdRequest(server string) (*http.Request, error) {
 	var err error
@@ -11190,6 +11241,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /read (the `PostRead` operationId).
 	PostReadWithFormdataBodyWithResponse(ctx context.Context, params *PostReadParams, body PostReadFormdataRequestBody, reqEditors ...RequestEditorFn) (*PostReadResponse, error)
+
+	// GetSecurityWithResponse readerSecurityInfo
+	//
+	// For website owners and operators: anonymous access to Reader, accountability, and keeping a site safe.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /security (the `GetSecurity` operationId).
+	GetSecurityWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetSecurityResponse, error)
 
 	// GetSkillMdWithResponse agentSkillMdLower
 	//
@@ -17797,6 +17857,40 @@ func (r PostReadResponse) ContentType() string {
 	return ""
 }
 
+type GetSecurityResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r GetSecurityResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetSecurityResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetSecurityResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetSecurityResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetSkillMdResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -19518,6 +19612,21 @@ func (c *ClientWithResponses) PostReadWithFormdataBodyWithResponse(ctx context.C
 		return nil, err
 	}
 	return ParsePostReadResponse(rsp)
+}
+
+// GetSecurityWithResponse readerSecurityInfo
+//
+// For website owners and operators: anonymous access to Reader, accountability, and keeping a site safe.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /security (the `GetSecurity` operationId).
+func (c *ClientWithResponses) GetSecurityWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetSecurityResponse, error) {
+	rsp, err := c.GetSecurity(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetSecurityResponse(rsp)
 }
 
 // GetSkillMdWithResponse agentSkillMdLower
@@ -23291,6 +23400,22 @@ func ParsePostReadResponse(rsp *http.Response) (*PostReadResponse, error) {
 	case rsp.StatusCode == 200:
 		// Content-type (text/plain; charset=utf-8) unsupported
 
+	}
+
+	return response, nil
+}
+
+// ParseGetSecurityResponse parses an HTTP response from a GetSecurityWithResponse call
+func ParseGetSecurityResponse(rsp *http.Response) (*GetSecurityResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetSecurityResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
 	}
 
 	return response, nil

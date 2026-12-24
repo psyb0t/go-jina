@@ -2,6 +2,13 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.10.0, 2026-12-24
+
+- Added the Reader API operation `GET /security` (`readerSecurityInfo`) to `jinareader`. It returns information for website owners about anonymous access to Reader and keeping a site safe.
+- Added the `Client` method `GetSecurity` and the `ClientWithResponses` method `GetSecurityWithResponse`, plus the request builder `NewGetSecurityRequest`, the parser `ParseGetSecurityResponse` and the response type `GetSecurityResponse`.
+- The `ClientInterface` and `ClientWithResponsesInterface` interfaces in `jinareader` gained `GetSecurity` and `GetSecurityWithResponse`. Custom implementations or mocks of these interfaces must add them.
+- The `jina` package is unchanged.
+
 ## v0.9.0, 2026-12-23
 
 - Added Reader API discovery and agent endpoints to `jinareader`: `/llms.txt`, `/llms-full.txt`, `/AGENTS.md`, `/agents.md`, `/SKILL.md`, `/skill.md`, `/mcp` with its `/mcp/` alias, and the `/.well-known/` documents for the agent card, agent JSON, agent skills index, AI catalog, API catalog, MCP JSON, MCP server card, OAuth authorization server and protected resource metadata, and OpenID configuration.
