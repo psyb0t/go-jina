@@ -2,6 +2,14 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.10.1, 2026-12-29
+
+- Added the optional field `KeepLinkDataUrl` (`*PseudoBooleanLoose0x0c`, query and JSON name `keepLinkDataUrl`) to `CrawlerOptions0x28`, `CrawlerOptionsHeaderOnly0x3c`, `GetParams`, `PostParams`, `PostReadParams`, `GetTargetUrlParams` and `PostTargetUrlParams`, and to the `Post`, `PostRead` and `PostTargetUrl` JSON, form data and multipart body types and their request body aliases. It keeps data-urls in links as they are instead of turning them into object-urls, for markdown output only.
+- Added the header fields `XKeepLinkDataUrl` (`*string`, header `X-Keep-Link-Data-Url`) to `GetParams`, `PostParams`, `PostReadParams`, `GetTargetUrlParams` and `PostTargetUrlParams`. The matching `NewGetRequest` style builders now send the new query parameter and header.
+- Added the constant `Enum0x10Webxtract` ("webxtract") to `jinareader`.
+- Added the fields `Readability` and `Webxtract` (both `interface{}`) to `FormattedPageDto0x44`.
+- `jinareader` generates from Reader spec version 1.0.13. The `jina` package is unchanged.
+
 ## v0.10.0, 2026-12-24
 
 - Added the Reader API operation `GET /security` (`readerSecurityInfo`) to `jinareader`. It returns information for website owners about anonymous access to Reader and keeping a site safe.

@@ -2723,6 +2723,18 @@ func NewGetRequest(server string, params *GetParams) (*http.Request, error) {
 
 		}
 
+		if params.KeepLinkDataUrl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "keepLinkDataUrl", *params.KeepLinkDataUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.WithIframe != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "withIframe", *params.WithIframe, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
@@ -3278,312 +3290,323 @@ func NewGetRequest(server string, params *GetParams) (*http.Request, error) {
 			req.Header.Set("X-Keep-Img-Data-Url", headerParam21)
 		}
 
-		if params.XWithIframe != nil {
+		if params.XKeepLinkDataUrl != nil {
 			var headerParam22 string
 
-			headerParam22, err = runtime.StyleParamWithOptions("simple", false, "X-With-Iframe", *params.XWithIframe, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam22, err = runtime.StyleParamWithOptions("simple", false, "X-Keep-Link-Data-Url", *params.XKeepLinkDataUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-With-Iframe", headerParam22)
+			req.Header.Set("X-Keep-Link-Data-Url", headerParam22)
+		}
+
+		if params.XWithIframe != nil {
+			var headerParam23 string
+
+			headerParam23, err = runtime.StyleParamWithOptions("simple", false, "X-With-Iframe", *params.XWithIframe, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Iframe", headerParam23)
 		}
 
 		if params.XWithShadowDom != nil {
-			var headerParam23 string
+			var headerParam24 string
 
-			headerParam23, err = runtime.StyleParamWithOptions("simple", false, "X-With-Shadow-Dom", *params.XWithShadowDom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam24, err = runtime.StyleParamWithOptions("simple", false, "X-With-Shadow-Dom", *params.XWithShadowDom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-With-Shadow-Dom", headerParam23)
+			req.Header.Set("X-With-Shadow-Dom", headerParam24)
 		}
 
 		if params.XSkipCertVerification != nil {
-			var headerParam24 string
+			var headerParam25 string
 
-			headerParam24, err = runtime.StyleParamWithOptions("simple", false, "X-Skip-Cert-Verification", *params.XSkipCertVerification, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam25, err = runtime.StyleParamWithOptions("simple", false, "X-Skip-Cert-Verification", *params.XSkipCertVerification, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Skip-Cert-Verification", headerParam24)
+			req.Header.Set("X-Skip-Cert-Verification", headerParam25)
 		}
 
 		if params.XWebBotAuth != nil {
-			var headerParam25 string
+			var headerParam26 string
 
-			headerParam25, err = runtime.StyleParamWithOptions("simple", false, "X-Web-Bot-Auth", *params.XWebBotAuth, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam26, err = runtime.StyleParamWithOptions("simple", false, "X-Web-Bot-Auth", *params.XWebBotAuth, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Web-Bot-Auth", headerParam25)
+			req.Header.Set("X-Web-Bot-Auth", headerParam26)
 		}
 
 		if params.XSetCookie != nil {
-			var headerParam26 string
+			var headerParam27 string
 
-			headerParam26, err = runtime.StyleParamWithOptions("simple", false, "X-Set-Cookie", *params.XSetCookie, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam27, err = runtime.StyleParamWithOptions("simple", false, "X-Set-Cookie", *params.XSetCookie, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Set-Cookie", headerParam26)
+			req.Header.Set("X-Set-Cookie", headerParam27)
 		}
 
 		if params.XExportStorageState != nil {
-			var headerParam27 string
+			var headerParam28 string
 
-			headerParam27, err = runtime.StyleParamWithOptions("simple", false, "X-Export-Storage-State", *params.XExportStorageState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam28, err = runtime.StyleParamWithOptions("simple", false, "X-Export-Storage-State", *params.XExportStorageState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Export-Storage-State", headerParam27)
+			req.Header.Set("X-Export-Storage-State", headerParam28)
 		}
 
 		if params.XProxyUrl != nil {
-			var headerParam28 string
+			var headerParam29 string
 
-			headerParam28, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Url", *params.XProxyUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam29, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Url", *params.XProxyUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Proxy-Url", headerParam28)
+			req.Header.Set("X-Proxy-Url", headerParam29)
 		}
 
 		if params.XProxyResources != nil {
-			var headerParam29 string
+			var headerParam30 string
 
-			headerParam29, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Resources", *params.XProxyResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam30, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Resources", *params.XProxyResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Proxy-Resources", headerParam29)
+			req.Header.Set("X-Proxy-Resources", headerParam30)
 		}
 
 		if params.XProxy != nil {
-			var headerParam30 string
+			var headerParam31 string
 
-			headerParam30, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy", *params.XProxy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam31, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy", *params.XProxy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Proxy", headerParam30)
+			req.Header.Set("X-Proxy", headerParam31)
 		}
 
 		if params.XUserAgent != nil {
-			var headerParam31 string
+			var headerParam32 string
 
-			headerParam31, err = runtime.StyleParamWithOptions("simple", false, "X-User-Agent", *params.XUserAgent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam32, err = runtime.StyleParamWithOptions("simple", false, "X-User-Agent", *params.XUserAgent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-User-Agent", headerParam31)
+			req.Header.Set("X-User-Agent", headerParam32)
 		}
 
 		if params.XEngine != nil {
-			var headerParam32 string
+			var headerParam33 string
 
-			headerParam32, err = runtime.StyleParamWithOptions("simple", false, "X-Engine", *params.XEngine, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam33, err = runtime.StyleParamWithOptions("simple", false, "X-Engine", *params.XEngine, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Engine", headerParam32)
+			req.Header.Set("X-Engine", headerParam33)
 		}
 
 		if params.XTimeout != nil {
-			var headerParam33 string
+			var headerParam34 string
 
-			headerParam33, err = runtime.StyleParamWithOptions("simple", false, "X-Timeout", *params.XTimeout, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam34, err = runtime.StyleParamWithOptions("simple", false, "X-Timeout", *params.XTimeout, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Timeout", headerParam33)
+			req.Header.Set("X-Timeout", headerParam34)
 		}
 
 		if params.XLocale != nil {
-			var headerParam34 string
+			var headerParam35 string
 
-			headerParam34, err = runtime.StyleParamWithOptions("simple", false, "X-Locale", *params.XLocale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam35, err = runtime.StyleParamWithOptions("simple", false, "X-Locale", *params.XLocale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Locale", headerParam34)
+			req.Header.Set("X-Locale", headerParam35)
 		}
 
 		if params.XReferer != nil {
-			var headerParam35 string
+			var headerParam36 string
 
-			headerParam35, err = runtime.StyleParamWithOptions("simple", false, "X-Referer", *params.XReferer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam36, err = runtime.StyleParamWithOptions("simple", false, "X-Referer", *params.XReferer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Referer", headerParam35)
+			req.Header.Set("X-Referer", headerParam36)
 		}
 
 		if params.XTokenBudget != nil {
-			var headerParam36 string
+			var headerParam37 string
 
-			headerParam36, err = runtime.StyleParamWithOptions("simple", false, "X-Token-Budget", *params.XTokenBudget, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam37, err = runtime.StyleParamWithOptions("simple", false, "X-Token-Budget", *params.XTokenBudget, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Token-Budget", headerParam36)
+			req.Header.Set("X-Token-Budget", headerParam37)
 		}
 
 		if params.XAssertStatusCode != nil {
-			var headerParam37 string
+			var headerParam38 string
 
-			headerParam37, err = runtime.StyleParamWithOptions("simple", false, "X-Assert-Status-Code", *params.XAssertStatusCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam38, err = runtime.StyleParamWithOptions("simple", false, "X-Assert-Status-Code", *params.XAssertStatusCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Assert-Status-Code", headerParam37)
+			req.Header.Set("X-Assert-Status-Code", headerParam38)
 		}
 
 		if params.XRobotsTxt != nil {
-			var headerParam38 string
+			var headerParam39 string
 
-			headerParam38, err = runtime.StyleParamWithOptions("simple", false, "X-Robots-Txt", *params.XRobotsTxt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam39, err = runtime.StyleParamWithOptions("simple", false, "X-Robots-Txt", *params.XRobotsTxt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Robots-Txt", headerParam38)
+			req.Header.Set("X-Robots-Txt", headerParam39)
 		}
 
 		if params.DNT != nil {
-			var headerParam39 string
+			var headerParam40 string
 
-			headerParam39, err = runtime.StyleParamWithOptions("simple", false, "DNT", *params.DNT, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam40, err = runtime.StyleParamWithOptions("simple", false, "DNT", *params.DNT, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("DNT", headerParam39)
+			req.Header.Set("DNT", headerParam40)
 		}
 
 		if params.XRespondTiming != nil {
-			var headerParam40 string
+			var headerParam41 string
 
-			headerParam40, err = runtime.StyleParamWithOptions("simple", false, "X-Respond-Timing", *params.XRespondTiming, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam41, err = runtime.StyleParamWithOptions("simple", false, "X-Respond-Timing", *params.XRespondTiming, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Respond-Timing", headerParam40)
+			req.Header.Set("X-Respond-Timing", headerParam41)
 		}
 
 		if params.XMarkdownChunking != nil {
-			var headerParam41 string
+			var headerParam42 string
 
-			headerParam41, err = runtime.StyleParamWithOptions("simple", false, "X-Markdown-Chunking", *params.XMarkdownChunking, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam42, err = runtime.StyleParamWithOptions("simple", false, "X-Markdown-Chunking", *params.XMarkdownChunking, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Markdown-Chunking", headerParam41)
+			req.Header.Set("X-Markdown-Chunking", headerParam42)
 		}
 
 		if params.XMaxTokens != nil {
-			var headerParam42 string
+			var headerParam43 string
 
-			headerParam42, err = runtime.StyleParamWithOptions("simple", false, "X-Max-Tokens", *params.XMaxTokens, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam43, err = runtime.StyleParamWithOptions("simple", false, "X-Max-Tokens", *params.XMaxTokens, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Max-Tokens", headerParam42)
+			req.Header.Set("X-Max-Tokens", headerParam43)
 		}
 
 		if params.XMdHeadingStyle != nil {
-			var headerParam43 string
+			var headerParam44 string
 
-			headerParam43, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Heading-Style", *params.XMdHeadingStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam44, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Heading-Style", *params.XMdHeadingStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Heading-Style", headerParam43)
+			req.Header.Set("X-Md-Heading-Style", headerParam44)
 		}
 
 		if params.XMdHr != nil {
-			var headerParam44 string
+			var headerParam45 string
 
-			headerParam44, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Hr", *params.XMdHr, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam45, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Hr", *params.XMdHr, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Hr", headerParam44)
+			req.Header.Set("X-Md-Hr", headerParam45)
 		}
 
 		if params.XMdBulletListMarker != nil {
-			var headerParam45 string
+			var headerParam46 string
 
-			headerParam45, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Bullet-List-Marker", *params.XMdBulletListMarker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam46, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Bullet-List-Marker", *params.XMdBulletListMarker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Bullet-List-Marker", headerParam45)
+			req.Header.Set("X-Md-Bullet-List-Marker", headerParam46)
 		}
 
 		if params.XMdEmDelimiter != nil {
-			var headerParam46 string
+			var headerParam47 string
 
-			headerParam46, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Em-Delimiter", *params.XMdEmDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam47, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Em-Delimiter", *params.XMdEmDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Em-Delimiter", headerParam46)
+			req.Header.Set("X-Md-Em-Delimiter", headerParam47)
 		}
 
 		if params.XMdStrongDelimiter != nil {
-			var headerParam47 string
+			var headerParam48 string
 
-			headerParam47, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Strong-Delimiter", *params.XMdStrongDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam48, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Strong-Delimiter", *params.XMdStrongDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Strong-Delimiter", headerParam47)
+			req.Header.Set("X-Md-Strong-Delimiter", headerParam48)
 		}
 
 		if params.XMdLinkStyle != nil {
-			var headerParam48 string
+			var headerParam49 string
 
-			headerParam48, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Style", *params.XMdLinkStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam49, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Style", *params.XMdLinkStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Link-Style", headerParam48)
+			req.Header.Set("X-Md-Link-Style", headerParam49)
 		}
 
 		if params.XMdLinkReferenceStyle != nil {
-			var headerParam49 string
+			var headerParam50 string
 
-			headerParam49, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Reference-Style", *params.XMdLinkReferenceStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam50, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Reference-Style", *params.XMdLinkReferenceStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Link-Reference-Style", headerParam49)
+			req.Header.Set("X-Md-Link-Reference-Style", headerParam50)
 		}
 
 	}
@@ -3932,6 +3955,18 @@ func NewPostRequestWithBody(server string, params *PostParams, contentType strin
 		if params.KeepImgDataUrl != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "keepImgDataUrl", *params.KeepImgDataUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.KeepLinkDataUrl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "keepLinkDataUrl", *params.KeepLinkDataUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -4498,312 +4533,323 @@ func NewPostRequestWithBody(server string, params *PostParams, contentType strin
 			req.Header.Set("X-Keep-Img-Data-Url", headerParam21)
 		}
 
-		if params.XWithIframe != nil {
+		if params.XKeepLinkDataUrl != nil {
 			var headerParam22 string
 
-			headerParam22, err = runtime.StyleParamWithOptions("simple", false, "X-With-Iframe", *params.XWithIframe, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam22, err = runtime.StyleParamWithOptions("simple", false, "X-Keep-Link-Data-Url", *params.XKeepLinkDataUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-With-Iframe", headerParam22)
+			req.Header.Set("X-Keep-Link-Data-Url", headerParam22)
+		}
+
+		if params.XWithIframe != nil {
+			var headerParam23 string
+
+			headerParam23, err = runtime.StyleParamWithOptions("simple", false, "X-With-Iframe", *params.XWithIframe, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Iframe", headerParam23)
 		}
 
 		if params.XWithShadowDom != nil {
-			var headerParam23 string
+			var headerParam24 string
 
-			headerParam23, err = runtime.StyleParamWithOptions("simple", false, "X-With-Shadow-Dom", *params.XWithShadowDom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam24, err = runtime.StyleParamWithOptions("simple", false, "X-With-Shadow-Dom", *params.XWithShadowDom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-With-Shadow-Dom", headerParam23)
+			req.Header.Set("X-With-Shadow-Dom", headerParam24)
 		}
 
 		if params.XSkipCertVerification != nil {
-			var headerParam24 string
+			var headerParam25 string
 
-			headerParam24, err = runtime.StyleParamWithOptions("simple", false, "X-Skip-Cert-Verification", *params.XSkipCertVerification, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam25, err = runtime.StyleParamWithOptions("simple", false, "X-Skip-Cert-Verification", *params.XSkipCertVerification, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Skip-Cert-Verification", headerParam24)
+			req.Header.Set("X-Skip-Cert-Verification", headerParam25)
 		}
 
 		if params.XWebBotAuth != nil {
-			var headerParam25 string
+			var headerParam26 string
 
-			headerParam25, err = runtime.StyleParamWithOptions("simple", false, "X-Web-Bot-Auth", *params.XWebBotAuth, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam26, err = runtime.StyleParamWithOptions("simple", false, "X-Web-Bot-Auth", *params.XWebBotAuth, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Web-Bot-Auth", headerParam25)
+			req.Header.Set("X-Web-Bot-Auth", headerParam26)
 		}
 
 		if params.XSetCookie != nil {
-			var headerParam26 string
+			var headerParam27 string
 
-			headerParam26, err = runtime.StyleParamWithOptions("simple", false, "X-Set-Cookie", *params.XSetCookie, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam27, err = runtime.StyleParamWithOptions("simple", false, "X-Set-Cookie", *params.XSetCookie, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Set-Cookie", headerParam26)
+			req.Header.Set("X-Set-Cookie", headerParam27)
 		}
 
 		if params.XExportStorageState != nil {
-			var headerParam27 string
+			var headerParam28 string
 
-			headerParam27, err = runtime.StyleParamWithOptions("simple", false, "X-Export-Storage-State", *params.XExportStorageState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam28, err = runtime.StyleParamWithOptions("simple", false, "X-Export-Storage-State", *params.XExportStorageState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Export-Storage-State", headerParam27)
+			req.Header.Set("X-Export-Storage-State", headerParam28)
 		}
 
 		if params.XProxyUrl != nil {
-			var headerParam28 string
+			var headerParam29 string
 
-			headerParam28, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Url", *params.XProxyUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam29, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Url", *params.XProxyUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Proxy-Url", headerParam28)
+			req.Header.Set("X-Proxy-Url", headerParam29)
 		}
 
 		if params.XProxyResources != nil {
-			var headerParam29 string
+			var headerParam30 string
 
-			headerParam29, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Resources", *params.XProxyResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam30, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Resources", *params.XProxyResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Proxy-Resources", headerParam29)
+			req.Header.Set("X-Proxy-Resources", headerParam30)
 		}
 
 		if params.XProxy != nil {
-			var headerParam30 string
+			var headerParam31 string
 
-			headerParam30, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy", *params.XProxy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam31, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy", *params.XProxy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Proxy", headerParam30)
+			req.Header.Set("X-Proxy", headerParam31)
 		}
 
 		if params.XUserAgent != nil {
-			var headerParam31 string
+			var headerParam32 string
 
-			headerParam31, err = runtime.StyleParamWithOptions("simple", false, "X-User-Agent", *params.XUserAgent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam32, err = runtime.StyleParamWithOptions("simple", false, "X-User-Agent", *params.XUserAgent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-User-Agent", headerParam31)
+			req.Header.Set("X-User-Agent", headerParam32)
 		}
 
 		if params.XEngine != nil {
-			var headerParam32 string
+			var headerParam33 string
 
-			headerParam32, err = runtime.StyleParamWithOptions("simple", false, "X-Engine", *params.XEngine, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam33, err = runtime.StyleParamWithOptions("simple", false, "X-Engine", *params.XEngine, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Engine", headerParam32)
+			req.Header.Set("X-Engine", headerParam33)
 		}
 
 		if params.XTimeout != nil {
-			var headerParam33 string
+			var headerParam34 string
 
-			headerParam33, err = runtime.StyleParamWithOptions("simple", false, "X-Timeout", *params.XTimeout, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam34, err = runtime.StyleParamWithOptions("simple", false, "X-Timeout", *params.XTimeout, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Timeout", headerParam33)
+			req.Header.Set("X-Timeout", headerParam34)
 		}
 
 		if params.XLocale != nil {
-			var headerParam34 string
+			var headerParam35 string
 
-			headerParam34, err = runtime.StyleParamWithOptions("simple", false, "X-Locale", *params.XLocale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam35, err = runtime.StyleParamWithOptions("simple", false, "X-Locale", *params.XLocale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Locale", headerParam34)
+			req.Header.Set("X-Locale", headerParam35)
 		}
 
 		if params.XReferer != nil {
-			var headerParam35 string
+			var headerParam36 string
 
-			headerParam35, err = runtime.StyleParamWithOptions("simple", false, "X-Referer", *params.XReferer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam36, err = runtime.StyleParamWithOptions("simple", false, "X-Referer", *params.XReferer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Referer", headerParam35)
+			req.Header.Set("X-Referer", headerParam36)
 		}
 
 		if params.XTokenBudget != nil {
-			var headerParam36 string
+			var headerParam37 string
 
-			headerParam36, err = runtime.StyleParamWithOptions("simple", false, "X-Token-Budget", *params.XTokenBudget, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam37, err = runtime.StyleParamWithOptions("simple", false, "X-Token-Budget", *params.XTokenBudget, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Token-Budget", headerParam36)
+			req.Header.Set("X-Token-Budget", headerParam37)
 		}
 
 		if params.XAssertStatusCode != nil {
-			var headerParam37 string
+			var headerParam38 string
 
-			headerParam37, err = runtime.StyleParamWithOptions("simple", false, "X-Assert-Status-Code", *params.XAssertStatusCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam38, err = runtime.StyleParamWithOptions("simple", false, "X-Assert-Status-Code", *params.XAssertStatusCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Assert-Status-Code", headerParam37)
+			req.Header.Set("X-Assert-Status-Code", headerParam38)
 		}
 
 		if params.XRobotsTxt != nil {
-			var headerParam38 string
+			var headerParam39 string
 
-			headerParam38, err = runtime.StyleParamWithOptions("simple", false, "X-Robots-Txt", *params.XRobotsTxt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam39, err = runtime.StyleParamWithOptions("simple", false, "X-Robots-Txt", *params.XRobotsTxt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Robots-Txt", headerParam38)
+			req.Header.Set("X-Robots-Txt", headerParam39)
 		}
 
 		if params.DNT != nil {
-			var headerParam39 string
+			var headerParam40 string
 
-			headerParam39, err = runtime.StyleParamWithOptions("simple", false, "DNT", *params.DNT, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam40, err = runtime.StyleParamWithOptions("simple", false, "DNT", *params.DNT, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("DNT", headerParam39)
+			req.Header.Set("DNT", headerParam40)
 		}
 
 		if params.XRespondTiming != nil {
-			var headerParam40 string
+			var headerParam41 string
 
-			headerParam40, err = runtime.StyleParamWithOptions("simple", false, "X-Respond-Timing", *params.XRespondTiming, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam41, err = runtime.StyleParamWithOptions("simple", false, "X-Respond-Timing", *params.XRespondTiming, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Respond-Timing", headerParam40)
+			req.Header.Set("X-Respond-Timing", headerParam41)
 		}
 
 		if params.XMarkdownChunking != nil {
-			var headerParam41 string
+			var headerParam42 string
 
-			headerParam41, err = runtime.StyleParamWithOptions("simple", false, "X-Markdown-Chunking", *params.XMarkdownChunking, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam42, err = runtime.StyleParamWithOptions("simple", false, "X-Markdown-Chunking", *params.XMarkdownChunking, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Markdown-Chunking", headerParam41)
+			req.Header.Set("X-Markdown-Chunking", headerParam42)
 		}
 
 		if params.XMaxTokens != nil {
-			var headerParam42 string
+			var headerParam43 string
 
-			headerParam42, err = runtime.StyleParamWithOptions("simple", false, "X-Max-Tokens", *params.XMaxTokens, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam43, err = runtime.StyleParamWithOptions("simple", false, "X-Max-Tokens", *params.XMaxTokens, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Max-Tokens", headerParam42)
+			req.Header.Set("X-Max-Tokens", headerParam43)
 		}
 
 		if params.XMdHeadingStyle != nil {
-			var headerParam43 string
+			var headerParam44 string
 
-			headerParam43, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Heading-Style", *params.XMdHeadingStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam44, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Heading-Style", *params.XMdHeadingStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Heading-Style", headerParam43)
+			req.Header.Set("X-Md-Heading-Style", headerParam44)
 		}
 
 		if params.XMdHr != nil {
-			var headerParam44 string
+			var headerParam45 string
 
-			headerParam44, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Hr", *params.XMdHr, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam45, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Hr", *params.XMdHr, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Hr", headerParam44)
+			req.Header.Set("X-Md-Hr", headerParam45)
 		}
 
 		if params.XMdBulletListMarker != nil {
-			var headerParam45 string
+			var headerParam46 string
 
-			headerParam45, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Bullet-List-Marker", *params.XMdBulletListMarker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam46, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Bullet-List-Marker", *params.XMdBulletListMarker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Bullet-List-Marker", headerParam45)
+			req.Header.Set("X-Md-Bullet-List-Marker", headerParam46)
 		}
 
 		if params.XMdEmDelimiter != nil {
-			var headerParam46 string
+			var headerParam47 string
 
-			headerParam46, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Em-Delimiter", *params.XMdEmDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam47, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Em-Delimiter", *params.XMdEmDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Em-Delimiter", headerParam46)
+			req.Header.Set("X-Md-Em-Delimiter", headerParam47)
 		}
 
 		if params.XMdStrongDelimiter != nil {
-			var headerParam47 string
+			var headerParam48 string
 
-			headerParam47, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Strong-Delimiter", *params.XMdStrongDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam48, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Strong-Delimiter", *params.XMdStrongDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Strong-Delimiter", headerParam47)
+			req.Header.Set("X-Md-Strong-Delimiter", headerParam48)
 		}
 
 		if params.XMdLinkStyle != nil {
-			var headerParam48 string
+			var headerParam49 string
 
-			headerParam48, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Style", *params.XMdLinkStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam49, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Style", *params.XMdLinkStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Link-Style", headerParam48)
+			req.Header.Set("X-Md-Link-Style", headerParam49)
 		}
 
 		if params.XMdLinkReferenceStyle != nil {
-			var headerParam49 string
+			var headerParam50 string
 
-			headerParam49, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Reference-Style", *params.XMdLinkReferenceStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam50, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Reference-Style", *params.XMdLinkReferenceStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Link-Reference-Style", headerParam49)
+			req.Header.Set("X-Md-Link-Reference-Style", headerParam50)
 		}
 
 	}
@@ -7094,6 +7140,18 @@ func NewPostReadRequestWithBody(server string, params *PostReadParams, contentTy
 
 		}
 
+		if params.KeepLinkDataUrl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "keepLinkDataUrl", *params.KeepLinkDataUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.WithIframe != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "withIframe", *params.WithIframe, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
@@ -7651,312 +7709,323 @@ func NewPostReadRequestWithBody(server string, params *PostReadParams, contentTy
 			req.Header.Set("X-Keep-Img-Data-Url", headerParam21)
 		}
 
-		if params.XWithIframe != nil {
+		if params.XKeepLinkDataUrl != nil {
 			var headerParam22 string
 
-			headerParam22, err = runtime.StyleParamWithOptions("simple", false, "X-With-Iframe", *params.XWithIframe, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam22, err = runtime.StyleParamWithOptions("simple", false, "X-Keep-Link-Data-Url", *params.XKeepLinkDataUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-With-Iframe", headerParam22)
+			req.Header.Set("X-Keep-Link-Data-Url", headerParam22)
+		}
+
+		if params.XWithIframe != nil {
+			var headerParam23 string
+
+			headerParam23, err = runtime.StyleParamWithOptions("simple", false, "X-With-Iframe", *params.XWithIframe, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Iframe", headerParam23)
 		}
 
 		if params.XWithShadowDom != nil {
-			var headerParam23 string
+			var headerParam24 string
 
-			headerParam23, err = runtime.StyleParamWithOptions("simple", false, "X-With-Shadow-Dom", *params.XWithShadowDom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam24, err = runtime.StyleParamWithOptions("simple", false, "X-With-Shadow-Dom", *params.XWithShadowDom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-With-Shadow-Dom", headerParam23)
+			req.Header.Set("X-With-Shadow-Dom", headerParam24)
 		}
 
 		if params.XSkipCertVerification != nil {
-			var headerParam24 string
+			var headerParam25 string
 
-			headerParam24, err = runtime.StyleParamWithOptions("simple", false, "X-Skip-Cert-Verification", *params.XSkipCertVerification, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam25, err = runtime.StyleParamWithOptions("simple", false, "X-Skip-Cert-Verification", *params.XSkipCertVerification, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Skip-Cert-Verification", headerParam24)
+			req.Header.Set("X-Skip-Cert-Verification", headerParam25)
 		}
 
 		if params.XWebBotAuth != nil {
-			var headerParam25 string
+			var headerParam26 string
 
-			headerParam25, err = runtime.StyleParamWithOptions("simple", false, "X-Web-Bot-Auth", *params.XWebBotAuth, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam26, err = runtime.StyleParamWithOptions("simple", false, "X-Web-Bot-Auth", *params.XWebBotAuth, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Web-Bot-Auth", headerParam25)
+			req.Header.Set("X-Web-Bot-Auth", headerParam26)
 		}
 
 		if params.XSetCookie != nil {
-			var headerParam26 string
+			var headerParam27 string
 
-			headerParam26, err = runtime.StyleParamWithOptions("simple", false, "X-Set-Cookie", *params.XSetCookie, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam27, err = runtime.StyleParamWithOptions("simple", false, "X-Set-Cookie", *params.XSetCookie, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Set-Cookie", headerParam26)
+			req.Header.Set("X-Set-Cookie", headerParam27)
 		}
 
 		if params.XExportStorageState != nil {
-			var headerParam27 string
+			var headerParam28 string
 
-			headerParam27, err = runtime.StyleParamWithOptions("simple", false, "X-Export-Storage-State", *params.XExportStorageState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam28, err = runtime.StyleParamWithOptions("simple", false, "X-Export-Storage-State", *params.XExportStorageState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Export-Storage-State", headerParam27)
+			req.Header.Set("X-Export-Storage-State", headerParam28)
 		}
 
 		if params.XProxyUrl != nil {
-			var headerParam28 string
+			var headerParam29 string
 
-			headerParam28, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Url", *params.XProxyUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam29, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Url", *params.XProxyUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Proxy-Url", headerParam28)
+			req.Header.Set("X-Proxy-Url", headerParam29)
 		}
 
 		if params.XProxyResources != nil {
-			var headerParam29 string
+			var headerParam30 string
 
-			headerParam29, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Resources", *params.XProxyResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam30, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Resources", *params.XProxyResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Proxy-Resources", headerParam29)
+			req.Header.Set("X-Proxy-Resources", headerParam30)
 		}
 
 		if params.XProxy != nil {
-			var headerParam30 string
+			var headerParam31 string
 
-			headerParam30, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy", *params.XProxy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam31, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy", *params.XProxy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Proxy", headerParam30)
+			req.Header.Set("X-Proxy", headerParam31)
 		}
 
 		if params.XUserAgent != nil {
-			var headerParam31 string
+			var headerParam32 string
 
-			headerParam31, err = runtime.StyleParamWithOptions("simple", false, "X-User-Agent", *params.XUserAgent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam32, err = runtime.StyleParamWithOptions("simple", false, "X-User-Agent", *params.XUserAgent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-User-Agent", headerParam31)
+			req.Header.Set("X-User-Agent", headerParam32)
 		}
 
 		if params.XEngine != nil {
-			var headerParam32 string
+			var headerParam33 string
 
-			headerParam32, err = runtime.StyleParamWithOptions("simple", false, "X-Engine", *params.XEngine, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam33, err = runtime.StyleParamWithOptions("simple", false, "X-Engine", *params.XEngine, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Engine", headerParam32)
+			req.Header.Set("X-Engine", headerParam33)
 		}
 
 		if params.XTimeout != nil {
-			var headerParam33 string
+			var headerParam34 string
 
-			headerParam33, err = runtime.StyleParamWithOptions("simple", false, "X-Timeout", *params.XTimeout, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam34, err = runtime.StyleParamWithOptions("simple", false, "X-Timeout", *params.XTimeout, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Timeout", headerParam33)
+			req.Header.Set("X-Timeout", headerParam34)
 		}
 
 		if params.XLocale != nil {
-			var headerParam34 string
+			var headerParam35 string
 
-			headerParam34, err = runtime.StyleParamWithOptions("simple", false, "X-Locale", *params.XLocale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam35, err = runtime.StyleParamWithOptions("simple", false, "X-Locale", *params.XLocale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Locale", headerParam34)
+			req.Header.Set("X-Locale", headerParam35)
 		}
 
 		if params.XReferer != nil {
-			var headerParam35 string
+			var headerParam36 string
 
-			headerParam35, err = runtime.StyleParamWithOptions("simple", false, "X-Referer", *params.XReferer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam36, err = runtime.StyleParamWithOptions("simple", false, "X-Referer", *params.XReferer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Referer", headerParam35)
+			req.Header.Set("X-Referer", headerParam36)
 		}
 
 		if params.XTokenBudget != nil {
-			var headerParam36 string
+			var headerParam37 string
 
-			headerParam36, err = runtime.StyleParamWithOptions("simple", false, "X-Token-Budget", *params.XTokenBudget, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam37, err = runtime.StyleParamWithOptions("simple", false, "X-Token-Budget", *params.XTokenBudget, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Token-Budget", headerParam36)
+			req.Header.Set("X-Token-Budget", headerParam37)
 		}
 
 		if params.XAssertStatusCode != nil {
-			var headerParam37 string
+			var headerParam38 string
 
-			headerParam37, err = runtime.StyleParamWithOptions("simple", false, "X-Assert-Status-Code", *params.XAssertStatusCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam38, err = runtime.StyleParamWithOptions("simple", false, "X-Assert-Status-Code", *params.XAssertStatusCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Assert-Status-Code", headerParam37)
+			req.Header.Set("X-Assert-Status-Code", headerParam38)
 		}
 
 		if params.XRobotsTxt != nil {
-			var headerParam38 string
+			var headerParam39 string
 
-			headerParam38, err = runtime.StyleParamWithOptions("simple", false, "X-Robots-Txt", *params.XRobotsTxt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam39, err = runtime.StyleParamWithOptions("simple", false, "X-Robots-Txt", *params.XRobotsTxt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Robots-Txt", headerParam38)
+			req.Header.Set("X-Robots-Txt", headerParam39)
 		}
 
 		if params.DNT != nil {
-			var headerParam39 string
+			var headerParam40 string
 
-			headerParam39, err = runtime.StyleParamWithOptions("simple", false, "DNT", *params.DNT, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam40, err = runtime.StyleParamWithOptions("simple", false, "DNT", *params.DNT, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("DNT", headerParam39)
+			req.Header.Set("DNT", headerParam40)
 		}
 
 		if params.XRespondTiming != nil {
-			var headerParam40 string
+			var headerParam41 string
 
-			headerParam40, err = runtime.StyleParamWithOptions("simple", false, "X-Respond-Timing", *params.XRespondTiming, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam41, err = runtime.StyleParamWithOptions("simple", false, "X-Respond-Timing", *params.XRespondTiming, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Respond-Timing", headerParam40)
+			req.Header.Set("X-Respond-Timing", headerParam41)
 		}
 
 		if params.XMarkdownChunking != nil {
-			var headerParam41 string
+			var headerParam42 string
 
-			headerParam41, err = runtime.StyleParamWithOptions("simple", false, "X-Markdown-Chunking", *params.XMarkdownChunking, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam42, err = runtime.StyleParamWithOptions("simple", false, "X-Markdown-Chunking", *params.XMarkdownChunking, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Markdown-Chunking", headerParam41)
+			req.Header.Set("X-Markdown-Chunking", headerParam42)
 		}
 
 		if params.XMaxTokens != nil {
-			var headerParam42 string
+			var headerParam43 string
 
-			headerParam42, err = runtime.StyleParamWithOptions("simple", false, "X-Max-Tokens", *params.XMaxTokens, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam43, err = runtime.StyleParamWithOptions("simple", false, "X-Max-Tokens", *params.XMaxTokens, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Max-Tokens", headerParam42)
+			req.Header.Set("X-Max-Tokens", headerParam43)
 		}
 
 		if params.XMdHeadingStyle != nil {
-			var headerParam43 string
+			var headerParam44 string
 
-			headerParam43, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Heading-Style", *params.XMdHeadingStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam44, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Heading-Style", *params.XMdHeadingStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Heading-Style", headerParam43)
+			req.Header.Set("X-Md-Heading-Style", headerParam44)
 		}
 
 		if params.XMdHr != nil {
-			var headerParam44 string
+			var headerParam45 string
 
-			headerParam44, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Hr", *params.XMdHr, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam45, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Hr", *params.XMdHr, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Hr", headerParam44)
+			req.Header.Set("X-Md-Hr", headerParam45)
 		}
 
 		if params.XMdBulletListMarker != nil {
-			var headerParam45 string
+			var headerParam46 string
 
-			headerParam45, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Bullet-List-Marker", *params.XMdBulletListMarker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam46, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Bullet-List-Marker", *params.XMdBulletListMarker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Bullet-List-Marker", headerParam45)
+			req.Header.Set("X-Md-Bullet-List-Marker", headerParam46)
 		}
 
 		if params.XMdEmDelimiter != nil {
-			var headerParam46 string
+			var headerParam47 string
 
-			headerParam46, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Em-Delimiter", *params.XMdEmDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam47, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Em-Delimiter", *params.XMdEmDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Em-Delimiter", headerParam46)
+			req.Header.Set("X-Md-Em-Delimiter", headerParam47)
 		}
 
 		if params.XMdStrongDelimiter != nil {
-			var headerParam47 string
+			var headerParam48 string
 
-			headerParam47, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Strong-Delimiter", *params.XMdStrongDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam48, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Strong-Delimiter", *params.XMdStrongDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Strong-Delimiter", headerParam47)
+			req.Header.Set("X-Md-Strong-Delimiter", headerParam48)
 		}
 
 		if params.XMdLinkStyle != nil {
-			var headerParam48 string
+			var headerParam49 string
 
-			headerParam48, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Style", *params.XMdLinkStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam49, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Style", *params.XMdLinkStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Link-Style", headerParam48)
+			req.Header.Set("X-Md-Link-Style", headerParam49)
 		}
 
 		if params.XMdLinkReferenceStyle != nil {
-			var headerParam49 string
+			var headerParam50 string
 
-			headerParam49, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Reference-Style", *params.XMdLinkReferenceStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam50, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Reference-Style", *params.XMdLinkReferenceStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Link-Reference-Style", headerParam49)
+			req.Header.Set("X-Md-Link-Reference-Style", headerParam50)
 		}
 
 	}
@@ -8368,6 +8437,18 @@ func NewGetTargetUrlRequest(server string, targetUrl string, params *GetTargetUr
 
 		}
 
+		if params.KeepLinkDataUrl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "keepLinkDataUrl", *params.KeepLinkDataUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.WithIframe != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "withIframe", *params.WithIframe, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
@@ -8923,312 +9004,323 @@ func NewGetTargetUrlRequest(server string, targetUrl string, params *GetTargetUr
 			req.Header.Set("X-Keep-Img-Data-Url", headerParam21)
 		}
 
-		if params.XWithIframe != nil {
+		if params.XKeepLinkDataUrl != nil {
 			var headerParam22 string
 
-			headerParam22, err = runtime.StyleParamWithOptions("simple", false, "X-With-Iframe", *params.XWithIframe, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam22, err = runtime.StyleParamWithOptions("simple", false, "X-Keep-Link-Data-Url", *params.XKeepLinkDataUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-With-Iframe", headerParam22)
+			req.Header.Set("X-Keep-Link-Data-Url", headerParam22)
+		}
+
+		if params.XWithIframe != nil {
+			var headerParam23 string
+
+			headerParam23, err = runtime.StyleParamWithOptions("simple", false, "X-With-Iframe", *params.XWithIframe, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Iframe", headerParam23)
 		}
 
 		if params.XWithShadowDom != nil {
-			var headerParam23 string
+			var headerParam24 string
 
-			headerParam23, err = runtime.StyleParamWithOptions("simple", false, "X-With-Shadow-Dom", *params.XWithShadowDom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam24, err = runtime.StyleParamWithOptions("simple", false, "X-With-Shadow-Dom", *params.XWithShadowDom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-With-Shadow-Dom", headerParam23)
+			req.Header.Set("X-With-Shadow-Dom", headerParam24)
 		}
 
 		if params.XSkipCertVerification != nil {
-			var headerParam24 string
+			var headerParam25 string
 
-			headerParam24, err = runtime.StyleParamWithOptions("simple", false, "X-Skip-Cert-Verification", *params.XSkipCertVerification, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam25, err = runtime.StyleParamWithOptions("simple", false, "X-Skip-Cert-Verification", *params.XSkipCertVerification, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Skip-Cert-Verification", headerParam24)
+			req.Header.Set("X-Skip-Cert-Verification", headerParam25)
 		}
 
 		if params.XWebBotAuth != nil {
-			var headerParam25 string
+			var headerParam26 string
 
-			headerParam25, err = runtime.StyleParamWithOptions("simple", false, "X-Web-Bot-Auth", *params.XWebBotAuth, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam26, err = runtime.StyleParamWithOptions("simple", false, "X-Web-Bot-Auth", *params.XWebBotAuth, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Web-Bot-Auth", headerParam25)
+			req.Header.Set("X-Web-Bot-Auth", headerParam26)
 		}
 
 		if params.XSetCookie != nil {
-			var headerParam26 string
+			var headerParam27 string
 
-			headerParam26, err = runtime.StyleParamWithOptions("simple", false, "X-Set-Cookie", *params.XSetCookie, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam27, err = runtime.StyleParamWithOptions("simple", false, "X-Set-Cookie", *params.XSetCookie, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Set-Cookie", headerParam26)
+			req.Header.Set("X-Set-Cookie", headerParam27)
 		}
 
 		if params.XExportStorageState != nil {
-			var headerParam27 string
+			var headerParam28 string
 
-			headerParam27, err = runtime.StyleParamWithOptions("simple", false, "X-Export-Storage-State", *params.XExportStorageState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam28, err = runtime.StyleParamWithOptions("simple", false, "X-Export-Storage-State", *params.XExportStorageState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Export-Storage-State", headerParam27)
+			req.Header.Set("X-Export-Storage-State", headerParam28)
 		}
 
 		if params.XProxyUrl != nil {
-			var headerParam28 string
+			var headerParam29 string
 
-			headerParam28, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Url", *params.XProxyUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam29, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Url", *params.XProxyUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Proxy-Url", headerParam28)
+			req.Header.Set("X-Proxy-Url", headerParam29)
 		}
 
 		if params.XProxyResources != nil {
-			var headerParam29 string
+			var headerParam30 string
 
-			headerParam29, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Resources", *params.XProxyResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam30, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Resources", *params.XProxyResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Proxy-Resources", headerParam29)
+			req.Header.Set("X-Proxy-Resources", headerParam30)
 		}
 
 		if params.XProxy != nil {
-			var headerParam30 string
+			var headerParam31 string
 
-			headerParam30, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy", *params.XProxy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam31, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy", *params.XProxy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Proxy", headerParam30)
+			req.Header.Set("X-Proxy", headerParam31)
 		}
 
 		if params.XUserAgent != nil {
-			var headerParam31 string
+			var headerParam32 string
 
-			headerParam31, err = runtime.StyleParamWithOptions("simple", false, "X-User-Agent", *params.XUserAgent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam32, err = runtime.StyleParamWithOptions("simple", false, "X-User-Agent", *params.XUserAgent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-User-Agent", headerParam31)
+			req.Header.Set("X-User-Agent", headerParam32)
 		}
 
 		if params.XEngine != nil {
-			var headerParam32 string
+			var headerParam33 string
 
-			headerParam32, err = runtime.StyleParamWithOptions("simple", false, "X-Engine", *params.XEngine, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam33, err = runtime.StyleParamWithOptions("simple", false, "X-Engine", *params.XEngine, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Engine", headerParam32)
+			req.Header.Set("X-Engine", headerParam33)
 		}
 
 		if params.XTimeout != nil {
-			var headerParam33 string
+			var headerParam34 string
 
-			headerParam33, err = runtime.StyleParamWithOptions("simple", false, "X-Timeout", *params.XTimeout, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam34, err = runtime.StyleParamWithOptions("simple", false, "X-Timeout", *params.XTimeout, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Timeout", headerParam33)
+			req.Header.Set("X-Timeout", headerParam34)
 		}
 
 		if params.XLocale != nil {
-			var headerParam34 string
+			var headerParam35 string
 
-			headerParam34, err = runtime.StyleParamWithOptions("simple", false, "X-Locale", *params.XLocale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam35, err = runtime.StyleParamWithOptions("simple", false, "X-Locale", *params.XLocale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Locale", headerParam34)
+			req.Header.Set("X-Locale", headerParam35)
 		}
 
 		if params.XReferer != nil {
-			var headerParam35 string
+			var headerParam36 string
 
-			headerParam35, err = runtime.StyleParamWithOptions("simple", false, "X-Referer", *params.XReferer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam36, err = runtime.StyleParamWithOptions("simple", false, "X-Referer", *params.XReferer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Referer", headerParam35)
+			req.Header.Set("X-Referer", headerParam36)
 		}
 
 		if params.XTokenBudget != nil {
-			var headerParam36 string
+			var headerParam37 string
 
-			headerParam36, err = runtime.StyleParamWithOptions("simple", false, "X-Token-Budget", *params.XTokenBudget, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam37, err = runtime.StyleParamWithOptions("simple", false, "X-Token-Budget", *params.XTokenBudget, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Token-Budget", headerParam36)
+			req.Header.Set("X-Token-Budget", headerParam37)
 		}
 
 		if params.XAssertStatusCode != nil {
-			var headerParam37 string
+			var headerParam38 string
 
-			headerParam37, err = runtime.StyleParamWithOptions("simple", false, "X-Assert-Status-Code", *params.XAssertStatusCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam38, err = runtime.StyleParamWithOptions("simple", false, "X-Assert-Status-Code", *params.XAssertStatusCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Assert-Status-Code", headerParam37)
+			req.Header.Set("X-Assert-Status-Code", headerParam38)
 		}
 
 		if params.XRobotsTxt != nil {
-			var headerParam38 string
+			var headerParam39 string
 
-			headerParam38, err = runtime.StyleParamWithOptions("simple", false, "X-Robots-Txt", *params.XRobotsTxt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam39, err = runtime.StyleParamWithOptions("simple", false, "X-Robots-Txt", *params.XRobotsTxt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Robots-Txt", headerParam38)
+			req.Header.Set("X-Robots-Txt", headerParam39)
 		}
 
 		if params.DNT != nil {
-			var headerParam39 string
+			var headerParam40 string
 
-			headerParam39, err = runtime.StyleParamWithOptions("simple", false, "DNT", *params.DNT, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam40, err = runtime.StyleParamWithOptions("simple", false, "DNT", *params.DNT, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("DNT", headerParam39)
+			req.Header.Set("DNT", headerParam40)
 		}
 
 		if params.XRespondTiming != nil {
-			var headerParam40 string
+			var headerParam41 string
 
-			headerParam40, err = runtime.StyleParamWithOptions("simple", false, "X-Respond-Timing", *params.XRespondTiming, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam41, err = runtime.StyleParamWithOptions("simple", false, "X-Respond-Timing", *params.XRespondTiming, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Respond-Timing", headerParam40)
+			req.Header.Set("X-Respond-Timing", headerParam41)
 		}
 
 		if params.XMarkdownChunking != nil {
-			var headerParam41 string
+			var headerParam42 string
 
-			headerParam41, err = runtime.StyleParamWithOptions("simple", false, "X-Markdown-Chunking", *params.XMarkdownChunking, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam42, err = runtime.StyleParamWithOptions("simple", false, "X-Markdown-Chunking", *params.XMarkdownChunking, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Markdown-Chunking", headerParam41)
+			req.Header.Set("X-Markdown-Chunking", headerParam42)
 		}
 
 		if params.XMaxTokens != nil {
-			var headerParam42 string
+			var headerParam43 string
 
-			headerParam42, err = runtime.StyleParamWithOptions("simple", false, "X-Max-Tokens", *params.XMaxTokens, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam43, err = runtime.StyleParamWithOptions("simple", false, "X-Max-Tokens", *params.XMaxTokens, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Max-Tokens", headerParam42)
+			req.Header.Set("X-Max-Tokens", headerParam43)
 		}
 
 		if params.XMdHeadingStyle != nil {
-			var headerParam43 string
+			var headerParam44 string
 
-			headerParam43, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Heading-Style", *params.XMdHeadingStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam44, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Heading-Style", *params.XMdHeadingStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Heading-Style", headerParam43)
+			req.Header.Set("X-Md-Heading-Style", headerParam44)
 		}
 
 		if params.XMdHr != nil {
-			var headerParam44 string
+			var headerParam45 string
 
-			headerParam44, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Hr", *params.XMdHr, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam45, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Hr", *params.XMdHr, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Hr", headerParam44)
+			req.Header.Set("X-Md-Hr", headerParam45)
 		}
 
 		if params.XMdBulletListMarker != nil {
-			var headerParam45 string
+			var headerParam46 string
 
-			headerParam45, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Bullet-List-Marker", *params.XMdBulletListMarker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam46, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Bullet-List-Marker", *params.XMdBulletListMarker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Bullet-List-Marker", headerParam45)
+			req.Header.Set("X-Md-Bullet-List-Marker", headerParam46)
 		}
 
 		if params.XMdEmDelimiter != nil {
-			var headerParam46 string
+			var headerParam47 string
 
-			headerParam46, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Em-Delimiter", *params.XMdEmDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam47, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Em-Delimiter", *params.XMdEmDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Em-Delimiter", headerParam46)
+			req.Header.Set("X-Md-Em-Delimiter", headerParam47)
 		}
 
 		if params.XMdStrongDelimiter != nil {
-			var headerParam47 string
+			var headerParam48 string
 
-			headerParam47, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Strong-Delimiter", *params.XMdStrongDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam48, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Strong-Delimiter", *params.XMdStrongDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Strong-Delimiter", headerParam47)
+			req.Header.Set("X-Md-Strong-Delimiter", headerParam48)
 		}
 
 		if params.XMdLinkStyle != nil {
-			var headerParam48 string
+			var headerParam49 string
 
-			headerParam48, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Style", *params.XMdLinkStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam49, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Style", *params.XMdLinkStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Link-Style", headerParam48)
+			req.Header.Set("X-Md-Link-Style", headerParam49)
 		}
 
 		if params.XMdLinkReferenceStyle != nil {
-			var headerParam49 string
+			var headerParam50 string
 
-			headerParam49, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Reference-Style", *params.XMdLinkReferenceStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam50, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Reference-Style", *params.XMdLinkReferenceStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Link-Reference-Style", headerParam49)
+			req.Header.Set("X-Md-Link-Reference-Style", headerParam50)
 		}
 
 	}
@@ -9572,6 +9664,18 @@ func NewPostTargetUrlRequestWithBody(server string, targetUrl string, params *Po
 		if params.KeepImgDataUrl != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "keepImgDataUrl", *params.KeepImgDataUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.KeepLinkDataUrl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "keepLinkDataUrl", *params.KeepLinkDataUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -10138,312 +10242,323 @@ func NewPostTargetUrlRequestWithBody(server string, targetUrl string, params *Po
 			req.Header.Set("X-Keep-Img-Data-Url", headerParam21)
 		}
 
-		if params.XWithIframe != nil {
+		if params.XKeepLinkDataUrl != nil {
 			var headerParam22 string
 
-			headerParam22, err = runtime.StyleParamWithOptions("simple", false, "X-With-Iframe", *params.XWithIframe, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam22, err = runtime.StyleParamWithOptions("simple", false, "X-Keep-Link-Data-Url", *params.XKeepLinkDataUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-With-Iframe", headerParam22)
+			req.Header.Set("X-Keep-Link-Data-Url", headerParam22)
+		}
+
+		if params.XWithIframe != nil {
+			var headerParam23 string
+
+			headerParam23, err = runtime.StyleParamWithOptions("simple", false, "X-With-Iframe", *params.XWithIframe, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Iframe", headerParam23)
 		}
 
 		if params.XWithShadowDom != nil {
-			var headerParam23 string
+			var headerParam24 string
 
-			headerParam23, err = runtime.StyleParamWithOptions("simple", false, "X-With-Shadow-Dom", *params.XWithShadowDom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam24, err = runtime.StyleParamWithOptions("simple", false, "X-With-Shadow-Dom", *params.XWithShadowDom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-With-Shadow-Dom", headerParam23)
+			req.Header.Set("X-With-Shadow-Dom", headerParam24)
 		}
 
 		if params.XSkipCertVerification != nil {
-			var headerParam24 string
+			var headerParam25 string
 
-			headerParam24, err = runtime.StyleParamWithOptions("simple", false, "X-Skip-Cert-Verification", *params.XSkipCertVerification, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam25, err = runtime.StyleParamWithOptions("simple", false, "X-Skip-Cert-Verification", *params.XSkipCertVerification, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Skip-Cert-Verification", headerParam24)
+			req.Header.Set("X-Skip-Cert-Verification", headerParam25)
 		}
 
 		if params.XWebBotAuth != nil {
-			var headerParam25 string
+			var headerParam26 string
 
-			headerParam25, err = runtime.StyleParamWithOptions("simple", false, "X-Web-Bot-Auth", *params.XWebBotAuth, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam26, err = runtime.StyleParamWithOptions("simple", false, "X-Web-Bot-Auth", *params.XWebBotAuth, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Web-Bot-Auth", headerParam25)
+			req.Header.Set("X-Web-Bot-Auth", headerParam26)
 		}
 
 		if params.XSetCookie != nil {
-			var headerParam26 string
+			var headerParam27 string
 
-			headerParam26, err = runtime.StyleParamWithOptions("simple", false, "X-Set-Cookie", *params.XSetCookie, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam27, err = runtime.StyleParamWithOptions("simple", false, "X-Set-Cookie", *params.XSetCookie, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Set-Cookie", headerParam26)
+			req.Header.Set("X-Set-Cookie", headerParam27)
 		}
 
 		if params.XExportStorageState != nil {
-			var headerParam27 string
+			var headerParam28 string
 
-			headerParam27, err = runtime.StyleParamWithOptions("simple", false, "X-Export-Storage-State", *params.XExportStorageState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam28, err = runtime.StyleParamWithOptions("simple", false, "X-Export-Storage-State", *params.XExportStorageState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Export-Storage-State", headerParam27)
+			req.Header.Set("X-Export-Storage-State", headerParam28)
 		}
 
 		if params.XProxyUrl != nil {
-			var headerParam28 string
+			var headerParam29 string
 
-			headerParam28, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Url", *params.XProxyUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam29, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Url", *params.XProxyUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Proxy-Url", headerParam28)
+			req.Header.Set("X-Proxy-Url", headerParam29)
 		}
 
 		if params.XProxyResources != nil {
-			var headerParam29 string
+			var headerParam30 string
 
-			headerParam29, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Resources", *params.XProxyResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam30, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Resources", *params.XProxyResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Proxy-Resources", headerParam29)
+			req.Header.Set("X-Proxy-Resources", headerParam30)
 		}
 
 		if params.XProxy != nil {
-			var headerParam30 string
+			var headerParam31 string
 
-			headerParam30, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy", *params.XProxy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam31, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy", *params.XProxy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Proxy", headerParam30)
+			req.Header.Set("X-Proxy", headerParam31)
 		}
 
 		if params.XUserAgent != nil {
-			var headerParam31 string
+			var headerParam32 string
 
-			headerParam31, err = runtime.StyleParamWithOptions("simple", false, "X-User-Agent", *params.XUserAgent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam32, err = runtime.StyleParamWithOptions("simple", false, "X-User-Agent", *params.XUserAgent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-User-Agent", headerParam31)
+			req.Header.Set("X-User-Agent", headerParam32)
 		}
 
 		if params.XEngine != nil {
-			var headerParam32 string
+			var headerParam33 string
 
-			headerParam32, err = runtime.StyleParamWithOptions("simple", false, "X-Engine", *params.XEngine, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam33, err = runtime.StyleParamWithOptions("simple", false, "X-Engine", *params.XEngine, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Engine", headerParam32)
+			req.Header.Set("X-Engine", headerParam33)
 		}
 
 		if params.XTimeout != nil {
-			var headerParam33 string
+			var headerParam34 string
 
-			headerParam33, err = runtime.StyleParamWithOptions("simple", false, "X-Timeout", *params.XTimeout, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam34, err = runtime.StyleParamWithOptions("simple", false, "X-Timeout", *params.XTimeout, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Timeout", headerParam33)
+			req.Header.Set("X-Timeout", headerParam34)
 		}
 
 		if params.XLocale != nil {
-			var headerParam34 string
+			var headerParam35 string
 
-			headerParam34, err = runtime.StyleParamWithOptions("simple", false, "X-Locale", *params.XLocale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam35, err = runtime.StyleParamWithOptions("simple", false, "X-Locale", *params.XLocale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Locale", headerParam34)
+			req.Header.Set("X-Locale", headerParam35)
 		}
 
 		if params.XReferer != nil {
-			var headerParam35 string
+			var headerParam36 string
 
-			headerParam35, err = runtime.StyleParamWithOptions("simple", false, "X-Referer", *params.XReferer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam36, err = runtime.StyleParamWithOptions("simple", false, "X-Referer", *params.XReferer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Referer", headerParam35)
+			req.Header.Set("X-Referer", headerParam36)
 		}
 
 		if params.XTokenBudget != nil {
-			var headerParam36 string
+			var headerParam37 string
 
-			headerParam36, err = runtime.StyleParamWithOptions("simple", false, "X-Token-Budget", *params.XTokenBudget, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam37, err = runtime.StyleParamWithOptions("simple", false, "X-Token-Budget", *params.XTokenBudget, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Token-Budget", headerParam36)
+			req.Header.Set("X-Token-Budget", headerParam37)
 		}
 
 		if params.XAssertStatusCode != nil {
-			var headerParam37 string
+			var headerParam38 string
 
-			headerParam37, err = runtime.StyleParamWithOptions("simple", false, "X-Assert-Status-Code", *params.XAssertStatusCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam38, err = runtime.StyleParamWithOptions("simple", false, "X-Assert-Status-Code", *params.XAssertStatusCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Assert-Status-Code", headerParam37)
+			req.Header.Set("X-Assert-Status-Code", headerParam38)
 		}
 
 		if params.XRobotsTxt != nil {
-			var headerParam38 string
+			var headerParam39 string
 
-			headerParam38, err = runtime.StyleParamWithOptions("simple", false, "X-Robots-Txt", *params.XRobotsTxt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam39, err = runtime.StyleParamWithOptions("simple", false, "X-Robots-Txt", *params.XRobotsTxt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Robots-Txt", headerParam38)
+			req.Header.Set("X-Robots-Txt", headerParam39)
 		}
 
 		if params.DNT != nil {
-			var headerParam39 string
+			var headerParam40 string
 
-			headerParam39, err = runtime.StyleParamWithOptions("simple", false, "DNT", *params.DNT, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam40, err = runtime.StyleParamWithOptions("simple", false, "DNT", *params.DNT, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("DNT", headerParam39)
+			req.Header.Set("DNT", headerParam40)
 		}
 
 		if params.XRespondTiming != nil {
-			var headerParam40 string
+			var headerParam41 string
 
-			headerParam40, err = runtime.StyleParamWithOptions("simple", false, "X-Respond-Timing", *params.XRespondTiming, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam41, err = runtime.StyleParamWithOptions("simple", false, "X-Respond-Timing", *params.XRespondTiming, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Respond-Timing", headerParam40)
+			req.Header.Set("X-Respond-Timing", headerParam41)
 		}
 
 		if params.XMarkdownChunking != nil {
-			var headerParam41 string
+			var headerParam42 string
 
-			headerParam41, err = runtime.StyleParamWithOptions("simple", false, "X-Markdown-Chunking", *params.XMarkdownChunking, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam42, err = runtime.StyleParamWithOptions("simple", false, "X-Markdown-Chunking", *params.XMarkdownChunking, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Markdown-Chunking", headerParam41)
+			req.Header.Set("X-Markdown-Chunking", headerParam42)
 		}
 
 		if params.XMaxTokens != nil {
-			var headerParam42 string
+			var headerParam43 string
 
-			headerParam42, err = runtime.StyleParamWithOptions("simple", false, "X-Max-Tokens", *params.XMaxTokens, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam43, err = runtime.StyleParamWithOptions("simple", false, "X-Max-Tokens", *params.XMaxTokens, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Max-Tokens", headerParam42)
+			req.Header.Set("X-Max-Tokens", headerParam43)
 		}
 
 		if params.XMdHeadingStyle != nil {
-			var headerParam43 string
+			var headerParam44 string
 
-			headerParam43, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Heading-Style", *params.XMdHeadingStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam44, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Heading-Style", *params.XMdHeadingStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Heading-Style", headerParam43)
+			req.Header.Set("X-Md-Heading-Style", headerParam44)
 		}
 
 		if params.XMdHr != nil {
-			var headerParam44 string
+			var headerParam45 string
 
-			headerParam44, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Hr", *params.XMdHr, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam45, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Hr", *params.XMdHr, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Hr", headerParam44)
+			req.Header.Set("X-Md-Hr", headerParam45)
 		}
 
 		if params.XMdBulletListMarker != nil {
-			var headerParam45 string
+			var headerParam46 string
 
-			headerParam45, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Bullet-List-Marker", *params.XMdBulletListMarker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam46, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Bullet-List-Marker", *params.XMdBulletListMarker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Bullet-List-Marker", headerParam45)
+			req.Header.Set("X-Md-Bullet-List-Marker", headerParam46)
 		}
 
 		if params.XMdEmDelimiter != nil {
-			var headerParam46 string
+			var headerParam47 string
 
-			headerParam46, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Em-Delimiter", *params.XMdEmDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam47, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Em-Delimiter", *params.XMdEmDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Em-Delimiter", headerParam46)
+			req.Header.Set("X-Md-Em-Delimiter", headerParam47)
 		}
 
 		if params.XMdStrongDelimiter != nil {
-			var headerParam47 string
+			var headerParam48 string
 
-			headerParam47, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Strong-Delimiter", *params.XMdStrongDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam48, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Strong-Delimiter", *params.XMdStrongDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Strong-Delimiter", headerParam47)
+			req.Header.Set("X-Md-Strong-Delimiter", headerParam48)
 		}
 
 		if params.XMdLinkStyle != nil {
-			var headerParam48 string
+			var headerParam49 string
 
-			headerParam48, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Style", *params.XMdLinkStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam49, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Style", *params.XMdLinkStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Link-Style", headerParam48)
+			req.Header.Set("X-Md-Link-Style", headerParam49)
 		}
 
 		if params.XMdLinkReferenceStyle != nil {
-			var headerParam49 string
+			var headerParam50 string
 
-			headerParam49, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Reference-Style", *params.XMdLinkReferenceStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			headerParam50, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Reference-Style", *params.XMdLinkReferenceStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("X-Md-Link-Reference-Style", headerParam49)
+			req.Header.Set("X-Md-Link-Reference-Style", headerParam50)
 		}
 
 	}

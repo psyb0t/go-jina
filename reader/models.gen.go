@@ -47,6 +47,7 @@ const (
 	Enum0x10Screenshot    Enum0x10 = "screenshot"
 	Enum0x10Text          Enum0x10 = "text"
 	Enum0x10Vlm           Enum0x10 = "vlm"
+	Enum0x10Webxtract     Enum0x10 = "webxtract"
 )
 
 // Valid indicates whether the value is a known member of the Enum0x10 enum.
@@ -81,6 +82,8 @@ func (e Enum0x10) Valid() bool {
 	case Enum0x10Text:
 		return true
 	case Enum0x10Vlm:
+		return true
+	case Enum0x10Webxtract:
 		return true
 	default:
 		return false
@@ -833,6 +836,15 @@ type CrawlerOptions0x28 struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	KeepImgDataUrl *PseudoBooleanLoose0x0c `json:"keepImgDataUrl,omitempty"`
 
+	// KeepLinkDataUrl Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Link-Data-Url: true`
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	//
+	// - Member of &lt;CrawlerOptions&gt;
+	KeepLinkDataUrl *PseudoBooleanLoose0x0c `json:"keepLinkDataUrl,omitempty"`
+
 	// Locale Specify browser locale for the page.
 	//
 	// - Cast to: &lt; **string** &gt;
@@ -1522,6 +1534,15 @@ type CrawlerOptionsHeaderOnly0x3c struct {
 	//
 	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
 	KeepImgDataUrl *PseudoBooleanLoose0x0c `json:"keepImgDataUrl,omitempty"`
+
+	// KeepLinkDataUrl Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Link-Data-Url: true`
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	//
+	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
+	KeepLinkDataUrl *PseudoBooleanLoose0x0c `json:"keepLinkDataUrl,omitempty"`
 
 	// Locale Specify browser locale for the page.
 	//
@@ -2310,6 +2331,13 @@ type FormattedPageDto0x44 struct {
 	// - Member of &lt;FormattedPageDto&gt;
 	PublishedTime *string `json:"publishedTime,omitempty"`
 
+	// Readability Can be any value - string, number, boolean, array or object.
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;FormattedPageDto&gt;
+	Readability interface{} `json:"readability,omitempty"`
+
 	// ResponseHeaders - Cast to: &lt; **Record&lt;string, string&gt;** &gt;
 	//
 	// - Member of &lt;FormattedPageDto&gt;
@@ -2353,6 +2381,13 @@ type FormattedPageDto0x44 struct {
 	//
 	// - Member of &lt;FormattedPageDto&gt;
 	Warning *string `json:"warning,omitempty"`
+
+	// Webxtract Can be any value - string, number, boolean, array or object.
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;FormattedPageDto&gt;
+	Webxtract interface{} `json:"webxtract,omitempty"`
 }
 
 // FormattedPageDto0x44External0 Can be any value - string, number, boolean, array or object.
@@ -3265,6 +3300,7 @@ type GetParams struct {
 	WaitForSelector *string                 `form:"waitForSelector,omitempty" json:"waitForSelector,omitempty"`
 	RemoveSelector  *string                 `form:"removeSelector,omitempty" json:"removeSelector,omitempty"`
 	KeepImgDataUrl  *PseudoBooleanLoose0x0c `form:"keepImgDataUrl,omitempty" json:"keepImgDataUrl,omitempty"`
+	KeepLinkDataUrl *PseudoBooleanLoose0x0c `form:"keepLinkDataUrl,omitempty" json:"keepLinkDataUrl,omitempty"`
 	WithIframe      *struct {
 		union json.RawMessage
 	} `form:"withIframe,omitempty" json:"withIframe,omitempty"`
@@ -3455,6 +3491,11 @@ type GetParams struct {
 	//
 	// Example `X-Keep-Img-Data-Url: true`
 	XKeepImgDataUrl *string `json:"X-Keep-Img-Data-Url,omitempty"`
+
+	// XKeepLinkDataUrl Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Link-Data-Url: true`
+	XKeepLinkDataUrl *string `json:"X-Keep-Link-Data-Url,omitempty"`
 
 	// XWithIframe Enable filling iframe contents into main. (violates standards)
 	XWithIframe *string `json:"X-With-Iframe,omitempty"`
@@ -3891,6 +3932,15 @@ type PostJSONBody struct {
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	KeepImgDataUrl *PseudoBooleanLoose0x0c `json:"keepImgDataUrl,omitempty"`
+
+	// KeepLinkDataUrl Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Link-Data-Url: true`
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	//
+	// - Member of &lt;CrawlerOptions&gt;
+	KeepLinkDataUrl *PseudoBooleanLoose0x0c `json:"keepLinkDataUrl,omitempty"`
 
 	// Locale Specify browser locale for the page.
 	//
@@ -4415,6 +4465,15 @@ type PostFormdataBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	KeepImgDataUrl *PseudoBooleanLoose0x0c `form:"keepImgDataUrl,omitempty" json:"keepImgDataUrl,omitempty"`
 
+	// KeepLinkDataUrl Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Link-Data-Url: true`
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	//
+	// - Member of &lt;CrawlerOptions&gt;
+	KeepLinkDataUrl *PseudoBooleanLoose0x0c `form:"keepLinkDataUrl,omitempty" json:"keepLinkDataUrl,omitempty"`
+
 	// Locale Specify browser locale for the page.
 	//
 	// - Cast to: &lt; **string** &gt;
@@ -4923,6 +4982,15 @@ type PostMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	KeepImgDataUrl *PseudoBooleanLoose0x0c `json:"keepImgDataUrl,omitempty"`
 
+	// KeepLinkDataUrl Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Link-Data-Url: true`
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	//
+	// - Member of &lt;CrawlerOptions&gt;
+	KeepLinkDataUrl *PseudoBooleanLoose0x0c `json:"keepLinkDataUrl,omitempty"`
+
 	// Locale Specify browser locale for the page.
 	//
 	// - Cast to: &lt; **string** &gt;
@@ -5384,6 +5452,7 @@ type PostParams struct {
 	WaitForSelector *string                 `form:"waitForSelector,omitempty" json:"waitForSelector,omitempty"`
 	RemoveSelector  *string                 `form:"removeSelector,omitempty" json:"removeSelector,omitempty"`
 	KeepImgDataUrl  *PseudoBooleanLoose0x0c `form:"keepImgDataUrl,omitempty" json:"keepImgDataUrl,omitempty"`
+	KeepLinkDataUrl *PseudoBooleanLoose0x0c `form:"keepLinkDataUrl,omitempty" json:"keepLinkDataUrl,omitempty"`
 	WithIframe      *struct {
 		union json.RawMessage
 	} `form:"withIframe,omitempty" json:"withIframe,omitempty"`
@@ -5574,6 +5643,11 @@ type PostParams struct {
 	//
 	// Example `X-Keep-Img-Data-Url: true`
 	XKeepImgDataUrl *string `json:"X-Keep-Img-Data-Url,omitempty"`
+
+	// XKeepLinkDataUrl Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Link-Data-Url: true`
+	XKeepLinkDataUrl *string `json:"X-Keep-Link-Data-Url,omitempty"`
 
 	// XWithIframe Enable filling iframe contents into main. (violates standards)
 	XWithIframe *string `json:"X-With-Iframe,omitempty"`
@@ -6365,6 +6439,15 @@ type PostReadJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	KeepImgDataUrl *PseudoBooleanLoose0x0c `json:"keepImgDataUrl,omitempty"`
 
+	// KeepLinkDataUrl Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Link-Data-Url: true`
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	//
+	// - Member of &lt;CrawlerOptions&gt;
+	KeepLinkDataUrl *PseudoBooleanLoose0x0c `json:"keepLinkDataUrl,omitempty"`
+
 	// Locale Specify browser locale for the page.
 	//
 	// - Cast to: &lt; **string** &gt;
@@ -6888,6 +6971,15 @@ type PostReadFormdataBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	KeepImgDataUrl *PseudoBooleanLoose0x0c `form:"keepImgDataUrl,omitempty" json:"keepImgDataUrl,omitempty"`
 
+	// KeepLinkDataUrl Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Link-Data-Url: true`
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	//
+	// - Member of &lt;CrawlerOptions&gt;
+	KeepLinkDataUrl *PseudoBooleanLoose0x0c `form:"keepLinkDataUrl,omitempty" json:"keepLinkDataUrl,omitempty"`
+
 	// Locale Specify browser locale for the page.
 	//
 	// - Cast to: &lt; **string** &gt;
@@ -7396,6 +7488,15 @@ type PostReadMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	KeepImgDataUrl *PseudoBooleanLoose0x0c `json:"keepImgDataUrl,omitempty"`
 
+	// KeepLinkDataUrl Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Link-Data-Url: true`
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	//
+	// - Member of &lt;CrawlerOptions&gt;
+	KeepLinkDataUrl *PseudoBooleanLoose0x0c `json:"keepLinkDataUrl,omitempty"`
+
 	// Locale Specify browser locale for the page.
 	//
 	// - Cast to: &lt; **string** &gt;
@@ -7857,6 +7958,7 @@ type PostReadParams struct {
 	WaitForSelector *string                 `form:"waitForSelector,omitempty" json:"waitForSelector,omitempty"`
 	RemoveSelector  *string                 `form:"removeSelector,omitempty" json:"removeSelector,omitempty"`
 	KeepImgDataUrl  *PseudoBooleanLoose0x0c `form:"keepImgDataUrl,omitempty" json:"keepImgDataUrl,omitempty"`
+	KeepLinkDataUrl *PseudoBooleanLoose0x0c `form:"keepLinkDataUrl,omitempty" json:"keepLinkDataUrl,omitempty"`
 	WithIframe      *struct {
 		union json.RawMessage
 	} `form:"withIframe,omitempty" json:"withIframe,omitempty"`
@@ -8047,6 +8149,11 @@ type PostReadParams struct {
 	//
 	// Example `X-Keep-Img-Data-Url: true`
 	XKeepImgDataUrl *string `json:"X-Keep-Img-Data-Url,omitempty"`
+
+	// XKeepLinkDataUrl Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Link-Data-Url: true`
+	XKeepLinkDataUrl *string `json:"X-Keep-Link-Data-Url,omitempty"`
 
 	// XWithIframe Enable filling iframe contents into main. (violates standards)
 	XWithIframe *string `json:"X-With-Iframe,omitempty"`
@@ -8589,6 +8696,7 @@ type GetTargetUrlParams struct {
 	WaitForSelector *string                 `form:"waitForSelector,omitempty" json:"waitForSelector,omitempty"`
 	RemoveSelector  *string                 `form:"removeSelector,omitempty" json:"removeSelector,omitempty"`
 	KeepImgDataUrl  *PseudoBooleanLoose0x0c `form:"keepImgDataUrl,omitempty" json:"keepImgDataUrl,omitempty"`
+	KeepLinkDataUrl *PseudoBooleanLoose0x0c `form:"keepLinkDataUrl,omitempty" json:"keepLinkDataUrl,omitempty"`
 	WithIframe      *struct {
 		union json.RawMessage
 	} `form:"withIframe,omitempty" json:"withIframe,omitempty"`
@@ -8779,6 +8887,11 @@ type GetTargetUrlParams struct {
 	//
 	// Example `X-Keep-Img-Data-Url: true`
 	XKeepImgDataUrl *string `json:"X-Keep-Img-Data-Url,omitempty"`
+
+	// XKeepLinkDataUrl Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Link-Data-Url: true`
+	XKeepLinkDataUrl *string `json:"X-Keep-Link-Data-Url,omitempty"`
 
 	// XWithIframe Enable filling iframe contents into main. (violates standards)
 	XWithIframe *string `json:"X-With-Iframe,omitempty"`
@@ -9124,6 +9237,15 @@ type PostTargetUrlJSONBody struct {
 	//
 	// - Member of &lt;CrawlerOptions&gt;
 	KeepImgDataUrl *PseudoBooleanLoose0x0c `json:"keepImgDataUrl,omitempty"`
+
+	// KeepLinkDataUrl Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Link-Data-Url: true`
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	//
+	// - Member of &lt;CrawlerOptions&gt;
+	KeepLinkDataUrl *PseudoBooleanLoose0x0c `json:"keepLinkDataUrl,omitempty"`
 
 	// Locale Specify browser locale for the page.
 	//
@@ -9648,6 +9770,15 @@ type PostTargetUrlFormdataBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	KeepImgDataUrl *PseudoBooleanLoose0x0c `form:"keepImgDataUrl,omitempty" json:"keepImgDataUrl,omitempty"`
 
+	// KeepLinkDataUrl Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Link-Data-Url: true`
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	//
+	// - Member of &lt;CrawlerOptions&gt;
+	KeepLinkDataUrl *PseudoBooleanLoose0x0c `form:"keepLinkDataUrl,omitempty" json:"keepLinkDataUrl,omitempty"`
+
 	// Locale Specify browser locale for the page.
 	//
 	// - Cast to: &lt; **string** &gt;
@@ -10156,6 +10287,15 @@ type PostTargetUrlMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	KeepImgDataUrl *PseudoBooleanLoose0x0c `json:"keepImgDataUrl,omitempty"`
 
+	// KeepLinkDataUrl Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Link-Data-Url: true`
+	//
+	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
+	//
+	// - Member of &lt;CrawlerOptions&gt;
+	KeepLinkDataUrl *PseudoBooleanLoose0x0c `json:"keepLinkDataUrl,omitempty"`
+
 	// Locale Specify browser locale for the page.
 	//
 	// - Cast to: &lt; **string** &gt;
@@ -10616,6 +10756,7 @@ type PostTargetUrlParams struct {
 	WaitForSelector *string                 `form:"waitForSelector,omitempty" json:"waitForSelector,omitempty"`
 	RemoveSelector  *string                 `form:"removeSelector,omitempty" json:"removeSelector,omitempty"`
 	KeepImgDataUrl  *PseudoBooleanLoose0x0c `form:"keepImgDataUrl,omitempty" json:"keepImgDataUrl,omitempty"`
+	KeepLinkDataUrl *PseudoBooleanLoose0x0c `form:"keepLinkDataUrl,omitempty" json:"keepLinkDataUrl,omitempty"`
 	WithIframe      *struct {
 		union json.RawMessage
 	} `form:"withIframe,omitempty" json:"withIframe,omitempty"`
@@ -10806,6 +10947,11 @@ type PostTargetUrlParams struct {
 	//
 	// Example `X-Keep-Img-Data-Url: true`
 	XKeepImgDataUrl *string `json:"X-Keep-Img-Data-Url,omitempty"`
+
+	// XKeepLinkDataUrl Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Link-Data-Url: true`
+	XKeepLinkDataUrl *string `json:"X-Keep-Link-Data-Url,omitempty"`
 
 	// XWithIframe Enable filling iframe contents into main. (violates standards)
 	XWithIframe *string `json:"X-With-Iframe,omitempty"`
