@@ -710,6 +710,13 @@ type ClientInterface interface {
 	// Corresponds with POST /mcp/ (the `PostMcpSlash` operationId).
 	PostMcpSlashWithFormdataBody(ctx context.Context, body PostMcpSlashFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetRead readDedicatedEntrypoint
+	//
+	// Dedicated entrypoint for the read service.
+	//
+	// Corresponds with GET /read (the `GetRead` operationId).
+	GetRead(ctx context.Context, params *GetReadParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// PostReadWithBody readDedicatedEntrypoint
 	//
 	// Dedicated entrypoint for the read service.
@@ -2203,6 +2210,23 @@ func (c *Client) PostMcpSlash(ctx context.Context, body PostMcpSlashJSONRequestB
 // Corresponds with POST /mcp/ (the `PostMcpSlash` operationId).
 func (c *Client) PostMcpSlashWithFormdataBody(ctx context.Context, body PostMcpSlashFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPostMcpSlashRequestWithFormdataBody(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetRead readDedicatedEntrypoint
+//
+// Dedicated entrypoint for the read service.
+//
+// Corresponds with GET /read (the `GetRead` operationId).
+func (c *Client) GetRead(ctx context.Context, params *GetReadParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetReadRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -6790,6 +6814,1225 @@ func NewPostMcpSlashRequestWithBody(server string, contentType string, body io.R
 	return req, nil
 }
 
+// NewGetReadRequest constructs an http.Request for the GetRead method
+func NewGetReadRequest(server string, params *GetReadParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/read")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Url != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "url", *params.Url, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PreloadUrl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "preloadUrl", *params.PreloadUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.NoServiceWorker != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "noServiceWorker", *params.NoServiceWorker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Html != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "html", *params.Html, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Base != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "base", *params.Base, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Pdf != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pdf", *params.Pdf, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.File != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "file", *params.File, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RespondWith != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "respondWith", *params.RespondWith, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.WithGeneratedAlt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "withGeneratedAlt", *params.WithGeneratedAlt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RetainImages != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "retainImages", *params.RetainImages, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RetainMedia != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "retainMedia", *params.RetainMedia, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Preset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "preset", *params.Preset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RetainLinks != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "retainLinks", *params.RetainLinks, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.WithLinksSummary != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "withLinksSummary", *params.WithLinksSummary, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.WithImagesSummary != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "withImagesSummary", *params.WithImagesSummary, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.NoCache != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "noCache", *params.NoCache, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RemoveOverlay != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "removeOverlay", *params.RemoveOverlay, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.DetachInvisibles != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "detachInvisibles", *params.DetachInvisibles, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.NoGfm != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "noGfm", *params.NoGfm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CacheTolerance != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cacheTolerance", *params.CacheTolerance, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.TargetSelector != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "targetSelector", *params.TargetSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.WaitForSelector != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "waitForSelector", *params.WaitForSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RemoveSelector != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "removeSelector", *params.RemoveSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.KeepImgDataUrl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "keepImgDataUrl", *params.KeepImgDataUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.KeepLinkDataUrl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "keepLinkDataUrl", *params.KeepLinkDataUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.WithIframe != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "withIframe", *params.WithIframe, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.WithShadowDom != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "withShadowDom", *params.WithShadowDom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SkipCertVerification != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "skipCertVerification", *params.SkipCertVerification, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.WebBotAuth != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "webBotAuth", *params.WebBotAuth, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SetCookies != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "setCookies", *params.SetCookies, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ExportStorageState != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "exportStorageState", *params.ExportStorageState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ProxyUrl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "proxyUrl", *params.ProxyUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ProxyResources != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "proxyResources", *params.ProxyResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Proxy != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "proxy", *params.Proxy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.UserAgent != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "userAgent", *params.UserAgent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Engine != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "engine", *params.Engine, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.InjectPageScript != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "injectPageScript", *params.InjectPageScript, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.InjectFrameScript != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "injectFrameScript", *params.InjectFrameScript, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Timeout != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "timeout", *params.Timeout, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Locale != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "locale", *params.Locale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Referer != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "referer", *params.Referer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.TokenBudget != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "tokenBudget", *params.TokenBudget, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.AssertStatusCode != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "assertStatusCode", *params.AssertStatusCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Instruction != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "instruction", *params.Instruction, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.JsonSchema != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "jsonSchema", *params.JsonSchema, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RobotsTxt != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "robotsTxt", *params.RobotsTxt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ZeroDataRetention != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "zeroDataRetention", *params.ZeroDataRetention, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RespondTiming != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "respondTiming", *params.RespondTiming, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MarkdownChunking != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "markdownChunking", *params.MarkdownChunking, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MaxTokens != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "maxTokens", *params.MaxTokens, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.Authorization != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Authorization", *params.Authorization, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Authorization", headerParam0)
+		}
+
+		if params.Accept != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Accept", *params.Accept, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Accept", headerParam1)
+		}
+
+		if params.XPreloadUrl != nil {
+			var headerParam2 string
+
+			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "X-Preload-Url", *params.XPreloadUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Preload-Url", headerParam2)
+		}
+
+		if params.XNoServiceWorker != nil {
+			var headerParam3 string
+
+			headerParam3, err = runtime.StyleParamWithOptions("simple", false, "X-No-Service-Worker", *params.XNoServiceWorker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-No-Service-Worker", headerParam3)
+		}
+
+		if params.XBase != nil {
+			var headerParam4 string
+
+			headerParam4, err = runtime.StyleParamWithOptions("simple", false, "X-Base", *params.XBase, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Base", headerParam4)
+		}
+
+		if params.XPage != nil {
+			var headerParam5 string
+
+			headerParam5, err = runtime.StyleParamWithOptions("simple", false, "X-Page", *params.XPage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Page", headerParam5)
+		}
+
+		if params.XRespondWith != nil {
+			var headerParam6 string
+
+			headerParam6, err = runtime.StyleParamWithOptions("simple", false, "X-Respond-With", *params.XRespondWith, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Respond-With", headerParam6)
+		}
+
+		if params.XWithGeneratedAlt != nil {
+			var headerParam7 string
+
+			headerParam7, err = runtime.StyleParamWithOptions("simple", false, "X-With-Generated-Alt", *params.XWithGeneratedAlt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Generated-Alt", headerParam7)
+		}
+
+		if params.XRetainImages != nil {
+			var headerParam8 string
+
+			headerParam8, err = runtime.StyleParamWithOptions("simple", false, "X-Retain-Images", *params.XRetainImages, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Retain-Images", headerParam8)
+		}
+
+		if params.XRetainMedia != nil {
+			var headerParam9 string
+
+			headerParam9, err = runtime.StyleParamWithOptions("simple", false, "X-Retain-Media", *params.XRetainMedia, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Retain-Media", headerParam9)
+		}
+
+		if params.XPreset != nil {
+			var headerParam10 string
+
+			headerParam10, err = runtime.StyleParamWithOptions("simple", false, "X-Preset", *params.XPreset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Preset", headerParam10)
+		}
+
+		if params.XRetainLinks != nil {
+			var headerParam11 string
+
+			headerParam11, err = runtime.StyleParamWithOptions("simple", false, "X-Retain-Links", *params.XRetainLinks, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Retain-Links", headerParam11)
+		}
+
+		if params.XWithLinksSummary != nil {
+			var headerParam12 string
+
+			headerParam12, err = runtime.StyleParamWithOptions("simple", false, "X-With-Links-Summary", *params.XWithLinksSummary, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Links-Summary", headerParam12)
+		}
+
+		if params.XWithImagesSummary != nil {
+			var headerParam13 string
+
+			headerParam13, err = runtime.StyleParamWithOptions("simple", false, "X-With-Images-Summary", *params.XWithImagesSummary, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Images-Summary", headerParam13)
+		}
+
+		if params.XNoCache != nil {
+			var headerParam14 string
+
+			headerParam14, err = runtime.StyleParamWithOptions("simple", false, "X-No-Cache", *params.XNoCache, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-No-Cache", headerParam14)
+		}
+
+		if params.XRemoveOverlay != nil {
+			var headerParam15 string
+
+			headerParam15, err = runtime.StyleParamWithOptions("simple", false, "X-Remove-Overlay", *params.XRemoveOverlay, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Remove-Overlay", headerParam15)
+		}
+
+		if params.XDetachInvisibles != nil {
+			var headerParam16 string
+
+			headerParam16, err = runtime.StyleParamWithOptions("simple", false, "X-Detach-Invisibles", *params.XDetachInvisibles, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Detach-Invisibles", headerParam16)
+		}
+
+		if params.XCacheTolerance != nil {
+			var headerParam17 string
+
+			headerParam17, err = runtime.StyleParamWithOptions("simple", false, "X-Cache-Tolerance", *params.XCacheTolerance, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Cache-Tolerance", headerParam17)
+		}
+
+		if params.XTargetSelector != nil {
+			var headerParam18 string
+
+			headerParam18, err = runtime.StyleParamWithOptions("simple", false, "X-Target-Selector", *params.XTargetSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Target-Selector", headerParam18)
+		}
+
+		if params.XWaitForSelector != nil {
+			var headerParam19 string
+
+			headerParam19, err = runtime.StyleParamWithOptions("simple", false, "X-Wait-For-Selector", *params.XWaitForSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Wait-For-Selector", headerParam19)
+		}
+
+		if params.XRemoveSelector != nil {
+			var headerParam20 string
+
+			headerParam20, err = runtime.StyleParamWithOptions("simple", false, "X-Remove-Selector", *params.XRemoveSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Remove-Selector", headerParam20)
+		}
+
+		if params.XKeepImgDataUrl != nil {
+			var headerParam21 string
+
+			headerParam21, err = runtime.StyleParamWithOptions("simple", false, "X-Keep-Img-Data-Url", *params.XKeepImgDataUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keep-Img-Data-Url", headerParam21)
+		}
+
+		if params.XKeepLinkDataUrl != nil {
+			var headerParam22 string
+
+			headerParam22, err = runtime.StyleParamWithOptions("simple", false, "X-Keep-Link-Data-Url", *params.XKeepLinkDataUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Keep-Link-Data-Url", headerParam22)
+		}
+
+		if params.XWithIframe != nil {
+			var headerParam23 string
+
+			headerParam23, err = runtime.StyleParamWithOptions("simple", false, "X-With-Iframe", *params.XWithIframe, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Iframe", headerParam23)
+		}
+
+		if params.XWithShadowDom != nil {
+			var headerParam24 string
+
+			headerParam24, err = runtime.StyleParamWithOptions("simple", false, "X-With-Shadow-Dom", *params.XWithShadowDom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-With-Shadow-Dom", headerParam24)
+		}
+
+		if params.XSkipCertVerification != nil {
+			var headerParam25 string
+
+			headerParam25, err = runtime.StyleParamWithOptions("simple", false, "X-Skip-Cert-Verification", *params.XSkipCertVerification, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Skip-Cert-Verification", headerParam25)
+		}
+
+		if params.XWebBotAuth != nil {
+			var headerParam26 string
+
+			headerParam26, err = runtime.StyleParamWithOptions("simple", false, "X-Web-Bot-Auth", *params.XWebBotAuth, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Web-Bot-Auth", headerParam26)
+		}
+
+		if params.XSetCookie != nil {
+			var headerParam27 string
+
+			headerParam27, err = runtime.StyleParamWithOptions("simple", false, "X-Set-Cookie", *params.XSetCookie, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Set-Cookie", headerParam27)
+		}
+
+		if params.XExportStorageState != nil {
+			var headerParam28 string
+
+			headerParam28, err = runtime.StyleParamWithOptions("simple", false, "X-Export-Storage-State", *params.XExportStorageState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Export-Storage-State", headerParam28)
+		}
+
+		if params.XProxyUrl != nil {
+			var headerParam29 string
+
+			headerParam29, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Url", *params.XProxyUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Proxy-Url", headerParam29)
+		}
+
+		if params.XProxyResources != nil {
+			var headerParam30 string
+
+			headerParam30, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy-Resources", *params.XProxyResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Proxy-Resources", headerParam30)
+		}
+
+		if params.XProxy != nil {
+			var headerParam31 string
+
+			headerParam31, err = runtime.StyleParamWithOptions("simple", false, "X-Proxy", *params.XProxy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Proxy", headerParam31)
+		}
+
+		if params.XUserAgent != nil {
+			var headerParam32 string
+
+			headerParam32, err = runtime.StyleParamWithOptions("simple", false, "X-User-Agent", *params.XUserAgent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-User-Agent", headerParam32)
+		}
+
+		if params.XEngine != nil {
+			var headerParam33 string
+
+			headerParam33, err = runtime.StyleParamWithOptions("simple", false, "X-Engine", *params.XEngine, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Engine", headerParam33)
+		}
+
+		if params.XTimeout != nil {
+			var headerParam34 string
+
+			headerParam34, err = runtime.StyleParamWithOptions("simple", false, "X-Timeout", *params.XTimeout, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Timeout", headerParam34)
+		}
+
+		if params.XLocale != nil {
+			var headerParam35 string
+
+			headerParam35, err = runtime.StyleParamWithOptions("simple", false, "X-Locale", *params.XLocale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Locale", headerParam35)
+		}
+
+		if params.XReferer != nil {
+			var headerParam36 string
+
+			headerParam36, err = runtime.StyleParamWithOptions("simple", false, "X-Referer", *params.XReferer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Referer", headerParam36)
+		}
+
+		if params.XTokenBudget != nil {
+			var headerParam37 string
+
+			headerParam37, err = runtime.StyleParamWithOptions("simple", false, "X-Token-Budget", *params.XTokenBudget, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Token-Budget", headerParam37)
+		}
+
+		if params.XAssertStatusCode != nil {
+			var headerParam38 string
+
+			headerParam38, err = runtime.StyleParamWithOptions("simple", false, "X-Assert-Status-Code", *params.XAssertStatusCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Assert-Status-Code", headerParam38)
+		}
+
+		if params.XRobotsTxt != nil {
+			var headerParam39 string
+
+			headerParam39, err = runtime.StyleParamWithOptions("simple", false, "X-Robots-Txt", *params.XRobotsTxt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Robots-Txt", headerParam39)
+		}
+
+		if params.DNT != nil {
+			var headerParam40 string
+
+			headerParam40, err = runtime.StyleParamWithOptions("simple", false, "DNT", *params.DNT, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("DNT", headerParam40)
+		}
+
+		if params.XRespondTiming != nil {
+			var headerParam41 string
+
+			headerParam41, err = runtime.StyleParamWithOptions("simple", false, "X-Respond-Timing", *params.XRespondTiming, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Respond-Timing", headerParam41)
+		}
+
+		if params.XMarkdownChunking != nil {
+			var headerParam42 string
+
+			headerParam42, err = runtime.StyleParamWithOptions("simple", false, "X-Markdown-Chunking", *params.XMarkdownChunking, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Markdown-Chunking", headerParam42)
+		}
+
+		if params.XMaxTokens != nil {
+			var headerParam43 string
+
+			headerParam43, err = runtime.StyleParamWithOptions("simple", false, "X-Max-Tokens", *params.XMaxTokens, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Max-Tokens", headerParam43)
+		}
+
+		if params.XMdHeadingStyle != nil {
+			var headerParam44 string
+
+			headerParam44, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Heading-Style", *params.XMdHeadingStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Heading-Style", headerParam44)
+		}
+
+		if params.XMdHr != nil {
+			var headerParam45 string
+
+			headerParam45, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Hr", *params.XMdHr, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Hr", headerParam45)
+		}
+
+		if params.XMdBulletListMarker != nil {
+			var headerParam46 string
+
+			headerParam46, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Bullet-List-Marker", *params.XMdBulletListMarker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Bullet-List-Marker", headerParam46)
+		}
+
+		if params.XMdEmDelimiter != nil {
+			var headerParam47 string
+
+			headerParam47, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Em-Delimiter", *params.XMdEmDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Em-Delimiter", headerParam47)
+		}
+
+		if params.XMdStrongDelimiter != nil {
+			var headerParam48 string
+
+			headerParam48, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Strong-Delimiter", *params.XMdStrongDelimiter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Strong-Delimiter", headerParam48)
+		}
+
+		if params.XMdLinkStyle != nil {
+			var headerParam49 string
+
+			headerParam49, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Style", *params.XMdLinkStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Link-Style", headerParam49)
+		}
+
+		if params.XMdLinkReferenceStyle != nil {
+			var headerParam50 string
+
+			headerParam50, err = runtime.StyleParamWithOptions("simple", false, "X-Md-Link-Reference-Style", *params.XMdLinkReferenceStyle, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Md-Link-Reference-Style", headerParam50)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewPostReadRequest calls the generic PostRead builder with application/json body
 func NewPostReadRequest(server string, params *PostReadParams, body PostReadJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -8140,621 +9383,6 @@ func NewGetTargetUrlRequest(server string, targetUrl string, params *GetTargetUr
 		return nil, err
 	}
 
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.PreloadUrl != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "preloadUrl", *params.PreloadUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.NoServiceWorker != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "noServiceWorker", *params.NoServiceWorker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Html != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "html", *params.Html, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Base != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "base", *params.Base, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Pdf != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pdf", *params.Pdf, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.File != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "file", *params.File, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Page != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.RespondWith != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "respondWith", *params.RespondWith, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.WithGeneratedAlt != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "withGeneratedAlt", *params.WithGeneratedAlt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.RetainImages != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "retainImages", *params.RetainImages, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.RetainMedia != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "retainMedia", *params.RetainMedia, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Preset != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "preset", *params.Preset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.RetainLinks != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "retainLinks", *params.RetainLinks, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.WithLinksSummary != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "withLinksSummary", *params.WithLinksSummary, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.WithImagesSummary != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "withImagesSummary", *params.WithImagesSummary, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.NoCache != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "noCache", *params.NoCache, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.RemoveOverlay != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "removeOverlay", *params.RemoveOverlay, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.DetachInvisibles != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "detachInvisibles", *params.DetachInvisibles, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.NoGfm != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "noGfm", *params.NoGfm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.CacheTolerance != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cacheTolerance", *params.CacheTolerance, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.TargetSelector != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "targetSelector", *params.TargetSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.WaitForSelector != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "waitForSelector", *params.WaitForSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.RemoveSelector != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "removeSelector", *params.RemoveSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.KeepImgDataUrl != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "keepImgDataUrl", *params.KeepImgDataUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.KeepLinkDataUrl != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "keepLinkDataUrl", *params.KeepLinkDataUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.WithIframe != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "withIframe", *params.WithIframe, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.WithShadowDom != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "withShadowDom", *params.WithShadowDom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.SkipCertVerification != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "skipCertVerification", *params.SkipCertVerification, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.WebBotAuth != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "webBotAuth", *params.WebBotAuth, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.SetCookies != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "setCookies", *params.SetCookies, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.ExportStorageState != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "exportStorageState", *params.ExportStorageState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.ProxyUrl != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "proxyUrl", *params.ProxyUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.ProxyResources != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "proxyResources", *params.ProxyResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Proxy != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "proxy", *params.Proxy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.UserAgent != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "userAgent", *params.UserAgent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Engine != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "engine", *params.Engine, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.InjectPageScript != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "injectPageScript", *params.InjectPageScript, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.InjectFrameScript != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "injectFrameScript", *params.InjectFrameScript, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Timeout != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "timeout", *params.Timeout, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Locale != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "locale", *params.Locale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Referer != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "referer", *params.Referer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.TokenBudget != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "tokenBudget", *params.TokenBudget, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.AssertStatusCode != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "assertStatusCode", *params.AssertStatusCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Instruction != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "instruction", *params.Instruction, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.JsonSchema != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "jsonSchema", *params.JsonSchema, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.RobotsTxt != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "robotsTxt", *params.RobotsTxt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.ZeroDataRetention != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "zeroDataRetention", *params.ZeroDataRetention, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.RespondTiming != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "respondTiming", *params.RespondTiming, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.MarkdownChunking != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "markdownChunking", *params.MarkdownChunking, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.MaxTokens != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "maxTokens", *params.MaxTokens, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
@@ -9374,621 +10002,6 @@ func NewPostTargetUrlRequestWithBody(server string, targetUrl string, params *Po
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.PreloadUrl != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "preloadUrl", *params.PreloadUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.NoServiceWorker != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "noServiceWorker", *params.NoServiceWorker, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Html != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "html", *params.Html, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Base != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "base", *params.Base, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Pdf != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "pdf", *params.Pdf, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.File != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "file", *params.File, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Page != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.RespondWith != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "respondWith", *params.RespondWith, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.WithGeneratedAlt != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "withGeneratedAlt", *params.WithGeneratedAlt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.RetainImages != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "retainImages", *params.RetainImages, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.RetainMedia != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "retainMedia", *params.RetainMedia, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Preset != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "preset", *params.Preset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.RetainLinks != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "retainLinks", *params.RetainLinks, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.WithLinksSummary != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "withLinksSummary", *params.WithLinksSummary, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.WithImagesSummary != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "withImagesSummary", *params.WithImagesSummary, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.NoCache != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "noCache", *params.NoCache, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.RemoveOverlay != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "removeOverlay", *params.RemoveOverlay, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.DetachInvisibles != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "detachInvisibles", *params.DetachInvisibles, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.NoGfm != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "noGfm", *params.NoGfm, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.CacheTolerance != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cacheTolerance", *params.CacheTolerance, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.TargetSelector != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "targetSelector", *params.TargetSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.WaitForSelector != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "waitForSelector", *params.WaitForSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.RemoveSelector != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "removeSelector", *params.RemoveSelector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.KeepImgDataUrl != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "keepImgDataUrl", *params.KeepImgDataUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.KeepLinkDataUrl != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "keepLinkDataUrl", *params.KeepLinkDataUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.WithIframe != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "withIframe", *params.WithIframe, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.WithShadowDom != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "withShadowDom", *params.WithShadowDom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.SkipCertVerification != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "skipCertVerification", *params.SkipCertVerification, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.WebBotAuth != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "webBotAuth", *params.WebBotAuth, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.SetCookies != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "setCookies", *params.SetCookies, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.ExportStorageState != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "exportStorageState", *params.ExportStorageState, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.ProxyUrl != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "proxyUrl", *params.ProxyUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.ProxyResources != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "proxyResources", *params.ProxyResources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Proxy != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "proxy", *params.Proxy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.UserAgent != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "userAgent", *params.UserAgent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Engine != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "engine", *params.Engine, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.InjectPageScript != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "injectPageScript", *params.InjectPageScript, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.InjectFrameScript != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "injectFrameScript", *params.InjectFrameScript, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Timeout != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "timeout", *params.Timeout, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Locale != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "locale", *params.Locale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Referer != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "referer", *params.Referer, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.TokenBudget != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "tokenBudget", *params.TokenBudget, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.AssertStatusCode != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "assertStatusCode", *params.AssertStatusCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Instruction != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "instruction", *params.Instruction, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.JsonSchema != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "jsonSchema", *params.JsonSchema, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.RobotsTxt != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "robotsTxt", *params.RobotsTxt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.ZeroDataRetention != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "zeroDataRetention", *params.ZeroDataRetention, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.RespondTiming != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "respondTiming", *params.RespondTiming, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.MarkdownChunking != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "markdownChunking", *params.MarkdownChunking, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.MaxTokens != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "maxTokens", *params.MaxTokens, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
@@ -11330,6 +11343,15 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /mcp/ (the `PostMcpSlash` operationId).
 	PostMcpSlashWithFormdataBodyWithResponse(ctx context.Context, body PostMcpSlashFormdataRequestBody, reqEditors ...RequestEditorFn) (*PostMcpSlashResponse, error)
 
+	// GetReadWithResponse readDedicatedEntrypoint
+	//
+	// Dedicated entrypoint for the read service.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /read (the `GetRead` operationId).
+	GetReadWithResponse(ctx context.Context, params *GetReadParams, reqEditors ...RequestEditorFn) (*GetReadResponse, error)
+
 	// PostReadWithBodyWithResponse readDedicatedEntrypoint
 	//
 	// Dedicated entrypoint for the read service.
@@ -11425,7 +11447,47 @@ type GetResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *Get200JSONResponseBody
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **FormattedPageDto** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data *FormattedPageDto0x30 `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *Get400JSONResponseBody
 	// JSON401 the response for an HTTP 401 `application/json` response
@@ -11437,23 +11499,63 @@ type GetResponse struct {
 	// JSON409 the response for an HTTP 409 `application/json` response
 	JSON409 *Get409JSONResponseBody
 	// JSON413 the response for an HTTP 413 `application/json` response
-	JSON413 *TargetFileTooLargeError0x33
+	JSON413 *TargetFileTooLargeError0x3c
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *Get422JSONResponseBody
 	// JSON429 the response for an HTTP 429 `application/json` response
-	JSON429 *RateLimitTriggeredError0x37
+	JSON429 *RateLimitTriggeredError0x40
 	// JSON451 the response for an HTTP 451 `application/json` response
-	JSON451 *HarmfulContentError0x38
+	JSON451 *HarmfulContentError0x41
 	// JSON500 the response for an HTTP 500 `application/json` response
-	JSON500 *DownstreamServiceError0x39
+	JSON500 *DownstreamServiceError0x42
 	// JSON501 the response for an HTTP 501 `application/json` response
-	JSON501 *ServiceFeatureNotConfiguredError0x3a
+	JSON501 *ServiceFeatureNotConfiguredError0x43
 	// JSON503 the response for an HTTP 503 `application/json` response
-	JSON503 *ServiceNodeResourceDrainError0x3b
+	JSON503 *ServiceNodeResourceDrainError0x44
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetResponse) GetJSON200() *Get200JSONResponseBody {
+func (r GetResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **FormattedPageDto** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data *FormattedPageDto0x30 `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
 	return r.JSON200
 }
 
@@ -11483,7 +11585,7 @@ func (r GetResponse) GetJSON409() *Get409JSONResponseBody {
 }
 
 // GetJSON413 returns the response for an HTTP 413 `application/json` response
-func (r GetResponse) GetJSON413() *TargetFileTooLargeError0x33 {
+func (r GetResponse) GetJSON413() *TargetFileTooLargeError0x3c {
 	return r.JSON413
 }
 
@@ -11493,27 +11595,27 @@ func (r GetResponse) GetJSON422() *Get422JSONResponseBody {
 }
 
 // GetJSON429 returns the response for an HTTP 429 `application/json` response
-func (r GetResponse) GetJSON429() *RateLimitTriggeredError0x37 {
+func (r GetResponse) GetJSON429() *RateLimitTriggeredError0x40 {
 	return r.JSON429
 }
 
 // GetJSON451 returns the response for an HTTP 451 `application/json` response
-func (r GetResponse) GetJSON451() *HarmfulContentError0x38 {
+func (r GetResponse) GetJSON451() *HarmfulContentError0x41 {
 	return r.JSON451
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r GetResponse) GetJSON500() *DownstreamServiceError0x39 {
+func (r GetResponse) GetJSON500() *DownstreamServiceError0x42 {
 	return r.JSON500
 }
 
 // GetJSON501 returns the response for an HTTP 501 `application/json` response
-func (r GetResponse) GetJSON501() *ServiceFeatureNotConfiguredError0x3a {
+func (r GetResponse) GetJSON501() *ServiceFeatureNotConfiguredError0x43 {
 	return r.JSON501
 }
 
 // GetJSON503 returns the response for an HTTP 503 `application/json` response
-func (r GetResponse) GetJSON503() *ServiceNodeResourceDrainError0x3b {
+func (r GetResponse) GetJSON503() *ServiceNodeResourceDrainError0x44 {
 	return r.JSON503
 }
 
@@ -11569,7 +11671,7 @@ type PostResponse struct {
 		// - Cast to: &lt; **FormattedPageDto** &gt;
 		//
 		// - Member of &lt;ReaderEnvelope&gt;
-		Data *FormattedPageDto0x44 `json:"data,omitempty"`
+		Data *FormattedPageDto0x30 `json:"data,omitempty"`
 
 		// Meta The metadata that the payload sometimes came with
 		//
@@ -11602,19 +11704,19 @@ type PostResponse struct {
 	// JSON409 the response for an HTTP 409 `application/json` response
 	JSON409 *Post409JSONResponseBody
 	// JSON413 the response for an HTTP 413 `application/json` response
-	JSON413 *TargetFileTooLargeError0x33
+	JSON413 *TargetFileTooLargeError0x3c
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *Post422JSONResponseBody
 	// JSON429 the response for an HTTP 429 `application/json` response
-	JSON429 *RateLimitTriggeredError0x37
+	JSON429 *RateLimitTriggeredError0x40
 	// JSON451 the response for an HTTP 451 `application/json` response
-	JSON451 *HarmfulContentError0x38
+	JSON451 *HarmfulContentError0x41
 	// JSON500 the response for an HTTP 500 `application/json` response
-	JSON500 *DownstreamServiceError0x39
+	JSON500 *DownstreamServiceError0x42
 	// JSON501 the response for an HTTP 501 `application/json` response
-	JSON501 *ServiceFeatureNotConfiguredError0x3a
+	JSON501 *ServiceFeatureNotConfiguredError0x43
 	// JSON503 the response for an HTTP 503 `application/json` response
-	JSON503 *ServiceNodeResourceDrainError0x3b
+	JSON503 *ServiceNodeResourceDrainError0x44
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -11637,7 +11739,7 @@ func (r PostResponse) GetJSON200() *struct {
 	// - Cast to: &lt; **FormattedPageDto** &gt;
 	//
 	// - Member of &lt;ReaderEnvelope&gt;
-	Data *FormattedPageDto0x44 `json:"data,omitempty"`
+	Data *FormattedPageDto0x30 `json:"data,omitempty"`
 
 	// Meta The metadata that the payload sometimes came with
 	//
@@ -11688,7 +11790,7 @@ func (r PostResponse) GetJSON409() *Post409JSONResponseBody {
 }
 
 // GetJSON413 returns the response for an HTTP 413 `application/json` response
-func (r PostResponse) GetJSON413() *TargetFileTooLargeError0x33 {
+func (r PostResponse) GetJSON413() *TargetFileTooLargeError0x3c {
 	return r.JSON413
 }
 
@@ -11698,27 +11800,27 @@ func (r PostResponse) GetJSON422() *Post422JSONResponseBody {
 }
 
 // GetJSON429 returns the response for an HTTP 429 `application/json` response
-func (r PostResponse) GetJSON429() *RateLimitTriggeredError0x37 {
+func (r PostResponse) GetJSON429() *RateLimitTriggeredError0x40 {
 	return r.JSON429
 }
 
 // GetJSON451 returns the response for an HTTP 451 `application/json` response
-func (r PostResponse) GetJSON451() *HarmfulContentError0x38 {
+func (r PostResponse) GetJSON451() *HarmfulContentError0x41 {
 	return r.JSON451
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r PostResponse) GetJSON500() *DownstreamServiceError0x39 {
+func (r PostResponse) GetJSON500() *DownstreamServiceError0x42 {
 	return r.JSON500
 }
 
 // GetJSON501 returns the response for an HTTP 501 `application/json` response
-func (r PostResponse) GetJSON501() *ServiceFeatureNotConfiguredError0x3a {
+func (r PostResponse) GetJSON501() *ServiceFeatureNotConfiguredError0x43 {
 	return r.JSON501
 }
 
 // GetJSON503 returns the response for an HTTP 503 `application/json` response
-func (r PostResponse) GetJSON503() *ServiceNodeResourceDrainError0x3b {
+func (r PostResponse) GetJSON503() *ServiceNodeResourceDrainError0x44 {
 	return r.JSON503
 }
 
@@ -16425,11 +16527,11 @@ type GetEphemeralEncodedFidResponse struct {
 		Status float64 `json:"status"`
 	}
 	// JSON401 the response for an HTTP 401 `application/json` response
-	JSON401 *AuthenticationRequiredError0x2c
+	JSON401 *AuthenticationRequiredError0x35
 	// JSON403 the response for an HTTP 403 `application/json` response
-	JSON403 *OperationNotAllowedError0x2f
+	JSON403 *OperationNotAllowedError0x38
 	// JSON404 the response for an HTTP 404 `application/json` response
-	JSON404 *ResourceNotFoundError0x46
+	JSON404 *ResourceNotFoundError0x45
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -16478,17 +16580,17 @@ func (r GetEphemeralEncodedFidResponse) GetJSON200() *struct {
 }
 
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r GetEphemeralEncodedFidResponse) GetJSON401() *AuthenticationRequiredError0x2c {
+func (r GetEphemeralEncodedFidResponse) GetJSON401() *AuthenticationRequiredError0x35 {
 	return r.JSON401
 }
 
 // GetJSON403 returns the response for an HTTP 403 `application/json` response
-func (r GetEphemeralEncodedFidResponse) GetJSON403() *OperationNotAllowedError0x2f {
+func (r GetEphemeralEncodedFidResponse) GetJSON403() *OperationNotAllowedError0x38 {
 	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r GetEphemeralEncodedFidResponse) GetJSON404() *ResourceNotFoundError0x46 {
+func (r GetEphemeralEncodedFidResponse) GetJSON404() *ResourceNotFoundError0x45 {
 	return r.JSON404
 }
 
@@ -16567,11 +16669,11 @@ type PostEphemeralEncodedFidResponse struct {
 		Status float64 `json:"status"`
 	}
 	// JSON401 the response for an HTTP 401 `application/json` response
-	JSON401 *AuthenticationRequiredError0x2c
+	JSON401 *AuthenticationRequiredError0x35
 	// JSON403 the response for an HTTP 403 `application/json` response
-	JSON403 *OperationNotAllowedError0x2f
+	JSON403 *OperationNotAllowedError0x38
 	// JSON404 the response for an HTTP 404 `application/json` response
-	JSON404 *ResourceNotFoundError0x46
+	JSON404 *ResourceNotFoundError0x45
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -16620,17 +16722,17 @@ func (r PostEphemeralEncodedFidResponse) GetJSON200() *struct {
 }
 
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r PostEphemeralEncodedFidResponse) GetJSON401() *AuthenticationRequiredError0x2c {
+func (r PostEphemeralEncodedFidResponse) GetJSON401() *AuthenticationRequiredError0x35 {
 	return r.JSON401
 }
 
 // GetJSON403 returns the response for an HTTP 403 `application/json` response
-func (r PostEphemeralEncodedFidResponse) GetJSON403() *OperationNotAllowedError0x2f {
+func (r PostEphemeralEncodedFidResponse) GetJSON403() *OperationNotAllowedError0x38 {
 	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r PostEphemeralEncodedFidResponse) GetJSON404() *ResourceNotFoundError0x46 {
+func (r PostEphemeralEncodedFidResponse) GetJSON404() *ResourceNotFoundError0x45 {
 	return r.JSON404
 }
 
@@ -17767,6 +17869,211 @@ func (r PostMcpSlashResponse) ContentType() string {
 	return ""
 }
 
+type GetReadResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Code [REQUIRED]
+		//
+		// Envelope code.
+		//
+		// Mirror of HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 200
+		Code float64 `json:"code"`
+
+		// Data The result payload you expect
+		//
+		// - Cast to: &lt; **FormattedPageDto** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Data *FormattedPageDto0x30 `json:"data,omitempty"`
+
+		// Meta The metadata that the payload sometimes came with
+		//
+		// - Cast to: &lt; **object** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		Meta interface{} `json:"meta,omitempty"`
+
+		// Status [REQUIRED]
+		//
+		// Envelope status.
+		//
+		// In extension to HTTP status code
+		//
+		// - Cast to: &lt; **number** &gt;
+		//
+		// - Member of &lt;ReaderEnvelope&gt;
+		//
+		// - Defaults to: 20000
+		Status float64 `json:"status"`
+	}
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *GetRead400JSONResponseBody
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *GetRead401JSONResponseBody
+	// JSON402 the response for an HTTP 402 `application/json` response
+	JSON402 *GetRead402JSONResponseBody
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *GetRead403JSONResponseBody
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *GetRead409JSONResponseBody
+	// JSON413 the response for an HTTP 413 `application/json` response
+	JSON413 *TargetFileTooLargeError0x3c
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *GetRead422JSONResponseBody
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *RateLimitTriggeredError0x40
+	// JSON451 the response for an HTTP 451 `application/json` response
+	JSON451 *HarmfulContentError0x41
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *DownstreamServiceError0x42
+	// JSON501 the response for an HTTP 501 `application/json` response
+	JSON501 *ServiceFeatureNotConfiguredError0x43
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *ServiceNodeResourceDrainError0x44
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetReadResponse) GetJSON200() *struct {
+	// Code [REQUIRED]
+	//
+	// Envelope code.
+	//
+	// Mirror of HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 200
+	Code float64 `json:"code"`
+
+	// Data The result payload you expect
+	//
+	// - Cast to: &lt; **FormattedPageDto** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Data *FormattedPageDto0x30 `json:"data,omitempty"`
+
+	// Meta The metadata that the payload sometimes came with
+	//
+	// - Cast to: &lt; **object** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	Meta interface{} `json:"meta,omitempty"`
+
+	// Status [REQUIRED]
+	//
+	// Envelope status.
+	//
+	// In extension to HTTP status code
+	//
+	// - Cast to: &lt; **number** &gt;
+	//
+	// - Member of &lt;ReaderEnvelope&gt;
+	//
+	// - Defaults to: 20000
+	Status float64 `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetReadResponse) GetJSON400() *GetRead400JSONResponseBody {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetReadResponse) GetJSON401() *GetRead401JSONResponseBody {
+	return r.JSON401
+}
+
+// GetJSON402 returns the response for an HTTP 402 `application/json` response
+func (r GetReadResponse) GetJSON402() *GetRead402JSONResponseBody {
+	return r.JSON402
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetReadResponse) GetJSON403() *GetRead403JSONResponseBody {
+	return r.JSON403
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r GetReadResponse) GetJSON409() *GetRead409JSONResponseBody {
+	return r.JSON409
+}
+
+// GetJSON413 returns the response for an HTTP 413 `application/json` response
+func (r GetReadResponse) GetJSON413() *TargetFileTooLargeError0x3c {
+	return r.JSON413
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r GetReadResponse) GetJSON422() *GetRead422JSONResponseBody {
+	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetReadResponse) GetJSON429() *RateLimitTriggeredError0x40 {
+	return r.JSON429
+}
+
+// GetJSON451 returns the response for an HTTP 451 `application/json` response
+func (r GetReadResponse) GetJSON451() *HarmfulContentError0x41 {
+	return r.JSON451
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetReadResponse) GetJSON500() *DownstreamServiceError0x42 {
+	return r.JSON500
+}
+
+// GetJSON501 returns the response for an HTTP 501 `application/json` response
+func (r GetReadResponse) GetJSON501() *ServiceFeatureNotConfiguredError0x43 {
+	return r.JSON501
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r GetReadResponse) GetJSON503() *ServiceNodeResourceDrainError0x44 {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r GetReadResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetReadResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetReadResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetReadResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type PostReadResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -17790,7 +18097,7 @@ type PostReadResponse struct {
 		// - Cast to: &lt; **FormattedPageDto** &gt;
 		//
 		// - Member of &lt;ReaderEnvelope&gt;
-		Data *FormattedPageDto0x44 `json:"data,omitempty"`
+		Data *FormattedPageDto0x30 `json:"data,omitempty"`
 
 		// Meta The metadata that the payload sometimes came with
 		//
@@ -17823,19 +18130,19 @@ type PostReadResponse struct {
 	// JSON409 the response for an HTTP 409 `application/json` response
 	JSON409 *PostRead409JSONResponseBody
 	// JSON413 the response for an HTTP 413 `application/json` response
-	JSON413 *TargetFileTooLargeError0x33
+	JSON413 *TargetFileTooLargeError0x3c
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *PostRead422JSONResponseBody
 	// JSON429 the response for an HTTP 429 `application/json` response
-	JSON429 *RateLimitTriggeredError0x37
+	JSON429 *RateLimitTriggeredError0x40
 	// JSON451 the response for an HTTP 451 `application/json` response
-	JSON451 *HarmfulContentError0x38
+	JSON451 *HarmfulContentError0x41
 	// JSON500 the response for an HTTP 500 `application/json` response
-	JSON500 *DownstreamServiceError0x39
+	JSON500 *DownstreamServiceError0x42
 	// JSON501 the response for an HTTP 501 `application/json` response
-	JSON501 *ServiceFeatureNotConfiguredError0x3a
+	JSON501 *ServiceFeatureNotConfiguredError0x43
 	// JSON503 the response for an HTTP 503 `application/json` response
-	JSON503 *ServiceNodeResourceDrainError0x3b
+	JSON503 *ServiceNodeResourceDrainError0x44
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -17858,7 +18165,7 @@ func (r PostReadResponse) GetJSON200() *struct {
 	// - Cast to: &lt; **FormattedPageDto** &gt;
 	//
 	// - Member of &lt;ReaderEnvelope&gt;
-	Data *FormattedPageDto0x44 `json:"data,omitempty"`
+	Data *FormattedPageDto0x30 `json:"data,omitempty"`
 
 	// Meta The metadata that the payload sometimes came with
 	//
@@ -17909,7 +18216,7 @@ func (r PostReadResponse) GetJSON409() *PostRead409JSONResponseBody {
 }
 
 // GetJSON413 returns the response for an HTTP 413 `application/json` response
-func (r PostReadResponse) GetJSON413() *TargetFileTooLargeError0x33 {
+func (r PostReadResponse) GetJSON413() *TargetFileTooLargeError0x3c {
 	return r.JSON413
 }
 
@@ -17919,27 +18226,27 @@ func (r PostReadResponse) GetJSON422() *PostRead422JSONResponseBody {
 }
 
 // GetJSON429 returns the response for an HTTP 429 `application/json` response
-func (r PostReadResponse) GetJSON429() *RateLimitTriggeredError0x37 {
+func (r PostReadResponse) GetJSON429() *RateLimitTriggeredError0x40 {
 	return r.JSON429
 }
 
 // GetJSON451 returns the response for an HTTP 451 `application/json` response
-func (r PostReadResponse) GetJSON451() *HarmfulContentError0x38 {
+func (r PostReadResponse) GetJSON451() *HarmfulContentError0x41 {
 	return r.JSON451
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r PostReadResponse) GetJSON500() *DownstreamServiceError0x39 {
+func (r PostReadResponse) GetJSON500() *DownstreamServiceError0x42 {
 	return r.JSON500
 }
 
 // GetJSON501 returns the response for an HTTP 501 `application/json` response
-func (r PostReadResponse) GetJSON501() *ServiceFeatureNotConfiguredError0x3a {
+func (r PostReadResponse) GetJSON501() *ServiceFeatureNotConfiguredError0x43 {
 	return r.JSON501
 }
 
 // GetJSON503 returns the response for an HTTP 503 `application/json` response
-func (r PostReadResponse) GetJSON503() *ServiceNodeResourceDrainError0x3b {
+func (r PostReadResponse) GetJSON503() *ServiceNodeResourceDrainError0x44 {
 	return r.JSON503
 }
 
@@ -18097,7 +18404,7 @@ type GetTargetUrlResponse struct {
 		// - Cast to: &lt; **FormattedPageDto** &gt;
 		//
 		// - Member of &lt;ReaderEnvelope&gt;
-		Data *FormattedPageDto0x44 `json:"data,omitempty"`
+		Data *FormattedPageDto0x30 `json:"data,omitempty"`
 
 		// Meta The metadata that the payload sometimes came with
 		//
@@ -18130,19 +18437,19 @@ type GetTargetUrlResponse struct {
 	// JSON409 the response for an HTTP 409 `application/json` response
 	JSON409 *GetTargetUrl409JSONResponseBody
 	// JSON413 the response for an HTTP 413 `application/json` response
-	JSON413 *TargetFileTooLargeError0x33
+	JSON413 *TargetFileTooLargeError0x3c
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *GetTargetUrl422JSONResponseBody
 	// JSON429 the response for an HTTP 429 `application/json` response
-	JSON429 *RateLimitTriggeredError0x37
+	JSON429 *RateLimitTriggeredError0x40
 	// JSON451 the response for an HTTP 451 `application/json` response
-	JSON451 *HarmfulContentError0x38
+	JSON451 *HarmfulContentError0x41
 	// JSON500 the response for an HTTP 500 `application/json` response
-	JSON500 *DownstreamServiceError0x39
+	JSON500 *DownstreamServiceError0x42
 	// JSON501 the response for an HTTP 501 `application/json` response
-	JSON501 *ServiceFeatureNotConfiguredError0x3a
+	JSON501 *ServiceFeatureNotConfiguredError0x43
 	// JSON503 the response for an HTTP 503 `application/json` response
-	JSON503 *ServiceNodeResourceDrainError0x3b
+	JSON503 *ServiceNodeResourceDrainError0x44
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -18165,7 +18472,7 @@ func (r GetTargetUrlResponse) GetJSON200() *struct {
 	// - Cast to: &lt; **FormattedPageDto** &gt;
 	//
 	// - Member of &lt;ReaderEnvelope&gt;
-	Data *FormattedPageDto0x44 `json:"data,omitempty"`
+	Data *FormattedPageDto0x30 `json:"data,omitempty"`
 
 	// Meta The metadata that the payload sometimes came with
 	//
@@ -18216,7 +18523,7 @@ func (r GetTargetUrlResponse) GetJSON409() *GetTargetUrl409JSONResponseBody {
 }
 
 // GetJSON413 returns the response for an HTTP 413 `application/json` response
-func (r GetTargetUrlResponse) GetJSON413() *TargetFileTooLargeError0x33 {
+func (r GetTargetUrlResponse) GetJSON413() *TargetFileTooLargeError0x3c {
 	return r.JSON413
 }
 
@@ -18226,27 +18533,27 @@ func (r GetTargetUrlResponse) GetJSON422() *GetTargetUrl422JSONResponseBody {
 }
 
 // GetJSON429 returns the response for an HTTP 429 `application/json` response
-func (r GetTargetUrlResponse) GetJSON429() *RateLimitTriggeredError0x37 {
+func (r GetTargetUrlResponse) GetJSON429() *RateLimitTriggeredError0x40 {
 	return r.JSON429
 }
 
 // GetJSON451 returns the response for an HTTP 451 `application/json` response
-func (r GetTargetUrlResponse) GetJSON451() *HarmfulContentError0x38 {
+func (r GetTargetUrlResponse) GetJSON451() *HarmfulContentError0x41 {
 	return r.JSON451
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r GetTargetUrlResponse) GetJSON500() *DownstreamServiceError0x39 {
+func (r GetTargetUrlResponse) GetJSON500() *DownstreamServiceError0x42 {
 	return r.JSON500
 }
 
 // GetJSON501 returns the response for an HTTP 501 `application/json` response
-func (r GetTargetUrlResponse) GetJSON501() *ServiceFeatureNotConfiguredError0x3a {
+func (r GetTargetUrlResponse) GetJSON501() *ServiceFeatureNotConfiguredError0x43 {
 	return r.JSON501
 }
 
 // GetJSON503 returns the response for an HTTP 503 `application/json` response
-func (r GetTargetUrlResponse) GetJSON503() *ServiceNodeResourceDrainError0x3b {
+func (r GetTargetUrlResponse) GetJSON503() *ServiceNodeResourceDrainError0x44 {
 	return r.JSON503
 }
 
@@ -18302,7 +18609,7 @@ type PostTargetUrlResponse struct {
 		// - Cast to: &lt; **FormattedPageDto** &gt;
 		//
 		// - Member of &lt;ReaderEnvelope&gt;
-		Data *FormattedPageDto0x44 `json:"data,omitempty"`
+		Data *FormattedPageDto0x30 `json:"data,omitempty"`
 
 		// Meta The metadata that the payload sometimes came with
 		//
@@ -18335,19 +18642,19 @@ type PostTargetUrlResponse struct {
 	// JSON409 the response for an HTTP 409 `application/json` response
 	JSON409 *PostTargetUrl409JSONResponseBody
 	// JSON413 the response for an HTTP 413 `application/json` response
-	JSON413 *TargetFileTooLargeError0x33
+	JSON413 *TargetFileTooLargeError0x3c
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *PostTargetUrl422JSONResponseBody
 	// JSON429 the response for an HTTP 429 `application/json` response
-	JSON429 *RateLimitTriggeredError0x37
+	JSON429 *RateLimitTriggeredError0x40
 	// JSON451 the response for an HTTP 451 `application/json` response
-	JSON451 *HarmfulContentError0x38
+	JSON451 *HarmfulContentError0x41
 	// JSON500 the response for an HTTP 500 `application/json` response
-	JSON500 *DownstreamServiceError0x39
+	JSON500 *DownstreamServiceError0x42
 	// JSON501 the response for an HTTP 501 `application/json` response
-	JSON501 *ServiceFeatureNotConfiguredError0x3a
+	JSON501 *ServiceFeatureNotConfiguredError0x43
 	// JSON503 the response for an HTTP 503 `application/json` response
-	JSON503 *ServiceNodeResourceDrainError0x3b
+	JSON503 *ServiceNodeResourceDrainError0x44
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -18370,7 +18677,7 @@ func (r PostTargetUrlResponse) GetJSON200() *struct {
 	// - Cast to: &lt; **FormattedPageDto** &gt;
 	//
 	// - Member of &lt;ReaderEnvelope&gt;
-	Data *FormattedPageDto0x44 `json:"data,omitempty"`
+	Data *FormattedPageDto0x30 `json:"data,omitempty"`
 
 	// Meta The metadata that the payload sometimes came with
 	//
@@ -18421,7 +18728,7 @@ func (r PostTargetUrlResponse) GetJSON409() *PostTargetUrl409JSONResponseBody {
 }
 
 // GetJSON413 returns the response for an HTTP 413 `application/json` response
-func (r PostTargetUrlResponse) GetJSON413() *TargetFileTooLargeError0x33 {
+func (r PostTargetUrlResponse) GetJSON413() *TargetFileTooLargeError0x3c {
 	return r.JSON413
 }
 
@@ -18431,27 +18738,27 @@ func (r PostTargetUrlResponse) GetJSON422() *PostTargetUrl422JSONResponseBody {
 }
 
 // GetJSON429 returns the response for an HTTP 429 `application/json` response
-func (r PostTargetUrlResponse) GetJSON429() *RateLimitTriggeredError0x37 {
+func (r PostTargetUrlResponse) GetJSON429() *RateLimitTriggeredError0x40 {
 	return r.JSON429
 }
 
 // GetJSON451 returns the response for an HTTP 451 `application/json` response
-func (r PostTargetUrlResponse) GetJSON451() *HarmfulContentError0x38 {
+func (r PostTargetUrlResponse) GetJSON451() *HarmfulContentError0x41 {
 	return r.JSON451
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r PostTargetUrlResponse) GetJSON500() *DownstreamServiceError0x39 {
+func (r PostTargetUrlResponse) GetJSON500() *DownstreamServiceError0x42 {
 	return r.JSON500
 }
 
 // GetJSON501 returns the response for an HTTP 501 `application/json` response
-func (r PostTargetUrlResponse) GetJSON501() *ServiceFeatureNotConfiguredError0x3a {
+func (r PostTargetUrlResponse) GetJSON501() *ServiceFeatureNotConfiguredError0x43 {
 	return r.JSON501
 }
 
 // GetJSON503 returns the response for an HTTP 503 `application/json` response
-func (r PostTargetUrlResponse) GetJSON503() *ServiceNodeResourceDrainError0x3b {
+func (r PostTargetUrlResponse) GetJSON503() *ServiceNodeResourceDrainError0x44 {
 	return r.JSON503
 }
 
@@ -19684,6 +19991,21 @@ func (c *ClientWithResponses) PostMcpSlashWithFormdataBodyWithResponse(ctx conte
 	return ParsePostMcpSlashResponse(rsp)
 }
 
+// GetReadWithResponse readDedicatedEntrypoint
+//
+// Dedicated entrypoint for the read service.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /read (the `GetRead` operationId).
+func (c *ClientWithResponses) GetReadWithResponse(ctx context.Context, params *GetReadParams, reqEditors ...RequestEditorFn) (*GetReadResponse, error) {
+	rsp, err := c.GetRead(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetReadResponse(rsp)
+}
+
 // PostReadWithBodyWithResponse readDedicatedEntrypoint
 //
 // Dedicated entrypoint for the read service.
@@ -19849,7 +20171,47 @@ func ParseGetResponse(rsp *http.Response) (*GetResponse, error) {
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest Get200JSONResponseBody
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **FormattedPageDto** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data *FormattedPageDto0x30 `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -19891,7 +20253,7 @@ func ParseGetResponse(rsp *http.Response) (*GetResponse, error) {
 		response.JSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
-		var dest TargetFileTooLargeError0x33
+		var dest TargetFileTooLargeError0x3c
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -19905,39 +20267,42 @@ func ParseGetResponse(rsp *http.Response) (*GetResponse, error) {
 		response.JSON422 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest RateLimitTriggeredError0x37
+		var dest RateLimitTriggeredError0x40
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON429 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 451:
-		var dest HarmfulContentError0x38
+		var dest HarmfulContentError0x41
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON451 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest DownstreamServiceError0x39
+		var dest DownstreamServiceError0x42
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON500 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 501:
-		var dest ServiceFeatureNotConfiguredError0x3a
+		var dest ServiceFeatureNotConfiguredError0x43
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON501 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
-		var dest ServiceNodeResourceDrainError0x3b
+		var dest ServiceNodeResourceDrainError0x44
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON503 = &dest
+
+	case rsp.StatusCode == 200:
+		// Content-type (text/plain; charset=utf-8) unsupported
 
 	}
 
@@ -19978,7 +20343,7 @@ func ParsePostResponse(rsp *http.Response) (*PostResponse, error) {
 			// - Cast to: &lt; **FormattedPageDto** &gt;
 			//
 			// - Member of &lt;ReaderEnvelope&gt;
-			Data *FormattedPageDto0x44 `json:"data,omitempty"`
+			Data *FormattedPageDto0x30 `json:"data,omitempty"`
 
 			// Meta The metadata that the payload sometimes came with
 			//
@@ -20041,7 +20406,7 @@ func ParsePostResponse(rsp *http.Response) (*PostResponse, error) {
 		response.JSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
-		var dest TargetFileTooLargeError0x33
+		var dest TargetFileTooLargeError0x3c
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -20055,35 +20420,35 @@ func ParsePostResponse(rsp *http.Response) (*PostResponse, error) {
 		response.JSON422 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest RateLimitTriggeredError0x37
+		var dest RateLimitTriggeredError0x40
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON429 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 451:
-		var dest HarmfulContentError0x38
+		var dest HarmfulContentError0x41
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON451 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest DownstreamServiceError0x39
+		var dest DownstreamServiceError0x42
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON500 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 501:
-		var dest ServiceFeatureNotConfiguredError0x3a
+		var dest ServiceFeatureNotConfiguredError0x43
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON501 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
-		var dest ServiceNodeResourceDrainError0x3b
+		var dest ServiceNodeResourceDrainError0x44
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -22663,21 +23028,21 @@ func ParseGetEphemeralEncodedFidResponse(rsp *http.Response) (*GetEphemeralEncod
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest AuthenticationRequiredError0x2c
+		var dest AuthenticationRequiredError0x35
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON401 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest OperationNotAllowedError0x2f
+		var dest OperationNotAllowedError0x38
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest ResourceNotFoundError0x46
+		var dest ResourceNotFoundError0x45
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -22750,21 +23115,21 @@ func ParsePostEphemeralEncodedFidResponse(rsp *http.Response) (*PostEphemeralEnc
 		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest AuthenticationRequiredError0x2c
+		var dest AuthenticationRequiredError0x35
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON401 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest OperationNotAllowedError0x2f
+		var dest OperationNotAllowedError0x38
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest ResourceNotFoundError0x46
+		var dest ResourceNotFoundError0x45
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -23367,6 +23732,159 @@ func ParsePostMcpSlashResponse(rsp *http.Response) (*PostMcpSlashResponse, error
 	return response, nil
 }
 
+// ParseGetReadResponse parses an HTTP response from a GetReadWithResponse call
+func ParseGetReadResponse(rsp *http.Response) (*GetReadResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetReadResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Code [REQUIRED]
+			//
+			// Envelope code.
+			//
+			// Mirror of HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 200
+			Code float64 `json:"code"`
+
+			// Data The result payload you expect
+			//
+			// - Cast to: &lt; **FormattedPageDto** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Data *FormattedPageDto0x30 `json:"data,omitempty"`
+
+			// Meta The metadata that the payload sometimes came with
+			//
+			// - Cast to: &lt; **object** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			Meta interface{} `json:"meta,omitempty"`
+
+			// Status [REQUIRED]
+			//
+			// Envelope status.
+			//
+			// In extension to HTTP status code
+			//
+			// - Cast to: &lt; **number** &gt;
+			//
+			// - Member of &lt;ReaderEnvelope&gt;
+			//
+			// - Defaults to: 20000
+			Status float64 `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest GetRead400JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest GetRead401JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest GetRead402JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest GetRead403JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest GetRead409JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest TargetFileTooLargeError0x3c
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest GetRead422JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest RateLimitTriggeredError0x40
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 451:
+		var dest HarmfulContentError0x41
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON451 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest DownstreamServiceError0x42
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 501:
+		var dest ServiceFeatureNotConfiguredError0x43
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON501 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ServiceNodeResourceDrainError0x44
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	case rsp.StatusCode == 200:
+		// Content-type (text/plain; charset=utf-8) unsupported
+
+	}
+
+	return response, nil
+}
+
 // ParsePostReadResponse parses an HTTP response from a PostReadWithResponse call
 func ParsePostReadResponse(rsp *http.Response) (*PostReadResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -23401,7 +23919,7 @@ func ParsePostReadResponse(rsp *http.Response) (*PostReadResponse, error) {
 			// - Cast to: &lt; **FormattedPageDto** &gt;
 			//
 			// - Member of &lt;ReaderEnvelope&gt;
-			Data *FormattedPageDto0x44 `json:"data,omitempty"`
+			Data *FormattedPageDto0x30 `json:"data,omitempty"`
 
 			// Meta The metadata that the payload sometimes came with
 			//
@@ -23464,7 +23982,7 @@ func ParsePostReadResponse(rsp *http.Response) (*PostReadResponse, error) {
 		response.JSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
-		var dest TargetFileTooLargeError0x33
+		var dest TargetFileTooLargeError0x3c
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -23478,35 +23996,35 @@ func ParsePostReadResponse(rsp *http.Response) (*PostReadResponse, error) {
 		response.JSON422 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest RateLimitTriggeredError0x37
+		var dest RateLimitTriggeredError0x40
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON429 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 451:
-		var dest HarmfulContentError0x38
+		var dest HarmfulContentError0x41
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON451 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest DownstreamServiceError0x39
+		var dest DownstreamServiceError0x42
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON500 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 501:
-		var dest ServiceFeatureNotConfiguredError0x3a
+		var dest ServiceFeatureNotConfiguredError0x43
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON501 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
-		var dest ServiceNodeResourceDrainError0x3b
+		var dest ServiceNodeResourceDrainError0x44
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -23602,7 +24120,7 @@ func ParseGetTargetUrlResponse(rsp *http.Response) (*GetTargetUrlResponse, error
 			// - Cast to: &lt; **FormattedPageDto** &gt;
 			//
 			// - Member of &lt;ReaderEnvelope&gt;
-			Data *FormattedPageDto0x44 `json:"data,omitempty"`
+			Data *FormattedPageDto0x30 `json:"data,omitempty"`
 
 			// Meta The metadata that the payload sometimes came with
 			//
@@ -23665,7 +24183,7 @@ func ParseGetTargetUrlResponse(rsp *http.Response) (*GetTargetUrlResponse, error
 		response.JSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
-		var dest TargetFileTooLargeError0x33
+		var dest TargetFileTooLargeError0x3c
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -23679,35 +24197,35 @@ func ParseGetTargetUrlResponse(rsp *http.Response) (*GetTargetUrlResponse, error
 		response.JSON422 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest RateLimitTriggeredError0x37
+		var dest RateLimitTriggeredError0x40
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON429 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 451:
-		var dest HarmfulContentError0x38
+		var dest HarmfulContentError0x41
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON451 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest DownstreamServiceError0x39
+		var dest DownstreamServiceError0x42
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON500 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 501:
-		var dest ServiceFeatureNotConfiguredError0x3a
+		var dest ServiceFeatureNotConfiguredError0x43
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON501 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
-		var dest ServiceNodeResourceDrainError0x3b
+		var dest ServiceNodeResourceDrainError0x44
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -23755,7 +24273,7 @@ func ParsePostTargetUrlResponse(rsp *http.Response) (*PostTargetUrlResponse, err
 			// - Cast to: &lt; **FormattedPageDto** &gt;
 			//
 			// - Member of &lt;ReaderEnvelope&gt;
-			Data *FormattedPageDto0x44 `json:"data,omitempty"`
+			Data *FormattedPageDto0x30 `json:"data,omitempty"`
 
 			// Meta The metadata that the payload sometimes came with
 			//
@@ -23818,7 +24336,7 @@ func ParsePostTargetUrlResponse(rsp *http.Response) (*PostTargetUrlResponse, err
 		response.JSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
-		var dest TargetFileTooLargeError0x33
+		var dest TargetFileTooLargeError0x3c
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -23832,35 +24350,35 @@ func ParsePostTargetUrlResponse(rsp *http.Response) (*PostTargetUrlResponse, err
 		response.JSON422 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest RateLimitTriggeredError0x37
+		var dest RateLimitTriggeredError0x40
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON429 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 451:
-		var dest HarmfulContentError0x38
+		var dest HarmfulContentError0x41
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON451 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest DownstreamServiceError0x39
+		var dest DownstreamServiceError0x42
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON500 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 501:
-		var dest ServiceFeatureNotConfiguredError0x3a
+		var dest ServiceFeatureNotConfiguredError0x43
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON501 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
-		var dest ServiceNodeResourceDrainError0x3b
+		var dest ServiceNodeResourceDrainError0x44
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

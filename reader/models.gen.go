@@ -474,8 +474,8 @@ func (e Enum0x27) Valid() bool {
 	}
 }
 
-// AbuseAlleviationError0x30 defines model for AbuseAlleviationError@0x30.
-type AbuseAlleviationError0x30 struct {
+// AbuseAlleviationError0x39 defines model for AbuseAlleviationError@0x39.
+type AbuseAlleviationError0x39 struct {
 	// Code [REQUIRED]
 	//
 	// Expect HTTP response codes
@@ -512,17 +512,17 @@ type AbuseAlleviationError0x30 struct {
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
-// Arraystring0x3d defines model for Array<string>@0x3d.
-type Arraystring0x3d = []string
+// Arraystring0x29 defines model for Array<string>@0x29.
+type Arraystring0x29 = []string
 
-// Arraystring0x3f defines model for Array<string>@0x3f.
-type Arraystring0x3f = []string
+// Arraystring0x2b defines model for Array<string>@0x2b.
+type Arraystring0x2b = []string
 
-// Arraystring0x41 defines model for Array<string>@0x41.
-type Arraystring0x41 = []string
+// Arraystring0x2d defines model for Array<string>@0x2d.
+type Arraystring0x2d = []string
 
-// AssertionFailureError0x36 defines model for AssertionFailureError@0x36.
-type AssertionFailureError0x36 struct {
+// AssertionFailureError0x3f defines model for AssertionFailureError@0x3f.
+type AssertionFailureError0x3f struct {
 	// Code [REQUIRED]
 	//
 	// Expect HTTP response codes
@@ -559,8 +559,8 @@ type AssertionFailureError0x36 struct {
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
-// AuthenticationFailedError0x2b defines model for AuthenticationFailedError@0x2b.
-type AuthenticationFailedError0x2b struct {
+// AuthenticationFailedError0x34 defines model for AuthenticationFailedError@0x34.
+type AuthenticationFailedError0x34 struct {
 	// Code [REQUIRED]
 	//
 	// Expect HTTP response codes
@@ -597,8 +597,8 @@ type AuthenticationFailedError0x2b struct {
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
-// AuthenticationRequiredError0x2c defines model for AuthenticationRequiredError@0x2c.
-type AuthenticationRequiredError0x2c struct {
+// AuthenticationRequiredError0x35 defines model for AuthenticationRequiredError@0x35.
+type AuthenticationRequiredError0x35 struct {
 	// Code [REQUIRED]
 	//
 	// Expect HTTP response codes
@@ -635,8 +635,8 @@ type AuthenticationRequiredError0x2c struct {
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
-// BudgetExceededError0x32 defines model for BudgetExceededError@0x32.
-type BudgetExceededError0x32 struct {
+// BudgetExceededError0x3b defines model for BudgetExceededError@0x3b.
+type BudgetExceededError0x3b struct {
 	// Code [REQUIRED]
 	//
 	// Expect HTTP response codes
@@ -1036,22 +1036,34 @@ type CrawlerOptions0x28 struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	RespondTiming *Enum0x26 `json:"respondTiming,omitempty"`
 
-	// RespondWith Specifies the (non-default) form of the crawled data you prefer.
+	// RespondWith Specifies the form(s) of the crawled data you prefer. Case-insensitive.
 	//
 	// Supported formats:
-	// - markdown
-	// - html
-	// - text
-	// - pageshot
-	// - screenshot
-	// - content
-	// - frontmatter
-	// - any combination of the above
-	// - vlm
-	// - jina-ocr-v1
-	// - jina-ocr
-	// - readerlm-v2
+	// - `content`: Markdown of the main content, extracted by Readability when it does a good job, otherwise of the full page
+	// - `markdown`: Markdown of the full page, skipping main content extraction
+	// - `html`: Raw HTML of the page (`document.documentElement.outerHTML`)
+	// - `text`: Plain text of the page (`document.body.innerText`)
+	// - `screenshot`: URL of a screenshot of the first screen; alone, redirects to the image
+	// - `pageshot`: URL of a full-page screenshot; alone, redirects to the image
+	// - `frontmatter`: Prepends a YAML front matter header of page metadata; alone, the same as `content+frontmatter`
+	// - `readability`: Markdown of the content extracted by Readability, without fallback
+	// - `webxtract`: Markdown of the content extracted by webxtract
+	// - `readerlm-v2`: Markdown converted from HTML by ReaderLM v2
+	// - `vlm`: Markdown transcribed from the page screenshot or document page images by a vision language model
+	// - `jina-ocr-v1`: Markdown transcribed from the page screenshot or document page images by Jina OCR v1
+	// - `jina-ocr`: Alias of `jina-ocr-v1`
+	// - `doclayout`: Markdown assembled from document layout analysis of the page screenshot or document page images; add an OCR format (e.g. `+jina-ocr-v1`) to OCR the text blocks
+	// - `pp-doclayout`: Alias of `doclayout`
+	// - `pp-doclayoutv3`: Alias of `doclayout`
 	//
+	// Formats can be combined with `+`, e.g.:
+	// - `markdown+frontmatter`: plain-text response, markdown with a YAML front matter header
+	// - `markdown+html+screenshot`: markdown, raw HTML and a screenshot URL in one response
+	// - `doclayout+jina-ocr-v1`: layout analysis, with the text blocks OCRed
+	//
+	// Combining more than one format (`frontmatter` and layout analysis aside) yields one field per format, so it requires `Accept: application/json` or `Accept: text/event-stream`; in plain-text mode it is rejected with 400.
+	//
+	// Language model formats (`vlm`, `jina-ocr-v1`, `jina-ocr`, `readerlm-v2`) cannot be combined with `content` or `markdown`.
 	//
 	// Default: content
 	//
@@ -1224,7 +1236,7 @@ type CrawlerOptions0x28 struct {
 
 	// WithGeneratedAlt Enable automatic alt-text generating for images without an meaningful alt-text.
 	//
-	// Note: Does not work when `X-Respond-With` is specified
+	// Takes effect only with formats rendered to markdown from HTML: `content`, `markdown`, `readability`, `webxtract`, `frontmatter`. Ignored by `html`, `text`, screenshots, and language model or layout formats.
 	//
 	// - Cast to: &lt; **PseudoBoolean** &gt;
 	//
@@ -1348,21 +1360,34 @@ type CrawlerOptions0x28_Pdf struct {
 // CrawlerOptions0x28RespondWith1 defines model for CrawlerOptions0x28.RespondWith.1.
 type CrawlerOptions0x28RespondWith1 = string
 
-// CrawlerOptions0x28_RespondWith Specifies the (non-default) form of the crawled data you prefer.
+// CrawlerOptions0x28_RespondWith Specifies the form(s) of the crawled data you prefer. Case-insensitive.
 //
 // Supported formats:
-// - markdown
-// - html
-// - text
-// - pageshot
-// - screenshot
-// - content
-// - frontmatter
-// - any combination of the above
-// - vlm
-// - jina-ocr-v1
-// - jina-ocr
-// - readerlm-v2
+// - `content`: Markdown of the main content, extracted by Readability when it does a good job, otherwise of the full page
+// - `markdown`: Markdown of the full page, skipping main content extraction
+// - `html`: Raw HTML of the page (`document.documentElement.outerHTML`)
+// - `text`: Plain text of the page (`document.body.innerText`)
+// - `screenshot`: URL of a screenshot of the first screen; alone, redirects to the image
+// - `pageshot`: URL of a full-page screenshot; alone, redirects to the image
+// - `frontmatter`: Prepends a YAML front matter header of page metadata; alone, the same as `content+frontmatter`
+// - `readability`: Markdown of the content extracted by Readability, without fallback
+// - `webxtract`: Markdown of the content extracted by webxtract
+// - `readerlm-v2`: Markdown converted from HTML by ReaderLM v2
+// - `vlm`: Markdown transcribed from the page screenshot or document page images by a vision language model
+// - `jina-ocr-v1`: Markdown transcribed from the page screenshot or document page images by Jina OCR v1
+// - `jina-ocr`: Alias of `jina-ocr-v1`
+// - `doclayout`: Markdown assembled from document layout analysis of the page screenshot or document page images; add an OCR format (e.g. `+jina-ocr-v1`) to OCR the text blocks
+// - `pp-doclayout`: Alias of `doclayout`
+// - `pp-doclayoutv3`: Alias of `doclayout`
+//
+// Formats can be combined with `+`, e.g.:
+// - `markdown+frontmatter`: plain-text response, markdown with a YAML front matter header
+// - `markdown+html+screenshot`: markdown, raw HTML and a screenshot URL in one response
+// - `doclayout+jina-ocr-v1`: layout analysis, with the text blocks OCRed
+//
+// Combining more than one format (`frontmatter` and layout analysis aside) yields one field per format, so it requires `Accept: application/json` or `Accept: text/event-stream`; in plain-text mode it is rejected with 400.
+//
+// Language model formats (`vlm`, `jina-ocr-v1`, `jina-ocr`, `readerlm-v2`) cannot be combined with `content` or `markdown`.
 //
 // Default: content
 //
@@ -1431,707 +1456,8 @@ type CrawlerOptions0x28_WithLinksSummary struct {
 	union json.RawMessage
 }
 
-// CrawlerOptionsHeaderOnly0x3c defines model for CrawlerOptionsHeaderOnly@0x3c.
-type CrawlerOptionsHeaderOnly0x3c struct {
-	// AssertStatusCode Assert the HTTP status code of the crawled page. If the actual status code does not match the asserted one, the request is rejected with 422 Unprocessable Entity.
-	//
-	// - Cast to: &lt; **number** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	AssertStatusCode *float64 `json:"assertStatusCode,omitempty"`
-
-	// Base Select base modes of relative URLs.
-	//
-	// Supported: initial, final
-	//
-	// - Cast to: &lt; **&quot;initial&quot; | &quot;final&quot;** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	//
-	// - Defaults to: &#39;final&#39;
-	Base *Enum0x0d `json:"base,omitempty"`
-
-	// CacheTolerance Sets internal cache tolerance in seconds if this header is specified with a integer.
-	//
-	// - Cast to: &lt; **number** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	CacheTolerance *float64 `json:"cacheTolerance,omitempty"`
-
-	// CustomHeader - Cast to: &lt; **Record&lt;string, string&gt;** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	CustomHeader *map[string]string `json:"customHeader,omitempty"`
-
-	// DetachInvisibles Temporarily detach elements with computed `display:none` before snapshotting, then restore them.
-	//
-	// Requires the browser engine and disables caching.
-	//
-	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	DetachInvisibles *PseudoBooleanLoose0x0c `json:"detachInvisibles,omitempty"`
-
-	// Engine Specify the engine to use for crawling.
-	//
-	// Supported: browser, direct, cf-browser-rendering
-	//
-	// - Cast to: &lt; **&quot;auto&quot; | &quot;browser&quot; | &quot;curl&quot; | &quot;cf-browser-rendering&quot;|string** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	Engine *CrawlerOptionsHeaderOnly0x3c_Engine `json:"engine,omitempty"`
-
-	// ExportStorageState Export the browser storage state (cookies and per-origin localStorage) accumulated during the crawl.
-	//
-	// When enabled, the JSON response includes a `storageState` field whose shape mirrors the `storageState` request option, so it can be fed back into a subsequent request.
-	//
-	// Requires the browser engine and disables caching.
-	//
-	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	ExportStorageState *PseudoBooleanLoose0x0c `json:"exportStorageState,omitempty"`
-
-	// File Base64 encoded file.
-	//
-	// - Cast to: &lt; **FancyFile|string** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	File *CrawlerOptionsHeaderOnly0x3c_File `json:"file,omitempty"`
-
-	// Html - Cast to: &lt; **string** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	Html *string `json:"html,omitempty"`
-
-	// InjectFrameScript - Cast to: &lt; **Array&lt;string&gt;** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	InjectFrameScript *[]string `json:"injectFrameScript,omitempty"`
-
-	// InjectPageScript - Cast to: &lt; **Array&lt;string&gt;** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	InjectPageScript *[]string `json:"injectPageScript,omitempty"`
-
-	// Instruction - Cast to: &lt; **string** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	Instruction *string `json:"instruction,omitempty"`
-
-	// JsonSchema Can be any value - string, number, boolean, array or object.
-	//
-	// - Cast to: &lt; **object** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	JsonSchema interface{} `json:"jsonSchema,omitempty"`
-
-	// KeepImgDataUrl Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)
-	//
-	// Example `X-Keep-Img-Data-Url: true`
-	//
-	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	KeepImgDataUrl *PseudoBooleanLoose0x0c `json:"keepImgDataUrl,omitempty"`
-
-	// KeepLinkDataUrl Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)
-	//
-	// Example `X-Keep-Link-Data-Url: true`
-	//
-	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	KeepLinkDataUrl *PseudoBooleanLoose0x0c `json:"keepLinkDataUrl,omitempty"`
-
-	// Locale Specify browser locale for the page.
-	//
-	// - Cast to: &lt; **string** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	Locale *string `json:"locale,omitempty"`
-
-	// Markdown - Cast to: &lt; **TurnDownTweakableOptions** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	Markdown *TurnDownTweakableOptions0x24 `json:"markdown,omitempty"`
-
-	// MarkdownChunking Opt-in markdown chunking.
-	//
-	// Supported values:
-	// - true
-	// - h1
-	// - h2
-	// - h3
-	// - h4
-	// - h5
-	// - structured
-	// - s1
-	// - s2
-	// - s3
-	// - s4
-	// - s5
-	//
-	// Note if you are expecting text return, the chunking is done by injecting character \u001D
-	//
-	//
-	//
-	// - Cast to: &lt; **&quot;true&quot; | &quot;h1&quot; | &quot;h2&quot; | &quot;h3&quot; | &quot;h4&quot; | &quot;h5&quot; | &quot;structured&quot; | &quot;s1&quot; | &quot;s2&quot; | &quot;s3&quot; | &quot;s4&quot; | &quot;s5&quot;|string** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	MarkdownChunking *CrawlerOptionsHeaderOnly0x3c_MarkdownChunking `json:"markdownChunking,omitempty"`
-
-	// MaxTokens Trim the response content at a maximum number of tokens.
-	//
-	// - Cast to: &lt; **number** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	//
-	// - Some validators will be applied on value(s): (v) =&gt; v &gt;= 500
-	MaxTokens *float64 `json:"maxTokens,omitempty"`
-
-	// NoCache Ignores internal cache if this header is specified with a value.
-	//
-	// Equivalent to X-Cache-Tolerance: 0
-	//
-	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	NoCache *PseudoBooleanLoose0x0c `json:"noCache,omitempty"`
-
-	// NoGfm - Cast to: &lt; **PseudoBoolean|string** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	NoGfm *CrawlerOptionsHeaderOnly0x3c_NoGfm `json:"noGfm,omitempty"`
-
-	// NoServiceWorker Disable service workers when running the browser.
-	//
-	// Useful for bypassing service-worker-based caching or interception.
-	//
-	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	NoServiceWorker *PseudoBooleanLoose0x0c `json:"noServiceWorker,omitempty"`
-
-	// Ocr - Cast to: &lt; **OCRPreferences** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	Ocr *OCRPreferences0x25 `json:"ocr,omitempty"`
-
-	// Page Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).
-	//
-	// 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.
-	//
-	// At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.
-	//
-	// Ignored when the target is not a document.
-	//
-	// - Cast to: &lt; **PageSelection** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	Page *PageSelection0x0f `json:"page,omitempty"`
-
-	// Pdf Base64 encoded PDF.
-	//
-	// - Cast to: &lt; **FancyFile|string** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	Pdf *CrawlerOptionsHeaderOnly0x3c_Pdf `json:"pdf,omitempty"`
-
-	// PreloadUrl URL to preload before scraping.
-	//
-	// Ignored when no URL is provided.
-	//
-	// - Cast to: &lt; **string** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	PreloadUrl *string `json:"preloadUrl,omitempty"`
-
-	// Preset Apply a preset configuration for common scenarios.
-	//
-	// Supported presets:
-	// - reader: optimized for display to human users
-	// - index: optimized for semantic indexing
-	// - research: optimized for academic/research AI agents
-	// - agent: optimized for day-to-day AI agents
-	// - spider: optimized for recursive site crawling
-	//
-	// Preset values are applied only to options not explicitly set by the caller.
-	//
-	//
-	//
-	// - Cast to: &lt; **&quot;reader&quot; | &quot;index&quot; | &quot;research&quot; | &quot;agent&quot; | &quot;spider&quot; | &quot;ocr&quot; | &quot;ocr+&quot; | &quot;ocr++&quot; | &quot;pdf&quot; | &quot;pdf+&quot; | &quot;pdf++&quot;** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	Preset *Enum0x14 `json:"preset,omitempty"`
-
-	// Proxy Use a proxy server provided by us.
-	//
-	// Optionally specify two-letter country code.
-	//
-	// - Cast to: &lt; **string** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	Proxy *string `json:"proxy,omitempty"`
-
-	// ProxyResources Whether to load resources like image/style/scripts via the proxy server.
-	//
-	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	ProxyResources *PseudoBooleanLoose0x0c `json:"proxyResources,omitempty"`
-
-	// ProxyUrl Specifies your custom proxy if you prefer to use one.
-	//
-	// Supported protocols:
-	// - http
-	// - https
-	// - socks4
-	// - socks5
-	//
-	// For authentication, https://user:pass@host:port
-	//
-	// - Cast to: &lt; **string** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	ProxyUrl *string `json:"proxyUrl,omitempty"`
-
-	// Referer Specify referer for the page.
-	//
-	// - Cast to: &lt; **string** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	Referer *string `json:"referer,omitempty"`
-
-	// RemoveOverlay Specify whether to remove overlay elements from the page.
-	//
-	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	RemoveOverlay *PseudoBooleanLoose0x0c `json:"removeOverlay,omitempty"`
-
-	// RemoveSelector Specifies a CSS selector to remove elements from the full html.
-	//
-	// Example `X-Remove-Selector: nav`
-	//
-	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	RemoveSelector *[]string `json:"removeSelector,omitempty"`
-
-	// RespondTiming Explicitly specify the respond timing. One of the following:
-	//
-	// - html: directly return unrendered HTML
-	// - visible-content: return immediately when any content becomes available
-	// - mutation-idle: wait for DOM mutations to settle and remain unchanged for at least 0.2s
-	// - resource-idle: wait for no additional resources that would affect page logic and content has SUCCEEDED loading in 0.5s
-	// - media-idle: wait for no additional resources, including media resources, has SUCCEEDED loading in 0.5s
-	// - network-idle: wait for full load of webpage, also known as networkidle0.
-	//
-	//
-	//
-	// - Cast to: &lt; **&quot;html&quot; | &quot;visible-content&quot; | &quot;mutation-idle&quot; | &quot;resource-idle&quot; | &quot;media-idle&quot; | &quot;network-idle&quot;** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	RespondTiming *Enum0x26 `json:"respondTiming,omitempty"`
-
-	// RespondWith Specifies the (non-default) form of the crawled data you prefer.
-	//
-	// Supported formats:
-	// - markdown
-	// - html
-	// - text
-	// - pageshot
-	// - screenshot
-	// - content
-	// - frontmatter
-	// - any combination of the above
-	// - vlm
-	// - jina-ocr-v1
-	// - jina-ocr
-	// - readerlm-v2
-	//
-	//
-	// Default: content
-	//
-	//
-	// - Cast to: &lt; **&quot;content&quot; | &quot;markdown&quot; | &quot;html&quot; | &quot;text&quot; | &quot;pageshot&quot; | &quot;screenshot&quot; | &quot;vlm&quot; | &quot;readerlm-v2&quot; | &quot;frontmatter&quot; | &quot;readability&quot; | &quot;...|string** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	//
-	// - Defaults to: &#39;content&#39;
-	RespondWith *CrawlerOptionsHeaderOnly0x3c_RespondWith `json:"respondWith,omitempty"`
-
-	// RetainImages Image retention modes.
-	//
-	// Supported modes:
-	// - all: all images
-	// - none: no images
-	// - alt: only alt text
-	// - all_p: all images and with generated alt text
-	// - alt_p: only alt text and with generated alt
-	//
-	//
-	//
-	// - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;alt&quot; | &quot;all_p&quot; | &quot;alt_p&quot;** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	//
-	// - Defaults to: &#39;all&#39;
-	RetainImages *Enum0x12 `json:"retainImages,omitempty"`
-
-	// RetainLinks Link retention modes.
-	//
-	// Supported modes:
-	// - all: all links
-	// - none: no links
-	// - text: only link text
-	// - gpt-oss: gpt-oss link citation format `【{id}†.*】`
-	//
-	//
-	//
-	// - Cast to: &lt; **&quot;none&quot; | &quot;all&quot; | &quot;text&quot; | &quot;gpt-oss&quot;** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	//
-	// - Defaults to: &#39;all&#39;
-	RetainLinks *Enum0x15 `json:"retainLinks,omitempty"`
-
-	// RetainMedia Media retention modes for video, audio, and embedded video iframes.
-	//
-	// Supported modes:
-	// - none: no media
-	// - text: plain label, e.g. `Video 1`
-	// - link: markdown link, e.g. `[Video 1](url)` (default)
-	// - image: markdown image syntax, e.g. `![Video 1](url)`
-	// - html: original HTML with irrelevant attributes (class, id, style, data-*, aria-*) stripped
-	//
-	//
-	//
-	// - Cast to: &lt; **&quot;none&quot; | &quot;text&quot; | &quot;link&quot; | &quot;image&quot; | &quot;html&quot;** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	//
-	// - Defaults to: &#39;link&#39;
-	RetainMedia *Enum0x13 `json:"retainMedia,omitempty"`
-
-	// RobotsTxt Load and conform to the respective robot.txt on the target origin.
-	//
-	// Optionally specify a bot UA to check against.
-	//
-	//
-	//
-	// - Cast to: &lt; **PseudoBoolean|string** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	RobotsTxt *CrawlerOptionsHeaderOnly0x3c_RobotsTxt `json:"robotsTxt,omitempty"`
-
-	// SetCookies Sets cookie(s) to the headless browser for your request.
-	//
-	// Syntax is the same with standard Set-Cookie
-	//
-	// - Cast to: &lt; **Array&lt;object|string&gt;** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	SetCookies *[]CrawlerOptionsHeaderOnly0x3c_SetCookies_Item `json:"setCookies,omitempty"`
-
-	// SkipCertVerification Enable skipping SSL certificate verification. (violates security best practices)
-	//
-	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	SkipCertVerification *PseudoBooleanLoose0x0c `json:"skipCertVerification,omitempty"`
-
-	// StorageState - Cast to: &lt; **StorageState** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	StorageState *StorageState0x1b `json:"storageState,omitempty"`
-
-	// TargetSelector Specifies a CSS selector for return target instead of the full html.
-	//
-	// Implies `X-Wait-For-Selector: (same selector)`
-	//
-	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	TargetSelector *[]string `json:"targetSelector,omitempty"`
-
-	// Timeout Specify timeout in seconds. Max 180.
-	//
-	// - Cast to: &lt; **number** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	//
-	// - Some validators will be applied on value(s): (v) =&gt; v &gt; 0 &amp;&amp; v &lt;= 180
-	Timeout *float64 `json:"timeout,omitempty"`
-
-	// TokenBudget Specify a budget in tokens.
-	//
-	// If the resulting token cost exceeds the budget, the request is rejected.
-	//
-	// Note this parameter is ignored for the search endpoint.
-	//
-	// - Cast to: &lt; **number** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	TokenBudget *float64 `json:"tokenBudget,omitempty"`
-
-	// Url - Cast to: &lt; **string** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	Url *string `json:"url,omitempty"`
-
-	// UserAgent Override User-Agent.
-	//
-	// Several special values:
-	// - browser: use the internal browser UA
-	// - auto: pass-through your UA if it starts with `Mozilla/5.0`, otherwise use the internal browser UA
-	// - inherit / pass-through: use the User-Agent from the request context if applicable
-	// - bot: Use a pre-defined bot User-Agent from this service
-	// - diversify: Use a diversified browser User-Agent
-	//
-	// Or specify your own user agent string.
-	//
-	// Note: anonymous users specifying a browser UA will have no effect and will fall back to the internal browser UA.
-	//
-	// Default: browser
-	//
-	// - Cast to: &lt; **string** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	UserAgent *string `json:"userAgent,omitempty"`
-
-	// Viewport - Cast to: &lt; **Viewport** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	Viewport *Viewport0x1d `json:"viewport,omitempty"`
-
-	// WaitForSelector Specifies a CSS selector to wait for the appearance of such an element before returning.
-	//
-	// Example: `X-Wait-For-Selector: .content-block`
-	//
-	//
-	// - Cast to: &lt; **Array&lt;string&gt;** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	WaitForSelector *[]string `json:"waitForSelector,omitempty"`
-
-	// WebBotAuth - Cast to: &lt; **PseudoBoolean|&quot;authority&quot; | &quot;target-uri&quot;** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	WebBotAuth *CrawlerOptionsHeaderOnly0x3c_WebBotAuth `json:"webBotAuth,omitempty"`
-
-	// WithGeneratedAlt Enable automatic alt-text generating for images without an meaningful alt-text.
-	//
-	// Note: Does not work when `X-Respond-With` is specified
-	//
-	// - Cast to: &lt; **PseudoBoolean** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	WithGeneratedAlt *PseudoBoolean0x11 `json:"withGeneratedAlt,omitempty"`
-
-	// WithIframe Enable filling iframe contents into main. (violates standards)
-	//
-	// - Cast to: &lt; **PseudoBoolean|string** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	WithIframe *CrawlerOptionsHeaderOnly0x3c_WithIframe `json:"withIframe,omitempty"`
-
-	// WithImagesSummary Enable dedicated summary section for images on the page.
-	//
-	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	WithImagesSummary *PseudoBooleanLoose0x0c `json:"withImagesSummary,omitempty"`
-
-	// WithLinksSummary Enable dedicated summary section for hyper links on the page.
-	//
-	// - Cast to: &lt; **PseudoBoolean|string** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	WithLinksSummary *CrawlerOptionsHeaderOnly0x3c_WithLinksSummary `json:"withLinksSummary,omitempty"`
-
-	// WithShadowDom Enable filling shadow dom contents into main. (violates standards)
-	//
-	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	WithShadowDom *PseudoBooleanLoose0x0c `json:"withShadowDom,omitempty"`
-
-	// ZeroDataRetention When set to 1, prevent the result of this request to be cached in the system.
-	//
-	//
-	//
-	// - Cast to: &lt; **PseudoBooleanLoose** &gt;
-	//
-	// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-	ZeroDataRetention *PseudoBooleanLoose0x0c `json:"zeroDataRetention,omitempty"`
-}
-
-// CrawlerOptionsHeaderOnly0x3cEngine1 defines model for CrawlerOptionsHeaderOnly0x3c.Engine.1.
-type CrawlerOptionsHeaderOnly0x3cEngine1 = string
-
-// CrawlerOptionsHeaderOnly0x3c_Engine Specify the engine to use for crawling.
-//
-// Supported: browser, direct, cf-browser-rendering
-//
-// - Cast to: &lt; **&quot;auto&quot; | &quot;browser&quot; | &quot;curl&quot; | &quot;cf-browser-rendering&quot;|string** &gt;
-//
-// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-type CrawlerOptionsHeaderOnly0x3c_Engine struct {
-	union json.RawMessage
-}
-
-// CrawlerOptionsHeaderOnly0x3cFile1 defines model for CrawlerOptionsHeaderOnly0x3c.File.1.
-type CrawlerOptionsHeaderOnly0x3cFile1 = string
-
-// CrawlerOptionsHeaderOnly0x3c_File Base64 encoded file.
-//
-// - Cast to: &lt; **FancyFile|string** &gt;
-//
-// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-type CrawlerOptionsHeaderOnly0x3c_File struct {
-	union json.RawMessage
-}
-
-// CrawlerOptionsHeaderOnly0x3cMarkdownChunking1 defines model for CrawlerOptionsHeaderOnly0x3c.MarkdownChunking.1.
-type CrawlerOptionsHeaderOnly0x3cMarkdownChunking1 = string
-
-// CrawlerOptionsHeaderOnly0x3c_MarkdownChunking Opt-in markdown chunking.
-//
-// Supported values:
-// - true
-// - h1
-// - h2
-// - h3
-// - h4
-// - h5
-// - structured
-// - s1
-// - s2
-// - s3
-// - s4
-// - s5
-//
-// Note if you are expecting text return, the chunking is done by injecting character \u001D
-//
-// - Cast to: &lt; **&quot;true&quot; | &quot;h1&quot; | &quot;h2&quot; | &quot;h3&quot; | &quot;h4&quot; | &quot;h5&quot; | &quot;structured&quot; | &quot;s1&quot; | &quot;s2&quot; | &quot;s3&quot; | &quot;s4&quot; | &quot;s5&quot;|string** &gt;
-//
-// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-type CrawlerOptionsHeaderOnly0x3c_MarkdownChunking struct {
-	union json.RawMessage
-}
-
-// CrawlerOptionsHeaderOnly0x3cNoGfm1 defines model for CrawlerOptionsHeaderOnly0x3c.NoGfm.1.
-type CrawlerOptionsHeaderOnly0x3cNoGfm1 = string
-
-// CrawlerOptionsHeaderOnly0x3c_NoGfm - Cast to: &lt; **PseudoBoolean|string** &gt;
-//
-// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-type CrawlerOptionsHeaderOnly0x3c_NoGfm struct {
-	union json.RawMessage
-}
-
-// CrawlerOptionsHeaderOnly0x3cPdf1 defines model for CrawlerOptionsHeaderOnly0x3c.Pdf.1.
-type CrawlerOptionsHeaderOnly0x3cPdf1 = string
-
-// CrawlerOptionsHeaderOnly0x3c_Pdf Base64 encoded PDF.
-//
-// - Cast to: &lt; **FancyFile|string** &gt;
-//
-// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-type CrawlerOptionsHeaderOnly0x3c_Pdf struct {
-	union json.RawMessage
-}
-
-// CrawlerOptionsHeaderOnly0x3cRespondWith1 defines model for CrawlerOptionsHeaderOnly0x3c.RespondWith.1.
-type CrawlerOptionsHeaderOnly0x3cRespondWith1 = string
-
-// CrawlerOptionsHeaderOnly0x3c_RespondWith Specifies the (non-default) form of the crawled data you prefer.
-//
-// Supported formats:
-// - markdown
-// - html
-// - text
-// - pageshot
-// - screenshot
-// - content
-// - frontmatter
-// - any combination of the above
-// - vlm
-// - jina-ocr-v1
-// - jina-ocr
-// - readerlm-v2
-//
-// Default: content
-//
-// - Cast to: &lt; **&quot;content&quot; | &quot;markdown&quot; | &quot;html&quot; | &quot;text&quot; | &quot;pageshot&quot; | &quot;screenshot&quot; | &quot;vlm&quot; | &quot;readerlm-v2&quot; | &quot;frontmatter&quot; | &quot;readability&quot; | &quot;...|string** &gt;
-//
-// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-//
-// - Defaults to: &#39;content&#39;
-type CrawlerOptionsHeaderOnly0x3c_RespondWith struct {
-	union json.RawMessage
-}
-
-// CrawlerOptionsHeaderOnly0x3cRobotsTxt1 defines model for CrawlerOptionsHeaderOnly0x3c.RobotsTxt.1.
-type CrawlerOptionsHeaderOnly0x3cRobotsTxt1 = string
-
-// CrawlerOptionsHeaderOnly0x3c_RobotsTxt Load and conform to the respective robot.txt on the target origin.
-//
-// Optionally specify a bot UA to check against.
-//
-// - Cast to: &lt; **PseudoBoolean|string** &gt;
-//
-// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-type CrawlerOptionsHeaderOnly0x3c_RobotsTxt struct {
-	union json.RawMessage
-}
-
-// CrawlerOptionsHeaderOnly0x3cSetCookies0 Can be any value - string, number, boolean, array or object.
-type CrawlerOptionsHeaderOnly0x3cSetCookies0 = interface{}
-
-// CrawlerOptionsHeaderOnly0x3cSetCookies1 defines model for CrawlerOptionsHeaderOnly0x3c.SetCookies.1.
-type CrawlerOptionsHeaderOnly0x3cSetCookies1 = string
-
-// CrawlerOptionsHeaderOnly0x3c_SetCookies_Item defines model for CrawlerOptionsHeaderOnly@0x3c.setCookies.Item.
-type CrawlerOptionsHeaderOnly0x3c_SetCookies_Item struct {
-	union json.RawMessage
-}
-
-// CrawlerOptionsHeaderOnly0x3c_WebBotAuth - Cast to: &lt; **PseudoBoolean|&quot;authority&quot; | &quot;target-uri&quot;** &gt;
-//
-// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-type CrawlerOptionsHeaderOnly0x3c_WebBotAuth struct {
-	union json.RawMessage
-}
-
-// CrawlerOptionsHeaderOnly0x3cWithIframe1 defines model for CrawlerOptionsHeaderOnly0x3c.WithIframe.1.
-type CrawlerOptionsHeaderOnly0x3cWithIframe1 = string
-
-// CrawlerOptionsHeaderOnly0x3c_WithIframe Enable filling iframe contents into main. (violates standards)
-//
-// - Cast to: &lt; **PseudoBoolean|string** &gt;
-//
-// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-type CrawlerOptionsHeaderOnly0x3c_WithIframe struct {
-	union json.RawMessage
-}
-
-// CrawlerOptionsHeaderOnly0x3cWithLinksSummary1 defines model for CrawlerOptionsHeaderOnly0x3c.WithLinksSummary.1.
-type CrawlerOptionsHeaderOnly0x3cWithLinksSummary1 = string
-
-// CrawlerOptionsHeaderOnly0x3c_WithLinksSummary Enable dedicated summary section for hyper links on the page.
-//
-// - Cast to: &lt; **PseudoBoolean|string** &gt;
-//
-// - Member of &lt;CrawlerOptionsHeaderOnly&gt;
-type CrawlerOptionsHeaderOnly0x3c_WithLinksSummary struct {
-	union json.RawMessage
-}
-
-// DataStreamBrokenError0x2a defines model for DataStreamBrokenError@0x2a.
-type DataStreamBrokenError0x2a struct {
+// DataStreamBrokenError0x33 defines model for DataStreamBrokenError@0x33.
+type DataStreamBrokenError0x33 struct {
 	// Code [REQUIRED]
 	//
 	// Expect HTTP response codes
@@ -2168,8 +1494,8 @@ type DataStreamBrokenError0x2a struct {
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
-// DownstreamServiceError0x39 defines model for DownstreamServiceError@0x39.
-type DownstreamServiceError0x39 struct {
+// DownstreamServiceError0x42 defines model for DownstreamServiceError@0x42.
+type DownstreamServiceError0x42 struct {
 	// Code [REQUIRED]
 	//
 	// Expect HTTP response codes
@@ -2206,8 +1532,8 @@ type DownstreamServiceError0x39 struct {
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
-// DownstreamServiceFailureError0x35 defines model for DownstreamServiceFailureError@0x35.
-type DownstreamServiceFailureError0x35 struct {
+// DownstreamServiceFailureError0x3e defines model for DownstreamServiceFailureError@0x3e.
+type DownstreamServiceFailureError0x3e struct {
 	// Code [REQUIRED]
 	//
 	// Expect HTTP response codes
@@ -2247,12 +1573,12 @@ type DownstreamServiceFailureError0x35 struct {
 // FancyFile0x0e defines model for FancyFile@0x0e.
 type FancyFile0x0e = openapi_types.File
 
-// FormattedPageDto0x44 defines model for FormattedPageDto@0x44.
-type FormattedPageDto0x44 struct {
+// FormattedPageDto0x30 defines model for FormattedPageDto@0x30.
+type FormattedPageDto0x30 struct {
 	// Chunks - Cast to: &lt; **Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;FormattedPageDto&gt;
-	Chunks *Arraystring0x3d `json:"chunks,omitempty"`
+	Chunks *Arraystring0x29 `json:"chunks,omitempty"`
 
 	// Content - Cast to: &lt; **string** &gt;
 	//
@@ -2267,7 +1593,7 @@ type FormattedPageDto0x44 struct {
 	// External - Cast to: &lt; **object|Record&lt;string|symbol, Record&lt;string|symbol, Record&lt;string|symbol, string|object&gt;@0x08|object&gt;@0x09|object&gt;** &gt;
 	//
 	// - Member of &lt;FormattedPageDto&gt;
-	External *FormattedPageDto0x44_External `json:"external,omitempty"`
+	External *FormattedPageDto0x30_External `json:"external,omitempty"`
 
 	// FinalUrl - Cast to: &lt; **string** &gt;
 	//
@@ -2292,7 +1618,7 @@ type FormattedPageDto0x44 struct {
 	// Images - Cast to: &lt; **object|Record&lt;string|symbol, string&gt;|Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;FormattedPageDto&gt;
-	Images *FormattedPageDto0x44_Images `json:"images,omitempty"`
+	Images *FormattedPageDto0x30_Images `json:"images,omitempty"`
 
 	// LdJson Can be any value - string, number, boolean, array or object.
 	//
@@ -2304,12 +1630,12 @@ type FormattedPageDto0x44 struct {
 	// Links - Cast to: &lt; **object|Record&lt;string|symbol, string&gt;|Array&lt;string&gt;** &gt;
 	//
 	// - Member of &lt;FormattedPageDto&gt;
-	Links *FormattedPageDto0x44_Links `json:"links,omitempty"`
+	Links *FormattedPageDto0x30_Links `json:"links,omitempty"`
 
 	// Metadata - Cast to: &lt; **object|Record&lt;string|symbol, string&gt;** &gt;
 	//
 	// - Member of &lt;FormattedPageDto&gt;
-	Metadata *FormattedPageDto0x44_Metadata `json:"metadata,omitempty"`
+	Metadata *FormattedPageDto0x30_Metadata `json:"metadata,omitempty"`
 
 	// NumPages - Cast to: &lt; **number** &gt;
 	//
@@ -2390,48 +1716,48 @@ type FormattedPageDto0x44 struct {
 	Webxtract interface{} `json:"webxtract,omitempty"`
 }
 
-// FormattedPageDto0x44External0 Can be any value - string, number, boolean, array or object.
-type FormattedPageDto0x44External0 = interface{}
+// FormattedPageDto0x30External0 Can be any value - string, number, boolean, array or object.
+type FormattedPageDto0x30External0 = interface{}
 
-// FormattedPageDto0x44_External - Cast to: &lt; **object|Record&lt;string|symbol, Record&lt;string|symbol, Record&lt;string|symbol, string|object&gt;@0x08|object&gt;@0x09|object&gt;** &gt;
+// FormattedPageDto0x30_External - Cast to: &lt; **object|Record&lt;string|symbol, Record&lt;string|symbol, Record&lt;string|symbol, string|object&gt;@0x08|object&gt;@0x09|object&gt;** &gt;
 //
 // - Member of &lt;FormattedPageDto&gt;
-type FormattedPageDto0x44_External struct {
+type FormattedPageDto0x30_External struct {
 	union json.RawMessage
 }
 
-// FormattedPageDto0x44Images0 Can be any value - string, number, boolean, array or object.
-type FormattedPageDto0x44Images0 = interface{}
+// FormattedPageDto0x30Images0 Can be any value - string, number, boolean, array or object.
+type FormattedPageDto0x30Images0 = interface{}
 
-// FormattedPageDto0x44_Images - Cast to: &lt; **object|Record&lt;string|symbol, string&gt;|Array&lt;string&gt;** &gt;
+// FormattedPageDto0x30_Images - Cast to: &lt; **object|Record&lt;string|symbol, string&gt;|Array&lt;string&gt;** &gt;
 //
 // - Member of &lt;FormattedPageDto&gt;
-type FormattedPageDto0x44_Images struct {
+type FormattedPageDto0x30_Images struct {
 	union json.RawMessage
 }
 
-// FormattedPageDto0x44Links0 Can be any value - string, number, boolean, array or object.
-type FormattedPageDto0x44Links0 = interface{}
+// FormattedPageDto0x30Links0 Can be any value - string, number, boolean, array or object.
+type FormattedPageDto0x30Links0 = interface{}
 
-// FormattedPageDto0x44_Links - Cast to: &lt; **object|Record&lt;string|symbol, string&gt;|Array&lt;string&gt;** &gt;
+// FormattedPageDto0x30_Links - Cast to: &lt; **object|Record&lt;string|symbol, string&gt;|Array&lt;string&gt;** &gt;
 //
 // - Member of &lt;FormattedPageDto&gt;
-type FormattedPageDto0x44_Links struct {
+type FormattedPageDto0x30_Links struct {
 	union json.RawMessage
 }
 
-// FormattedPageDto0x44Metadata0 Can be any value - string, number, boolean, array or object.
-type FormattedPageDto0x44Metadata0 = interface{}
+// FormattedPageDto0x30Metadata0 Can be any value - string, number, boolean, array or object.
+type FormattedPageDto0x30Metadata0 = interface{}
 
-// FormattedPageDto0x44_Metadata - Cast to: &lt; **object|Record&lt;string|symbol, string&gt;** &gt;
+// FormattedPageDto0x30_Metadata - Cast to: &lt; **object|Record&lt;string|symbol, string&gt;** &gt;
 //
 // - Member of &lt;FormattedPageDto&gt;
-type FormattedPageDto0x44_Metadata struct {
+type FormattedPageDto0x30_Metadata struct {
 	union json.RawMessage
 }
 
-// HarmfulContentError0x38 defines model for HarmfulContentError@0x38.
-type HarmfulContentError0x38 struct {
+// HarmfulContentError0x41 defines model for HarmfulContentError@0x41.
+type HarmfulContentError0x41 struct {
 	// Code [REQUIRED]
 	//
 	// Expect HTTP response codes
@@ -2468,8 +1794,8 @@ type HarmfulContentError0x38 struct {
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
-// InsufficientBalanceError0x2e defines model for InsufficientBalanceError@0x2e.
-type InsufficientBalanceError0x2e struct {
+// InsufficientBalanceError0x37 defines model for InsufficientBalanceError@0x37.
+type InsufficientBalanceError0x37 struct {
 	// Code [REQUIRED]
 	//
 	// Expect HTTP response codes
@@ -2585,8 +1911,8 @@ type OCRPreferences0x25 struct {
 	Table *bool `json:"table,omitempty"`
 }
 
-// OperationNotAllowedError0x2f defines model for OperationNotAllowedError@0x2f.
-type OperationNotAllowedError0x2f struct {
+// OperationNotAllowedError0x38 defines model for OperationNotAllowedError@0x38.
+type OperationNotAllowedError0x38 struct {
 	// Code [REQUIRED]
 	//
 	// Expect HTTP response codes
@@ -2623,8 +1949,8 @@ type OperationNotAllowedError0x2f struct {
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
-// OutputServerEventStream0x45 Binary data (stream)
-type OutputServerEventStream0x45 = openapi_types.File
+// OutputServerEventStream0x31 Binary data (stream)
+type OutputServerEventStream0x31 = openapi_types.File
 
 // PageSelection0x0f Selection of document pages (1-indexed, 0 is the same as 1).
 //
@@ -2655,8 +1981,8 @@ type PageSelection0x0f_2_Item struct {
 	union json.RawMessage
 }
 
-// ParamValidationError0x29 defines model for ParamValidationError@0x29.
-type ParamValidationError0x29 struct {
+// ParamValidationError0x32 defines model for ParamValidationError@0x32.
+type ParamValidationError0x32 struct {
 	// Code [REQUIRED]
 	//
 	// Expect HTTP response codes
@@ -2715,8 +2041,8 @@ type PseudoBooleanLoose0x0c0 = bool
 // PseudoBooleanLoose0x0c1 defines model for PseudoBooleanLoose0x0c.1.
 type PseudoBooleanLoose0x0c1 = string
 
-// RateLimitTriggeredError0x37 defines model for RateLimitTriggeredError@0x37.
-type RateLimitTriggeredError0x37 struct {
+// RateLimitTriggeredError0x40 defines model for RateLimitTriggeredError@0x40.
+type RateLimitTriggeredError0x40 struct {
 	// Code [REQUIRED]
 	//
 	// Expect HTTP response codes
@@ -2767,14 +2093,14 @@ type RateLimitTriggeredError0x37 struct {
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
-// RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43 defines model for Record<string|symbol, Record<string|symbol, Record<string|symbol, string|object>@0x08|object>@0x09|object>@0x43.
-type RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43 map[string]RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties
+// RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f defines model for Record<string|symbol, Record<string|symbol, Record<string|symbol, string|object>@0x08|object>@0x09|object>@0x2f.
+type RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f map[string]RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f_AdditionalProperties
 
-// RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x431 Can be any value - string, number, boolean, array or object.
-type RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x431 = interface{}
+// RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f1 Can be any value - string, number, boolean, array or object.
+type RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f1 = interface{}
 
-// RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties defines model for Record<string|symbol, Record<string|symbol, Record<string|symbol, string|object>@0x08|object>@0x09|object>@0x43.AdditionalProperties.
-type RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties struct {
+// RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f_AdditionalProperties defines model for Record<string|symbol, Record<string|symbol, Record<string|symbol, string|object>@0x08|object>@0x09|object>@0x2f.AdditionalProperties.
+type RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f_AdditionalProperties struct {
 	union json.RawMessage
 }
 
@@ -2789,14 +2115,14 @@ type RecordstringsymbolRecordstringsymbolStringobject0x08object0x09_AdditionalPr
 	union json.RawMessage
 }
 
-// RecordstringsymbolString0x3e defines model for Record<string|symbol, string>@0x3e.
-type RecordstringsymbolString0x3e map[string]string
+// RecordstringsymbolString0x2a defines model for Record<string|symbol, string>@0x2a.
+type RecordstringsymbolString0x2a map[string]string
 
-// RecordstringsymbolString0x40 defines model for Record<string|symbol, string>@0x40.
-type RecordstringsymbolString0x40 map[string]string
+// RecordstringsymbolString0x2c defines model for Record<string|symbol, string>@0x2c.
+type RecordstringsymbolString0x2c map[string]string
 
-// RecordstringsymbolString0x42 defines model for Record<string|symbol, string>@0x42.
-type RecordstringsymbolString0x42 map[string]string
+// RecordstringsymbolString0x2e defines model for Record<string|symbol, string>@0x2e.
+type RecordstringsymbolString0x2e map[string]string
 
 // RecordstringsymbolStringobject0x08 defines model for Record<string|symbol, string|object>@0x08.
 type RecordstringsymbolStringobject0x08 map[string]RecordstringsymbolStringobject0x08_AdditionalProperties
@@ -2812,8 +2138,8 @@ type RecordstringsymbolStringobject0x08_AdditionalProperties struct {
 	union json.RawMessage
 }
 
-// ResourceNotFoundError0x46 defines model for ResourceNotFoundError@0x46.
-type ResourceNotFoundError0x46 struct {
+// ResourceNotFoundError0x45 defines model for ResourceNotFoundError@0x45.
+type ResourceNotFoundError0x45 struct {
 	// Code [REQUIRED]
 	//
 	// Expect HTTP response codes
@@ -2850,8 +2176,8 @@ type ResourceNotFoundError0x46 struct {
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
-// ResourcePolicyDenyError0x31 defines model for ResourcePolicyDenyError@0x31.
-type ResourcePolicyDenyError0x31 struct {
+// ResourcePolicyDenyError0x3a defines model for ResourcePolicyDenyError@0x3a.
+type ResourcePolicyDenyError0x3a struct {
 	// Code [REQUIRED]
 	//
 	// Expect HTTP response codes
@@ -2888,8 +2214,8 @@ type ResourcePolicyDenyError0x31 struct {
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
-// ServiceFeatureNotConfiguredError0x3a defines model for ServiceFeatureNotConfiguredError@0x3a.
-type ServiceFeatureNotConfiguredError0x3a struct {
+// ServiceFeatureNotConfiguredError0x43 defines model for ServiceFeatureNotConfiguredError@0x43.
+type ServiceFeatureNotConfiguredError0x43 struct {
 	// Code [REQUIRED]
 	//
 	// Expect HTTP response codes
@@ -2926,8 +2252,8 @@ type ServiceFeatureNotConfiguredError0x3a struct {
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
-// ServiceNodeResourceDrainError0x3b defines model for ServiceNodeResourceDrainError@0x3b.
-type ServiceNodeResourceDrainError0x3b struct {
+// ServiceNodeResourceDrainError0x44 defines model for ServiceNodeResourceDrainError@0x44.
+type ServiceNodeResourceDrainError0x44 struct {
 	// Code [REQUIRED]
 	//
 	// Expect HTTP response codes
@@ -2981,8 +2307,8 @@ type StorageState0x1b struct {
 	Origins *[]LocalStorageOrigin0x1a `json:"origins,omitempty"`
 }
 
-// SubmittedDataMalformedError0x34 defines model for SubmittedDataMalformedError@0x34.
-type SubmittedDataMalformedError0x34 struct {
+// SubmittedDataMalformedError0x3d defines model for SubmittedDataMalformedError@0x3d.
+type SubmittedDataMalformedError0x3d struct {
 	// Code [REQUIRED]
 	//
 	// Expect HTTP response codes
@@ -3019,8 +2345,8 @@ type SubmittedDataMalformedError0x34 struct {
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
-// TargetFileTooLargeError0x33 defines model for TargetFileTooLargeError@0x33.
-type TargetFileTooLargeError0x33 struct {
+// TargetFileTooLargeError0x3c defines model for TargetFileTooLargeError@0x3c.
+type TargetFileTooLargeError0x3c struct {
 	// Code [REQUIRED]
 	//
 	// Expect HTTP response codes
@@ -3057,8 +2383,8 @@ type TargetFileTooLargeError0x33 struct {
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
-// TierFeatureConstraintError0x2d defines model for TierFeatureConstraintError@0x2d.
-type TierFeatureConstraintError0x2d struct {
+// TierFeatureConstraintError0x36 defines model for TierFeatureConstraintError@0x36.
+type TierFeatureConstraintError0x36 struct {
 	// Code [REQUIRED]
 	//
 	// Expect HTTP response codes
@@ -3380,29 +2706,41 @@ type GetParams struct {
 	// Ignored when the target is not a document.
 	XPage *string `json:"X-Page,omitempty"`
 
-	// XRespondWith Specifies the (non-default) form of the crawled data you prefer.
+	// XRespondWith Specifies the form(s) of the crawled data you prefer. Case-insensitive.
 	//
 	// Supported formats:
-	// - markdown
-	// - html
-	// - text
-	// - pageshot
-	// - screenshot
-	// - content
-	// - frontmatter
-	// - any combination of the above
-	// - vlm
-	// - jina-ocr-v1
-	// - jina-ocr
-	// - readerlm-v2
+	// - `content`: Markdown of the main content, extracted by Readability when it does a good job, otherwise of the full page
+	// - `markdown`: Markdown of the full page, skipping main content extraction
+	// - `html`: Raw HTML of the page (`document.documentElement.outerHTML`)
+	// - `text`: Plain text of the page (`document.body.innerText`)
+	// - `screenshot`: URL of a screenshot of the first screen; alone, redirects to the image
+	// - `pageshot`: URL of a full-page screenshot; alone, redirects to the image
+	// - `frontmatter`: Prepends a YAML front matter header of page metadata; alone, the same as `content+frontmatter`
+	// - `readability`: Markdown of the content extracted by Readability, without fallback
+	// - `webxtract`: Markdown of the content extracted by webxtract
+	// - `readerlm-v2`: Markdown converted from HTML by ReaderLM v2
+	// - `vlm`: Markdown transcribed from the page screenshot or document page images by a vision language model
+	// - `jina-ocr-v1`: Markdown transcribed from the page screenshot or document page images by Jina OCR v1
+	// - `jina-ocr`: Alias of `jina-ocr-v1`
+	// - `doclayout`: Markdown assembled from document layout analysis of the page screenshot or document page images; add an OCR format (e.g. `+jina-ocr-v1`) to OCR the text blocks
+	// - `pp-doclayout`: Alias of `doclayout`
+	// - `pp-doclayoutv3`: Alias of `doclayout`
 	//
+	// Formats can be combined with `+`, e.g.:
+	// - `markdown+frontmatter`: plain-text response, markdown with a YAML front matter header
+	// - `markdown+html+screenshot`: markdown, raw HTML and a screenshot URL in one response
+	// - `doclayout+jina-ocr-v1`: layout analysis, with the text blocks OCRed
+	//
+	// Combining more than one format (`frontmatter` and layout analysis aside) yields one field per format, so it requires `Accept: application/json` or `Accept: text/event-stream`; in plain-text mode it is rejected with 400.
+	//
+	// Language model formats (`vlm`, `jina-ocr-v1`, `jina-ocr`, `readerlm-v2`) cannot be combined with `content` or `markdown`.
 	//
 	// Default: content
 	XRespondWith *string `json:"X-Respond-With,omitempty"`
 
 	// XWithGeneratedAlt Enable automatic alt-text generating for images without an meaningful alt-text.
 	//
-	// Note: Does not work when `X-Respond-With` is specified
+	// Takes effect only with formats rendered to markdown from HTML: `content`, `markdown`, `readability`, `webxtract`, `frontmatter`. Ignored by `html`, `text`, screenshots, and language model or layout formats.
 	XWithGeneratedAlt *string `json:"X-With-Generated-Alt,omitempty"`
 
 	// XRetainImages Image retention modes.
@@ -3707,97 +3045,6 @@ type GetParamsMarkdownChunking1 = string
 
 // GetParamsAuthorization0 defines parameters for Get.
 type GetParamsAuthorization0 = string
-
-// Get200JSONResponseBody0 defines parameters for Get.
-type Get200JSONResponseBody0 struct {
-	// Code [REQUIRED]
-	//
-	// Envelope code.
-	//
-	// Mirror of HTTP status code
-	//
-	// - Cast to: &lt; **number** &gt;
-	//
-	// - Member of &lt;ReaderEnvelope&gt;
-	//
-	// - Defaults to: 200
-	Code float64 `json:"code"`
-
-	// Data The result payload you expect
-	//
-	// - Cast to: &lt; **string** &gt;
-	//
-	// - Member of &lt;ReaderEnvelope&gt;
-	Data *string `json:"data,omitempty"`
-
-	// Meta The metadata that the payload sometimes came with
-	//
-	// - Cast to: &lt; **object** &gt;
-	//
-	// - Member of &lt;ReaderEnvelope&gt;
-	Meta interface{} `json:"meta,omitempty"`
-
-	// Status [REQUIRED]
-	//
-	// Envelope status.
-	//
-	// In extension to HTTP status code
-	//
-	// - Cast to: &lt; **number** &gt;
-	//
-	// - Member of &lt;ReaderEnvelope&gt;
-	//
-	// - Defaults to: 20000
-	Status float64 `json:"status"`
-}
-
-// Get200JSONResponseBody1 defines parameters for Get.
-type Get200JSONResponseBody1 struct {
-	// Code [REQUIRED]
-	//
-	// Envelope code.
-	//
-	// Mirror of HTTP status code
-	//
-	// - Cast to: &lt; **number** &gt;
-	//
-	// - Member of &lt;ReaderEnvelope&gt;
-	//
-	// - Defaults to: 200
-	Code float64 `json:"code"`
-
-	// Data The result payload you expect
-	//
-	// - Cast to: &lt; **object** &gt;
-	//
-	// - Member of &lt;ReaderEnvelope&gt;
-	Data interface{} `json:"data,omitempty"`
-
-	// Meta The metadata that the payload sometimes came with
-	//
-	// - Cast to: &lt; **object** &gt;
-	//
-	// - Member of &lt;ReaderEnvelope&gt;
-	Meta interface{} `json:"meta,omitempty"`
-
-	// Status [REQUIRED]
-	//
-	// Envelope status.
-	//
-	// In extension to HTTP status code
-	//
-	// - Cast to: &lt; **number** &gt;
-	//
-	// - Member of &lt;ReaderEnvelope&gt;
-	//
-	// - Defaults to: 20000
-	Status float64 `json:"status"`
-}
-
-// Get200JSONResponseBody defines parameters for Get.
-type Get200JSONResponseBody struct {
-	union json.RawMessage
-}
 
 // Get400JSONResponseBody defines parameters for Get.
 type Get400JSONResponseBody struct {
@@ -4133,22 +3380,34 @@ type PostJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	RespondTiming *Enum0x26 `json:"respondTiming,omitempty"`
 
-	// RespondWith Specifies the (non-default) form of the crawled data you prefer.
+	// RespondWith Specifies the form(s) of the crawled data you prefer. Case-insensitive.
 	//
 	// Supported formats:
-	// - markdown
-	// - html
-	// - text
-	// - pageshot
-	// - screenshot
-	// - content
-	// - frontmatter
-	// - any combination of the above
-	// - vlm
-	// - jina-ocr-v1
-	// - jina-ocr
-	// - readerlm-v2
+	// - `content`: Markdown of the main content, extracted by Readability when it does a good job, otherwise of the full page
+	// - `markdown`: Markdown of the full page, skipping main content extraction
+	// - `html`: Raw HTML of the page (`document.documentElement.outerHTML`)
+	// - `text`: Plain text of the page (`document.body.innerText`)
+	// - `screenshot`: URL of a screenshot of the first screen; alone, redirects to the image
+	// - `pageshot`: URL of a full-page screenshot; alone, redirects to the image
+	// - `frontmatter`: Prepends a YAML front matter header of page metadata; alone, the same as `content+frontmatter`
+	// - `readability`: Markdown of the content extracted by Readability, without fallback
+	// - `webxtract`: Markdown of the content extracted by webxtract
+	// - `readerlm-v2`: Markdown converted from HTML by ReaderLM v2
+	// - `vlm`: Markdown transcribed from the page screenshot or document page images by a vision language model
+	// - `jina-ocr-v1`: Markdown transcribed from the page screenshot or document page images by Jina OCR v1
+	// - `jina-ocr`: Alias of `jina-ocr-v1`
+	// - `doclayout`: Markdown assembled from document layout analysis of the page screenshot or document page images; add an OCR format (e.g. `+jina-ocr-v1`) to OCR the text blocks
+	// - `pp-doclayout`: Alias of `doclayout`
+	// - `pp-doclayoutv3`: Alias of `doclayout`
 	//
+	// Formats can be combined with `+`, e.g.:
+	// - `markdown+frontmatter`: plain-text response, markdown with a YAML front matter header
+	// - `markdown+html+screenshot`: markdown, raw HTML and a screenshot URL in one response
+	// - `doclayout+jina-ocr-v1`: layout analysis, with the text blocks OCRed
+	//
+	// Combining more than one format (`frontmatter` and layout analysis aside) yields one field per format, so it requires `Accept: application/json` or `Accept: text/event-stream`; in plain-text mode it is rejected with 400.
+	//
+	// Language model formats (`vlm`, `jina-ocr-v1`, `jina-ocr`, `readerlm-v2`) cannot be combined with `content` or `markdown`.
 	//
 	// Default: content
 	//
@@ -4321,7 +3580,7 @@ type PostJSONBody struct {
 
 	// WithGeneratedAlt Enable automatic alt-text generating for images without an meaningful alt-text.
 	//
-	// Note: Does not work when `X-Respond-With` is specified
+	// Takes effect only with formats rendered to markdown from HTML: `content`, `markdown`, `readability`, `webxtract`, `frontmatter`. Ignored by `html`, `text`, screenshots, and language model or layout formats.
 	//
 	// - Cast to: &lt; **PseudoBoolean** &gt;
 	//
@@ -4655,22 +3914,34 @@ type PostFormdataBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	RespondTiming *Enum0x26 `form:"respondTiming,omitempty" json:"respondTiming,omitempty"`
 
-	// RespondWith Specifies the (non-default) form of the crawled data you prefer.
+	// RespondWith Specifies the form(s) of the crawled data you prefer. Case-insensitive.
 	//
 	// Supported formats:
-	// - markdown
-	// - html
-	// - text
-	// - pageshot
-	// - screenshot
-	// - content
-	// - frontmatter
-	// - any combination of the above
-	// - vlm
-	// - jina-ocr-v1
-	// - jina-ocr
-	// - readerlm-v2
+	// - `content`: Markdown of the main content, extracted by Readability when it does a good job, otherwise of the full page
+	// - `markdown`: Markdown of the full page, skipping main content extraction
+	// - `html`: Raw HTML of the page (`document.documentElement.outerHTML`)
+	// - `text`: Plain text of the page (`document.body.innerText`)
+	// - `screenshot`: URL of a screenshot of the first screen; alone, redirects to the image
+	// - `pageshot`: URL of a full-page screenshot; alone, redirects to the image
+	// - `frontmatter`: Prepends a YAML front matter header of page metadata; alone, the same as `content+frontmatter`
+	// - `readability`: Markdown of the content extracted by Readability, without fallback
+	// - `webxtract`: Markdown of the content extracted by webxtract
+	// - `readerlm-v2`: Markdown converted from HTML by ReaderLM v2
+	// - `vlm`: Markdown transcribed from the page screenshot or document page images by a vision language model
+	// - `jina-ocr-v1`: Markdown transcribed from the page screenshot or document page images by Jina OCR v1
+	// - `jina-ocr`: Alias of `jina-ocr-v1`
+	// - `doclayout`: Markdown assembled from document layout analysis of the page screenshot or document page images; add an OCR format (e.g. `+jina-ocr-v1`) to OCR the text blocks
+	// - `pp-doclayout`: Alias of `doclayout`
+	// - `pp-doclayoutv3`: Alias of `doclayout`
 	//
+	// Formats can be combined with `+`, e.g.:
+	// - `markdown+frontmatter`: plain-text response, markdown with a YAML front matter header
+	// - `markdown+html+screenshot`: markdown, raw HTML and a screenshot URL in one response
+	// - `doclayout+jina-ocr-v1`: layout analysis, with the text blocks OCRed
+	//
+	// Combining more than one format (`frontmatter` and layout analysis aside) yields one field per format, so it requires `Accept: application/json` or `Accept: text/event-stream`; in plain-text mode it is rejected with 400.
+	//
+	// Language model formats (`vlm`, `jina-ocr-v1`, `jina-ocr`, `readerlm-v2`) cannot be combined with `content` or `markdown`.
 	//
 	// Default: content
 	//
@@ -4833,7 +4104,7 @@ type PostFormdataBody struct {
 
 	// WithGeneratedAlt Enable automatic alt-text generating for images without an meaningful alt-text.
 	//
-	// Note: Does not work when `X-Respond-With` is specified
+	// Takes effect only with formats rendered to markdown from HTML: `content`, `markdown`, `readability`, `webxtract`, `frontmatter`. Ignored by `html`, `text`, screenshots, and language model or layout formats.
 	//
 	// - Cast to: &lt; **PseudoBoolean** &gt;
 	//
@@ -5182,22 +4453,34 @@ type PostMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	RespondTiming *Enum0x26 `json:"respondTiming,omitempty"`
 
-	// RespondWith Specifies the (non-default) form of the crawled data you prefer.
+	// RespondWith Specifies the form(s) of the crawled data you prefer. Case-insensitive.
 	//
 	// Supported formats:
-	// - markdown
-	// - html
-	// - text
-	// - pageshot
-	// - screenshot
-	// - content
-	// - frontmatter
-	// - any combination of the above
-	// - vlm
-	// - jina-ocr-v1
-	// - jina-ocr
-	// - readerlm-v2
+	// - `content`: Markdown of the main content, extracted by Readability when it does a good job, otherwise of the full page
+	// - `markdown`: Markdown of the full page, skipping main content extraction
+	// - `html`: Raw HTML of the page (`document.documentElement.outerHTML`)
+	// - `text`: Plain text of the page (`document.body.innerText`)
+	// - `screenshot`: URL of a screenshot of the first screen; alone, redirects to the image
+	// - `pageshot`: URL of a full-page screenshot; alone, redirects to the image
+	// - `frontmatter`: Prepends a YAML front matter header of page metadata; alone, the same as `content+frontmatter`
+	// - `readability`: Markdown of the content extracted by Readability, without fallback
+	// - `webxtract`: Markdown of the content extracted by webxtract
+	// - `readerlm-v2`: Markdown converted from HTML by ReaderLM v2
+	// - `vlm`: Markdown transcribed from the page screenshot or document page images by a vision language model
+	// - `jina-ocr-v1`: Markdown transcribed from the page screenshot or document page images by Jina OCR v1
+	// - `jina-ocr`: Alias of `jina-ocr-v1`
+	// - `doclayout`: Markdown assembled from document layout analysis of the page screenshot or document page images; add an OCR format (e.g. `+jina-ocr-v1`) to OCR the text blocks
+	// - `pp-doclayout`: Alias of `doclayout`
+	// - `pp-doclayoutv3`: Alias of `doclayout`
 	//
+	// Formats can be combined with `+`, e.g.:
+	// - `markdown+frontmatter`: plain-text response, markdown with a YAML front matter header
+	// - `markdown+html+screenshot`: markdown, raw HTML and a screenshot URL in one response
+	// - `doclayout+jina-ocr-v1`: layout analysis, with the text blocks OCRed
+	//
+	// Combining more than one format (`frontmatter` and layout analysis aside) yields one field per format, so it requires `Accept: application/json` or `Accept: text/event-stream`; in plain-text mode it is rejected with 400.
+	//
+	// Language model formats (`vlm`, `jina-ocr-v1`, `jina-ocr`, `readerlm-v2`) cannot be combined with `content` or `markdown`.
 	//
 	// Default: content
 	//
@@ -5370,7 +4653,7 @@ type PostMultipartBody struct {
 
 	// WithGeneratedAlt Enable automatic alt-text generating for images without an meaningful alt-text.
 	//
-	// Note: Does not work when `X-Respond-With` is specified
+	// Takes effect only with formats rendered to markdown from HTML: `content`, `markdown`, `readability`, `webxtract`, `frontmatter`. Ignored by `html`, `text`, screenshots, and language model or layout formats.
 	//
 	// - Cast to: &lt; **PseudoBoolean** &gt;
 	//
@@ -5532,29 +4815,41 @@ type PostParams struct {
 	// Ignored when the target is not a document.
 	XPage *string `json:"X-Page,omitempty"`
 
-	// XRespondWith Specifies the (non-default) form of the crawled data you prefer.
+	// XRespondWith Specifies the form(s) of the crawled data you prefer. Case-insensitive.
 	//
 	// Supported formats:
-	// - markdown
-	// - html
-	// - text
-	// - pageshot
-	// - screenshot
-	// - content
-	// - frontmatter
-	// - any combination of the above
-	// - vlm
-	// - jina-ocr-v1
-	// - jina-ocr
-	// - readerlm-v2
+	// - `content`: Markdown of the main content, extracted by Readability when it does a good job, otherwise of the full page
+	// - `markdown`: Markdown of the full page, skipping main content extraction
+	// - `html`: Raw HTML of the page (`document.documentElement.outerHTML`)
+	// - `text`: Plain text of the page (`document.body.innerText`)
+	// - `screenshot`: URL of a screenshot of the first screen; alone, redirects to the image
+	// - `pageshot`: URL of a full-page screenshot; alone, redirects to the image
+	// - `frontmatter`: Prepends a YAML front matter header of page metadata; alone, the same as `content+frontmatter`
+	// - `readability`: Markdown of the content extracted by Readability, without fallback
+	// - `webxtract`: Markdown of the content extracted by webxtract
+	// - `readerlm-v2`: Markdown converted from HTML by ReaderLM v2
+	// - `vlm`: Markdown transcribed from the page screenshot or document page images by a vision language model
+	// - `jina-ocr-v1`: Markdown transcribed from the page screenshot or document page images by Jina OCR v1
+	// - `jina-ocr`: Alias of `jina-ocr-v1`
+	// - `doclayout`: Markdown assembled from document layout analysis of the page screenshot or document page images; add an OCR format (e.g. `+jina-ocr-v1`) to OCR the text blocks
+	// - `pp-doclayout`: Alias of `doclayout`
+	// - `pp-doclayoutv3`: Alias of `doclayout`
 	//
+	// Formats can be combined with `+`, e.g.:
+	// - `markdown+frontmatter`: plain-text response, markdown with a YAML front matter header
+	// - `markdown+html+screenshot`: markdown, raw HTML and a screenshot URL in one response
+	// - `doclayout+jina-ocr-v1`: layout analysis, with the text blocks OCRed
+	//
+	// Combining more than one format (`frontmatter` and layout analysis aside) yields one field per format, so it requires `Accept: application/json` or `Accept: text/event-stream`; in plain-text mode it is rejected with 400.
+	//
+	// Language model formats (`vlm`, `jina-ocr-v1`, `jina-ocr`, `readerlm-v2`) cannot be combined with `content` or `markdown`.
 	//
 	// Default: content
 	XRespondWith *string `json:"X-Respond-With,omitempty"`
 
 	// XWithGeneratedAlt Enable automatic alt-text generating for images without an meaningful alt-text.
 	//
-	// Note: Does not work when `X-Respond-With` is specified
+	// Takes effect only with formats rendered to markdown from HTML: `content`, `markdown`, `readability`, `webxtract`, `frontmatter`. Ignored by `html`, `text`, screenshots, and language model or layout formats.
 	XWithGeneratedAlt *string `json:"X-With-Generated-Alt,omitempty"`
 
 	// XRetainImages Image retention modes.
@@ -6335,6 +5630,493 @@ type PostMcpSlashFormdataBody = struct {
 // PostMcpSlashMultipartBody defines parameters for PostMcpSlash.
 type PostMcpSlashMultipartBody interface{}
 
+// GetReadParams defines parameters for GetRead.
+type GetReadParams struct {
+	Url             *string                 `form:"url,omitempty" json:"url,omitempty"`
+	PreloadUrl      *string                 `form:"preloadUrl,omitempty" json:"preloadUrl,omitempty"`
+	NoServiceWorker *PseudoBooleanLoose0x0c `form:"noServiceWorker,omitempty" json:"noServiceWorker,omitempty"`
+	Html            *string                 `form:"html,omitempty" json:"html,omitempty"`
+	Base            *Enum0x0d               `form:"base,omitempty" json:"base,omitempty"`
+	Pdf             *struct {
+		union json.RawMessage
+	} `form:"pdf,omitempty" json:"pdf,omitempty"`
+	File *struct {
+		union json.RawMessage
+	} `form:"file,omitempty" json:"file,omitempty"`
+	Page        *PageSelection0x0f `form:"page,omitempty" json:"page,omitempty"`
+	RespondWith *struct {
+		union json.RawMessage
+	} `form:"respondWith,omitempty" json:"respondWith,omitempty"`
+	WithGeneratedAlt *PseudoBoolean0x11 `form:"withGeneratedAlt,omitempty" json:"withGeneratedAlt,omitempty"`
+	RetainImages     *Enum0x12          `form:"retainImages,omitempty" json:"retainImages,omitempty"`
+	RetainMedia      *Enum0x13          `form:"retainMedia,omitempty" json:"retainMedia,omitempty"`
+	Preset           *Enum0x14          `form:"preset,omitempty" json:"preset,omitempty"`
+	RetainLinks      *Enum0x15          `form:"retainLinks,omitempty" json:"retainLinks,omitempty"`
+	WithLinksSummary *struct {
+		union json.RawMessage
+	} `form:"withLinksSummary,omitempty" json:"withLinksSummary,omitempty"`
+	WithImagesSummary *PseudoBooleanLoose0x0c `form:"withImagesSummary,omitempty" json:"withImagesSummary,omitempty"`
+	NoCache           *PseudoBooleanLoose0x0c `form:"noCache,omitempty" json:"noCache,omitempty"`
+	RemoveOverlay     *PseudoBooleanLoose0x0c `form:"removeOverlay,omitempty" json:"removeOverlay,omitempty"`
+	DetachInvisibles  *PseudoBooleanLoose0x0c `form:"detachInvisibles,omitempty" json:"detachInvisibles,omitempty"`
+	NoGfm             *struct {
+		union json.RawMessage
+	} `form:"noGfm,omitempty" json:"noGfm,omitempty"`
+	CacheTolerance  *float64                `form:"cacheTolerance,omitempty" json:"cacheTolerance,omitempty"`
+	TargetSelector  *string                 `form:"targetSelector,omitempty" json:"targetSelector,omitempty"`
+	WaitForSelector *string                 `form:"waitForSelector,omitempty" json:"waitForSelector,omitempty"`
+	RemoveSelector  *string                 `form:"removeSelector,omitempty" json:"removeSelector,omitempty"`
+	KeepImgDataUrl  *PseudoBooleanLoose0x0c `form:"keepImgDataUrl,omitempty" json:"keepImgDataUrl,omitempty"`
+	KeepLinkDataUrl *PseudoBooleanLoose0x0c `form:"keepLinkDataUrl,omitempty" json:"keepLinkDataUrl,omitempty"`
+	WithIframe      *struct {
+		union json.RawMessage
+	} `form:"withIframe,omitempty" json:"withIframe,omitempty"`
+	WithShadowDom        *PseudoBooleanLoose0x0c `form:"withShadowDom,omitempty" json:"withShadowDom,omitempty"`
+	SkipCertVerification *PseudoBooleanLoose0x0c `form:"skipCertVerification,omitempty" json:"skipCertVerification,omitempty"`
+	WebBotAuth           *struct {
+		union json.RawMessage
+	} `form:"webBotAuth,omitempty" json:"webBotAuth,omitempty"`
+	SetCookies *struct {
+		union json.RawMessage
+	} `form:"setCookies,omitempty" json:"setCookies,omitempty"`
+	ExportStorageState *PseudoBooleanLoose0x0c `form:"exportStorageState,omitempty" json:"exportStorageState,omitempty"`
+	ProxyUrl           *string                 `form:"proxyUrl,omitempty" json:"proxyUrl,omitempty"`
+	ProxyResources     *PseudoBooleanLoose0x0c `form:"proxyResources,omitempty" json:"proxyResources,omitempty"`
+	Proxy              *string                 `form:"proxy,omitempty" json:"proxy,omitempty"`
+	UserAgent          *string                 `form:"userAgent,omitempty" json:"userAgent,omitempty"`
+	Engine             *struct {
+		union json.RawMessage
+	} `form:"engine,omitempty" json:"engine,omitempty"`
+	InjectPageScript  *string  `form:"injectPageScript,omitempty" json:"injectPageScript,omitempty"`
+	InjectFrameScript *string  `form:"injectFrameScript,omitempty" json:"injectFrameScript,omitempty"`
+	Timeout           *float64 `form:"timeout,omitempty" json:"timeout,omitempty"`
+	Locale            *string  `form:"locale,omitempty" json:"locale,omitempty"`
+	Referer           *string  `form:"referer,omitempty" json:"referer,omitempty"`
+	TokenBudget       *float64 `form:"tokenBudget,omitempty" json:"tokenBudget,omitempty"`
+	AssertStatusCode  *float64 `form:"assertStatusCode,omitempty" json:"assertStatusCode,omitempty"`
+	Instruction       *string  `form:"instruction,omitempty" json:"instruction,omitempty"`
+	JsonSchema        *string  `form:"jsonSchema,omitempty" json:"jsonSchema,omitempty"`
+	RobotsTxt         *struct {
+		union json.RawMessage
+	} `form:"robotsTxt,omitempty" json:"robotsTxt,omitempty"`
+	ZeroDataRetention *PseudoBooleanLoose0x0c `form:"zeroDataRetention,omitempty" json:"zeroDataRetention,omitempty"`
+	RespondTiming     *Enum0x26               `form:"respondTiming,omitempty" json:"respondTiming,omitempty"`
+	MarkdownChunking  *struct {
+		union json.RawMessage
+	} `form:"markdownChunking,omitempty" json:"markdownChunking,omitempty"`
+	MaxTokens *float64 `form:"maxTokens,omitempty" json:"maxTokens,omitempty"`
+
+	// Authorization Jina Token for authentication.
+	//
+	// - Member of &lt;JinaEmbeddingsAuthDTO&gt;
+	//
+	// - Authorization: Bearer {YOUR_JINA_TOKEN}
+	Authorization *struct {
+		union json.RawMessage
+	} `json:"Authorization,omitempty"`
+
+	// Accept Specifies your preference for the response format.
+	//
+	// Supported formats:
+	// - text/event-stream
+	// - application/json or text/json
+	// - text/plain
+	Accept *string `json:"Accept,omitempty"`
+
+	// XPreloadUrl URL to preload before scraping.
+	//
+	// Ignored when no URL is provided.
+	XPreloadUrl *string `json:"X-Preload-Url,omitempty"`
+
+	// XNoServiceWorker Disable service workers when running the browser.
+	//
+	// Useful for bypassing service-worker-based caching or interception.
+	XNoServiceWorker *string `json:"X-No-Service-Worker,omitempty"`
+
+	// XBase Select base modes of relative URLs.
+	//
+	// Supported: initial, final
+	XBase *string `json:"X-Base,omitempty"`
+
+	// XPage Steer which page to return for uploaded files (PDF, DOC, XLS, PPT, etc.).
+	//
+	// 1-indexed, 0 is the same as 1. Accepts a page number, a list and/or ranges like `1,3,5-7`.
+	//
+	// At most 35 pages can be selected. With multiple pages, DocLayout / OCR runs over each selected page.
+	//
+	// Ignored when the target is not a document.
+	XPage *string `json:"X-Page,omitempty"`
+
+	// XRespondWith Specifies the form(s) of the crawled data you prefer. Case-insensitive.
+	//
+	// Supported formats:
+	// - `content`: Markdown of the main content, extracted by Readability when it does a good job, otherwise of the full page
+	// - `markdown`: Markdown of the full page, skipping main content extraction
+	// - `html`: Raw HTML of the page (`document.documentElement.outerHTML`)
+	// - `text`: Plain text of the page (`document.body.innerText`)
+	// - `screenshot`: URL of a screenshot of the first screen; alone, redirects to the image
+	// - `pageshot`: URL of a full-page screenshot; alone, redirects to the image
+	// - `frontmatter`: Prepends a YAML front matter header of page metadata; alone, the same as `content+frontmatter`
+	// - `readability`: Markdown of the content extracted by Readability, without fallback
+	// - `webxtract`: Markdown of the content extracted by webxtract
+	// - `readerlm-v2`: Markdown converted from HTML by ReaderLM v2
+	// - `vlm`: Markdown transcribed from the page screenshot or document page images by a vision language model
+	// - `jina-ocr-v1`: Markdown transcribed from the page screenshot or document page images by Jina OCR v1
+	// - `jina-ocr`: Alias of `jina-ocr-v1`
+	// - `doclayout`: Markdown assembled from document layout analysis of the page screenshot or document page images; add an OCR format (e.g. `+jina-ocr-v1`) to OCR the text blocks
+	// - `pp-doclayout`: Alias of `doclayout`
+	// - `pp-doclayoutv3`: Alias of `doclayout`
+	//
+	// Formats can be combined with `+`, e.g.:
+	// - `markdown+frontmatter`: plain-text response, markdown with a YAML front matter header
+	// - `markdown+html+screenshot`: markdown, raw HTML and a screenshot URL in one response
+	// - `doclayout+jina-ocr-v1`: layout analysis, with the text blocks OCRed
+	//
+	// Combining more than one format (`frontmatter` and layout analysis aside) yields one field per format, so it requires `Accept: application/json` or `Accept: text/event-stream`; in plain-text mode it is rejected with 400.
+	//
+	// Language model formats (`vlm`, `jina-ocr-v1`, `jina-ocr`, `readerlm-v2`) cannot be combined with `content` or `markdown`.
+	//
+	// Default: content
+	XRespondWith *string `json:"X-Respond-With,omitempty"`
+
+	// XWithGeneratedAlt Enable automatic alt-text generating for images without an meaningful alt-text.
+	//
+	// Takes effect only with formats rendered to markdown from HTML: `content`, `markdown`, `readability`, `webxtract`, `frontmatter`. Ignored by `html`, `text`, screenshots, and language model or layout formats.
+	XWithGeneratedAlt *string `json:"X-With-Generated-Alt,omitempty"`
+
+	// XRetainImages Image retention modes.
+	//
+	// Supported modes:
+	// - all: all images
+	// - none: no images
+	// - alt: only alt text
+	// - all_p: all images and with generated alt text
+	// - alt_p: only alt text and with generated alt
+	//
+	XRetainImages *string `json:"X-Retain-Images,omitempty"`
+
+	// XRetainMedia Media retention modes for video, audio, and embedded video iframes.
+	//
+	// Supported modes:
+	// - none: no media
+	// - text: plain label, e.g. `Video 1`
+	// - link: markdown link, e.g. `[Video 1](url)` (default)
+	// - image: markdown image syntax, e.g. `![Video 1](url)`
+	// - html: original HTML with irrelevant attributes (class, id, style, data-*, aria-*) stripped
+	//
+	XRetainMedia *string `json:"X-Retain-Media,omitempty"`
+
+	// XPreset Apply a preset configuration for common scenarios.
+	//
+	// Supported presets:
+	// - reader: optimized for display to human users
+	// - index: optimized for semantic indexing
+	// - research: optimized for academic/research AI agents
+	// - agent: optimized for day-to-day AI agents
+	// - spider: optimized for recursive site crawling
+	//
+	// Preset values are applied only to options not explicitly set by the caller.
+	//
+	XPreset *string `json:"X-Preset,omitempty"`
+
+	// XRetainLinks Link retention modes.
+	//
+	// Supported modes:
+	// - all: all links
+	// - none: no links
+	// - text: only link text
+	// - gpt-oss: gpt-oss link citation format `【{id}†.*】`
+	//
+	XRetainLinks *string `json:"X-Retain-Links,omitempty"`
+
+	// XWithLinksSummary Enable dedicated summary section for hyper links on the page.
+	XWithLinksSummary *string `json:"X-With-Links-Summary,omitempty"`
+
+	// XWithImagesSummary Enable dedicated summary section for images on the page.
+	XWithImagesSummary *string `json:"X-With-Images-Summary,omitempty"`
+
+	// XNoCache Ignores internal cache if this header is specified with a value.
+	//
+	// Equivalent to X-Cache-Tolerance: 0
+	XNoCache *string `json:"X-No-Cache,omitempty"`
+
+	// XRemoveOverlay Specify whether to remove overlay elements from the page.
+	XRemoveOverlay *string `json:"X-Remove-Overlay,omitempty"`
+
+	// XDetachInvisibles Temporarily detach elements with computed `display:none` before snapshotting, then restore them.
+	//
+	// Requires the browser engine and disables caching.
+	XDetachInvisibles *string `json:"X-Detach-Invisibles,omitempty"`
+
+	// XCacheTolerance Sets internal cache tolerance in seconds if this header is specified with a integer.
+	XCacheTolerance *string `json:"X-Cache-Tolerance,omitempty"`
+
+	// XTargetSelector Specifies a CSS selector for return target instead of the full html.
+	//
+	// Implies `X-Wait-For-Selector: (same selector)`
+	XTargetSelector *string `json:"X-Target-Selector,omitempty"`
+
+	// XWaitForSelector Specifies a CSS selector to wait for the appearance of such an element before returning.
+	//
+	// Example: `X-Wait-For-Selector: .content-block`
+	XWaitForSelector *string `json:"X-Wait-For-Selector,omitempty"`
+
+	// XRemoveSelector Specifies a CSS selector to remove elements from the full html.
+	//
+	// Example `X-Remove-Selector: nav`
+	XRemoveSelector *string `json:"X-Remove-Selector,omitempty"`
+
+	// XKeepImgDataUrl Keep data-url as it instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Img-Data-Url: true`
+	XKeepImgDataUrl *string `json:"X-Keep-Img-Data-Url,omitempty"`
+
+	// XKeepLinkDataUrl Keep data-url in links as it is instead of transforming them to object-url. (Only applicable when targeting markdown format)
+	//
+	// Example `X-Keep-Link-Data-Url: true`
+	XKeepLinkDataUrl *string `json:"X-Keep-Link-Data-Url,omitempty"`
+
+	// XWithIframe Enable filling iframe contents into main. (violates standards)
+	XWithIframe *string `json:"X-With-Iframe,omitempty"`
+
+	// XWithShadowDom Enable filling shadow dom contents into main. (violates standards)
+	XWithShadowDom *string `json:"X-With-Shadow-Dom,omitempty"`
+
+	// XSkipCertVerification Enable skipping SSL certificate verification. (violates security best practices)
+	XSkipCertVerification *string `json:"X-Skip-Cert-Verification,omitempty"`
+
+	// XWebBotAuth Sign outgoing requests with HTTP Message Signatures
+	XWebBotAuth *string `json:"X-Web-Bot-Auth,omitempty"`
+
+	// XSetCookie Sets cookie(s) to the headless browser for your request.
+	//
+	// Syntax is the same with standard Set-Cookie
+	XSetCookie *string `json:"X-Set-Cookie,omitempty"`
+
+	// XExportStorageState Export the browser storage state (cookies and per-origin localStorage) accumulated during the crawl.
+	//
+	// When enabled, the JSON response includes a `storageState` field whose shape mirrors the `storageState` request option, so it can be fed back into a subsequent request.
+	//
+	// Requires the browser engine and disables caching.
+	XExportStorageState *string `json:"X-Export-Storage-State,omitempty"`
+
+	// XProxyUrl Specifies your custom proxy if you prefer to use one.
+	//
+	// Supported protocols:
+	// - http
+	// - https
+	// - socks4
+	// - socks5
+	//
+	// For authentication, https://user:pass@host:port
+	XProxyUrl *string `json:"X-Proxy-Url,omitempty"`
+
+	// XProxyResources Whether to load resources like image/style/scripts via the proxy server.
+	XProxyResources *string `json:"X-Proxy-Resources,omitempty"`
+
+	// XProxy Use a proxy server provided by us.
+	//
+	// Optionally specify two-letter country code.
+	XProxy *string `json:"X-Proxy,omitempty"`
+
+	// XUserAgent Override User-Agent.
+	//
+	// Several special values:
+	// - browser: use the internal browser UA
+	// - auto: pass-through your UA if it starts with `Mozilla/5.0`, otherwise use the internal browser UA
+	// - inherit / pass-through: use the User-Agent from the request context if applicable
+	// - bot: Use a pre-defined bot User-Agent from this service
+	// - diversify: Use a diversified browser User-Agent
+	//
+	// Or specify your own user agent string.
+	//
+	// Note: anonymous users specifying a browser UA will have no effect and will fall back to the internal browser UA.
+	//
+	// Default: browser
+	XUserAgent *string `json:"X-User-Agent,omitempty"`
+
+	// XEngine Specify the engine to use for crawling.
+	//
+	// Supported: browser, direct, cf-browser-rendering
+	XEngine *string `json:"X-Engine,omitempty"`
+
+	// XTimeout Specify timeout in seconds. Max 180.
+	XTimeout *string `json:"X-Timeout,omitempty"`
+
+	// XLocale Specify browser locale for the page.
+	XLocale *string `json:"X-Locale,omitempty"`
+
+	// XReferer Specify referer for the page.
+	XReferer *string `json:"X-Referer,omitempty"`
+
+	// XTokenBudget Specify a budget in tokens.
+	//
+	// If the resulting token cost exceeds the budget, the request is rejected.
+	//
+	// Note this parameter is ignored for the search endpoint.
+	XTokenBudget *string `json:"X-Token-Budget,omitempty"`
+
+	// XAssertStatusCode Assert the HTTP status code of the crawled page. If the actual status code does not match the asserted one, the request is rejected with 422 Unprocessable Entity.
+	XAssertStatusCode *string `json:"X-Assert-Status-Code,omitempty"`
+
+	// XRobotsTxt Load and conform to the respective robot.txt on the target origin.
+	//
+	// Optionally specify a bot UA to check against.
+	//
+	XRobotsTxt *string `json:"X-Robots-Txt,omitempty"`
+
+	// DNT When set to 1, prevent the result of this request to be cached in the system.
+	//
+	DNT *string `json:"DNT,omitempty"`
+
+	// XRespondTiming Explicitly specify the respond timing. One of the following:
+	//
+	// - html: directly return unrendered HTML
+	// - visible-content: return immediately when any content becomes available
+	// - mutation-idle: wait for DOM mutations to settle and remain unchanged for at least 0.2s
+	// - resource-idle: wait for no additional resources that would affect page logic and content has SUCCEEDED loading in 0.5s
+	// - media-idle: wait for no additional resources, including media resources, has SUCCEEDED loading in 0.5s
+	// - network-idle: wait for full load of webpage, also known as networkidle0.
+	//
+	XRespondTiming *string `json:"X-Respond-Timing,omitempty"`
+
+	// XMarkdownChunking Opt-in markdown chunking.
+	//
+	// Supported values:
+	// - true
+	// - h1
+	// - h2
+	// - h3
+	// - h4
+	// - h5
+	// - structured
+	// - s1
+	// - s2
+	// - s3
+	// - s4
+	// - s5
+	//
+	// Note if you are expecting text return, the chunking is done by injecting character \u001D
+	//
+	XMarkdownChunking *string `json:"X-Markdown-Chunking,omitempty"`
+
+	// XMaxTokens Trim the response content at a maximum number of tokens.
+	XMaxTokens *string `json:"X-Max-Tokens,omitempty"`
+
+	// XMdHeadingStyle Heading style of the generated markdown.
+	//
+	// This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options).
+	//
+	// Supported: setext, atx
+	XMdHeadingStyle *string `json:"X-Md-Heading-Style,omitempty"`
+
+	// XMdHr Hr text of the generated markdown.
+	//
+	// This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options).
+	XMdHr *string `json:"X-Md-Hr,omitempty"`
+
+	// XMdBulletListMarker Bullet list marker of the generated markdown.
+	//
+	// This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options).
+	//
+	// Supported: -, +, *
+	XMdBulletListMarker *string `json:"X-Md-Bullet-List-Marker,omitempty"`
+
+	// XMdEmDelimiter Em delimiter of the generated markdown.
+	//
+	// This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options).
+	//
+	// Supported: _, *
+	XMdEmDelimiter *string `json:"X-Md-Em-Delimiter,omitempty"`
+
+	// XMdStrongDelimiter Strong delimiter of the generated markdown.
+	//
+	// This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options).
+	//
+	// Supported: **, __
+	XMdStrongDelimiter *string `json:"X-Md-Strong-Delimiter,omitempty"`
+
+	// XMdLinkStyle Link style of the generated markdown.
+	//
+	// This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options).
+	//
+	// Supported: inlined, referenced, discarded
+	XMdLinkStyle *string `json:"X-Md-Link-Style,omitempty"`
+
+	// XMdLinkReferenceStyle Link reference style of the generated markdown.
+	//
+	// This is an option passed through to [Turndown](https://github.com/mixmark-io/turndown?tab=readme-ov-file#options).
+	//
+	// Supported: full, collapsed, shortcut, discarded
+	XMdLinkReferenceStyle *string `json:"X-Md-Link-Reference-Style,omitempty"`
+}
+
+// GetReadParamsPdf1 defines parameters for GetRead.
+type GetReadParamsPdf1 = string
+
+// GetReadParamsFile1 defines parameters for GetRead.
+type GetReadParamsFile1 = string
+
+// GetReadParamsRespondWith1 defines parameters for GetRead.
+type GetReadParamsRespondWith1 = string
+
+// GetReadParamsWithLinksSummary1 defines parameters for GetRead.
+type GetReadParamsWithLinksSummary1 = string
+
+// GetReadParamsNoGfm1 defines parameters for GetRead.
+type GetReadParamsNoGfm1 = string
+
+// GetReadParamsWithIframe1 defines parameters for GetRead.
+type GetReadParamsWithIframe1 = string
+
+// GetReadParamsSetCookies0 defines parameters for GetRead.
+type GetReadParamsSetCookies0 = interface{}
+
+// GetReadParamsSetCookies1 defines parameters for GetRead.
+type GetReadParamsSetCookies1 = string
+
+// GetReadParamsEngine1 defines parameters for GetRead.
+type GetReadParamsEngine1 = string
+
+// GetReadParamsRobotsTxt1 defines parameters for GetRead.
+type GetReadParamsRobotsTxt1 = string
+
+// GetReadParamsMarkdownChunking1 defines parameters for GetRead.
+type GetReadParamsMarkdownChunking1 = string
+
+// GetReadParamsAuthorization0 defines parameters for GetRead.
+type GetReadParamsAuthorization0 = string
+
+// GetRead400JSONResponseBody defines parameters for GetRead.
+type GetRead400JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// GetRead401JSONResponseBody defines parameters for GetRead.
+type GetRead401JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// GetRead402JSONResponseBody defines parameters for GetRead.
+type GetRead402JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// GetRead403JSONResponseBody defines parameters for GetRead.
+type GetRead403JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// GetRead409JSONResponseBody defines parameters for GetRead.
+type GetRead409JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// GetRead422JSONResponseBody defines parameters for GetRead.
+type GetRead422JSONResponseBody struct {
+	union json.RawMessage
+}
+
 // PostReadJSONBody defines parameters for PostRead.
 type PostReadJSONBody struct {
 	// AssertStatusCode Assert the HTTP status code of the crawled page. If the actual status code does not match the asserted one, the request is rejected with 422 Unprocessable Entity.
@@ -6639,22 +6421,34 @@ type PostReadJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	RespondTiming *Enum0x26 `json:"respondTiming,omitempty"`
 
-	// RespondWith Specifies the (non-default) form of the crawled data you prefer.
+	// RespondWith Specifies the form(s) of the crawled data you prefer. Case-insensitive.
 	//
 	// Supported formats:
-	// - markdown
-	// - html
-	// - text
-	// - pageshot
-	// - screenshot
-	// - content
-	// - frontmatter
-	// - any combination of the above
-	// - vlm
-	// - jina-ocr-v1
-	// - jina-ocr
-	// - readerlm-v2
+	// - `content`: Markdown of the main content, extracted by Readability when it does a good job, otherwise of the full page
+	// - `markdown`: Markdown of the full page, skipping main content extraction
+	// - `html`: Raw HTML of the page (`document.documentElement.outerHTML`)
+	// - `text`: Plain text of the page (`document.body.innerText`)
+	// - `screenshot`: URL of a screenshot of the first screen; alone, redirects to the image
+	// - `pageshot`: URL of a full-page screenshot; alone, redirects to the image
+	// - `frontmatter`: Prepends a YAML front matter header of page metadata; alone, the same as `content+frontmatter`
+	// - `readability`: Markdown of the content extracted by Readability, without fallback
+	// - `webxtract`: Markdown of the content extracted by webxtract
+	// - `readerlm-v2`: Markdown converted from HTML by ReaderLM v2
+	// - `vlm`: Markdown transcribed from the page screenshot or document page images by a vision language model
+	// - `jina-ocr-v1`: Markdown transcribed from the page screenshot or document page images by Jina OCR v1
+	// - `jina-ocr`: Alias of `jina-ocr-v1`
+	// - `doclayout`: Markdown assembled from document layout analysis of the page screenshot or document page images; add an OCR format (e.g. `+jina-ocr-v1`) to OCR the text blocks
+	// - `pp-doclayout`: Alias of `doclayout`
+	// - `pp-doclayoutv3`: Alias of `doclayout`
 	//
+	// Formats can be combined with `+`, e.g.:
+	// - `markdown+frontmatter`: plain-text response, markdown with a YAML front matter header
+	// - `markdown+html+screenshot`: markdown, raw HTML and a screenshot URL in one response
+	// - `doclayout+jina-ocr-v1`: layout analysis, with the text blocks OCRed
+	//
+	// Combining more than one format (`frontmatter` and layout analysis aside) yields one field per format, so it requires `Accept: application/json` or `Accept: text/event-stream`; in plain-text mode it is rejected with 400.
+	//
+	// Language model formats (`vlm`, `jina-ocr-v1`, `jina-ocr`, `readerlm-v2`) cannot be combined with `content` or `markdown`.
 	//
 	// Default: content
 	//
@@ -6827,7 +6621,7 @@ type PostReadJSONBody struct {
 
 	// WithGeneratedAlt Enable automatic alt-text generating for images without an meaningful alt-text.
 	//
-	// Note: Does not work when `X-Respond-With` is specified
+	// Takes effect only with formats rendered to markdown from HTML: `content`, `markdown`, `readability`, `webxtract`, `frontmatter`. Ignored by `html`, `text`, screenshots, and language model or layout formats.
 	//
 	// - Cast to: &lt; **PseudoBoolean** &gt;
 	//
@@ -7161,22 +6955,34 @@ type PostReadFormdataBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	RespondTiming *Enum0x26 `form:"respondTiming,omitempty" json:"respondTiming,omitempty"`
 
-	// RespondWith Specifies the (non-default) form of the crawled data you prefer.
+	// RespondWith Specifies the form(s) of the crawled data you prefer. Case-insensitive.
 	//
 	// Supported formats:
-	// - markdown
-	// - html
-	// - text
-	// - pageshot
-	// - screenshot
-	// - content
-	// - frontmatter
-	// - any combination of the above
-	// - vlm
-	// - jina-ocr-v1
-	// - jina-ocr
-	// - readerlm-v2
+	// - `content`: Markdown of the main content, extracted by Readability when it does a good job, otherwise of the full page
+	// - `markdown`: Markdown of the full page, skipping main content extraction
+	// - `html`: Raw HTML of the page (`document.documentElement.outerHTML`)
+	// - `text`: Plain text of the page (`document.body.innerText`)
+	// - `screenshot`: URL of a screenshot of the first screen; alone, redirects to the image
+	// - `pageshot`: URL of a full-page screenshot; alone, redirects to the image
+	// - `frontmatter`: Prepends a YAML front matter header of page metadata; alone, the same as `content+frontmatter`
+	// - `readability`: Markdown of the content extracted by Readability, without fallback
+	// - `webxtract`: Markdown of the content extracted by webxtract
+	// - `readerlm-v2`: Markdown converted from HTML by ReaderLM v2
+	// - `vlm`: Markdown transcribed from the page screenshot or document page images by a vision language model
+	// - `jina-ocr-v1`: Markdown transcribed from the page screenshot or document page images by Jina OCR v1
+	// - `jina-ocr`: Alias of `jina-ocr-v1`
+	// - `doclayout`: Markdown assembled from document layout analysis of the page screenshot or document page images; add an OCR format (e.g. `+jina-ocr-v1`) to OCR the text blocks
+	// - `pp-doclayout`: Alias of `doclayout`
+	// - `pp-doclayoutv3`: Alias of `doclayout`
 	//
+	// Formats can be combined with `+`, e.g.:
+	// - `markdown+frontmatter`: plain-text response, markdown with a YAML front matter header
+	// - `markdown+html+screenshot`: markdown, raw HTML and a screenshot URL in one response
+	// - `doclayout+jina-ocr-v1`: layout analysis, with the text blocks OCRed
+	//
+	// Combining more than one format (`frontmatter` and layout analysis aside) yields one field per format, so it requires `Accept: application/json` or `Accept: text/event-stream`; in plain-text mode it is rejected with 400.
+	//
+	// Language model formats (`vlm`, `jina-ocr-v1`, `jina-ocr`, `readerlm-v2`) cannot be combined with `content` or `markdown`.
 	//
 	// Default: content
 	//
@@ -7339,7 +7145,7 @@ type PostReadFormdataBody struct {
 
 	// WithGeneratedAlt Enable automatic alt-text generating for images without an meaningful alt-text.
 	//
-	// Note: Does not work when `X-Respond-With` is specified
+	// Takes effect only with formats rendered to markdown from HTML: `content`, `markdown`, `readability`, `webxtract`, `frontmatter`. Ignored by `html`, `text`, screenshots, and language model or layout formats.
 	//
 	// - Cast to: &lt; **PseudoBoolean** &gt;
 	//
@@ -7688,22 +7494,34 @@ type PostReadMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	RespondTiming *Enum0x26 `json:"respondTiming,omitempty"`
 
-	// RespondWith Specifies the (non-default) form of the crawled data you prefer.
+	// RespondWith Specifies the form(s) of the crawled data you prefer. Case-insensitive.
 	//
 	// Supported formats:
-	// - markdown
-	// - html
-	// - text
-	// - pageshot
-	// - screenshot
-	// - content
-	// - frontmatter
-	// - any combination of the above
-	// - vlm
-	// - jina-ocr-v1
-	// - jina-ocr
-	// - readerlm-v2
+	// - `content`: Markdown of the main content, extracted by Readability when it does a good job, otherwise of the full page
+	// - `markdown`: Markdown of the full page, skipping main content extraction
+	// - `html`: Raw HTML of the page (`document.documentElement.outerHTML`)
+	// - `text`: Plain text of the page (`document.body.innerText`)
+	// - `screenshot`: URL of a screenshot of the first screen; alone, redirects to the image
+	// - `pageshot`: URL of a full-page screenshot; alone, redirects to the image
+	// - `frontmatter`: Prepends a YAML front matter header of page metadata; alone, the same as `content+frontmatter`
+	// - `readability`: Markdown of the content extracted by Readability, without fallback
+	// - `webxtract`: Markdown of the content extracted by webxtract
+	// - `readerlm-v2`: Markdown converted from HTML by ReaderLM v2
+	// - `vlm`: Markdown transcribed from the page screenshot or document page images by a vision language model
+	// - `jina-ocr-v1`: Markdown transcribed from the page screenshot or document page images by Jina OCR v1
+	// - `jina-ocr`: Alias of `jina-ocr-v1`
+	// - `doclayout`: Markdown assembled from document layout analysis of the page screenshot or document page images; add an OCR format (e.g. `+jina-ocr-v1`) to OCR the text blocks
+	// - `pp-doclayout`: Alias of `doclayout`
+	// - `pp-doclayoutv3`: Alias of `doclayout`
 	//
+	// Formats can be combined with `+`, e.g.:
+	// - `markdown+frontmatter`: plain-text response, markdown with a YAML front matter header
+	// - `markdown+html+screenshot`: markdown, raw HTML and a screenshot URL in one response
+	// - `doclayout+jina-ocr-v1`: layout analysis, with the text blocks OCRed
+	//
+	// Combining more than one format (`frontmatter` and layout analysis aside) yields one field per format, so it requires `Accept: application/json` or `Accept: text/event-stream`; in plain-text mode it is rejected with 400.
+	//
+	// Language model formats (`vlm`, `jina-ocr-v1`, `jina-ocr`, `readerlm-v2`) cannot be combined with `content` or `markdown`.
 	//
 	// Default: content
 	//
@@ -7876,7 +7694,7 @@ type PostReadMultipartBody struct {
 
 	// WithGeneratedAlt Enable automatic alt-text generating for images without an meaningful alt-text.
 	//
-	// Note: Does not work when `X-Respond-With` is specified
+	// Takes effect only with formats rendered to markdown from HTML: `content`, `markdown`, `readability`, `webxtract`, `frontmatter`. Ignored by `html`, `text`, screenshots, and language model or layout formats.
 	//
 	// - Cast to: &lt; **PseudoBoolean** &gt;
 	//
@@ -8038,29 +7856,41 @@ type PostReadParams struct {
 	// Ignored when the target is not a document.
 	XPage *string `json:"X-Page,omitempty"`
 
-	// XRespondWith Specifies the (non-default) form of the crawled data you prefer.
+	// XRespondWith Specifies the form(s) of the crawled data you prefer. Case-insensitive.
 	//
 	// Supported formats:
-	// - markdown
-	// - html
-	// - text
-	// - pageshot
-	// - screenshot
-	// - content
-	// - frontmatter
-	// - any combination of the above
-	// - vlm
-	// - jina-ocr-v1
-	// - jina-ocr
-	// - readerlm-v2
+	// - `content`: Markdown of the main content, extracted by Readability when it does a good job, otherwise of the full page
+	// - `markdown`: Markdown of the full page, skipping main content extraction
+	// - `html`: Raw HTML of the page (`document.documentElement.outerHTML`)
+	// - `text`: Plain text of the page (`document.body.innerText`)
+	// - `screenshot`: URL of a screenshot of the first screen; alone, redirects to the image
+	// - `pageshot`: URL of a full-page screenshot; alone, redirects to the image
+	// - `frontmatter`: Prepends a YAML front matter header of page metadata; alone, the same as `content+frontmatter`
+	// - `readability`: Markdown of the content extracted by Readability, without fallback
+	// - `webxtract`: Markdown of the content extracted by webxtract
+	// - `readerlm-v2`: Markdown converted from HTML by ReaderLM v2
+	// - `vlm`: Markdown transcribed from the page screenshot or document page images by a vision language model
+	// - `jina-ocr-v1`: Markdown transcribed from the page screenshot or document page images by Jina OCR v1
+	// - `jina-ocr`: Alias of `jina-ocr-v1`
+	// - `doclayout`: Markdown assembled from document layout analysis of the page screenshot or document page images; add an OCR format (e.g. `+jina-ocr-v1`) to OCR the text blocks
+	// - `pp-doclayout`: Alias of `doclayout`
+	// - `pp-doclayoutv3`: Alias of `doclayout`
 	//
+	// Formats can be combined with `+`, e.g.:
+	// - `markdown+frontmatter`: plain-text response, markdown with a YAML front matter header
+	// - `markdown+html+screenshot`: markdown, raw HTML and a screenshot URL in one response
+	// - `doclayout+jina-ocr-v1`: layout analysis, with the text blocks OCRed
+	//
+	// Combining more than one format (`frontmatter` and layout analysis aside) yields one field per format, so it requires `Accept: application/json` or `Accept: text/event-stream`; in plain-text mode it is rejected with 400.
+	//
+	// Language model formats (`vlm`, `jina-ocr-v1`, `jina-ocr`, `readerlm-v2`) cannot be combined with `content` or `markdown`.
 	//
 	// Default: content
 	XRespondWith *string `json:"X-Respond-With,omitempty"`
 
 	// XWithGeneratedAlt Enable automatic alt-text generating for images without an meaningful alt-text.
 	//
-	// Note: Does not work when `X-Respond-With` is specified
+	// Takes effect only with formats rendered to markdown from HTML: `content`, `markdown`, `readability`, `webxtract`, `frontmatter`. Ignored by `html`, `text`, screenshots, and language model or layout formats.
 	XWithGeneratedAlt *string `json:"X-With-Generated-Alt,omitempty"`
 
 	// XRetainImages Image retention modes.
@@ -8662,79 +8492,6 @@ type PostRead422JSONResponseBody struct {
 
 // GetTargetUrlParams defines parameters for GetTargetUrl.
 type GetTargetUrlParams struct {
-	PreloadUrl      *string                 `form:"preloadUrl,omitempty" json:"preloadUrl,omitempty"`
-	NoServiceWorker *PseudoBooleanLoose0x0c `form:"noServiceWorker,omitempty" json:"noServiceWorker,omitempty"`
-	Html            *string                 `form:"html,omitempty" json:"html,omitempty"`
-	Base            *Enum0x0d               `form:"base,omitempty" json:"base,omitempty"`
-	Pdf             *struct {
-		union json.RawMessage
-	} `form:"pdf,omitempty" json:"pdf,omitempty"`
-	File *struct {
-		union json.RawMessage
-	} `form:"file,omitempty" json:"file,omitempty"`
-	Page        *PageSelection0x0f `form:"page,omitempty" json:"page,omitempty"`
-	RespondWith *struct {
-		union json.RawMessage
-	} `form:"respondWith,omitempty" json:"respondWith,omitempty"`
-	WithGeneratedAlt *PseudoBoolean0x11 `form:"withGeneratedAlt,omitempty" json:"withGeneratedAlt,omitempty"`
-	RetainImages     *Enum0x12          `form:"retainImages,omitempty" json:"retainImages,omitempty"`
-	RetainMedia      *Enum0x13          `form:"retainMedia,omitempty" json:"retainMedia,omitempty"`
-	Preset           *Enum0x14          `form:"preset,omitempty" json:"preset,omitempty"`
-	RetainLinks      *Enum0x15          `form:"retainLinks,omitempty" json:"retainLinks,omitempty"`
-	WithLinksSummary *struct {
-		union json.RawMessage
-	} `form:"withLinksSummary,omitempty" json:"withLinksSummary,omitempty"`
-	WithImagesSummary *PseudoBooleanLoose0x0c `form:"withImagesSummary,omitempty" json:"withImagesSummary,omitempty"`
-	NoCache           *PseudoBooleanLoose0x0c `form:"noCache,omitempty" json:"noCache,omitempty"`
-	RemoveOverlay     *PseudoBooleanLoose0x0c `form:"removeOverlay,omitempty" json:"removeOverlay,omitempty"`
-	DetachInvisibles  *PseudoBooleanLoose0x0c `form:"detachInvisibles,omitempty" json:"detachInvisibles,omitempty"`
-	NoGfm             *struct {
-		union json.RawMessage
-	} `form:"noGfm,omitempty" json:"noGfm,omitempty"`
-	CacheTolerance  *float64                `form:"cacheTolerance,omitempty" json:"cacheTolerance,omitempty"`
-	TargetSelector  *string                 `form:"targetSelector,omitempty" json:"targetSelector,omitempty"`
-	WaitForSelector *string                 `form:"waitForSelector,omitempty" json:"waitForSelector,omitempty"`
-	RemoveSelector  *string                 `form:"removeSelector,omitempty" json:"removeSelector,omitempty"`
-	KeepImgDataUrl  *PseudoBooleanLoose0x0c `form:"keepImgDataUrl,omitempty" json:"keepImgDataUrl,omitempty"`
-	KeepLinkDataUrl *PseudoBooleanLoose0x0c `form:"keepLinkDataUrl,omitempty" json:"keepLinkDataUrl,omitempty"`
-	WithIframe      *struct {
-		union json.RawMessage
-	} `form:"withIframe,omitempty" json:"withIframe,omitempty"`
-	WithShadowDom        *PseudoBooleanLoose0x0c `form:"withShadowDom,omitempty" json:"withShadowDom,omitempty"`
-	SkipCertVerification *PseudoBooleanLoose0x0c `form:"skipCertVerification,omitempty" json:"skipCertVerification,omitempty"`
-	WebBotAuth           *struct {
-		union json.RawMessage
-	} `form:"webBotAuth,omitempty" json:"webBotAuth,omitempty"`
-	SetCookies *struct {
-		union json.RawMessage
-	} `form:"setCookies,omitempty" json:"setCookies,omitempty"`
-	ExportStorageState *PseudoBooleanLoose0x0c `form:"exportStorageState,omitempty" json:"exportStorageState,omitempty"`
-	ProxyUrl           *string                 `form:"proxyUrl,omitempty" json:"proxyUrl,omitempty"`
-	ProxyResources     *PseudoBooleanLoose0x0c `form:"proxyResources,omitempty" json:"proxyResources,omitempty"`
-	Proxy              *string                 `form:"proxy,omitempty" json:"proxy,omitempty"`
-	UserAgent          *string                 `form:"userAgent,omitempty" json:"userAgent,omitempty"`
-	Engine             *struct {
-		union json.RawMessage
-	} `form:"engine,omitempty" json:"engine,omitempty"`
-	InjectPageScript  *string  `form:"injectPageScript,omitempty" json:"injectPageScript,omitempty"`
-	InjectFrameScript *string  `form:"injectFrameScript,omitempty" json:"injectFrameScript,omitempty"`
-	Timeout           *float64 `form:"timeout,omitempty" json:"timeout,omitempty"`
-	Locale            *string  `form:"locale,omitempty" json:"locale,omitempty"`
-	Referer           *string  `form:"referer,omitempty" json:"referer,omitempty"`
-	TokenBudget       *float64 `form:"tokenBudget,omitempty" json:"tokenBudget,omitempty"`
-	AssertStatusCode  *float64 `form:"assertStatusCode,omitempty" json:"assertStatusCode,omitempty"`
-	Instruction       *string  `form:"instruction,omitempty" json:"instruction,omitempty"`
-	JsonSchema        *string  `form:"jsonSchema,omitempty" json:"jsonSchema,omitempty"`
-	RobotsTxt         *struct {
-		union json.RawMessage
-	} `form:"robotsTxt,omitempty" json:"robotsTxt,omitempty"`
-	ZeroDataRetention *PseudoBooleanLoose0x0c `form:"zeroDataRetention,omitempty" json:"zeroDataRetention,omitempty"`
-	RespondTiming     *Enum0x26               `form:"respondTiming,omitempty" json:"respondTiming,omitempty"`
-	MarkdownChunking  *struct {
-		union json.RawMessage
-	} `form:"markdownChunking,omitempty" json:"markdownChunking,omitempty"`
-	MaxTokens *float64 `form:"maxTokens,omitempty" json:"maxTokens,omitempty"`
-
 	// Authorization Jina Token for authentication.
 	//
 	// - Member of &lt;JinaEmbeddingsAuthDTO&gt;
@@ -8776,29 +8533,41 @@ type GetTargetUrlParams struct {
 	// Ignored when the target is not a document.
 	XPage *string `json:"X-Page,omitempty"`
 
-	// XRespondWith Specifies the (non-default) form of the crawled data you prefer.
+	// XRespondWith Specifies the form(s) of the crawled data you prefer. Case-insensitive.
 	//
 	// Supported formats:
-	// - markdown
-	// - html
-	// - text
-	// - pageshot
-	// - screenshot
-	// - content
-	// - frontmatter
-	// - any combination of the above
-	// - vlm
-	// - jina-ocr-v1
-	// - jina-ocr
-	// - readerlm-v2
+	// - `content`: Markdown of the main content, extracted by Readability when it does a good job, otherwise of the full page
+	// - `markdown`: Markdown of the full page, skipping main content extraction
+	// - `html`: Raw HTML of the page (`document.documentElement.outerHTML`)
+	// - `text`: Plain text of the page (`document.body.innerText`)
+	// - `screenshot`: URL of a screenshot of the first screen; alone, redirects to the image
+	// - `pageshot`: URL of a full-page screenshot; alone, redirects to the image
+	// - `frontmatter`: Prepends a YAML front matter header of page metadata; alone, the same as `content+frontmatter`
+	// - `readability`: Markdown of the content extracted by Readability, without fallback
+	// - `webxtract`: Markdown of the content extracted by webxtract
+	// - `readerlm-v2`: Markdown converted from HTML by ReaderLM v2
+	// - `vlm`: Markdown transcribed from the page screenshot or document page images by a vision language model
+	// - `jina-ocr-v1`: Markdown transcribed from the page screenshot or document page images by Jina OCR v1
+	// - `jina-ocr`: Alias of `jina-ocr-v1`
+	// - `doclayout`: Markdown assembled from document layout analysis of the page screenshot or document page images; add an OCR format (e.g. `+jina-ocr-v1`) to OCR the text blocks
+	// - `pp-doclayout`: Alias of `doclayout`
+	// - `pp-doclayoutv3`: Alias of `doclayout`
 	//
+	// Formats can be combined with `+`, e.g.:
+	// - `markdown+frontmatter`: plain-text response, markdown with a YAML front matter header
+	// - `markdown+html+screenshot`: markdown, raw HTML and a screenshot URL in one response
+	// - `doclayout+jina-ocr-v1`: layout analysis, with the text blocks OCRed
+	//
+	// Combining more than one format (`frontmatter` and layout analysis aside) yields one field per format, so it requires `Accept: application/json` or `Accept: text/event-stream`; in plain-text mode it is rejected with 400.
+	//
+	// Language model formats (`vlm`, `jina-ocr-v1`, `jina-ocr`, `readerlm-v2`) cannot be combined with `content` or `markdown`.
 	//
 	// Default: content
 	XRespondWith *string `json:"X-Respond-With,omitempty"`
 
 	// XWithGeneratedAlt Enable automatic alt-text generating for images without an meaningful alt-text.
 	//
-	// Note: Does not work when `X-Respond-With` is specified
+	// Takes effect only with formats rendered to markdown from HTML: `content`, `markdown`, `readability`, `webxtract`, `frontmatter`. Ignored by `html`, `text`, screenshots, and language model or layout formats.
 	XWithGeneratedAlt *string `json:"X-With-Generated-Alt,omitempty"`
 
 	// XRetainImages Image retention modes.
@@ -9067,39 +8836,6 @@ type GetTargetUrlParams struct {
 	// Supported: full, collapsed, shortcut, discarded
 	XMdLinkReferenceStyle *string `json:"X-Md-Link-Reference-Style,omitempty"`
 }
-
-// GetTargetUrlParamsPdf1 defines parameters for GetTargetUrl.
-type GetTargetUrlParamsPdf1 = string
-
-// GetTargetUrlParamsFile1 defines parameters for GetTargetUrl.
-type GetTargetUrlParamsFile1 = string
-
-// GetTargetUrlParamsRespondWith1 defines parameters for GetTargetUrl.
-type GetTargetUrlParamsRespondWith1 = string
-
-// GetTargetUrlParamsWithLinksSummary1 defines parameters for GetTargetUrl.
-type GetTargetUrlParamsWithLinksSummary1 = string
-
-// GetTargetUrlParamsNoGfm1 defines parameters for GetTargetUrl.
-type GetTargetUrlParamsNoGfm1 = string
-
-// GetTargetUrlParamsWithIframe1 defines parameters for GetTargetUrl.
-type GetTargetUrlParamsWithIframe1 = string
-
-// GetTargetUrlParamsSetCookies0 defines parameters for GetTargetUrl.
-type GetTargetUrlParamsSetCookies0 = interface{}
-
-// GetTargetUrlParamsSetCookies1 defines parameters for GetTargetUrl.
-type GetTargetUrlParamsSetCookies1 = string
-
-// GetTargetUrlParamsEngine1 defines parameters for GetTargetUrl.
-type GetTargetUrlParamsEngine1 = string
-
-// GetTargetUrlParamsRobotsTxt1 defines parameters for GetTargetUrl.
-type GetTargetUrlParamsRobotsTxt1 = string
-
-// GetTargetUrlParamsMarkdownChunking1 defines parameters for GetTargetUrl.
-type GetTargetUrlParamsMarkdownChunking1 = string
 
 // GetTargetUrlParamsAuthorization0 defines parameters for GetTargetUrl.
 type GetTargetUrlParamsAuthorization0 = string
@@ -9438,22 +9174,34 @@ type PostTargetUrlJSONBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	RespondTiming *Enum0x26 `json:"respondTiming,omitempty"`
 
-	// RespondWith Specifies the (non-default) form of the crawled data you prefer.
+	// RespondWith Specifies the form(s) of the crawled data you prefer. Case-insensitive.
 	//
 	// Supported formats:
-	// - markdown
-	// - html
-	// - text
-	// - pageshot
-	// - screenshot
-	// - content
-	// - frontmatter
-	// - any combination of the above
-	// - vlm
-	// - jina-ocr-v1
-	// - jina-ocr
-	// - readerlm-v2
+	// - `content`: Markdown of the main content, extracted by Readability when it does a good job, otherwise of the full page
+	// - `markdown`: Markdown of the full page, skipping main content extraction
+	// - `html`: Raw HTML of the page (`document.documentElement.outerHTML`)
+	// - `text`: Plain text of the page (`document.body.innerText`)
+	// - `screenshot`: URL of a screenshot of the first screen; alone, redirects to the image
+	// - `pageshot`: URL of a full-page screenshot; alone, redirects to the image
+	// - `frontmatter`: Prepends a YAML front matter header of page metadata; alone, the same as `content+frontmatter`
+	// - `readability`: Markdown of the content extracted by Readability, without fallback
+	// - `webxtract`: Markdown of the content extracted by webxtract
+	// - `readerlm-v2`: Markdown converted from HTML by ReaderLM v2
+	// - `vlm`: Markdown transcribed from the page screenshot or document page images by a vision language model
+	// - `jina-ocr-v1`: Markdown transcribed from the page screenshot or document page images by Jina OCR v1
+	// - `jina-ocr`: Alias of `jina-ocr-v1`
+	// - `doclayout`: Markdown assembled from document layout analysis of the page screenshot or document page images; add an OCR format (e.g. `+jina-ocr-v1`) to OCR the text blocks
+	// - `pp-doclayout`: Alias of `doclayout`
+	// - `pp-doclayoutv3`: Alias of `doclayout`
 	//
+	// Formats can be combined with `+`, e.g.:
+	// - `markdown+frontmatter`: plain-text response, markdown with a YAML front matter header
+	// - `markdown+html+screenshot`: markdown, raw HTML and a screenshot URL in one response
+	// - `doclayout+jina-ocr-v1`: layout analysis, with the text blocks OCRed
+	//
+	// Combining more than one format (`frontmatter` and layout analysis aside) yields one field per format, so it requires `Accept: application/json` or `Accept: text/event-stream`; in plain-text mode it is rejected with 400.
+	//
+	// Language model formats (`vlm`, `jina-ocr-v1`, `jina-ocr`, `readerlm-v2`) cannot be combined with `content` or `markdown`.
 	//
 	// Default: content
 	//
@@ -9626,7 +9374,7 @@ type PostTargetUrlJSONBody struct {
 
 	// WithGeneratedAlt Enable automatic alt-text generating for images without an meaningful alt-text.
 	//
-	// Note: Does not work when `X-Respond-With` is specified
+	// Takes effect only with formats rendered to markdown from HTML: `content`, `markdown`, `readability`, `webxtract`, `frontmatter`. Ignored by `html`, `text`, screenshots, and language model or layout formats.
 	//
 	// - Cast to: &lt; **PseudoBoolean** &gt;
 	//
@@ -9960,22 +9708,34 @@ type PostTargetUrlFormdataBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	RespondTiming *Enum0x26 `form:"respondTiming,omitempty" json:"respondTiming,omitempty"`
 
-	// RespondWith Specifies the (non-default) form of the crawled data you prefer.
+	// RespondWith Specifies the form(s) of the crawled data you prefer. Case-insensitive.
 	//
 	// Supported formats:
-	// - markdown
-	// - html
-	// - text
-	// - pageshot
-	// - screenshot
-	// - content
-	// - frontmatter
-	// - any combination of the above
-	// - vlm
-	// - jina-ocr-v1
-	// - jina-ocr
-	// - readerlm-v2
+	// - `content`: Markdown of the main content, extracted by Readability when it does a good job, otherwise of the full page
+	// - `markdown`: Markdown of the full page, skipping main content extraction
+	// - `html`: Raw HTML of the page (`document.documentElement.outerHTML`)
+	// - `text`: Plain text of the page (`document.body.innerText`)
+	// - `screenshot`: URL of a screenshot of the first screen; alone, redirects to the image
+	// - `pageshot`: URL of a full-page screenshot; alone, redirects to the image
+	// - `frontmatter`: Prepends a YAML front matter header of page metadata; alone, the same as `content+frontmatter`
+	// - `readability`: Markdown of the content extracted by Readability, without fallback
+	// - `webxtract`: Markdown of the content extracted by webxtract
+	// - `readerlm-v2`: Markdown converted from HTML by ReaderLM v2
+	// - `vlm`: Markdown transcribed from the page screenshot or document page images by a vision language model
+	// - `jina-ocr-v1`: Markdown transcribed from the page screenshot or document page images by Jina OCR v1
+	// - `jina-ocr`: Alias of `jina-ocr-v1`
+	// - `doclayout`: Markdown assembled from document layout analysis of the page screenshot or document page images; add an OCR format (e.g. `+jina-ocr-v1`) to OCR the text blocks
+	// - `pp-doclayout`: Alias of `doclayout`
+	// - `pp-doclayoutv3`: Alias of `doclayout`
 	//
+	// Formats can be combined with `+`, e.g.:
+	// - `markdown+frontmatter`: plain-text response, markdown with a YAML front matter header
+	// - `markdown+html+screenshot`: markdown, raw HTML and a screenshot URL in one response
+	// - `doclayout+jina-ocr-v1`: layout analysis, with the text blocks OCRed
+	//
+	// Combining more than one format (`frontmatter` and layout analysis aside) yields one field per format, so it requires `Accept: application/json` or `Accept: text/event-stream`; in plain-text mode it is rejected with 400.
+	//
+	// Language model formats (`vlm`, `jina-ocr-v1`, `jina-ocr`, `readerlm-v2`) cannot be combined with `content` or `markdown`.
 	//
 	// Default: content
 	//
@@ -10138,7 +9898,7 @@ type PostTargetUrlFormdataBody struct {
 
 	// WithGeneratedAlt Enable automatic alt-text generating for images without an meaningful alt-text.
 	//
-	// Note: Does not work when `X-Respond-With` is specified
+	// Takes effect only with formats rendered to markdown from HTML: `content`, `markdown`, `readability`, `webxtract`, `frontmatter`. Ignored by `html`, `text`, screenshots, and language model or layout formats.
 	//
 	// - Cast to: &lt; **PseudoBoolean** &gt;
 	//
@@ -10487,22 +10247,34 @@ type PostTargetUrlMultipartBody struct {
 	// - Member of &lt;CrawlerOptions&gt;
 	RespondTiming *Enum0x26 `json:"respondTiming,omitempty"`
 
-	// RespondWith Specifies the (non-default) form of the crawled data you prefer.
+	// RespondWith Specifies the form(s) of the crawled data you prefer. Case-insensitive.
 	//
 	// Supported formats:
-	// - markdown
-	// - html
-	// - text
-	// - pageshot
-	// - screenshot
-	// - content
-	// - frontmatter
-	// - any combination of the above
-	// - vlm
-	// - jina-ocr-v1
-	// - jina-ocr
-	// - readerlm-v2
+	// - `content`: Markdown of the main content, extracted by Readability when it does a good job, otherwise of the full page
+	// - `markdown`: Markdown of the full page, skipping main content extraction
+	// - `html`: Raw HTML of the page (`document.documentElement.outerHTML`)
+	// - `text`: Plain text of the page (`document.body.innerText`)
+	// - `screenshot`: URL of a screenshot of the first screen; alone, redirects to the image
+	// - `pageshot`: URL of a full-page screenshot; alone, redirects to the image
+	// - `frontmatter`: Prepends a YAML front matter header of page metadata; alone, the same as `content+frontmatter`
+	// - `readability`: Markdown of the content extracted by Readability, without fallback
+	// - `webxtract`: Markdown of the content extracted by webxtract
+	// - `readerlm-v2`: Markdown converted from HTML by ReaderLM v2
+	// - `vlm`: Markdown transcribed from the page screenshot or document page images by a vision language model
+	// - `jina-ocr-v1`: Markdown transcribed from the page screenshot or document page images by Jina OCR v1
+	// - `jina-ocr`: Alias of `jina-ocr-v1`
+	// - `doclayout`: Markdown assembled from document layout analysis of the page screenshot or document page images; add an OCR format (e.g. `+jina-ocr-v1`) to OCR the text blocks
+	// - `pp-doclayout`: Alias of `doclayout`
+	// - `pp-doclayoutv3`: Alias of `doclayout`
 	//
+	// Formats can be combined with `+`, e.g.:
+	// - `markdown+frontmatter`: plain-text response, markdown with a YAML front matter header
+	// - `markdown+html+screenshot`: markdown, raw HTML and a screenshot URL in one response
+	// - `doclayout+jina-ocr-v1`: layout analysis, with the text blocks OCRed
+	//
+	// Combining more than one format (`frontmatter` and layout analysis aside) yields one field per format, so it requires `Accept: application/json` or `Accept: text/event-stream`; in plain-text mode it is rejected with 400.
+	//
+	// Language model formats (`vlm`, `jina-ocr-v1`, `jina-ocr`, `readerlm-v2`) cannot be combined with `content` or `markdown`.
 	//
 	// Default: content
 	//
@@ -10675,7 +10447,7 @@ type PostTargetUrlMultipartBody struct {
 
 	// WithGeneratedAlt Enable automatic alt-text generating for images without an meaningful alt-text.
 	//
-	// Note: Does not work when `X-Respond-With` is specified
+	// Takes effect only with formats rendered to markdown from HTML: `content`, `markdown`, `readability`, `webxtract`, `frontmatter`. Ignored by `html`, `text`, screenshots, and language model or layout formats.
 	//
 	// - Cast to: &lt; **PseudoBoolean** &gt;
 	//
@@ -10722,79 +10494,6 @@ type PostTargetUrlMultipartBody struct {
 
 // PostTargetUrlParams defines parameters for PostTargetUrl.
 type PostTargetUrlParams struct {
-	PreloadUrl      *string                 `form:"preloadUrl,omitempty" json:"preloadUrl,omitempty"`
-	NoServiceWorker *PseudoBooleanLoose0x0c `form:"noServiceWorker,omitempty" json:"noServiceWorker,omitempty"`
-	Html            *string                 `form:"html,omitempty" json:"html,omitempty"`
-	Base            *Enum0x0d               `form:"base,omitempty" json:"base,omitempty"`
-	Pdf             *struct {
-		union json.RawMessage
-	} `form:"pdf,omitempty" json:"pdf,omitempty"`
-	File *struct {
-		union json.RawMessage
-	} `form:"file,omitempty" json:"file,omitempty"`
-	Page        *PageSelection0x0f `form:"page,omitempty" json:"page,omitempty"`
-	RespondWith *struct {
-		union json.RawMessage
-	} `form:"respondWith,omitempty" json:"respondWith,omitempty"`
-	WithGeneratedAlt *PseudoBoolean0x11 `form:"withGeneratedAlt,omitempty" json:"withGeneratedAlt,omitempty"`
-	RetainImages     *Enum0x12          `form:"retainImages,omitempty" json:"retainImages,omitempty"`
-	RetainMedia      *Enum0x13          `form:"retainMedia,omitempty" json:"retainMedia,omitempty"`
-	Preset           *Enum0x14          `form:"preset,omitempty" json:"preset,omitempty"`
-	RetainLinks      *Enum0x15          `form:"retainLinks,omitempty" json:"retainLinks,omitempty"`
-	WithLinksSummary *struct {
-		union json.RawMessage
-	} `form:"withLinksSummary,omitempty" json:"withLinksSummary,omitempty"`
-	WithImagesSummary *PseudoBooleanLoose0x0c `form:"withImagesSummary,omitempty" json:"withImagesSummary,omitempty"`
-	NoCache           *PseudoBooleanLoose0x0c `form:"noCache,omitempty" json:"noCache,omitempty"`
-	RemoveOverlay     *PseudoBooleanLoose0x0c `form:"removeOverlay,omitempty" json:"removeOverlay,omitempty"`
-	DetachInvisibles  *PseudoBooleanLoose0x0c `form:"detachInvisibles,omitempty" json:"detachInvisibles,omitempty"`
-	NoGfm             *struct {
-		union json.RawMessage
-	} `form:"noGfm,omitempty" json:"noGfm,omitempty"`
-	CacheTolerance  *float64                `form:"cacheTolerance,omitempty" json:"cacheTolerance,omitempty"`
-	TargetSelector  *string                 `form:"targetSelector,omitempty" json:"targetSelector,omitempty"`
-	WaitForSelector *string                 `form:"waitForSelector,omitempty" json:"waitForSelector,omitempty"`
-	RemoveSelector  *string                 `form:"removeSelector,omitempty" json:"removeSelector,omitempty"`
-	KeepImgDataUrl  *PseudoBooleanLoose0x0c `form:"keepImgDataUrl,omitempty" json:"keepImgDataUrl,omitempty"`
-	KeepLinkDataUrl *PseudoBooleanLoose0x0c `form:"keepLinkDataUrl,omitempty" json:"keepLinkDataUrl,omitempty"`
-	WithIframe      *struct {
-		union json.RawMessage
-	} `form:"withIframe,omitempty" json:"withIframe,omitempty"`
-	WithShadowDom        *PseudoBooleanLoose0x0c `form:"withShadowDom,omitempty" json:"withShadowDom,omitempty"`
-	SkipCertVerification *PseudoBooleanLoose0x0c `form:"skipCertVerification,omitempty" json:"skipCertVerification,omitempty"`
-	WebBotAuth           *struct {
-		union json.RawMessage
-	} `form:"webBotAuth,omitempty" json:"webBotAuth,omitempty"`
-	SetCookies *struct {
-		union json.RawMessage
-	} `form:"setCookies,omitempty" json:"setCookies,omitempty"`
-	ExportStorageState *PseudoBooleanLoose0x0c `form:"exportStorageState,omitempty" json:"exportStorageState,omitempty"`
-	ProxyUrl           *string                 `form:"proxyUrl,omitempty" json:"proxyUrl,omitempty"`
-	ProxyResources     *PseudoBooleanLoose0x0c `form:"proxyResources,omitempty" json:"proxyResources,omitempty"`
-	Proxy              *string                 `form:"proxy,omitempty" json:"proxy,omitempty"`
-	UserAgent          *string                 `form:"userAgent,omitempty" json:"userAgent,omitempty"`
-	Engine             *struct {
-		union json.RawMessage
-	} `form:"engine,omitempty" json:"engine,omitempty"`
-	InjectPageScript  *string  `form:"injectPageScript,omitempty" json:"injectPageScript,omitempty"`
-	InjectFrameScript *string  `form:"injectFrameScript,omitempty" json:"injectFrameScript,omitempty"`
-	Timeout           *float64 `form:"timeout,omitempty" json:"timeout,omitempty"`
-	Locale            *string  `form:"locale,omitempty" json:"locale,omitempty"`
-	Referer           *string  `form:"referer,omitempty" json:"referer,omitempty"`
-	TokenBudget       *float64 `form:"tokenBudget,omitempty" json:"tokenBudget,omitempty"`
-	AssertStatusCode  *float64 `form:"assertStatusCode,omitempty" json:"assertStatusCode,omitempty"`
-	Instruction       *string  `form:"instruction,omitempty" json:"instruction,omitempty"`
-	JsonSchema        *string  `form:"jsonSchema,omitempty" json:"jsonSchema,omitempty"`
-	RobotsTxt         *struct {
-		union json.RawMessage
-	} `form:"robotsTxt,omitempty" json:"robotsTxt,omitempty"`
-	ZeroDataRetention *PseudoBooleanLoose0x0c `form:"zeroDataRetention,omitempty" json:"zeroDataRetention,omitempty"`
-	RespondTiming     *Enum0x26               `form:"respondTiming,omitempty" json:"respondTiming,omitempty"`
-	MarkdownChunking  *struct {
-		union json.RawMessage
-	} `form:"markdownChunking,omitempty" json:"markdownChunking,omitempty"`
-	MaxTokens *float64 `form:"maxTokens,omitempty" json:"maxTokens,omitempty"`
-
 	// Authorization Jina Token for authentication.
 	//
 	// - Member of &lt;JinaEmbeddingsAuthDTO&gt;
@@ -10836,29 +10535,41 @@ type PostTargetUrlParams struct {
 	// Ignored when the target is not a document.
 	XPage *string `json:"X-Page,omitempty"`
 
-	// XRespondWith Specifies the (non-default) form of the crawled data you prefer.
+	// XRespondWith Specifies the form(s) of the crawled data you prefer. Case-insensitive.
 	//
 	// Supported formats:
-	// - markdown
-	// - html
-	// - text
-	// - pageshot
-	// - screenshot
-	// - content
-	// - frontmatter
-	// - any combination of the above
-	// - vlm
-	// - jina-ocr-v1
-	// - jina-ocr
-	// - readerlm-v2
+	// - `content`: Markdown of the main content, extracted by Readability when it does a good job, otherwise of the full page
+	// - `markdown`: Markdown of the full page, skipping main content extraction
+	// - `html`: Raw HTML of the page (`document.documentElement.outerHTML`)
+	// - `text`: Plain text of the page (`document.body.innerText`)
+	// - `screenshot`: URL of a screenshot of the first screen; alone, redirects to the image
+	// - `pageshot`: URL of a full-page screenshot; alone, redirects to the image
+	// - `frontmatter`: Prepends a YAML front matter header of page metadata; alone, the same as `content+frontmatter`
+	// - `readability`: Markdown of the content extracted by Readability, without fallback
+	// - `webxtract`: Markdown of the content extracted by webxtract
+	// - `readerlm-v2`: Markdown converted from HTML by ReaderLM v2
+	// - `vlm`: Markdown transcribed from the page screenshot or document page images by a vision language model
+	// - `jina-ocr-v1`: Markdown transcribed from the page screenshot or document page images by Jina OCR v1
+	// - `jina-ocr`: Alias of `jina-ocr-v1`
+	// - `doclayout`: Markdown assembled from document layout analysis of the page screenshot or document page images; add an OCR format (e.g. `+jina-ocr-v1`) to OCR the text blocks
+	// - `pp-doclayout`: Alias of `doclayout`
+	// - `pp-doclayoutv3`: Alias of `doclayout`
 	//
+	// Formats can be combined with `+`, e.g.:
+	// - `markdown+frontmatter`: plain-text response, markdown with a YAML front matter header
+	// - `markdown+html+screenshot`: markdown, raw HTML and a screenshot URL in one response
+	// - `doclayout+jina-ocr-v1`: layout analysis, with the text blocks OCRed
+	//
+	// Combining more than one format (`frontmatter` and layout analysis aside) yields one field per format, so it requires `Accept: application/json` or `Accept: text/event-stream`; in plain-text mode it is rejected with 400.
+	//
+	// Language model formats (`vlm`, `jina-ocr-v1`, `jina-ocr`, `readerlm-v2`) cannot be combined with `content` or `markdown`.
 	//
 	// Default: content
 	XRespondWith *string `json:"X-Respond-With,omitempty"`
 
 	// XWithGeneratedAlt Enable automatic alt-text generating for images without an meaningful alt-text.
 	//
-	// Note: Does not work when `X-Respond-With` is specified
+	// Takes effect only with formats rendered to markdown from HTML: `content`, `markdown`, `readability`, `webxtract`, `frontmatter`. Ignored by `html`, `text`, screenshots, and language model or layout formats.
 	XWithGeneratedAlt *string `json:"X-With-Generated-Alt,omitempty"`
 
 	// XRetainImages Image retention modes.
@@ -11127,39 +10838,6 @@ type PostTargetUrlParams struct {
 	// Supported: full, collapsed, shortcut, discarded
 	XMdLinkReferenceStyle *string `json:"X-Md-Link-Reference-Style,omitempty"`
 }
-
-// PostTargetUrlParamsPdf1 defines parameters for PostTargetUrl.
-type PostTargetUrlParamsPdf1 = string
-
-// PostTargetUrlParamsFile1 defines parameters for PostTargetUrl.
-type PostTargetUrlParamsFile1 = string
-
-// PostTargetUrlParamsRespondWith1 defines parameters for PostTargetUrl.
-type PostTargetUrlParamsRespondWith1 = string
-
-// PostTargetUrlParamsWithLinksSummary1 defines parameters for PostTargetUrl.
-type PostTargetUrlParamsWithLinksSummary1 = string
-
-// PostTargetUrlParamsNoGfm1 defines parameters for PostTargetUrl.
-type PostTargetUrlParamsNoGfm1 = string
-
-// PostTargetUrlParamsWithIframe1 defines parameters for PostTargetUrl.
-type PostTargetUrlParamsWithIframe1 = string
-
-// PostTargetUrlParamsSetCookies0 defines parameters for PostTargetUrl.
-type PostTargetUrlParamsSetCookies0 = interface{}
-
-// PostTargetUrlParamsSetCookies1 defines parameters for PostTargetUrl.
-type PostTargetUrlParamsSetCookies1 = string
-
-// PostTargetUrlParamsEngine1 defines parameters for PostTargetUrl.
-type PostTargetUrlParamsEngine1 = string
-
-// PostTargetUrlParamsRobotsTxt1 defines parameters for PostTargetUrl.
-type PostTargetUrlParamsRobotsTxt1 = string
-
-// PostTargetUrlParamsMarkdownChunking1 defines parameters for PostTargetUrl.
-type PostTargetUrlParamsMarkdownChunking1 = string
 
 // PostTargetUrlParamsAuthorization0 defines parameters for PostTargetUrl.
 type PostTargetUrlParamsAuthorization0 = string
@@ -11566,25 +11244,25 @@ type PostTargetUrlFormdataRequestBody PostTargetUrlFormdataBody
 // PostTargetUrlMultipartRequestBody defines body for PostTargetUrl for multipart/form-data ContentType.
 type PostTargetUrlMultipartRequestBody PostTargetUrlMultipartBody
 
-// Getter for additional properties for AbuseAlleviationError0x30. Returns the specified
+// Getter for additional properties for AbuseAlleviationError0x39. Returns the specified
 // element and whether it was found
-func (a AbuseAlleviationError0x30) Get(fieldName string) (value interface{}, found bool) {
+func (a AbuseAlleviationError0x39) Get(fieldName string) (value interface{}, found bool) {
 	if a.AdditionalProperties != nil {
 		value, found = a.AdditionalProperties[fieldName]
 	}
 	return
 }
 
-// Setter for additional properties for AbuseAlleviationError0x30
-func (a *AbuseAlleviationError0x30) Set(fieldName string, value interface{}) {
+// Setter for additional properties for AbuseAlleviationError0x39
+func (a *AbuseAlleviationError0x39) Set(fieldName string, value interface{}) {
 	if a.AdditionalProperties == nil {
 		a.AdditionalProperties = make(map[string]interface{})
 	}
 	a.AdditionalProperties[fieldName] = value
 }
 
-// Override default JSON handling for AbuseAlleviationError0x30 to handle AdditionalProperties
-func (a *AbuseAlleviationError0x30) UnmarshalJSON(b []byte) error {
+// Override default JSON handling for AbuseAlleviationError0x39 to handle AdditionalProperties
+func (a *AbuseAlleviationError0x39) UnmarshalJSON(b []byte) error {
 	object := make(map[string]json.RawMessage)
 	err := json.Unmarshal(b, &object)
 	if err != nil {
@@ -11637,8 +11315,8 @@ func (a *AbuseAlleviationError0x30) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-// Override default JSON handling for AbuseAlleviationError0x30 to handle AdditionalProperties
-func (a AbuseAlleviationError0x30) MarshalJSON() ([]byte, error) {
+// Override default JSON handling for AbuseAlleviationError0x39 to handle AdditionalProperties
+func (a AbuseAlleviationError0x39) MarshalJSON() ([]byte, error) {
 	var err error
 	object := make(map[string]json.RawMessage)
 
@@ -11673,25 +11351,25 @@ func (a AbuseAlleviationError0x30) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
-// Getter for additional properties for AssertionFailureError0x36. Returns the specified
+// Getter for additional properties for AssertionFailureError0x3f. Returns the specified
 // element and whether it was found
-func (a AssertionFailureError0x36) Get(fieldName string) (value interface{}, found bool) {
+func (a AssertionFailureError0x3f) Get(fieldName string) (value interface{}, found bool) {
 	if a.AdditionalProperties != nil {
 		value, found = a.AdditionalProperties[fieldName]
 	}
 	return
 }
 
-// Setter for additional properties for AssertionFailureError0x36
-func (a *AssertionFailureError0x36) Set(fieldName string, value interface{}) {
+// Setter for additional properties for AssertionFailureError0x3f
+func (a *AssertionFailureError0x3f) Set(fieldName string, value interface{}) {
 	if a.AdditionalProperties == nil {
 		a.AdditionalProperties = make(map[string]interface{})
 	}
 	a.AdditionalProperties[fieldName] = value
 }
 
-// Override default JSON handling for AssertionFailureError0x36 to handle AdditionalProperties
-func (a *AssertionFailureError0x36) UnmarshalJSON(b []byte) error {
+// Override default JSON handling for AssertionFailureError0x3f to handle AdditionalProperties
+func (a *AssertionFailureError0x3f) UnmarshalJSON(b []byte) error {
 	object := make(map[string]json.RawMessage)
 	err := json.Unmarshal(b, &object)
 	if err != nil {
@@ -11744,8 +11422,8 @@ func (a *AssertionFailureError0x36) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-// Override default JSON handling for AssertionFailureError0x36 to handle AdditionalProperties
-func (a AssertionFailureError0x36) MarshalJSON() ([]byte, error) {
+// Override default JSON handling for AssertionFailureError0x3f to handle AdditionalProperties
+func (a AssertionFailureError0x3f) MarshalJSON() ([]byte, error) {
 	var err error
 	object := make(map[string]json.RawMessage)
 
@@ -11780,25 +11458,25 @@ func (a AssertionFailureError0x36) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
-// Getter for additional properties for AuthenticationFailedError0x2b. Returns the specified
+// Getter for additional properties for AuthenticationFailedError0x34. Returns the specified
 // element and whether it was found
-func (a AuthenticationFailedError0x2b) Get(fieldName string) (value interface{}, found bool) {
+func (a AuthenticationFailedError0x34) Get(fieldName string) (value interface{}, found bool) {
 	if a.AdditionalProperties != nil {
 		value, found = a.AdditionalProperties[fieldName]
 	}
 	return
 }
 
-// Setter for additional properties for AuthenticationFailedError0x2b
-func (a *AuthenticationFailedError0x2b) Set(fieldName string, value interface{}) {
+// Setter for additional properties for AuthenticationFailedError0x34
+func (a *AuthenticationFailedError0x34) Set(fieldName string, value interface{}) {
 	if a.AdditionalProperties == nil {
 		a.AdditionalProperties = make(map[string]interface{})
 	}
 	a.AdditionalProperties[fieldName] = value
 }
 
-// Override default JSON handling for AuthenticationFailedError0x2b to handle AdditionalProperties
-func (a *AuthenticationFailedError0x2b) UnmarshalJSON(b []byte) error {
+// Override default JSON handling for AuthenticationFailedError0x34 to handle AdditionalProperties
+func (a *AuthenticationFailedError0x34) UnmarshalJSON(b []byte) error {
 	object := make(map[string]json.RawMessage)
 	err := json.Unmarshal(b, &object)
 	if err != nil {
@@ -11851,8 +11529,8 @@ func (a *AuthenticationFailedError0x2b) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-// Override default JSON handling for AuthenticationFailedError0x2b to handle AdditionalProperties
-func (a AuthenticationFailedError0x2b) MarshalJSON() ([]byte, error) {
+// Override default JSON handling for AuthenticationFailedError0x34 to handle AdditionalProperties
+func (a AuthenticationFailedError0x34) MarshalJSON() ([]byte, error) {
 	var err error
 	object := make(map[string]json.RawMessage)
 
@@ -11887,25 +11565,25 @@ func (a AuthenticationFailedError0x2b) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
-// Getter for additional properties for AuthenticationRequiredError0x2c. Returns the specified
+// Getter for additional properties for AuthenticationRequiredError0x35. Returns the specified
 // element and whether it was found
-func (a AuthenticationRequiredError0x2c) Get(fieldName string) (value interface{}, found bool) {
+func (a AuthenticationRequiredError0x35) Get(fieldName string) (value interface{}, found bool) {
 	if a.AdditionalProperties != nil {
 		value, found = a.AdditionalProperties[fieldName]
 	}
 	return
 }
 
-// Setter for additional properties for AuthenticationRequiredError0x2c
-func (a *AuthenticationRequiredError0x2c) Set(fieldName string, value interface{}) {
+// Setter for additional properties for AuthenticationRequiredError0x35
+func (a *AuthenticationRequiredError0x35) Set(fieldName string, value interface{}) {
 	if a.AdditionalProperties == nil {
 		a.AdditionalProperties = make(map[string]interface{})
 	}
 	a.AdditionalProperties[fieldName] = value
 }
 
-// Override default JSON handling for AuthenticationRequiredError0x2c to handle AdditionalProperties
-func (a *AuthenticationRequiredError0x2c) UnmarshalJSON(b []byte) error {
+// Override default JSON handling for AuthenticationRequiredError0x35 to handle AdditionalProperties
+func (a *AuthenticationRequiredError0x35) UnmarshalJSON(b []byte) error {
 	object := make(map[string]json.RawMessage)
 	err := json.Unmarshal(b, &object)
 	if err != nil {
@@ -11958,8 +11636,8 @@ func (a *AuthenticationRequiredError0x2c) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-// Override default JSON handling for AuthenticationRequiredError0x2c to handle AdditionalProperties
-func (a AuthenticationRequiredError0x2c) MarshalJSON() ([]byte, error) {
+// Override default JSON handling for AuthenticationRequiredError0x35 to handle AdditionalProperties
+func (a AuthenticationRequiredError0x35) MarshalJSON() ([]byte, error) {
 	var err error
 	object := make(map[string]json.RawMessage)
 
@@ -11994,25 +11672,25 @@ func (a AuthenticationRequiredError0x2c) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
-// Getter for additional properties for BudgetExceededError0x32. Returns the specified
+// Getter for additional properties for BudgetExceededError0x3b. Returns the specified
 // element and whether it was found
-func (a BudgetExceededError0x32) Get(fieldName string) (value interface{}, found bool) {
+func (a BudgetExceededError0x3b) Get(fieldName string) (value interface{}, found bool) {
 	if a.AdditionalProperties != nil {
 		value, found = a.AdditionalProperties[fieldName]
 	}
 	return
 }
 
-// Setter for additional properties for BudgetExceededError0x32
-func (a *BudgetExceededError0x32) Set(fieldName string, value interface{}) {
+// Setter for additional properties for BudgetExceededError0x3b
+func (a *BudgetExceededError0x3b) Set(fieldName string, value interface{}) {
 	if a.AdditionalProperties == nil {
 		a.AdditionalProperties = make(map[string]interface{})
 	}
 	a.AdditionalProperties[fieldName] = value
 }
 
-// Override default JSON handling for BudgetExceededError0x32 to handle AdditionalProperties
-func (a *BudgetExceededError0x32) UnmarshalJSON(b []byte) error {
+// Override default JSON handling for BudgetExceededError0x3b to handle AdditionalProperties
+func (a *BudgetExceededError0x3b) UnmarshalJSON(b []byte) error {
 	object := make(map[string]json.RawMessage)
 	err := json.Unmarshal(b, &object)
 	if err != nil {
@@ -12065,8 +11743,8 @@ func (a *BudgetExceededError0x32) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-// Override default JSON handling for BudgetExceededError0x32 to handle AdditionalProperties
-func (a BudgetExceededError0x32) MarshalJSON() ([]byte, error) {
+// Override default JSON handling for BudgetExceededError0x3b to handle AdditionalProperties
+func (a BudgetExceededError0x3b) MarshalJSON() ([]byte, error) {
 	var err error
 	object := make(map[string]json.RawMessage)
 
@@ -12101,25 +11779,25 @@ func (a BudgetExceededError0x32) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
-// Getter for additional properties for DataStreamBrokenError0x2a. Returns the specified
+// Getter for additional properties for DataStreamBrokenError0x33. Returns the specified
 // element and whether it was found
-func (a DataStreamBrokenError0x2a) Get(fieldName string) (value interface{}, found bool) {
+func (a DataStreamBrokenError0x33) Get(fieldName string) (value interface{}, found bool) {
 	if a.AdditionalProperties != nil {
 		value, found = a.AdditionalProperties[fieldName]
 	}
 	return
 }
 
-// Setter for additional properties for DataStreamBrokenError0x2a
-func (a *DataStreamBrokenError0x2a) Set(fieldName string, value interface{}) {
+// Setter for additional properties for DataStreamBrokenError0x33
+func (a *DataStreamBrokenError0x33) Set(fieldName string, value interface{}) {
 	if a.AdditionalProperties == nil {
 		a.AdditionalProperties = make(map[string]interface{})
 	}
 	a.AdditionalProperties[fieldName] = value
 }
 
-// Override default JSON handling for DataStreamBrokenError0x2a to handle AdditionalProperties
-func (a *DataStreamBrokenError0x2a) UnmarshalJSON(b []byte) error {
+// Override default JSON handling for DataStreamBrokenError0x33 to handle AdditionalProperties
+func (a *DataStreamBrokenError0x33) UnmarshalJSON(b []byte) error {
 	object := make(map[string]json.RawMessage)
 	err := json.Unmarshal(b, &object)
 	if err != nil {
@@ -12172,8 +11850,8 @@ func (a *DataStreamBrokenError0x2a) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-// Override default JSON handling for DataStreamBrokenError0x2a to handle AdditionalProperties
-func (a DataStreamBrokenError0x2a) MarshalJSON() ([]byte, error) {
+// Override default JSON handling for DataStreamBrokenError0x33 to handle AdditionalProperties
+func (a DataStreamBrokenError0x33) MarshalJSON() ([]byte, error) {
 	var err error
 	object := make(map[string]json.RawMessage)
 
@@ -12208,25 +11886,25 @@ func (a DataStreamBrokenError0x2a) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
-// Getter for additional properties for DownstreamServiceError0x39. Returns the specified
+// Getter for additional properties for DownstreamServiceError0x42. Returns the specified
 // element and whether it was found
-func (a DownstreamServiceError0x39) Get(fieldName string) (value interface{}, found bool) {
+func (a DownstreamServiceError0x42) Get(fieldName string) (value interface{}, found bool) {
 	if a.AdditionalProperties != nil {
 		value, found = a.AdditionalProperties[fieldName]
 	}
 	return
 }
 
-// Setter for additional properties for DownstreamServiceError0x39
-func (a *DownstreamServiceError0x39) Set(fieldName string, value interface{}) {
+// Setter for additional properties for DownstreamServiceError0x42
+func (a *DownstreamServiceError0x42) Set(fieldName string, value interface{}) {
 	if a.AdditionalProperties == nil {
 		a.AdditionalProperties = make(map[string]interface{})
 	}
 	a.AdditionalProperties[fieldName] = value
 }
 
-// Override default JSON handling for DownstreamServiceError0x39 to handle AdditionalProperties
-func (a *DownstreamServiceError0x39) UnmarshalJSON(b []byte) error {
+// Override default JSON handling for DownstreamServiceError0x42 to handle AdditionalProperties
+func (a *DownstreamServiceError0x42) UnmarshalJSON(b []byte) error {
 	object := make(map[string]json.RawMessage)
 	err := json.Unmarshal(b, &object)
 	if err != nil {
@@ -12279,8 +11957,8 @@ func (a *DownstreamServiceError0x39) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-// Override default JSON handling for DownstreamServiceError0x39 to handle AdditionalProperties
-func (a DownstreamServiceError0x39) MarshalJSON() ([]byte, error) {
+// Override default JSON handling for DownstreamServiceError0x42 to handle AdditionalProperties
+func (a DownstreamServiceError0x42) MarshalJSON() ([]byte, error) {
 	var err error
 	object := make(map[string]json.RawMessage)
 
@@ -12315,25 +11993,25 @@ func (a DownstreamServiceError0x39) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
-// Getter for additional properties for DownstreamServiceFailureError0x35. Returns the specified
+// Getter for additional properties for DownstreamServiceFailureError0x3e. Returns the specified
 // element and whether it was found
-func (a DownstreamServiceFailureError0x35) Get(fieldName string) (value interface{}, found bool) {
+func (a DownstreamServiceFailureError0x3e) Get(fieldName string) (value interface{}, found bool) {
 	if a.AdditionalProperties != nil {
 		value, found = a.AdditionalProperties[fieldName]
 	}
 	return
 }
 
-// Setter for additional properties for DownstreamServiceFailureError0x35
-func (a *DownstreamServiceFailureError0x35) Set(fieldName string, value interface{}) {
+// Setter for additional properties for DownstreamServiceFailureError0x3e
+func (a *DownstreamServiceFailureError0x3e) Set(fieldName string, value interface{}) {
 	if a.AdditionalProperties == nil {
 		a.AdditionalProperties = make(map[string]interface{})
 	}
 	a.AdditionalProperties[fieldName] = value
 }
 
-// Override default JSON handling for DownstreamServiceFailureError0x35 to handle AdditionalProperties
-func (a *DownstreamServiceFailureError0x35) UnmarshalJSON(b []byte) error {
+// Override default JSON handling for DownstreamServiceFailureError0x3e to handle AdditionalProperties
+func (a *DownstreamServiceFailureError0x3e) UnmarshalJSON(b []byte) error {
 	object := make(map[string]json.RawMessage)
 	err := json.Unmarshal(b, &object)
 	if err != nil {
@@ -12386,8 +12064,8 @@ func (a *DownstreamServiceFailureError0x35) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-// Override default JSON handling for DownstreamServiceFailureError0x35 to handle AdditionalProperties
-func (a DownstreamServiceFailureError0x35) MarshalJSON() ([]byte, error) {
+// Override default JSON handling for DownstreamServiceFailureError0x3e to handle AdditionalProperties
+func (a DownstreamServiceFailureError0x3e) MarshalJSON() ([]byte, error) {
 	var err error
 	object := make(map[string]json.RawMessage)
 
@@ -12422,25 +12100,25 @@ func (a DownstreamServiceFailureError0x35) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
-// Getter for additional properties for HarmfulContentError0x38. Returns the specified
+// Getter for additional properties for HarmfulContentError0x41. Returns the specified
 // element and whether it was found
-func (a HarmfulContentError0x38) Get(fieldName string) (value interface{}, found bool) {
+func (a HarmfulContentError0x41) Get(fieldName string) (value interface{}, found bool) {
 	if a.AdditionalProperties != nil {
 		value, found = a.AdditionalProperties[fieldName]
 	}
 	return
 }
 
-// Setter for additional properties for HarmfulContentError0x38
-func (a *HarmfulContentError0x38) Set(fieldName string, value interface{}) {
+// Setter for additional properties for HarmfulContentError0x41
+func (a *HarmfulContentError0x41) Set(fieldName string, value interface{}) {
 	if a.AdditionalProperties == nil {
 		a.AdditionalProperties = make(map[string]interface{})
 	}
 	a.AdditionalProperties[fieldName] = value
 }
 
-// Override default JSON handling for HarmfulContentError0x38 to handle AdditionalProperties
-func (a *HarmfulContentError0x38) UnmarshalJSON(b []byte) error {
+// Override default JSON handling for HarmfulContentError0x41 to handle AdditionalProperties
+func (a *HarmfulContentError0x41) UnmarshalJSON(b []byte) error {
 	object := make(map[string]json.RawMessage)
 	err := json.Unmarshal(b, &object)
 	if err != nil {
@@ -12493,8 +12171,8 @@ func (a *HarmfulContentError0x38) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-// Override default JSON handling for HarmfulContentError0x38 to handle AdditionalProperties
-func (a HarmfulContentError0x38) MarshalJSON() ([]byte, error) {
+// Override default JSON handling for HarmfulContentError0x41 to handle AdditionalProperties
+func (a HarmfulContentError0x41) MarshalJSON() ([]byte, error) {
 	var err error
 	object := make(map[string]json.RawMessage)
 
@@ -12529,25 +12207,25 @@ func (a HarmfulContentError0x38) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
-// Getter for additional properties for InsufficientBalanceError0x2e. Returns the specified
+// Getter for additional properties for InsufficientBalanceError0x37. Returns the specified
 // element and whether it was found
-func (a InsufficientBalanceError0x2e) Get(fieldName string) (value interface{}, found bool) {
+func (a InsufficientBalanceError0x37) Get(fieldName string) (value interface{}, found bool) {
 	if a.AdditionalProperties != nil {
 		value, found = a.AdditionalProperties[fieldName]
 	}
 	return
 }
 
-// Setter for additional properties for InsufficientBalanceError0x2e
-func (a *InsufficientBalanceError0x2e) Set(fieldName string, value interface{}) {
+// Setter for additional properties for InsufficientBalanceError0x37
+func (a *InsufficientBalanceError0x37) Set(fieldName string, value interface{}) {
 	if a.AdditionalProperties == nil {
 		a.AdditionalProperties = make(map[string]interface{})
 	}
 	a.AdditionalProperties[fieldName] = value
 }
 
-// Override default JSON handling for InsufficientBalanceError0x2e to handle AdditionalProperties
-func (a *InsufficientBalanceError0x2e) UnmarshalJSON(b []byte) error {
+// Override default JSON handling for InsufficientBalanceError0x37 to handle AdditionalProperties
+func (a *InsufficientBalanceError0x37) UnmarshalJSON(b []byte) error {
 	object := make(map[string]json.RawMessage)
 	err := json.Unmarshal(b, &object)
 	if err != nil {
@@ -12600,8 +12278,8 @@ func (a *InsufficientBalanceError0x2e) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-// Override default JSON handling for InsufficientBalanceError0x2e to handle AdditionalProperties
-func (a InsufficientBalanceError0x2e) MarshalJSON() ([]byte, error) {
+// Override default JSON handling for InsufficientBalanceError0x37 to handle AdditionalProperties
+func (a InsufficientBalanceError0x37) MarshalJSON() ([]byte, error) {
 	var err error
 	object := make(map[string]json.RawMessage)
 
@@ -12636,25 +12314,25 @@ func (a InsufficientBalanceError0x2e) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
-// Getter for additional properties for OperationNotAllowedError0x2f. Returns the specified
+// Getter for additional properties for OperationNotAllowedError0x38. Returns the specified
 // element and whether it was found
-func (a OperationNotAllowedError0x2f) Get(fieldName string) (value interface{}, found bool) {
+func (a OperationNotAllowedError0x38) Get(fieldName string) (value interface{}, found bool) {
 	if a.AdditionalProperties != nil {
 		value, found = a.AdditionalProperties[fieldName]
 	}
 	return
 }
 
-// Setter for additional properties for OperationNotAllowedError0x2f
-func (a *OperationNotAllowedError0x2f) Set(fieldName string, value interface{}) {
+// Setter for additional properties for OperationNotAllowedError0x38
+func (a *OperationNotAllowedError0x38) Set(fieldName string, value interface{}) {
 	if a.AdditionalProperties == nil {
 		a.AdditionalProperties = make(map[string]interface{})
 	}
 	a.AdditionalProperties[fieldName] = value
 }
 
-// Override default JSON handling for OperationNotAllowedError0x2f to handle AdditionalProperties
-func (a *OperationNotAllowedError0x2f) UnmarshalJSON(b []byte) error {
+// Override default JSON handling for OperationNotAllowedError0x38 to handle AdditionalProperties
+func (a *OperationNotAllowedError0x38) UnmarshalJSON(b []byte) error {
 	object := make(map[string]json.RawMessage)
 	err := json.Unmarshal(b, &object)
 	if err != nil {
@@ -12707,8 +12385,8 @@ func (a *OperationNotAllowedError0x2f) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-// Override default JSON handling for OperationNotAllowedError0x2f to handle AdditionalProperties
-func (a OperationNotAllowedError0x2f) MarshalJSON() ([]byte, error) {
+// Override default JSON handling for OperationNotAllowedError0x38 to handle AdditionalProperties
+func (a OperationNotAllowedError0x38) MarshalJSON() ([]byte, error) {
 	var err error
 	object := make(map[string]json.RawMessage)
 
@@ -12743,25 +12421,25 @@ func (a OperationNotAllowedError0x2f) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
-// Getter for additional properties for ParamValidationError0x29. Returns the specified
+// Getter for additional properties for ParamValidationError0x32. Returns the specified
 // element and whether it was found
-func (a ParamValidationError0x29) Get(fieldName string) (value interface{}, found bool) {
+func (a ParamValidationError0x32) Get(fieldName string) (value interface{}, found bool) {
 	if a.AdditionalProperties != nil {
 		value, found = a.AdditionalProperties[fieldName]
 	}
 	return
 }
 
-// Setter for additional properties for ParamValidationError0x29
-func (a *ParamValidationError0x29) Set(fieldName string, value interface{}) {
+// Setter for additional properties for ParamValidationError0x32
+func (a *ParamValidationError0x32) Set(fieldName string, value interface{}) {
 	if a.AdditionalProperties == nil {
 		a.AdditionalProperties = make(map[string]interface{})
 	}
 	a.AdditionalProperties[fieldName] = value
 }
 
-// Override default JSON handling for ParamValidationError0x29 to handle AdditionalProperties
-func (a *ParamValidationError0x29) UnmarshalJSON(b []byte) error {
+// Override default JSON handling for ParamValidationError0x32 to handle AdditionalProperties
+func (a *ParamValidationError0x32) UnmarshalJSON(b []byte) error {
 	object := make(map[string]json.RawMessage)
 	err := json.Unmarshal(b, &object)
 	if err != nil {
@@ -12814,8 +12492,8 @@ func (a *ParamValidationError0x29) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-// Override default JSON handling for ParamValidationError0x29 to handle AdditionalProperties
-func (a ParamValidationError0x29) MarshalJSON() ([]byte, error) {
+// Override default JSON handling for ParamValidationError0x32 to handle AdditionalProperties
+func (a ParamValidationError0x32) MarshalJSON() ([]byte, error) {
 	var err error
 	object := make(map[string]json.RawMessage)
 
@@ -12850,25 +12528,25 @@ func (a ParamValidationError0x29) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
-// Getter for additional properties for RateLimitTriggeredError0x37. Returns the specified
+// Getter for additional properties for RateLimitTriggeredError0x40. Returns the specified
 // element and whether it was found
-func (a RateLimitTriggeredError0x37) Get(fieldName string) (value interface{}, found bool) {
+func (a RateLimitTriggeredError0x40) Get(fieldName string) (value interface{}, found bool) {
 	if a.AdditionalProperties != nil {
 		value, found = a.AdditionalProperties[fieldName]
 	}
 	return
 }
 
-// Setter for additional properties for RateLimitTriggeredError0x37
-func (a *RateLimitTriggeredError0x37) Set(fieldName string, value interface{}) {
+// Setter for additional properties for RateLimitTriggeredError0x40
+func (a *RateLimitTriggeredError0x40) Set(fieldName string, value interface{}) {
 	if a.AdditionalProperties == nil {
 		a.AdditionalProperties = make(map[string]interface{})
 	}
 	a.AdditionalProperties[fieldName] = value
 }
 
-// Override default JSON handling for RateLimitTriggeredError0x37 to handle AdditionalProperties
-func (a *RateLimitTriggeredError0x37) UnmarshalJSON(b []byte) error {
+// Override default JSON handling for RateLimitTriggeredError0x40 to handle AdditionalProperties
+func (a *RateLimitTriggeredError0x40) UnmarshalJSON(b []byte) error {
 	object := make(map[string]json.RawMessage)
 	err := json.Unmarshal(b, &object)
 	if err != nil {
@@ -12937,8 +12615,8 @@ func (a *RateLimitTriggeredError0x37) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-// Override default JSON handling for RateLimitTriggeredError0x37 to handle AdditionalProperties
-func (a RateLimitTriggeredError0x37) MarshalJSON() ([]byte, error) {
+// Override default JSON handling for RateLimitTriggeredError0x40 to handle AdditionalProperties
+func (a RateLimitTriggeredError0x40) MarshalJSON() ([]byte, error) {
 	var err error
 	object := make(map[string]json.RawMessage)
 
@@ -12987,25 +12665,25 @@ func (a RateLimitTriggeredError0x37) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
-// Getter for additional properties for ResourceNotFoundError0x46. Returns the specified
+// Getter for additional properties for ResourceNotFoundError0x45. Returns the specified
 // element and whether it was found
-func (a ResourceNotFoundError0x46) Get(fieldName string) (value interface{}, found bool) {
+func (a ResourceNotFoundError0x45) Get(fieldName string) (value interface{}, found bool) {
 	if a.AdditionalProperties != nil {
 		value, found = a.AdditionalProperties[fieldName]
 	}
 	return
 }
 
-// Setter for additional properties for ResourceNotFoundError0x46
-func (a *ResourceNotFoundError0x46) Set(fieldName string, value interface{}) {
+// Setter for additional properties for ResourceNotFoundError0x45
+func (a *ResourceNotFoundError0x45) Set(fieldName string, value interface{}) {
 	if a.AdditionalProperties == nil {
 		a.AdditionalProperties = make(map[string]interface{})
 	}
 	a.AdditionalProperties[fieldName] = value
 }
 
-// Override default JSON handling for ResourceNotFoundError0x46 to handle AdditionalProperties
-func (a *ResourceNotFoundError0x46) UnmarshalJSON(b []byte) error {
+// Override default JSON handling for ResourceNotFoundError0x45 to handle AdditionalProperties
+func (a *ResourceNotFoundError0x45) UnmarshalJSON(b []byte) error {
 	object := make(map[string]json.RawMessage)
 	err := json.Unmarshal(b, &object)
 	if err != nil {
@@ -13058,8 +12736,8 @@ func (a *ResourceNotFoundError0x46) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-// Override default JSON handling for ResourceNotFoundError0x46 to handle AdditionalProperties
-func (a ResourceNotFoundError0x46) MarshalJSON() ([]byte, error) {
+// Override default JSON handling for ResourceNotFoundError0x45 to handle AdditionalProperties
+func (a ResourceNotFoundError0x45) MarshalJSON() ([]byte, error) {
 	var err error
 	object := make(map[string]json.RawMessage)
 
@@ -13094,25 +12772,25 @@ func (a ResourceNotFoundError0x46) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
-// Getter for additional properties for ResourcePolicyDenyError0x31. Returns the specified
+// Getter for additional properties for ResourcePolicyDenyError0x3a. Returns the specified
 // element and whether it was found
-func (a ResourcePolicyDenyError0x31) Get(fieldName string) (value interface{}, found bool) {
+func (a ResourcePolicyDenyError0x3a) Get(fieldName string) (value interface{}, found bool) {
 	if a.AdditionalProperties != nil {
 		value, found = a.AdditionalProperties[fieldName]
 	}
 	return
 }
 
-// Setter for additional properties for ResourcePolicyDenyError0x31
-func (a *ResourcePolicyDenyError0x31) Set(fieldName string, value interface{}) {
+// Setter for additional properties for ResourcePolicyDenyError0x3a
+func (a *ResourcePolicyDenyError0x3a) Set(fieldName string, value interface{}) {
 	if a.AdditionalProperties == nil {
 		a.AdditionalProperties = make(map[string]interface{})
 	}
 	a.AdditionalProperties[fieldName] = value
 }
 
-// Override default JSON handling for ResourcePolicyDenyError0x31 to handle AdditionalProperties
-func (a *ResourcePolicyDenyError0x31) UnmarshalJSON(b []byte) error {
+// Override default JSON handling for ResourcePolicyDenyError0x3a to handle AdditionalProperties
+func (a *ResourcePolicyDenyError0x3a) UnmarshalJSON(b []byte) error {
 	object := make(map[string]json.RawMessage)
 	err := json.Unmarshal(b, &object)
 	if err != nil {
@@ -13165,8 +12843,8 @@ func (a *ResourcePolicyDenyError0x31) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-// Override default JSON handling for ResourcePolicyDenyError0x31 to handle AdditionalProperties
-func (a ResourcePolicyDenyError0x31) MarshalJSON() ([]byte, error) {
+// Override default JSON handling for ResourcePolicyDenyError0x3a to handle AdditionalProperties
+func (a ResourcePolicyDenyError0x3a) MarshalJSON() ([]byte, error) {
 	var err error
 	object := make(map[string]json.RawMessage)
 
@@ -13201,25 +12879,25 @@ func (a ResourcePolicyDenyError0x31) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
-// Getter for additional properties for ServiceFeatureNotConfiguredError0x3a. Returns the specified
+// Getter for additional properties for ServiceFeatureNotConfiguredError0x43. Returns the specified
 // element and whether it was found
-func (a ServiceFeatureNotConfiguredError0x3a) Get(fieldName string) (value interface{}, found bool) {
+func (a ServiceFeatureNotConfiguredError0x43) Get(fieldName string) (value interface{}, found bool) {
 	if a.AdditionalProperties != nil {
 		value, found = a.AdditionalProperties[fieldName]
 	}
 	return
 }
 
-// Setter for additional properties for ServiceFeatureNotConfiguredError0x3a
-func (a *ServiceFeatureNotConfiguredError0x3a) Set(fieldName string, value interface{}) {
+// Setter for additional properties for ServiceFeatureNotConfiguredError0x43
+func (a *ServiceFeatureNotConfiguredError0x43) Set(fieldName string, value interface{}) {
 	if a.AdditionalProperties == nil {
 		a.AdditionalProperties = make(map[string]interface{})
 	}
 	a.AdditionalProperties[fieldName] = value
 }
 
-// Override default JSON handling for ServiceFeatureNotConfiguredError0x3a to handle AdditionalProperties
-func (a *ServiceFeatureNotConfiguredError0x3a) UnmarshalJSON(b []byte) error {
+// Override default JSON handling for ServiceFeatureNotConfiguredError0x43 to handle AdditionalProperties
+func (a *ServiceFeatureNotConfiguredError0x43) UnmarshalJSON(b []byte) error {
 	object := make(map[string]json.RawMessage)
 	err := json.Unmarshal(b, &object)
 	if err != nil {
@@ -13272,8 +12950,8 @@ func (a *ServiceFeatureNotConfiguredError0x3a) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-// Override default JSON handling for ServiceFeatureNotConfiguredError0x3a to handle AdditionalProperties
-func (a ServiceFeatureNotConfiguredError0x3a) MarshalJSON() ([]byte, error) {
+// Override default JSON handling for ServiceFeatureNotConfiguredError0x43 to handle AdditionalProperties
+func (a ServiceFeatureNotConfiguredError0x43) MarshalJSON() ([]byte, error) {
 	var err error
 	object := make(map[string]json.RawMessage)
 
@@ -13308,25 +12986,25 @@ func (a ServiceFeatureNotConfiguredError0x3a) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
-// Getter for additional properties for ServiceNodeResourceDrainError0x3b. Returns the specified
+// Getter for additional properties for ServiceNodeResourceDrainError0x44. Returns the specified
 // element and whether it was found
-func (a ServiceNodeResourceDrainError0x3b) Get(fieldName string) (value interface{}, found bool) {
+func (a ServiceNodeResourceDrainError0x44) Get(fieldName string) (value interface{}, found bool) {
 	if a.AdditionalProperties != nil {
 		value, found = a.AdditionalProperties[fieldName]
 	}
 	return
 }
 
-// Setter for additional properties for ServiceNodeResourceDrainError0x3b
-func (a *ServiceNodeResourceDrainError0x3b) Set(fieldName string, value interface{}) {
+// Setter for additional properties for ServiceNodeResourceDrainError0x44
+func (a *ServiceNodeResourceDrainError0x44) Set(fieldName string, value interface{}) {
 	if a.AdditionalProperties == nil {
 		a.AdditionalProperties = make(map[string]interface{})
 	}
 	a.AdditionalProperties[fieldName] = value
 }
 
-// Override default JSON handling for ServiceNodeResourceDrainError0x3b to handle AdditionalProperties
-func (a *ServiceNodeResourceDrainError0x3b) UnmarshalJSON(b []byte) error {
+// Override default JSON handling for ServiceNodeResourceDrainError0x44 to handle AdditionalProperties
+func (a *ServiceNodeResourceDrainError0x44) UnmarshalJSON(b []byte) error {
 	object := make(map[string]json.RawMessage)
 	err := json.Unmarshal(b, &object)
 	if err != nil {
@@ -13379,8 +13057,8 @@ func (a *ServiceNodeResourceDrainError0x3b) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-// Override default JSON handling for ServiceNodeResourceDrainError0x3b to handle AdditionalProperties
-func (a ServiceNodeResourceDrainError0x3b) MarshalJSON() ([]byte, error) {
+// Override default JSON handling for ServiceNodeResourceDrainError0x44 to handle AdditionalProperties
+func (a ServiceNodeResourceDrainError0x44) MarshalJSON() ([]byte, error) {
 	var err error
 	object := make(map[string]json.RawMessage)
 
@@ -13415,25 +13093,25 @@ func (a ServiceNodeResourceDrainError0x3b) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
-// Getter for additional properties for SubmittedDataMalformedError0x34. Returns the specified
+// Getter for additional properties for SubmittedDataMalformedError0x3d. Returns the specified
 // element and whether it was found
-func (a SubmittedDataMalformedError0x34) Get(fieldName string) (value interface{}, found bool) {
+func (a SubmittedDataMalformedError0x3d) Get(fieldName string) (value interface{}, found bool) {
 	if a.AdditionalProperties != nil {
 		value, found = a.AdditionalProperties[fieldName]
 	}
 	return
 }
 
-// Setter for additional properties for SubmittedDataMalformedError0x34
-func (a *SubmittedDataMalformedError0x34) Set(fieldName string, value interface{}) {
+// Setter for additional properties for SubmittedDataMalformedError0x3d
+func (a *SubmittedDataMalformedError0x3d) Set(fieldName string, value interface{}) {
 	if a.AdditionalProperties == nil {
 		a.AdditionalProperties = make(map[string]interface{})
 	}
 	a.AdditionalProperties[fieldName] = value
 }
 
-// Override default JSON handling for SubmittedDataMalformedError0x34 to handle AdditionalProperties
-func (a *SubmittedDataMalformedError0x34) UnmarshalJSON(b []byte) error {
+// Override default JSON handling for SubmittedDataMalformedError0x3d to handle AdditionalProperties
+func (a *SubmittedDataMalformedError0x3d) UnmarshalJSON(b []byte) error {
 	object := make(map[string]json.RawMessage)
 	err := json.Unmarshal(b, &object)
 	if err != nil {
@@ -13486,8 +13164,8 @@ func (a *SubmittedDataMalformedError0x34) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-// Override default JSON handling for SubmittedDataMalformedError0x34 to handle AdditionalProperties
-func (a SubmittedDataMalformedError0x34) MarshalJSON() ([]byte, error) {
+// Override default JSON handling for SubmittedDataMalformedError0x3d to handle AdditionalProperties
+func (a SubmittedDataMalformedError0x3d) MarshalJSON() ([]byte, error) {
 	var err error
 	object := make(map[string]json.RawMessage)
 
@@ -13522,25 +13200,25 @@ func (a SubmittedDataMalformedError0x34) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
-// Getter for additional properties for TargetFileTooLargeError0x33. Returns the specified
+// Getter for additional properties for TargetFileTooLargeError0x3c. Returns the specified
 // element and whether it was found
-func (a TargetFileTooLargeError0x33) Get(fieldName string) (value interface{}, found bool) {
+func (a TargetFileTooLargeError0x3c) Get(fieldName string) (value interface{}, found bool) {
 	if a.AdditionalProperties != nil {
 		value, found = a.AdditionalProperties[fieldName]
 	}
 	return
 }
 
-// Setter for additional properties for TargetFileTooLargeError0x33
-func (a *TargetFileTooLargeError0x33) Set(fieldName string, value interface{}) {
+// Setter for additional properties for TargetFileTooLargeError0x3c
+func (a *TargetFileTooLargeError0x3c) Set(fieldName string, value interface{}) {
 	if a.AdditionalProperties == nil {
 		a.AdditionalProperties = make(map[string]interface{})
 	}
 	a.AdditionalProperties[fieldName] = value
 }
 
-// Override default JSON handling for TargetFileTooLargeError0x33 to handle AdditionalProperties
-func (a *TargetFileTooLargeError0x33) UnmarshalJSON(b []byte) error {
+// Override default JSON handling for TargetFileTooLargeError0x3c to handle AdditionalProperties
+func (a *TargetFileTooLargeError0x3c) UnmarshalJSON(b []byte) error {
 	object := make(map[string]json.RawMessage)
 	err := json.Unmarshal(b, &object)
 	if err != nil {
@@ -13593,8 +13271,8 @@ func (a *TargetFileTooLargeError0x33) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-// Override default JSON handling for TargetFileTooLargeError0x33 to handle AdditionalProperties
-func (a TargetFileTooLargeError0x33) MarshalJSON() ([]byte, error) {
+// Override default JSON handling for TargetFileTooLargeError0x3c to handle AdditionalProperties
+func (a TargetFileTooLargeError0x3c) MarshalJSON() ([]byte, error) {
 	var err error
 	object := make(map[string]json.RawMessage)
 
@@ -13629,25 +13307,25 @@ func (a TargetFileTooLargeError0x33) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
-// Getter for additional properties for TierFeatureConstraintError0x2d. Returns the specified
+// Getter for additional properties for TierFeatureConstraintError0x36. Returns the specified
 // element and whether it was found
-func (a TierFeatureConstraintError0x2d) Get(fieldName string) (value interface{}, found bool) {
+func (a TierFeatureConstraintError0x36) Get(fieldName string) (value interface{}, found bool) {
 	if a.AdditionalProperties != nil {
 		value, found = a.AdditionalProperties[fieldName]
 	}
 	return
 }
 
-// Setter for additional properties for TierFeatureConstraintError0x2d
-func (a *TierFeatureConstraintError0x2d) Set(fieldName string, value interface{}) {
+// Setter for additional properties for TierFeatureConstraintError0x36
+func (a *TierFeatureConstraintError0x36) Set(fieldName string, value interface{}) {
 	if a.AdditionalProperties == nil {
 		a.AdditionalProperties = make(map[string]interface{})
 	}
 	a.AdditionalProperties[fieldName] = value
 }
 
-// Override default JSON handling for TierFeatureConstraintError0x2d to handle AdditionalProperties
-func (a *TierFeatureConstraintError0x2d) UnmarshalJSON(b []byte) error {
+// Override default JSON handling for TierFeatureConstraintError0x36 to handle AdditionalProperties
+func (a *TierFeatureConstraintError0x36) UnmarshalJSON(b []byte) error {
 	object := make(map[string]json.RawMessage)
 	err := json.Unmarshal(b, &object)
 	if err != nil {
@@ -13700,8 +13378,8 @@ func (a *TierFeatureConstraintError0x2d) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-// Override default JSON handling for TierFeatureConstraintError0x2d to handle AdditionalProperties
-func (a TierFeatureConstraintError0x2d) MarshalJSON() ([]byte, error) {
+// Override default JSON handling for TierFeatureConstraintError0x36 to handle AdditionalProperties
+func (a TierFeatureConstraintError0x36) MarshalJSON() ([]byte, error) {
 	var err error
 	object := make(map[string]json.RawMessage)
 
@@ -14480,22 +14158,22 @@ func (t *CrawlerOptions0x28_WithLinksSummary) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsEnum0x1c returns the union data inside the CrawlerOptionsHeaderOnly0x3c_Engine as a Enum0x1c
-func (t CrawlerOptionsHeaderOnly0x3c_Engine) AsEnum0x1c() (Enum0x1c, error) {
-	var body Enum0x1c
+// AsFormattedPageDto0x30External0 returns the union data inside the FormattedPageDto0x30_External as a FormattedPageDto0x30External0
+func (t FormattedPageDto0x30_External) AsFormattedPageDto0x30External0() (FormattedPageDto0x30External0, error) {
+	var body FormattedPageDto0x30External0
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromEnum0x1c overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_Engine as the provided Enum0x1c
-func (t *CrawlerOptionsHeaderOnly0x3c_Engine) FromEnum0x1c(v Enum0x1c) error {
+// FromFormattedPageDto0x30External0 overwrites any union data inside the FormattedPageDto0x30_External as the provided FormattedPageDto0x30External0
+func (t *FormattedPageDto0x30_External) FromFormattedPageDto0x30External0(v FormattedPageDto0x30External0) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeEnum0x1c performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_Engine, using the provided Enum0x1c
-func (t *CrawlerOptionsHeaderOnly0x3c_Engine) MergeEnum0x1c(v Enum0x1c) error {
+// MergeFormattedPageDto0x30External0 performs a merge with any union data inside the FormattedPageDto0x30_External, using the provided FormattedPageDto0x30External0
+func (t *FormattedPageDto0x30_External) MergeFormattedPageDto0x30External0(v FormattedPageDto0x30External0) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -14506,22 +14184,22 @@ func (t *CrawlerOptionsHeaderOnly0x3c_Engine) MergeEnum0x1c(v Enum0x1c) error {
 	return err
 }
 
-// AsCrawlerOptionsHeaderOnly0x3cEngine1 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_Engine as a CrawlerOptionsHeaderOnly0x3cEngine1
-func (t CrawlerOptionsHeaderOnly0x3c_Engine) AsCrawlerOptionsHeaderOnly0x3cEngine1() (CrawlerOptionsHeaderOnly0x3cEngine1, error) {
-	var body CrawlerOptionsHeaderOnly0x3cEngine1
+// AsRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f returns the union data inside the FormattedPageDto0x30_External as a RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f
+func (t FormattedPageDto0x30_External) AsRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f() (RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f, error) {
+	var body RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromCrawlerOptionsHeaderOnly0x3cEngine1 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_Engine as the provided CrawlerOptionsHeaderOnly0x3cEngine1
-func (t *CrawlerOptionsHeaderOnly0x3c_Engine) FromCrawlerOptionsHeaderOnly0x3cEngine1(v CrawlerOptionsHeaderOnly0x3cEngine1) error {
+// FromRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f overwrites any union data inside the FormattedPageDto0x30_External as the provided RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f
+func (t *FormattedPageDto0x30_External) FromRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f(v RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeCrawlerOptionsHeaderOnly0x3cEngine1 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_Engine, using the provided CrawlerOptionsHeaderOnly0x3cEngine1
-func (t *CrawlerOptionsHeaderOnly0x3c_Engine) MergeCrawlerOptionsHeaderOnly0x3cEngine1(v CrawlerOptionsHeaderOnly0x3cEngine1) error {
+// MergeRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f performs a merge with any union data inside the FormattedPageDto0x30_External, using the provided RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f
+func (t *FormattedPageDto0x30_External) MergeRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f(v RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -14532,32 +14210,32 @@ func (t *CrawlerOptionsHeaderOnly0x3c_Engine) MergeCrawlerOptionsHeaderOnly0x3cE
 	return err
 }
 
-func (t CrawlerOptionsHeaderOnly0x3c_Engine) MarshalJSON() ([]byte, error) {
+func (t FormattedPageDto0x30_External) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *CrawlerOptionsHeaderOnly0x3c_Engine) UnmarshalJSON(b []byte) error {
+func (t *FormattedPageDto0x30_External) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
 
-// AsFancyFile0x0e returns the union data inside the CrawlerOptionsHeaderOnly0x3c_File as a FancyFile0x0e
-func (t CrawlerOptionsHeaderOnly0x3c_File) AsFancyFile0x0e() (FancyFile0x0e, error) {
-	var body FancyFile0x0e
+// AsFormattedPageDto0x30Images0 returns the union data inside the FormattedPageDto0x30_Images as a FormattedPageDto0x30Images0
+func (t FormattedPageDto0x30_Images) AsFormattedPageDto0x30Images0() (FormattedPageDto0x30Images0, error) {
+	var body FormattedPageDto0x30Images0
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromFancyFile0x0e overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_File as the provided FancyFile0x0e
-func (t *CrawlerOptionsHeaderOnly0x3c_File) FromFancyFile0x0e(v FancyFile0x0e) error {
+// FromFormattedPageDto0x30Images0 overwrites any union data inside the FormattedPageDto0x30_Images as the provided FormattedPageDto0x30Images0
+func (t *FormattedPageDto0x30_Images) FromFormattedPageDto0x30Images0(v FormattedPageDto0x30Images0) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeFancyFile0x0e performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_File, using the provided FancyFile0x0e
-func (t *CrawlerOptionsHeaderOnly0x3c_File) MergeFancyFile0x0e(v FancyFile0x0e) error {
+// MergeFormattedPageDto0x30Images0 performs a merge with any union data inside the FormattedPageDto0x30_Images, using the provided FormattedPageDto0x30Images0
+func (t *FormattedPageDto0x30_Images) MergeFormattedPageDto0x30Images0(v FormattedPageDto0x30Images0) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -14568,22 +14246,22 @@ func (t *CrawlerOptionsHeaderOnly0x3c_File) MergeFancyFile0x0e(v FancyFile0x0e) 
 	return err
 }
 
-// AsCrawlerOptionsHeaderOnly0x3cFile1 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_File as a CrawlerOptionsHeaderOnly0x3cFile1
-func (t CrawlerOptionsHeaderOnly0x3c_File) AsCrawlerOptionsHeaderOnly0x3cFile1() (CrawlerOptionsHeaderOnly0x3cFile1, error) {
-	var body CrawlerOptionsHeaderOnly0x3cFile1
+// AsRecordstringsymbolString0x2c returns the union data inside the FormattedPageDto0x30_Images as a RecordstringsymbolString0x2c
+func (t FormattedPageDto0x30_Images) AsRecordstringsymbolString0x2c() (RecordstringsymbolString0x2c, error) {
+	var body RecordstringsymbolString0x2c
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromCrawlerOptionsHeaderOnly0x3cFile1 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_File as the provided CrawlerOptionsHeaderOnly0x3cFile1
-func (t *CrawlerOptionsHeaderOnly0x3c_File) FromCrawlerOptionsHeaderOnly0x3cFile1(v CrawlerOptionsHeaderOnly0x3cFile1) error {
+// FromRecordstringsymbolString0x2c overwrites any union data inside the FormattedPageDto0x30_Images as the provided RecordstringsymbolString0x2c
+func (t *FormattedPageDto0x30_Images) FromRecordstringsymbolString0x2c(v RecordstringsymbolString0x2c) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeCrawlerOptionsHeaderOnly0x3cFile1 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_File, using the provided CrawlerOptionsHeaderOnly0x3cFile1
-func (t *CrawlerOptionsHeaderOnly0x3c_File) MergeCrawlerOptionsHeaderOnly0x3cFile1(v CrawlerOptionsHeaderOnly0x3cFile1) error {
+// MergeRecordstringsymbolString0x2c performs a merge with any union data inside the FormattedPageDto0x30_Images, using the provided RecordstringsymbolString0x2c
+func (t *FormattedPageDto0x30_Images) MergeRecordstringsymbolString0x2c(v RecordstringsymbolString0x2c) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -14594,32 +14272,58 @@ func (t *CrawlerOptionsHeaderOnly0x3c_File) MergeCrawlerOptionsHeaderOnly0x3cFil
 	return err
 }
 
-func (t CrawlerOptionsHeaderOnly0x3c_File) MarshalJSON() ([]byte, error) {
+// AsArraystring0x2d returns the union data inside the FormattedPageDto0x30_Images as a Arraystring0x2d
+func (t FormattedPageDto0x30_Images) AsArraystring0x2d() (Arraystring0x2d, error) {
+	var body Arraystring0x2d
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromArraystring0x2d overwrites any union data inside the FormattedPageDto0x30_Images as the provided Arraystring0x2d
+func (t *FormattedPageDto0x30_Images) FromArraystring0x2d(v Arraystring0x2d) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeArraystring0x2d performs a merge with any union data inside the FormattedPageDto0x30_Images, using the provided Arraystring0x2d
+func (t *FormattedPageDto0x30_Images) MergeArraystring0x2d(v Arraystring0x2d) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t FormattedPageDto0x30_Images) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *CrawlerOptionsHeaderOnly0x3c_File) UnmarshalJSON(b []byte) error {
+func (t *FormattedPageDto0x30_Images) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
 
-// AsEnum0x27 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_MarkdownChunking as a Enum0x27
-func (t CrawlerOptionsHeaderOnly0x3c_MarkdownChunking) AsEnum0x27() (Enum0x27, error) {
-	var body Enum0x27
+// AsFormattedPageDto0x30Links0 returns the union data inside the FormattedPageDto0x30_Links as a FormattedPageDto0x30Links0
+func (t FormattedPageDto0x30_Links) AsFormattedPageDto0x30Links0() (FormattedPageDto0x30Links0, error) {
+	var body FormattedPageDto0x30Links0
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromEnum0x27 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_MarkdownChunking as the provided Enum0x27
-func (t *CrawlerOptionsHeaderOnly0x3c_MarkdownChunking) FromEnum0x27(v Enum0x27) error {
+// FromFormattedPageDto0x30Links0 overwrites any union data inside the FormattedPageDto0x30_Links as the provided FormattedPageDto0x30Links0
+func (t *FormattedPageDto0x30_Links) FromFormattedPageDto0x30Links0(v FormattedPageDto0x30Links0) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeEnum0x27 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_MarkdownChunking, using the provided Enum0x27
-func (t *CrawlerOptionsHeaderOnly0x3c_MarkdownChunking) MergeEnum0x27(v Enum0x27) error {
+// MergeFormattedPageDto0x30Links0 performs a merge with any union data inside the FormattedPageDto0x30_Links, using the provided FormattedPageDto0x30Links0
+func (t *FormattedPageDto0x30_Links) MergeFormattedPageDto0x30Links0(v FormattedPageDto0x30Links0) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -14630,22 +14334,22 @@ func (t *CrawlerOptionsHeaderOnly0x3c_MarkdownChunking) MergeEnum0x27(v Enum0x27
 	return err
 }
 
-// AsCrawlerOptionsHeaderOnly0x3cMarkdownChunking1 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_MarkdownChunking as a CrawlerOptionsHeaderOnly0x3cMarkdownChunking1
-func (t CrawlerOptionsHeaderOnly0x3c_MarkdownChunking) AsCrawlerOptionsHeaderOnly0x3cMarkdownChunking1() (CrawlerOptionsHeaderOnly0x3cMarkdownChunking1, error) {
-	var body CrawlerOptionsHeaderOnly0x3cMarkdownChunking1
+// AsRecordstringsymbolString0x2a returns the union data inside the FormattedPageDto0x30_Links as a RecordstringsymbolString0x2a
+func (t FormattedPageDto0x30_Links) AsRecordstringsymbolString0x2a() (RecordstringsymbolString0x2a, error) {
+	var body RecordstringsymbolString0x2a
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromCrawlerOptionsHeaderOnly0x3cMarkdownChunking1 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_MarkdownChunking as the provided CrawlerOptionsHeaderOnly0x3cMarkdownChunking1
-func (t *CrawlerOptionsHeaderOnly0x3c_MarkdownChunking) FromCrawlerOptionsHeaderOnly0x3cMarkdownChunking1(v CrawlerOptionsHeaderOnly0x3cMarkdownChunking1) error {
+// FromRecordstringsymbolString0x2a overwrites any union data inside the FormattedPageDto0x30_Links as the provided RecordstringsymbolString0x2a
+func (t *FormattedPageDto0x30_Links) FromRecordstringsymbolString0x2a(v RecordstringsymbolString0x2a) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeCrawlerOptionsHeaderOnly0x3cMarkdownChunking1 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_MarkdownChunking, using the provided CrawlerOptionsHeaderOnly0x3cMarkdownChunking1
-func (t *CrawlerOptionsHeaderOnly0x3c_MarkdownChunking) MergeCrawlerOptionsHeaderOnly0x3cMarkdownChunking1(v CrawlerOptionsHeaderOnly0x3cMarkdownChunking1) error {
+// MergeRecordstringsymbolString0x2a performs a merge with any union data inside the FormattedPageDto0x30_Links, using the provided RecordstringsymbolString0x2a
+func (t *FormattedPageDto0x30_Links) MergeRecordstringsymbolString0x2a(v RecordstringsymbolString0x2a) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -14656,32 +14360,58 @@ func (t *CrawlerOptionsHeaderOnly0x3c_MarkdownChunking) MergeCrawlerOptionsHeade
 	return err
 }
 
-func (t CrawlerOptionsHeaderOnly0x3c_MarkdownChunking) MarshalJSON() ([]byte, error) {
+// AsArraystring0x2b returns the union data inside the FormattedPageDto0x30_Links as a Arraystring0x2b
+func (t FormattedPageDto0x30_Links) AsArraystring0x2b() (Arraystring0x2b, error) {
+	var body Arraystring0x2b
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromArraystring0x2b overwrites any union data inside the FormattedPageDto0x30_Links as the provided Arraystring0x2b
+func (t *FormattedPageDto0x30_Links) FromArraystring0x2b(v Arraystring0x2b) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeArraystring0x2b performs a merge with any union data inside the FormattedPageDto0x30_Links, using the provided Arraystring0x2b
+func (t *FormattedPageDto0x30_Links) MergeArraystring0x2b(v Arraystring0x2b) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t FormattedPageDto0x30_Links) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *CrawlerOptionsHeaderOnly0x3c_MarkdownChunking) UnmarshalJSON(b []byte) error {
+func (t *FormattedPageDto0x30_Links) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
 
-// AsPseudoBoolean0x11 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_NoGfm as a PseudoBoolean0x11
-func (t CrawlerOptionsHeaderOnly0x3c_NoGfm) AsPseudoBoolean0x11() (PseudoBoolean0x11, error) {
-	var body PseudoBoolean0x11
+// AsFormattedPageDto0x30Metadata0 returns the union data inside the FormattedPageDto0x30_Metadata as a FormattedPageDto0x30Metadata0
+func (t FormattedPageDto0x30_Metadata) AsFormattedPageDto0x30Metadata0() (FormattedPageDto0x30Metadata0, error) {
+	var body FormattedPageDto0x30Metadata0
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromPseudoBoolean0x11 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_NoGfm as the provided PseudoBoolean0x11
-func (t *CrawlerOptionsHeaderOnly0x3c_NoGfm) FromPseudoBoolean0x11(v PseudoBoolean0x11) error {
+// FromFormattedPageDto0x30Metadata0 overwrites any union data inside the FormattedPageDto0x30_Metadata as the provided FormattedPageDto0x30Metadata0
+func (t *FormattedPageDto0x30_Metadata) FromFormattedPageDto0x30Metadata0(v FormattedPageDto0x30Metadata0) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergePseudoBoolean0x11 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_NoGfm, using the provided PseudoBoolean0x11
-func (t *CrawlerOptionsHeaderOnly0x3c_NoGfm) MergePseudoBoolean0x11(v PseudoBoolean0x11) error {
+// MergeFormattedPageDto0x30Metadata0 performs a merge with any union data inside the FormattedPageDto0x30_Metadata, using the provided FormattedPageDto0x30Metadata0
+func (t *FormattedPageDto0x30_Metadata) MergeFormattedPageDto0x30Metadata0(v FormattedPageDto0x30Metadata0) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -14692,22 +14422,22 @@ func (t *CrawlerOptionsHeaderOnly0x3c_NoGfm) MergePseudoBoolean0x11(v PseudoBool
 	return err
 }
 
-// AsCrawlerOptionsHeaderOnly0x3cNoGfm1 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_NoGfm as a CrawlerOptionsHeaderOnly0x3cNoGfm1
-func (t CrawlerOptionsHeaderOnly0x3c_NoGfm) AsCrawlerOptionsHeaderOnly0x3cNoGfm1() (CrawlerOptionsHeaderOnly0x3cNoGfm1, error) {
-	var body CrawlerOptionsHeaderOnly0x3cNoGfm1
+// AsRecordstringsymbolString0x2e returns the union data inside the FormattedPageDto0x30_Metadata as a RecordstringsymbolString0x2e
+func (t FormattedPageDto0x30_Metadata) AsRecordstringsymbolString0x2e() (RecordstringsymbolString0x2e, error) {
+	var body RecordstringsymbolString0x2e
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromCrawlerOptionsHeaderOnly0x3cNoGfm1 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_NoGfm as the provided CrawlerOptionsHeaderOnly0x3cNoGfm1
-func (t *CrawlerOptionsHeaderOnly0x3c_NoGfm) FromCrawlerOptionsHeaderOnly0x3cNoGfm1(v CrawlerOptionsHeaderOnly0x3cNoGfm1) error {
+// FromRecordstringsymbolString0x2e overwrites any union data inside the FormattedPageDto0x30_Metadata as the provided RecordstringsymbolString0x2e
+func (t *FormattedPageDto0x30_Metadata) FromRecordstringsymbolString0x2e(v RecordstringsymbolString0x2e) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeCrawlerOptionsHeaderOnly0x3cNoGfm1 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_NoGfm, using the provided CrawlerOptionsHeaderOnly0x3cNoGfm1
-func (t *CrawlerOptionsHeaderOnly0x3c_NoGfm) MergeCrawlerOptionsHeaderOnly0x3cNoGfm1(v CrawlerOptionsHeaderOnly0x3cNoGfm1) error {
+// MergeRecordstringsymbolString0x2e performs a merge with any union data inside the FormattedPageDto0x30_Metadata, using the provided RecordstringsymbolString0x2e
+func (t *FormattedPageDto0x30_Metadata) MergeRecordstringsymbolString0x2e(v RecordstringsymbolString0x2e) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -14718,746 +14448,12 @@ func (t *CrawlerOptionsHeaderOnly0x3c_NoGfm) MergeCrawlerOptionsHeaderOnly0x3cNo
 	return err
 }
 
-func (t CrawlerOptionsHeaderOnly0x3c_NoGfm) MarshalJSON() ([]byte, error) {
+func (t FormattedPageDto0x30_Metadata) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *CrawlerOptionsHeaderOnly0x3c_NoGfm) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsFancyFile0x0e returns the union data inside the CrawlerOptionsHeaderOnly0x3c_Pdf as a FancyFile0x0e
-func (t CrawlerOptionsHeaderOnly0x3c_Pdf) AsFancyFile0x0e() (FancyFile0x0e, error) {
-	var body FancyFile0x0e
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromFancyFile0x0e overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_Pdf as the provided FancyFile0x0e
-func (t *CrawlerOptionsHeaderOnly0x3c_Pdf) FromFancyFile0x0e(v FancyFile0x0e) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeFancyFile0x0e performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_Pdf, using the provided FancyFile0x0e
-func (t *CrawlerOptionsHeaderOnly0x3c_Pdf) MergeFancyFile0x0e(v FancyFile0x0e) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCrawlerOptionsHeaderOnly0x3cPdf1 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_Pdf as a CrawlerOptionsHeaderOnly0x3cPdf1
-func (t CrawlerOptionsHeaderOnly0x3c_Pdf) AsCrawlerOptionsHeaderOnly0x3cPdf1() (CrawlerOptionsHeaderOnly0x3cPdf1, error) {
-	var body CrawlerOptionsHeaderOnly0x3cPdf1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCrawlerOptionsHeaderOnly0x3cPdf1 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_Pdf as the provided CrawlerOptionsHeaderOnly0x3cPdf1
-func (t *CrawlerOptionsHeaderOnly0x3c_Pdf) FromCrawlerOptionsHeaderOnly0x3cPdf1(v CrawlerOptionsHeaderOnly0x3cPdf1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCrawlerOptionsHeaderOnly0x3cPdf1 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_Pdf, using the provided CrawlerOptionsHeaderOnly0x3cPdf1
-func (t *CrawlerOptionsHeaderOnly0x3c_Pdf) MergeCrawlerOptionsHeaderOnly0x3cPdf1(v CrawlerOptionsHeaderOnly0x3cPdf1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CrawlerOptionsHeaderOnly0x3c_Pdf) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CrawlerOptionsHeaderOnly0x3c_Pdf) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsEnum0x10 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_RespondWith as a Enum0x10
-func (t CrawlerOptionsHeaderOnly0x3c_RespondWith) AsEnum0x10() (Enum0x10, error) {
-	var body Enum0x10
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromEnum0x10 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_RespondWith as the provided Enum0x10
-func (t *CrawlerOptionsHeaderOnly0x3c_RespondWith) FromEnum0x10(v Enum0x10) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeEnum0x10 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_RespondWith, using the provided Enum0x10
-func (t *CrawlerOptionsHeaderOnly0x3c_RespondWith) MergeEnum0x10(v Enum0x10) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCrawlerOptionsHeaderOnly0x3cRespondWith1 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_RespondWith as a CrawlerOptionsHeaderOnly0x3cRespondWith1
-func (t CrawlerOptionsHeaderOnly0x3c_RespondWith) AsCrawlerOptionsHeaderOnly0x3cRespondWith1() (CrawlerOptionsHeaderOnly0x3cRespondWith1, error) {
-	var body CrawlerOptionsHeaderOnly0x3cRespondWith1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCrawlerOptionsHeaderOnly0x3cRespondWith1 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_RespondWith as the provided CrawlerOptionsHeaderOnly0x3cRespondWith1
-func (t *CrawlerOptionsHeaderOnly0x3c_RespondWith) FromCrawlerOptionsHeaderOnly0x3cRespondWith1(v CrawlerOptionsHeaderOnly0x3cRespondWith1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCrawlerOptionsHeaderOnly0x3cRespondWith1 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_RespondWith, using the provided CrawlerOptionsHeaderOnly0x3cRespondWith1
-func (t *CrawlerOptionsHeaderOnly0x3c_RespondWith) MergeCrawlerOptionsHeaderOnly0x3cRespondWith1(v CrawlerOptionsHeaderOnly0x3cRespondWith1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CrawlerOptionsHeaderOnly0x3c_RespondWith) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CrawlerOptionsHeaderOnly0x3c_RespondWith) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsPseudoBoolean0x11 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_RobotsTxt as a PseudoBoolean0x11
-func (t CrawlerOptionsHeaderOnly0x3c_RobotsTxt) AsPseudoBoolean0x11() (PseudoBoolean0x11, error) {
-	var body PseudoBoolean0x11
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromPseudoBoolean0x11 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_RobotsTxt as the provided PseudoBoolean0x11
-func (t *CrawlerOptionsHeaderOnly0x3c_RobotsTxt) FromPseudoBoolean0x11(v PseudoBoolean0x11) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergePseudoBoolean0x11 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_RobotsTxt, using the provided PseudoBoolean0x11
-func (t *CrawlerOptionsHeaderOnly0x3c_RobotsTxt) MergePseudoBoolean0x11(v PseudoBoolean0x11) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCrawlerOptionsHeaderOnly0x3cRobotsTxt1 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_RobotsTxt as a CrawlerOptionsHeaderOnly0x3cRobotsTxt1
-func (t CrawlerOptionsHeaderOnly0x3c_RobotsTxt) AsCrawlerOptionsHeaderOnly0x3cRobotsTxt1() (CrawlerOptionsHeaderOnly0x3cRobotsTxt1, error) {
-	var body CrawlerOptionsHeaderOnly0x3cRobotsTxt1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCrawlerOptionsHeaderOnly0x3cRobotsTxt1 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_RobotsTxt as the provided CrawlerOptionsHeaderOnly0x3cRobotsTxt1
-func (t *CrawlerOptionsHeaderOnly0x3c_RobotsTxt) FromCrawlerOptionsHeaderOnly0x3cRobotsTxt1(v CrawlerOptionsHeaderOnly0x3cRobotsTxt1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCrawlerOptionsHeaderOnly0x3cRobotsTxt1 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_RobotsTxt, using the provided CrawlerOptionsHeaderOnly0x3cRobotsTxt1
-func (t *CrawlerOptionsHeaderOnly0x3c_RobotsTxt) MergeCrawlerOptionsHeaderOnly0x3cRobotsTxt1(v CrawlerOptionsHeaderOnly0x3cRobotsTxt1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CrawlerOptionsHeaderOnly0x3c_RobotsTxt) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CrawlerOptionsHeaderOnly0x3c_RobotsTxt) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsCrawlerOptionsHeaderOnly0x3cSetCookies0 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_SetCookies_Item as a CrawlerOptionsHeaderOnly0x3cSetCookies0
-func (t CrawlerOptionsHeaderOnly0x3c_SetCookies_Item) AsCrawlerOptionsHeaderOnly0x3cSetCookies0() (CrawlerOptionsHeaderOnly0x3cSetCookies0, error) {
-	var body CrawlerOptionsHeaderOnly0x3cSetCookies0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCrawlerOptionsHeaderOnly0x3cSetCookies0 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_SetCookies_Item as the provided CrawlerOptionsHeaderOnly0x3cSetCookies0
-func (t *CrawlerOptionsHeaderOnly0x3c_SetCookies_Item) FromCrawlerOptionsHeaderOnly0x3cSetCookies0(v CrawlerOptionsHeaderOnly0x3cSetCookies0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCrawlerOptionsHeaderOnly0x3cSetCookies0 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_SetCookies_Item, using the provided CrawlerOptionsHeaderOnly0x3cSetCookies0
-func (t *CrawlerOptionsHeaderOnly0x3c_SetCookies_Item) MergeCrawlerOptionsHeaderOnly0x3cSetCookies0(v CrawlerOptionsHeaderOnly0x3cSetCookies0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCrawlerOptionsHeaderOnly0x3cSetCookies1 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_SetCookies_Item as a CrawlerOptionsHeaderOnly0x3cSetCookies1
-func (t CrawlerOptionsHeaderOnly0x3c_SetCookies_Item) AsCrawlerOptionsHeaderOnly0x3cSetCookies1() (CrawlerOptionsHeaderOnly0x3cSetCookies1, error) {
-	var body CrawlerOptionsHeaderOnly0x3cSetCookies1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCrawlerOptionsHeaderOnly0x3cSetCookies1 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_SetCookies_Item as the provided CrawlerOptionsHeaderOnly0x3cSetCookies1
-func (t *CrawlerOptionsHeaderOnly0x3c_SetCookies_Item) FromCrawlerOptionsHeaderOnly0x3cSetCookies1(v CrawlerOptionsHeaderOnly0x3cSetCookies1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCrawlerOptionsHeaderOnly0x3cSetCookies1 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_SetCookies_Item, using the provided CrawlerOptionsHeaderOnly0x3cSetCookies1
-func (t *CrawlerOptionsHeaderOnly0x3c_SetCookies_Item) MergeCrawlerOptionsHeaderOnly0x3cSetCookies1(v CrawlerOptionsHeaderOnly0x3cSetCookies1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CrawlerOptionsHeaderOnly0x3c_SetCookies_Item) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CrawlerOptionsHeaderOnly0x3c_SetCookies_Item) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsPseudoBoolean0x11 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_WebBotAuth as a PseudoBoolean0x11
-func (t CrawlerOptionsHeaderOnly0x3c_WebBotAuth) AsPseudoBoolean0x11() (PseudoBoolean0x11, error) {
-	var body PseudoBoolean0x11
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromPseudoBoolean0x11 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_WebBotAuth as the provided PseudoBoolean0x11
-func (t *CrawlerOptionsHeaderOnly0x3c_WebBotAuth) FromPseudoBoolean0x11(v PseudoBoolean0x11) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergePseudoBoolean0x11 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_WebBotAuth, using the provided PseudoBoolean0x11
-func (t *CrawlerOptionsHeaderOnly0x3c_WebBotAuth) MergePseudoBoolean0x11(v PseudoBoolean0x11) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsEnum0x16 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_WebBotAuth as a Enum0x16
-func (t CrawlerOptionsHeaderOnly0x3c_WebBotAuth) AsEnum0x16() (Enum0x16, error) {
-	var body Enum0x16
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromEnum0x16 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_WebBotAuth as the provided Enum0x16
-func (t *CrawlerOptionsHeaderOnly0x3c_WebBotAuth) FromEnum0x16(v Enum0x16) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeEnum0x16 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_WebBotAuth, using the provided Enum0x16
-func (t *CrawlerOptionsHeaderOnly0x3c_WebBotAuth) MergeEnum0x16(v Enum0x16) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CrawlerOptionsHeaderOnly0x3c_WebBotAuth) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CrawlerOptionsHeaderOnly0x3c_WebBotAuth) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsPseudoBoolean0x11 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_WithIframe as a PseudoBoolean0x11
-func (t CrawlerOptionsHeaderOnly0x3c_WithIframe) AsPseudoBoolean0x11() (PseudoBoolean0x11, error) {
-	var body PseudoBoolean0x11
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromPseudoBoolean0x11 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_WithIframe as the provided PseudoBoolean0x11
-func (t *CrawlerOptionsHeaderOnly0x3c_WithIframe) FromPseudoBoolean0x11(v PseudoBoolean0x11) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergePseudoBoolean0x11 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_WithIframe, using the provided PseudoBoolean0x11
-func (t *CrawlerOptionsHeaderOnly0x3c_WithIframe) MergePseudoBoolean0x11(v PseudoBoolean0x11) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCrawlerOptionsHeaderOnly0x3cWithIframe1 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_WithIframe as a CrawlerOptionsHeaderOnly0x3cWithIframe1
-func (t CrawlerOptionsHeaderOnly0x3c_WithIframe) AsCrawlerOptionsHeaderOnly0x3cWithIframe1() (CrawlerOptionsHeaderOnly0x3cWithIframe1, error) {
-	var body CrawlerOptionsHeaderOnly0x3cWithIframe1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCrawlerOptionsHeaderOnly0x3cWithIframe1 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_WithIframe as the provided CrawlerOptionsHeaderOnly0x3cWithIframe1
-func (t *CrawlerOptionsHeaderOnly0x3c_WithIframe) FromCrawlerOptionsHeaderOnly0x3cWithIframe1(v CrawlerOptionsHeaderOnly0x3cWithIframe1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCrawlerOptionsHeaderOnly0x3cWithIframe1 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_WithIframe, using the provided CrawlerOptionsHeaderOnly0x3cWithIframe1
-func (t *CrawlerOptionsHeaderOnly0x3c_WithIframe) MergeCrawlerOptionsHeaderOnly0x3cWithIframe1(v CrawlerOptionsHeaderOnly0x3cWithIframe1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CrawlerOptionsHeaderOnly0x3c_WithIframe) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CrawlerOptionsHeaderOnly0x3c_WithIframe) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsPseudoBoolean0x11 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_WithLinksSummary as a PseudoBoolean0x11
-func (t CrawlerOptionsHeaderOnly0x3c_WithLinksSummary) AsPseudoBoolean0x11() (PseudoBoolean0x11, error) {
-	var body PseudoBoolean0x11
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromPseudoBoolean0x11 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_WithLinksSummary as the provided PseudoBoolean0x11
-func (t *CrawlerOptionsHeaderOnly0x3c_WithLinksSummary) FromPseudoBoolean0x11(v PseudoBoolean0x11) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergePseudoBoolean0x11 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_WithLinksSummary, using the provided PseudoBoolean0x11
-func (t *CrawlerOptionsHeaderOnly0x3c_WithLinksSummary) MergePseudoBoolean0x11(v PseudoBoolean0x11) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCrawlerOptionsHeaderOnly0x3cWithLinksSummary1 returns the union data inside the CrawlerOptionsHeaderOnly0x3c_WithLinksSummary as a CrawlerOptionsHeaderOnly0x3cWithLinksSummary1
-func (t CrawlerOptionsHeaderOnly0x3c_WithLinksSummary) AsCrawlerOptionsHeaderOnly0x3cWithLinksSummary1() (CrawlerOptionsHeaderOnly0x3cWithLinksSummary1, error) {
-	var body CrawlerOptionsHeaderOnly0x3cWithLinksSummary1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCrawlerOptionsHeaderOnly0x3cWithLinksSummary1 overwrites any union data inside the CrawlerOptionsHeaderOnly0x3c_WithLinksSummary as the provided CrawlerOptionsHeaderOnly0x3cWithLinksSummary1
-func (t *CrawlerOptionsHeaderOnly0x3c_WithLinksSummary) FromCrawlerOptionsHeaderOnly0x3cWithLinksSummary1(v CrawlerOptionsHeaderOnly0x3cWithLinksSummary1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCrawlerOptionsHeaderOnly0x3cWithLinksSummary1 performs a merge with any union data inside the CrawlerOptionsHeaderOnly0x3c_WithLinksSummary, using the provided CrawlerOptionsHeaderOnly0x3cWithLinksSummary1
-func (t *CrawlerOptionsHeaderOnly0x3c_WithLinksSummary) MergeCrawlerOptionsHeaderOnly0x3cWithLinksSummary1(v CrawlerOptionsHeaderOnly0x3cWithLinksSummary1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CrawlerOptionsHeaderOnly0x3c_WithLinksSummary) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CrawlerOptionsHeaderOnly0x3c_WithLinksSummary) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsFormattedPageDto0x44External0 returns the union data inside the FormattedPageDto0x44_External as a FormattedPageDto0x44External0
-func (t FormattedPageDto0x44_External) AsFormattedPageDto0x44External0() (FormattedPageDto0x44External0, error) {
-	var body FormattedPageDto0x44External0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromFormattedPageDto0x44External0 overwrites any union data inside the FormattedPageDto0x44_External as the provided FormattedPageDto0x44External0
-func (t *FormattedPageDto0x44_External) FromFormattedPageDto0x44External0(v FormattedPageDto0x44External0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeFormattedPageDto0x44External0 performs a merge with any union data inside the FormattedPageDto0x44_External, using the provided FormattedPageDto0x44External0
-func (t *FormattedPageDto0x44_External) MergeFormattedPageDto0x44External0(v FormattedPageDto0x44External0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43 returns the union data inside the FormattedPageDto0x44_External as a RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43
-func (t FormattedPageDto0x44_External) AsRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43() (RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43, error) {
-	var body RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43 overwrites any union data inside the FormattedPageDto0x44_External as the provided RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43
-func (t *FormattedPageDto0x44_External) FromRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43(v RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43 performs a merge with any union data inside the FormattedPageDto0x44_External, using the provided RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43
-func (t *FormattedPageDto0x44_External) MergeRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43(v RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t FormattedPageDto0x44_External) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *FormattedPageDto0x44_External) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsFormattedPageDto0x44Images0 returns the union data inside the FormattedPageDto0x44_Images as a FormattedPageDto0x44Images0
-func (t FormattedPageDto0x44_Images) AsFormattedPageDto0x44Images0() (FormattedPageDto0x44Images0, error) {
-	var body FormattedPageDto0x44Images0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromFormattedPageDto0x44Images0 overwrites any union data inside the FormattedPageDto0x44_Images as the provided FormattedPageDto0x44Images0
-func (t *FormattedPageDto0x44_Images) FromFormattedPageDto0x44Images0(v FormattedPageDto0x44Images0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeFormattedPageDto0x44Images0 performs a merge with any union data inside the FormattedPageDto0x44_Images, using the provided FormattedPageDto0x44Images0
-func (t *FormattedPageDto0x44_Images) MergeFormattedPageDto0x44Images0(v FormattedPageDto0x44Images0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsRecordstringsymbolString0x40 returns the union data inside the FormattedPageDto0x44_Images as a RecordstringsymbolString0x40
-func (t FormattedPageDto0x44_Images) AsRecordstringsymbolString0x40() (RecordstringsymbolString0x40, error) {
-	var body RecordstringsymbolString0x40
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromRecordstringsymbolString0x40 overwrites any union data inside the FormattedPageDto0x44_Images as the provided RecordstringsymbolString0x40
-func (t *FormattedPageDto0x44_Images) FromRecordstringsymbolString0x40(v RecordstringsymbolString0x40) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeRecordstringsymbolString0x40 performs a merge with any union data inside the FormattedPageDto0x44_Images, using the provided RecordstringsymbolString0x40
-func (t *FormattedPageDto0x44_Images) MergeRecordstringsymbolString0x40(v RecordstringsymbolString0x40) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsArraystring0x41 returns the union data inside the FormattedPageDto0x44_Images as a Arraystring0x41
-func (t FormattedPageDto0x44_Images) AsArraystring0x41() (Arraystring0x41, error) {
-	var body Arraystring0x41
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromArraystring0x41 overwrites any union data inside the FormattedPageDto0x44_Images as the provided Arraystring0x41
-func (t *FormattedPageDto0x44_Images) FromArraystring0x41(v Arraystring0x41) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeArraystring0x41 performs a merge with any union data inside the FormattedPageDto0x44_Images, using the provided Arraystring0x41
-func (t *FormattedPageDto0x44_Images) MergeArraystring0x41(v Arraystring0x41) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t FormattedPageDto0x44_Images) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *FormattedPageDto0x44_Images) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsFormattedPageDto0x44Links0 returns the union data inside the FormattedPageDto0x44_Links as a FormattedPageDto0x44Links0
-func (t FormattedPageDto0x44_Links) AsFormattedPageDto0x44Links0() (FormattedPageDto0x44Links0, error) {
-	var body FormattedPageDto0x44Links0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromFormattedPageDto0x44Links0 overwrites any union data inside the FormattedPageDto0x44_Links as the provided FormattedPageDto0x44Links0
-func (t *FormattedPageDto0x44_Links) FromFormattedPageDto0x44Links0(v FormattedPageDto0x44Links0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeFormattedPageDto0x44Links0 performs a merge with any union data inside the FormattedPageDto0x44_Links, using the provided FormattedPageDto0x44Links0
-func (t *FormattedPageDto0x44_Links) MergeFormattedPageDto0x44Links0(v FormattedPageDto0x44Links0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsRecordstringsymbolString0x3e returns the union data inside the FormattedPageDto0x44_Links as a RecordstringsymbolString0x3e
-func (t FormattedPageDto0x44_Links) AsRecordstringsymbolString0x3e() (RecordstringsymbolString0x3e, error) {
-	var body RecordstringsymbolString0x3e
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromRecordstringsymbolString0x3e overwrites any union data inside the FormattedPageDto0x44_Links as the provided RecordstringsymbolString0x3e
-func (t *FormattedPageDto0x44_Links) FromRecordstringsymbolString0x3e(v RecordstringsymbolString0x3e) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeRecordstringsymbolString0x3e performs a merge with any union data inside the FormattedPageDto0x44_Links, using the provided RecordstringsymbolString0x3e
-func (t *FormattedPageDto0x44_Links) MergeRecordstringsymbolString0x3e(v RecordstringsymbolString0x3e) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsArraystring0x3f returns the union data inside the FormattedPageDto0x44_Links as a Arraystring0x3f
-func (t FormattedPageDto0x44_Links) AsArraystring0x3f() (Arraystring0x3f, error) {
-	var body Arraystring0x3f
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromArraystring0x3f overwrites any union data inside the FormattedPageDto0x44_Links as the provided Arraystring0x3f
-func (t *FormattedPageDto0x44_Links) FromArraystring0x3f(v Arraystring0x3f) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeArraystring0x3f performs a merge with any union data inside the FormattedPageDto0x44_Links, using the provided Arraystring0x3f
-func (t *FormattedPageDto0x44_Links) MergeArraystring0x3f(v Arraystring0x3f) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t FormattedPageDto0x44_Links) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *FormattedPageDto0x44_Links) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsFormattedPageDto0x44Metadata0 returns the union data inside the FormattedPageDto0x44_Metadata as a FormattedPageDto0x44Metadata0
-func (t FormattedPageDto0x44_Metadata) AsFormattedPageDto0x44Metadata0() (FormattedPageDto0x44Metadata0, error) {
-	var body FormattedPageDto0x44Metadata0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromFormattedPageDto0x44Metadata0 overwrites any union data inside the FormattedPageDto0x44_Metadata as the provided FormattedPageDto0x44Metadata0
-func (t *FormattedPageDto0x44_Metadata) FromFormattedPageDto0x44Metadata0(v FormattedPageDto0x44Metadata0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeFormattedPageDto0x44Metadata0 performs a merge with any union data inside the FormattedPageDto0x44_Metadata, using the provided FormattedPageDto0x44Metadata0
-func (t *FormattedPageDto0x44_Metadata) MergeFormattedPageDto0x44Metadata0(v FormattedPageDto0x44Metadata0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsRecordstringsymbolString0x42 returns the union data inside the FormattedPageDto0x44_Metadata as a RecordstringsymbolString0x42
-func (t FormattedPageDto0x44_Metadata) AsRecordstringsymbolString0x42() (RecordstringsymbolString0x42, error) {
-	var body RecordstringsymbolString0x42
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromRecordstringsymbolString0x42 overwrites any union data inside the FormattedPageDto0x44_Metadata as the provided RecordstringsymbolString0x42
-func (t *FormattedPageDto0x44_Metadata) FromRecordstringsymbolString0x42(v RecordstringsymbolString0x42) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeRecordstringsymbolString0x42 performs a merge with any union data inside the FormattedPageDto0x44_Metadata, using the provided RecordstringsymbolString0x42
-func (t *FormattedPageDto0x44_Metadata) MergeRecordstringsymbolString0x42(v RecordstringsymbolString0x42) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t FormattedPageDto0x44_Metadata) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *FormattedPageDto0x44_Metadata) UnmarshalJSON(b []byte) error {
+func (t *FormattedPageDto0x30_Metadata) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -15736,22 +14732,22 @@ func (t *PseudoBooleanLoose0x0c) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsRecordstringsymbolRecordstringsymbolStringobject0x08object0x09 returns the union data inside the RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties as a RecordstringsymbolRecordstringsymbolStringobject0x08object0x09
-func (t RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties) AsRecordstringsymbolRecordstringsymbolStringobject0x08object0x09() (RecordstringsymbolRecordstringsymbolStringobject0x08object0x09, error) {
+// AsRecordstringsymbolRecordstringsymbolStringobject0x08object0x09 returns the union data inside the RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f_AdditionalProperties as a RecordstringsymbolRecordstringsymbolStringobject0x08object0x09
+func (t RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f_AdditionalProperties) AsRecordstringsymbolRecordstringsymbolStringobject0x08object0x09() (RecordstringsymbolRecordstringsymbolStringobject0x08object0x09, error) {
 	var body RecordstringsymbolRecordstringsymbolStringobject0x08object0x09
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromRecordstringsymbolRecordstringsymbolStringobject0x08object0x09 overwrites any union data inside the RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties as the provided RecordstringsymbolRecordstringsymbolStringobject0x08object0x09
-func (t *RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties) FromRecordstringsymbolRecordstringsymbolStringobject0x08object0x09(v RecordstringsymbolRecordstringsymbolStringobject0x08object0x09) error {
+// FromRecordstringsymbolRecordstringsymbolStringobject0x08object0x09 overwrites any union data inside the RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f_AdditionalProperties as the provided RecordstringsymbolRecordstringsymbolStringobject0x08object0x09
+func (t *RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f_AdditionalProperties) FromRecordstringsymbolRecordstringsymbolStringobject0x08object0x09(v RecordstringsymbolRecordstringsymbolStringobject0x08object0x09) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeRecordstringsymbolRecordstringsymbolStringobject0x08object0x09 performs a merge with any union data inside the RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties, using the provided RecordstringsymbolRecordstringsymbolStringobject0x08object0x09
-func (t *RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties) MergeRecordstringsymbolRecordstringsymbolStringobject0x08object0x09(v RecordstringsymbolRecordstringsymbolStringobject0x08object0x09) error {
+// MergeRecordstringsymbolRecordstringsymbolStringobject0x08object0x09 performs a merge with any union data inside the RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f_AdditionalProperties, using the provided RecordstringsymbolRecordstringsymbolStringobject0x08object0x09
+func (t *RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f_AdditionalProperties) MergeRecordstringsymbolRecordstringsymbolStringobject0x08object0x09(v RecordstringsymbolRecordstringsymbolStringobject0x08object0x09) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -15762,22 +14758,22 @@ func (t *RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08o
 	return err
 }
 
-// AsRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x431 returns the union data inside the RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties as a RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x431
-func (t RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties) AsRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x431() (RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x431, error) {
-	var body RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x431
+// AsRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f1 returns the union data inside the RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f_AdditionalProperties as a RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f1
+func (t RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f_AdditionalProperties) AsRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f1() (RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f1, error) {
+	var body RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f1
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x431 overwrites any union data inside the RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties as the provided RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x431
-func (t *RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties) FromRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x431(v RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x431) error {
+// FromRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f1 overwrites any union data inside the RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f_AdditionalProperties as the provided RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f1
+func (t *RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f_AdditionalProperties) FromRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f1(v RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f1) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x431 performs a merge with any union data inside the RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties, using the provided RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x431
-func (t *RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties) MergeRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x431(v RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x431) error {
+// MergeRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f1 performs a merge with any union data inside the RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f_AdditionalProperties, using the provided RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f1
+func (t *RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f_AdditionalProperties) MergeRecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f1(v RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f1) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -15788,12 +14784,12 @@ func (t *RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08o
 	return err
 }
 
-func (t RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties) MarshalJSON() ([]byte, error) {
+func (t RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f_AdditionalProperties) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x43_AdditionalProperties) UnmarshalJSON(b []byte) error {
+func (t *RecordstringsymbolRecordstringsymbolRecordstringsymbolStringobject0x08object0x09object0x2f_AdditionalProperties) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -15922,22 +14918,22 @@ func (t *RecordstringsymbolStringobject0x08_AdditionalProperties) UnmarshalJSON(
 	return err
 }
 
-// AsGet200JSONResponseBody0 returns the union data inside the Get200JSONResponseBody as a Get200JSONResponseBody0
-func (t Get200JSONResponseBody) AsGet200JSONResponseBody0() (Get200JSONResponseBody0, error) {
-	var body Get200JSONResponseBody0
+// AsParamValidationError0x32 returns the union data inside the Get400JSONResponseBody as a ParamValidationError0x32
+func (t Get400JSONResponseBody) AsParamValidationError0x32() (ParamValidationError0x32, error) {
+	var body ParamValidationError0x32
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromGet200JSONResponseBody0 overwrites any union data inside the Get200JSONResponseBody as the provided Get200JSONResponseBody0
-func (t *Get200JSONResponseBody) FromGet200JSONResponseBody0(v Get200JSONResponseBody0) error {
+// FromParamValidationError0x32 overwrites any union data inside the Get400JSONResponseBody as the provided ParamValidationError0x32
+func (t *Get400JSONResponseBody) FromParamValidationError0x32(v ParamValidationError0x32) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeGet200JSONResponseBody0 performs a merge with any union data inside the Get200JSONResponseBody, using the provided Get200JSONResponseBody0
-func (t *Get200JSONResponseBody) MergeGet200JSONResponseBody0(v Get200JSONResponseBody0) error {
+// MergeParamValidationError0x32 performs a merge with any union data inside the Get400JSONResponseBody, using the provided ParamValidationError0x32
+func (t *Get400JSONResponseBody) MergeParamValidationError0x32(v ParamValidationError0x32) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -15948,84 +14944,22 @@ func (t *Get200JSONResponseBody) MergeGet200JSONResponseBody0(v Get200JSONRespon
 	return err
 }
 
-// AsGet200JSONResponseBody1 returns the union data inside the Get200JSONResponseBody as a Get200JSONResponseBody1
-func (t Get200JSONResponseBody) AsGet200JSONResponseBody1() (Get200JSONResponseBody1, error) {
-	var body Get200JSONResponseBody1
+// AsDataStreamBrokenError0x33 returns the union data inside the Get400JSONResponseBody as a DataStreamBrokenError0x33
+func (t Get400JSONResponseBody) AsDataStreamBrokenError0x33() (DataStreamBrokenError0x33, error) {
+	var body DataStreamBrokenError0x33
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromGet200JSONResponseBody1 overwrites any union data inside the Get200JSONResponseBody as the provided Get200JSONResponseBody1
-func (t *Get200JSONResponseBody) FromGet200JSONResponseBody1(v Get200JSONResponseBody1) error {
+// FromDataStreamBrokenError0x33 overwrites any union data inside the Get400JSONResponseBody as the provided DataStreamBrokenError0x33
+func (t *Get400JSONResponseBody) FromDataStreamBrokenError0x33(v DataStreamBrokenError0x33) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeGet200JSONResponseBody1 performs a merge with any union data inside the Get200JSONResponseBody, using the provided Get200JSONResponseBody1
-func (t *Get200JSONResponseBody) MergeGet200JSONResponseBody1(v Get200JSONResponseBody1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t Get200JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *Get200JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsParamValidationError0x29 returns the union data inside the Get400JSONResponseBody as a ParamValidationError0x29
-func (t Get400JSONResponseBody) AsParamValidationError0x29() (ParamValidationError0x29, error) {
-	var body ParamValidationError0x29
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromParamValidationError0x29 overwrites any union data inside the Get400JSONResponseBody as the provided ParamValidationError0x29
-func (t *Get400JSONResponseBody) FromParamValidationError0x29(v ParamValidationError0x29) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeParamValidationError0x29 performs a merge with any union data inside the Get400JSONResponseBody, using the provided ParamValidationError0x29
-func (t *Get400JSONResponseBody) MergeParamValidationError0x29(v ParamValidationError0x29) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsDataStreamBrokenError0x2a returns the union data inside the Get400JSONResponseBody as a DataStreamBrokenError0x2a
-func (t Get400JSONResponseBody) AsDataStreamBrokenError0x2a() (DataStreamBrokenError0x2a, error) {
-	var body DataStreamBrokenError0x2a
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromDataStreamBrokenError0x2a overwrites any union data inside the Get400JSONResponseBody as the provided DataStreamBrokenError0x2a
-func (t *Get400JSONResponseBody) FromDataStreamBrokenError0x2a(v DataStreamBrokenError0x2a) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeDataStreamBrokenError0x2a performs a merge with any union data inside the Get400JSONResponseBody, using the provided DataStreamBrokenError0x2a
-func (t *Get400JSONResponseBody) MergeDataStreamBrokenError0x2a(v DataStreamBrokenError0x2a) error {
+// MergeDataStreamBrokenError0x33 performs a merge with any union data inside the Get400JSONResponseBody, using the provided DataStreamBrokenError0x33
+func (t *Get400JSONResponseBody) MergeDataStreamBrokenError0x33(v DataStreamBrokenError0x33) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -16046,22 +14980,22 @@ func (t *Get400JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsAuthenticationFailedError0x2b returns the union data inside the Get401JSONResponseBody as a AuthenticationFailedError0x2b
-func (t Get401JSONResponseBody) AsAuthenticationFailedError0x2b() (AuthenticationFailedError0x2b, error) {
-	var body AuthenticationFailedError0x2b
+// AsAuthenticationFailedError0x34 returns the union data inside the Get401JSONResponseBody as a AuthenticationFailedError0x34
+func (t Get401JSONResponseBody) AsAuthenticationFailedError0x34() (AuthenticationFailedError0x34, error) {
+	var body AuthenticationFailedError0x34
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromAuthenticationFailedError0x2b overwrites any union data inside the Get401JSONResponseBody as the provided AuthenticationFailedError0x2b
-func (t *Get401JSONResponseBody) FromAuthenticationFailedError0x2b(v AuthenticationFailedError0x2b) error {
+// FromAuthenticationFailedError0x34 overwrites any union data inside the Get401JSONResponseBody as the provided AuthenticationFailedError0x34
+func (t *Get401JSONResponseBody) FromAuthenticationFailedError0x34(v AuthenticationFailedError0x34) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeAuthenticationFailedError0x2b performs a merge with any union data inside the Get401JSONResponseBody, using the provided AuthenticationFailedError0x2b
-func (t *Get401JSONResponseBody) MergeAuthenticationFailedError0x2b(v AuthenticationFailedError0x2b) error {
+// MergeAuthenticationFailedError0x34 performs a merge with any union data inside the Get401JSONResponseBody, using the provided AuthenticationFailedError0x34
+func (t *Get401JSONResponseBody) MergeAuthenticationFailedError0x34(v AuthenticationFailedError0x34) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -16072,22 +15006,22 @@ func (t *Get401JSONResponseBody) MergeAuthenticationFailedError0x2b(v Authentica
 	return err
 }
 
-// AsAuthenticationRequiredError0x2c returns the union data inside the Get401JSONResponseBody as a AuthenticationRequiredError0x2c
-func (t Get401JSONResponseBody) AsAuthenticationRequiredError0x2c() (AuthenticationRequiredError0x2c, error) {
-	var body AuthenticationRequiredError0x2c
+// AsAuthenticationRequiredError0x35 returns the union data inside the Get401JSONResponseBody as a AuthenticationRequiredError0x35
+func (t Get401JSONResponseBody) AsAuthenticationRequiredError0x35() (AuthenticationRequiredError0x35, error) {
+	var body AuthenticationRequiredError0x35
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromAuthenticationRequiredError0x2c overwrites any union data inside the Get401JSONResponseBody as the provided AuthenticationRequiredError0x2c
-func (t *Get401JSONResponseBody) FromAuthenticationRequiredError0x2c(v AuthenticationRequiredError0x2c) error {
+// FromAuthenticationRequiredError0x35 overwrites any union data inside the Get401JSONResponseBody as the provided AuthenticationRequiredError0x35
+func (t *Get401JSONResponseBody) FromAuthenticationRequiredError0x35(v AuthenticationRequiredError0x35) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeAuthenticationRequiredError0x2c performs a merge with any union data inside the Get401JSONResponseBody, using the provided AuthenticationRequiredError0x2c
-func (t *Get401JSONResponseBody) MergeAuthenticationRequiredError0x2c(v AuthenticationRequiredError0x2c) error {
+// MergeAuthenticationRequiredError0x35 performs a merge with any union data inside the Get401JSONResponseBody, using the provided AuthenticationRequiredError0x35
+func (t *Get401JSONResponseBody) MergeAuthenticationRequiredError0x35(v AuthenticationRequiredError0x35) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -16108,22 +15042,22 @@ func (t *Get401JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsTierFeatureConstraintError0x2d returns the union data inside the Get402JSONResponseBody as a TierFeatureConstraintError0x2d
-func (t Get402JSONResponseBody) AsTierFeatureConstraintError0x2d() (TierFeatureConstraintError0x2d, error) {
-	var body TierFeatureConstraintError0x2d
+// AsTierFeatureConstraintError0x36 returns the union data inside the Get402JSONResponseBody as a TierFeatureConstraintError0x36
+func (t Get402JSONResponseBody) AsTierFeatureConstraintError0x36() (TierFeatureConstraintError0x36, error) {
+	var body TierFeatureConstraintError0x36
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromTierFeatureConstraintError0x2d overwrites any union data inside the Get402JSONResponseBody as the provided TierFeatureConstraintError0x2d
-func (t *Get402JSONResponseBody) FromTierFeatureConstraintError0x2d(v TierFeatureConstraintError0x2d) error {
+// FromTierFeatureConstraintError0x36 overwrites any union data inside the Get402JSONResponseBody as the provided TierFeatureConstraintError0x36
+func (t *Get402JSONResponseBody) FromTierFeatureConstraintError0x36(v TierFeatureConstraintError0x36) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeTierFeatureConstraintError0x2d performs a merge with any union data inside the Get402JSONResponseBody, using the provided TierFeatureConstraintError0x2d
-func (t *Get402JSONResponseBody) MergeTierFeatureConstraintError0x2d(v TierFeatureConstraintError0x2d) error {
+// MergeTierFeatureConstraintError0x36 performs a merge with any union data inside the Get402JSONResponseBody, using the provided TierFeatureConstraintError0x36
+func (t *Get402JSONResponseBody) MergeTierFeatureConstraintError0x36(v TierFeatureConstraintError0x36) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -16134,22 +15068,22 @@ func (t *Get402JSONResponseBody) MergeTierFeatureConstraintError0x2d(v TierFeatu
 	return err
 }
 
-// AsInsufficientBalanceError0x2e returns the union data inside the Get402JSONResponseBody as a InsufficientBalanceError0x2e
-func (t Get402JSONResponseBody) AsInsufficientBalanceError0x2e() (InsufficientBalanceError0x2e, error) {
-	var body InsufficientBalanceError0x2e
+// AsInsufficientBalanceError0x37 returns the union data inside the Get402JSONResponseBody as a InsufficientBalanceError0x37
+func (t Get402JSONResponseBody) AsInsufficientBalanceError0x37() (InsufficientBalanceError0x37, error) {
+	var body InsufficientBalanceError0x37
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromInsufficientBalanceError0x2e overwrites any union data inside the Get402JSONResponseBody as the provided InsufficientBalanceError0x2e
-func (t *Get402JSONResponseBody) FromInsufficientBalanceError0x2e(v InsufficientBalanceError0x2e) error {
+// FromInsufficientBalanceError0x37 overwrites any union data inside the Get402JSONResponseBody as the provided InsufficientBalanceError0x37
+func (t *Get402JSONResponseBody) FromInsufficientBalanceError0x37(v InsufficientBalanceError0x37) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeInsufficientBalanceError0x2e performs a merge with any union data inside the Get402JSONResponseBody, using the provided InsufficientBalanceError0x2e
-func (t *Get402JSONResponseBody) MergeInsufficientBalanceError0x2e(v InsufficientBalanceError0x2e) error {
+// MergeInsufficientBalanceError0x37 performs a merge with any union data inside the Get402JSONResponseBody, using the provided InsufficientBalanceError0x37
+func (t *Get402JSONResponseBody) MergeInsufficientBalanceError0x37(v InsufficientBalanceError0x37) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -16170,22 +15104,22 @@ func (t *Get402JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsOperationNotAllowedError0x2f returns the union data inside the Get403JSONResponseBody as a OperationNotAllowedError0x2f
-func (t Get403JSONResponseBody) AsOperationNotAllowedError0x2f() (OperationNotAllowedError0x2f, error) {
-	var body OperationNotAllowedError0x2f
+// AsOperationNotAllowedError0x38 returns the union data inside the Get403JSONResponseBody as a OperationNotAllowedError0x38
+func (t Get403JSONResponseBody) AsOperationNotAllowedError0x38() (OperationNotAllowedError0x38, error) {
+	var body OperationNotAllowedError0x38
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromOperationNotAllowedError0x2f overwrites any union data inside the Get403JSONResponseBody as the provided OperationNotAllowedError0x2f
-func (t *Get403JSONResponseBody) FromOperationNotAllowedError0x2f(v OperationNotAllowedError0x2f) error {
+// FromOperationNotAllowedError0x38 overwrites any union data inside the Get403JSONResponseBody as the provided OperationNotAllowedError0x38
+func (t *Get403JSONResponseBody) FromOperationNotAllowedError0x38(v OperationNotAllowedError0x38) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeOperationNotAllowedError0x2f performs a merge with any union data inside the Get403JSONResponseBody, using the provided OperationNotAllowedError0x2f
-func (t *Get403JSONResponseBody) MergeOperationNotAllowedError0x2f(v OperationNotAllowedError0x2f) error {
+// MergeOperationNotAllowedError0x38 performs a merge with any union data inside the Get403JSONResponseBody, using the provided OperationNotAllowedError0x38
+func (t *Get403JSONResponseBody) MergeOperationNotAllowedError0x38(v OperationNotAllowedError0x38) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -16196,22 +15130,22 @@ func (t *Get403JSONResponseBody) MergeOperationNotAllowedError0x2f(v OperationNo
 	return err
 }
 
-// AsAbuseAlleviationError0x30 returns the union data inside the Get403JSONResponseBody as a AbuseAlleviationError0x30
-func (t Get403JSONResponseBody) AsAbuseAlleviationError0x30() (AbuseAlleviationError0x30, error) {
-	var body AbuseAlleviationError0x30
+// AsAbuseAlleviationError0x39 returns the union data inside the Get403JSONResponseBody as a AbuseAlleviationError0x39
+func (t Get403JSONResponseBody) AsAbuseAlleviationError0x39() (AbuseAlleviationError0x39, error) {
+	var body AbuseAlleviationError0x39
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromAbuseAlleviationError0x30 overwrites any union data inside the Get403JSONResponseBody as the provided AbuseAlleviationError0x30
-func (t *Get403JSONResponseBody) FromAbuseAlleviationError0x30(v AbuseAlleviationError0x30) error {
+// FromAbuseAlleviationError0x39 overwrites any union data inside the Get403JSONResponseBody as the provided AbuseAlleviationError0x39
+func (t *Get403JSONResponseBody) FromAbuseAlleviationError0x39(v AbuseAlleviationError0x39) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeAbuseAlleviationError0x30 performs a merge with any union data inside the Get403JSONResponseBody, using the provided AbuseAlleviationError0x30
-func (t *Get403JSONResponseBody) MergeAbuseAlleviationError0x30(v AbuseAlleviationError0x30) error {
+// MergeAbuseAlleviationError0x39 performs a merge with any union data inside the Get403JSONResponseBody, using the provided AbuseAlleviationError0x39
+func (t *Get403JSONResponseBody) MergeAbuseAlleviationError0x39(v AbuseAlleviationError0x39) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -16232,22 +15166,22 @@ func (t *Get403JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsResourcePolicyDenyError0x31 returns the union data inside the Get409JSONResponseBody as a ResourcePolicyDenyError0x31
-func (t Get409JSONResponseBody) AsResourcePolicyDenyError0x31() (ResourcePolicyDenyError0x31, error) {
-	var body ResourcePolicyDenyError0x31
+// AsResourcePolicyDenyError0x3a returns the union data inside the Get409JSONResponseBody as a ResourcePolicyDenyError0x3a
+func (t Get409JSONResponseBody) AsResourcePolicyDenyError0x3a() (ResourcePolicyDenyError0x3a, error) {
+	var body ResourcePolicyDenyError0x3a
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromResourcePolicyDenyError0x31 overwrites any union data inside the Get409JSONResponseBody as the provided ResourcePolicyDenyError0x31
-func (t *Get409JSONResponseBody) FromResourcePolicyDenyError0x31(v ResourcePolicyDenyError0x31) error {
+// FromResourcePolicyDenyError0x3a overwrites any union data inside the Get409JSONResponseBody as the provided ResourcePolicyDenyError0x3a
+func (t *Get409JSONResponseBody) FromResourcePolicyDenyError0x3a(v ResourcePolicyDenyError0x3a) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeResourcePolicyDenyError0x31 performs a merge with any union data inside the Get409JSONResponseBody, using the provided ResourcePolicyDenyError0x31
-func (t *Get409JSONResponseBody) MergeResourcePolicyDenyError0x31(v ResourcePolicyDenyError0x31) error {
+// MergeResourcePolicyDenyError0x3a performs a merge with any union data inside the Get409JSONResponseBody, using the provided ResourcePolicyDenyError0x3a
+func (t *Get409JSONResponseBody) MergeResourcePolicyDenyError0x3a(v ResourcePolicyDenyError0x3a) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -16258,22 +15192,22 @@ func (t *Get409JSONResponseBody) MergeResourcePolicyDenyError0x31(v ResourcePoli
 	return err
 }
 
-// AsBudgetExceededError0x32 returns the union data inside the Get409JSONResponseBody as a BudgetExceededError0x32
-func (t Get409JSONResponseBody) AsBudgetExceededError0x32() (BudgetExceededError0x32, error) {
-	var body BudgetExceededError0x32
+// AsBudgetExceededError0x3b returns the union data inside the Get409JSONResponseBody as a BudgetExceededError0x3b
+func (t Get409JSONResponseBody) AsBudgetExceededError0x3b() (BudgetExceededError0x3b, error) {
+	var body BudgetExceededError0x3b
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromBudgetExceededError0x32 overwrites any union data inside the Get409JSONResponseBody as the provided BudgetExceededError0x32
-func (t *Get409JSONResponseBody) FromBudgetExceededError0x32(v BudgetExceededError0x32) error {
+// FromBudgetExceededError0x3b overwrites any union data inside the Get409JSONResponseBody as the provided BudgetExceededError0x3b
+func (t *Get409JSONResponseBody) FromBudgetExceededError0x3b(v BudgetExceededError0x3b) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeBudgetExceededError0x32 performs a merge with any union data inside the Get409JSONResponseBody, using the provided BudgetExceededError0x32
-func (t *Get409JSONResponseBody) MergeBudgetExceededError0x32(v BudgetExceededError0x32) error {
+// MergeBudgetExceededError0x3b performs a merge with any union data inside the Get409JSONResponseBody, using the provided BudgetExceededError0x3b
+func (t *Get409JSONResponseBody) MergeBudgetExceededError0x3b(v BudgetExceededError0x3b) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -16294,22 +15228,22 @@ func (t *Get409JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsSubmittedDataMalformedError0x34 returns the union data inside the Get422JSONResponseBody as a SubmittedDataMalformedError0x34
-func (t Get422JSONResponseBody) AsSubmittedDataMalformedError0x34() (SubmittedDataMalformedError0x34, error) {
-	var body SubmittedDataMalformedError0x34
+// AsSubmittedDataMalformedError0x3d returns the union data inside the Get422JSONResponseBody as a SubmittedDataMalformedError0x3d
+func (t Get422JSONResponseBody) AsSubmittedDataMalformedError0x3d() (SubmittedDataMalformedError0x3d, error) {
+	var body SubmittedDataMalformedError0x3d
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromSubmittedDataMalformedError0x34 overwrites any union data inside the Get422JSONResponseBody as the provided SubmittedDataMalformedError0x34
-func (t *Get422JSONResponseBody) FromSubmittedDataMalformedError0x34(v SubmittedDataMalformedError0x34) error {
+// FromSubmittedDataMalformedError0x3d overwrites any union data inside the Get422JSONResponseBody as the provided SubmittedDataMalformedError0x3d
+func (t *Get422JSONResponseBody) FromSubmittedDataMalformedError0x3d(v SubmittedDataMalformedError0x3d) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeSubmittedDataMalformedError0x34 performs a merge with any union data inside the Get422JSONResponseBody, using the provided SubmittedDataMalformedError0x34
-func (t *Get422JSONResponseBody) MergeSubmittedDataMalformedError0x34(v SubmittedDataMalformedError0x34) error {
+// MergeSubmittedDataMalformedError0x3d performs a merge with any union data inside the Get422JSONResponseBody, using the provided SubmittedDataMalformedError0x3d
+func (t *Get422JSONResponseBody) MergeSubmittedDataMalformedError0x3d(v SubmittedDataMalformedError0x3d) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -16320,22 +15254,22 @@ func (t *Get422JSONResponseBody) MergeSubmittedDataMalformedError0x34(v Submitte
 	return err
 }
 
-// AsDownstreamServiceFailureError0x35 returns the union data inside the Get422JSONResponseBody as a DownstreamServiceFailureError0x35
-func (t Get422JSONResponseBody) AsDownstreamServiceFailureError0x35() (DownstreamServiceFailureError0x35, error) {
-	var body DownstreamServiceFailureError0x35
+// AsDownstreamServiceFailureError0x3e returns the union data inside the Get422JSONResponseBody as a DownstreamServiceFailureError0x3e
+func (t Get422JSONResponseBody) AsDownstreamServiceFailureError0x3e() (DownstreamServiceFailureError0x3e, error) {
+	var body DownstreamServiceFailureError0x3e
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromDownstreamServiceFailureError0x35 overwrites any union data inside the Get422JSONResponseBody as the provided DownstreamServiceFailureError0x35
-func (t *Get422JSONResponseBody) FromDownstreamServiceFailureError0x35(v DownstreamServiceFailureError0x35) error {
+// FromDownstreamServiceFailureError0x3e overwrites any union data inside the Get422JSONResponseBody as the provided DownstreamServiceFailureError0x3e
+func (t *Get422JSONResponseBody) FromDownstreamServiceFailureError0x3e(v DownstreamServiceFailureError0x3e) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeDownstreamServiceFailureError0x35 performs a merge with any union data inside the Get422JSONResponseBody, using the provided DownstreamServiceFailureError0x35
-func (t *Get422JSONResponseBody) MergeDownstreamServiceFailureError0x35(v DownstreamServiceFailureError0x35) error {
+// MergeDownstreamServiceFailureError0x3e performs a merge with any union data inside the Get422JSONResponseBody, using the provided DownstreamServiceFailureError0x3e
+func (t *Get422JSONResponseBody) MergeDownstreamServiceFailureError0x3e(v DownstreamServiceFailureError0x3e) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -16346,22 +15280,22 @@ func (t *Get422JSONResponseBody) MergeDownstreamServiceFailureError0x35(v Downst
 	return err
 }
 
-// AsAssertionFailureError0x36 returns the union data inside the Get422JSONResponseBody as a AssertionFailureError0x36
-func (t Get422JSONResponseBody) AsAssertionFailureError0x36() (AssertionFailureError0x36, error) {
-	var body AssertionFailureError0x36
+// AsAssertionFailureError0x3f returns the union data inside the Get422JSONResponseBody as a AssertionFailureError0x3f
+func (t Get422JSONResponseBody) AsAssertionFailureError0x3f() (AssertionFailureError0x3f, error) {
+	var body AssertionFailureError0x3f
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromAssertionFailureError0x36 overwrites any union data inside the Get422JSONResponseBody as the provided AssertionFailureError0x36
-func (t *Get422JSONResponseBody) FromAssertionFailureError0x36(v AssertionFailureError0x36) error {
+// FromAssertionFailureError0x3f overwrites any union data inside the Get422JSONResponseBody as the provided AssertionFailureError0x3f
+func (t *Get422JSONResponseBody) FromAssertionFailureError0x3f(v AssertionFailureError0x3f) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeAssertionFailureError0x36 performs a merge with any union data inside the Get422JSONResponseBody, using the provided AssertionFailureError0x36
-func (t *Get422JSONResponseBody) MergeAssertionFailureError0x36(v AssertionFailureError0x36) error {
+// MergeAssertionFailureError0x3f performs a merge with any union data inside the Get422JSONResponseBody, using the provided AssertionFailureError0x3f
+func (t *Get422JSONResponseBody) MergeAssertionFailureError0x3f(v AssertionFailureError0x3f) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -18428,22 +17362,22 @@ func (t *PostMultipartBody_WithLinksSummary) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsParamValidationError0x29 returns the union data inside the Post400JSONResponseBody as a ParamValidationError0x29
-func (t Post400JSONResponseBody) AsParamValidationError0x29() (ParamValidationError0x29, error) {
-	var body ParamValidationError0x29
+// AsParamValidationError0x32 returns the union data inside the Post400JSONResponseBody as a ParamValidationError0x32
+func (t Post400JSONResponseBody) AsParamValidationError0x32() (ParamValidationError0x32, error) {
+	var body ParamValidationError0x32
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromParamValidationError0x29 overwrites any union data inside the Post400JSONResponseBody as the provided ParamValidationError0x29
-func (t *Post400JSONResponseBody) FromParamValidationError0x29(v ParamValidationError0x29) error {
+// FromParamValidationError0x32 overwrites any union data inside the Post400JSONResponseBody as the provided ParamValidationError0x32
+func (t *Post400JSONResponseBody) FromParamValidationError0x32(v ParamValidationError0x32) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeParamValidationError0x29 performs a merge with any union data inside the Post400JSONResponseBody, using the provided ParamValidationError0x29
-func (t *Post400JSONResponseBody) MergeParamValidationError0x29(v ParamValidationError0x29) error {
+// MergeParamValidationError0x32 performs a merge with any union data inside the Post400JSONResponseBody, using the provided ParamValidationError0x32
+func (t *Post400JSONResponseBody) MergeParamValidationError0x32(v ParamValidationError0x32) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -18454,22 +17388,22 @@ func (t *Post400JSONResponseBody) MergeParamValidationError0x29(v ParamValidatio
 	return err
 }
 
-// AsDataStreamBrokenError0x2a returns the union data inside the Post400JSONResponseBody as a DataStreamBrokenError0x2a
-func (t Post400JSONResponseBody) AsDataStreamBrokenError0x2a() (DataStreamBrokenError0x2a, error) {
-	var body DataStreamBrokenError0x2a
+// AsDataStreamBrokenError0x33 returns the union data inside the Post400JSONResponseBody as a DataStreamBrokenError0x33
+func (t Post400JSONResponseBody) AsDataStreamBrokenError0x33() (DataStreamBrokenError0x33, error) {
+	var body DataStreamBrokenError0x33
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromDataStreamBrokenError0x2a overwrites any union data inside the Post400JSONResponseBody as the provided DataStreamBrokenError0x2a
-func (t *Post400JSONResponseBody) FromDataStreamBrokenError0x2a(v DataStreamBrokenError0x2a) error {
+// FromDataStreamBrokenError0x33 overwrites any union data inside the Post400JSONResponseBody as the provided DataStreamBrokenError0x33
+func (t *Post400JSONResponseBody) FromDataStreamBrokenError0x33(v DataStreamBrokenError0x33) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeDataStreamBrokenError0x2a performs a merge with any union data inside the Post400JSONResponseBody, using the provided DataStreamBrokenError0x2a
-func (t *Post400JSONResponseBody) MergeDataStreamBrokenError0x2a(v DataStreamBrokenError0x2a) error {
+// MergeDataStreamBrokenError0x33 performs a merge with any union data inside the Post400JSONResponseBody, using the provided DataStreamBrokenError0x33
+func (t *Post400JSONResponseBody) MergeDataStreamBrokenError0x33(v DataStreamBrokenError0x33) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -18490,22 +17424,22 @@ func (t *Post400JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsAuthenticationFailedError0x2b returns the union data inside the Post401JSONResponseBody as a AuthenticationFailedError0x2b
-func (t Post401JSONResponseBody) AsAuthenticationFailedError0x2b() (AuthenticationFailedError0x2b, error) {
-	var body AuthenticationFailedError0x2b
+// AsAuthenticationFailedError0x34 returns the union data inside the Post401JSONResponseBody as a AuthenticationFailedError0x34
+func (t Post401JSONResponseBody) AsAuthenticationFailedError0x34() (AuthenticationFailedError0x34, error) {
+	var body AuthenticationFailedError0x34
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromAuthenticationFailedError0x2b overwrites any union data inside the Post401JSONResponseBody as the provided AuthenticationFailedError0x2b
-func (t *Post401JSONResponseBody) FromAuthenticationFailedError0x2b(v AuthenticationFailedError0x2b) error {
+// FromAuthenticationFailedError0x34 overwrites any union data inside the Post401JSONResponseBody as the provided AuthenticationFailedError0x34
+func (t *Post401JSONResponseBody) FromAuthenticationFailedError0x34(v AuthenticationFailedError0x34) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeAuthenticationFailedError0x2b performs a merge with any union data inside the Post401JSONResponseBody, using the provided AuthenticationFailedError0x2b
-func (t *Post401JSONResponseBody) MergeAuthenticationFailedError0x2b(v AuthenticationFailedError0x2b) error {
+// MergeAuthenticationFailedError0x34 performs a merge with any union data inside the Post401JSONResponseBody, using the provided AuthenticationFailedError0x34
+func (t *Post401JSONResponseBody) MergeAuthenticationFailedError0x34(v AuthenticationFailedError0x34) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -18516,22 +17450,22 @@ func (t *Post401JSONResponseBody) MergeAuthenticationFailedError0x2b(v Authentic
 	return err
 }
 
-// AsAuthenticationRequiredError0x2c returns the union data inside the Post401JSONResponseBody as a AuthenticationRequiredError0x2c
-func (t Post401JSONResponseBody) AsAuthenticationRequiredError0x2c() (AuthenticationRequiredError0x2c, error) {
-	var body AuthenticationRequiredError0x2c
+// AsAuthenticationRequiredError0x35 returns the union data inside the Post401JSONResponseBody as a AuthenticationRequiredError0x35
+func (t Post401JSONResponseBody) AsAuthenticationRequiredError0x35() (AuthenticationRequiredError0x35, error) {
+	var body AuthenticationRequiredError0x35
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromAuthenticationRequiredError0x2c overwrites any union data inside the Post401JSONResponseBody as the provided AuthenticationRequiredError0x2c
-func (t *Post401JSONResponseBody) FromAuthenticationRequiredError0x2c(v AuthenticationRequiredError0x2c) error {
+// FromAuthenticationRequiredError0x35 overwrites any union data inside the Post401JSONResponseBody as the provided AuthenticationRequiredError0x35
+func (t *Post401JSONResponseBody) FromAuthenticationRequiredError0x35(v AuthenticationRequiredError0x35) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeAuthenticationRequiredError0x2c performs a merge with any union data inside the Post401JSONResponseBody, using the provided AuthenticationRequiredError0x2c
-func (t *Post401JSONResponseBody) MergeAuthenticationRequiredError0x2c(v AuthenticationRequiredError0x2c) error {
+// MergeAuthenticationRequiredError0x35 performs a merge with any union data inside the Post401JSONResponseBody, using the provided AuthenticationRequiredError0x35
+func (t *Post401JSONResponseBody) MergeAuthenticationRequiredError0x35(v AuthenticationRequiredError0x35) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -18552,22 +17486,22 @@ func (t *Post401JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsTierFeatureConstraintError0x2d returns the union data inside the Post402JSONResponseBody as a TierFeatureConstraintError0x2d
-func (t Post402JSONResponseBody) AsTierFeatureConstraintError0x2d() (TierFeatureConstraintError0x2d, error) {
-	var body TierFeatureConstraintError0x2d
+// AsTierFeatureConstraintError0x36 returns the union data inside the Post402JSONResponseBody as a TierFeatureConstraintError0x36
+func (t Post402JSONResponseBody) AsTierFeatureConstraintError0x36() (TierFeatureConstraintError0x36, error) {
+	var body TierFeatureConstraintError0x36
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromTierFeatureConstraintError0x2d overwrites any union data inside the Post402JSONResponseBody as the provided TierFeatureConstraintError0x2d
-func (t *Post402JSONResponseBody) FromTierFeatureConstraintError0x2d(v TierFeatureConstraintError0x2d) error {
+// FromTierFeatureConstraintError0x36 overwrites any union data inside the Post402JSONResponseBody as the provided TierFeatureConstraintError0x36
+func (t *Post402JSONResponseBody) FromTierFeatureConstraintError0x36(v TierFeatureConstraintError0x36) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeTierFeatureConstraintError0x2d performs a merge with any union data inside the Post402JSONResponseBody, using the provided TierFeatureConstraintError0x2d
-func (t *Post402JSONResponseBody) MergeTierFeatureConstraintError0x2d(v TierFeatureConstraintError0x2d) error {
+// MergeTierFeatureConstraintError0x36 performs a merge with any union data inside the Post402JSONResponseBody, using the provided TierFeatureConstraintError0x36
+func (t *Post402JSONResponseBody) MergeTierFeatureConstraintError0x36(v TierFeatureConstraintError0x36) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -18578,22 +17512,22 @@ func (t *Post402JSONResponseBody) MergeTierFeatureConstraintError0x2d(v TierFeat
 	return err
 }
 
-// AsInsufficientBalanceError0x2e returns the union data inside the Post402JSONResponseBody as a InsufficientBalanceError0x2e
-func (t Post402JSONResponseBody) AsInsufficientBalanceError0x2e() (InsufficientBalanceError0x2e, error) {
-	var body InsufficientBalanceError0x2e
+// AsInsufficientBalanceError0x37 returns the union data inside the Post402JSONResponseBody as a InsufficientBalanceError0x37
+func (t Post402JSONResponseBody) AsInsufficientBalanceError0x37() (InsufficientBalanceError0x37, error) {
+	var body InsufficientBalanceError0x37
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromInsufficientBalanceError0x2e overwrites any union data inside the Post402JSONResponseBody as the provided InsufficientBalanceError0x2e
-func (t *Post402JSONResponseBody) FromInsufficientBalanceError0x2e(v InsufficientBalanceError0x2e) error {
+// FromInsufficientBalanceError0x37 overwrites any union data inside the Post402JSONResponseBody as the provided InsufficientBalanceError0x37
+func (t *Post402JSONResponseBody) FromInsufficientBalanceError0x37(v InsufficientBalanceError0x37) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeInsufficientBalanceError0x2e performs a merge with any union data inside the Post402JSONResponseBody, using the provided InsufficientBalanceError0x2e
-func (t *Post402JSONResponseBody) MergeInsufficientBalanceError0x2e(v InsufficientBalanceError0x2e) error {
+// MergeInsufficientBalanceError0x37 performs a merge with any union data inside the Post402JSONResponseBody, using the provided InsufficientBalanceError0x37
+func (t *Post402JSONResponseBody) MergeInsufficientBalanceError0x37(v InsufficientBalanceError0x37) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -18614,22 +17548,22 @@ func (t *Post402JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsOperationNotAllowedError0x2f returns the union data inside the Post403JSONResponseBody as a OperationNotAllowedError0x2f
-func (t Post403JSONResponseBody) AsOperationNotAllowedError0x2f() (OperationNotAllowedError0x2f, error) {
-	var body OperationNotAllowedError0x2f
+// AsOperationNotAllowedError0x38 returns the union data inside the Post403JSONResponseBody as a OperationNotAllowedError0x38
+func (t Post403JSONResponseBody) AsOperationNotAllowedError0x38() (OperationNotAllowedError0x38, error) {
+	var body OperationNotAllowedError0x38
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromOperationNotAllowedError0x2f overwrites any union data inside the Post403JSONResponseBody as the provided OperationNotAllowedError0x2f
-func (t *Post403JSONResponseBody) FromOperationNotAllowedError0x2f(v OperationNotAllowedError0x2f) error {
+// FromOperationNotAllowedError0x38 overwrites any union data inside the Post403JSONResponseBody as the provided OperationNotAllowedError0x38
+func (t *Post403JSONResponseBody) FromOperationNotAllowedError0x38(v OperationNotAllowedError0x38) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeOperationNotAllowedError0x2f performs a merge with any union data inside the Post403JSONResponseBody, using the provided OperationNotAllowedError0x2f
-func (t *Post403JSONResponseBody) MergeOperationNotAllowedError0x2f(v OperationNotAllowedError0x2f) error {
+// MergeOperationNotAllowedError0x38 performs a merge with any union data inside the Post403JSONResponseBody, using the provided OperationNotAllowedError0x38
+func (t *Post403JSONResponseBody) MergeOperationNotAllowedError0x38(v OperationNotAllowedError0x38) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -18640,22 +17574,22 @@ func (t *Post403JSONResponseBody) MergeOperationNotAllowedError0x2f(v OperationN
 	return err
 }
 
-// AsAbuseAlleviationError0x30 returns the union data inside the Post403JSONResponseBody as a AbuseAlleviationError0x30
-func (t Post403JSONResponseBody) AsAbuseAlleviationError0x30() (AbuseAlleviationError0x30, error) {
-	var body AbuseAlleviationError0x30
+// AsAbuseAlleviationError0x39 returns the union data inside the Post403JSONResponseBody as a AbuseAlleviationError0x39
+func (t Post403JSONResponseBody) AsAbuseAlleviationError0x39() (AbuseAlleviationError0x39, error) {
+	var body AbuseAlleviationError0x39
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromAbuseAlleviationError0x30 overwrites any union data inside the Post403JSONResponseBody as the provided AbuseAlleviationError0x30
-func (t *Post403JSONResponseBody) FromAbuseAlleviationError0x30(v AbuseAlleviationError0x30) error {
+// FromAbuseAlleviationError0x39 overwrites any union data inside the Post403JSONResponseBody as the provided AbuseAlleviationError0x39
+func (t *Post403JSONResponseBody) FromAbuseAlleviationError0x39(v AbuseAlleviationError0x39) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeAbuseAlleviationError0x30 performs a merge with any union data inside the Post403JSONResponseBody, using the provided AbuseAlleviationError0x30
-func (t *Post403JSONResponseBody) MergeAbuseAlleviationError0x30(v AbuseAlleviationError0x30) error {
+// MergeAbuseAlleviationError0x39 performs a merge with any union data inside the Post403JSONResponseBody, using the provided AbuseAlleviationError0x39
+func (t *Post403JSONResponseBody) MergeAbuseAlleviationError0x39(v AbuseAlleviationError0x39) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -18676,22 +17610,22 @@ func (t *Post403JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsResourcePolicyDenyError0x31 returns the union data inside the Post409JSONResponseBody as a ResourcePolicyDenyError0x31
-func (t Post409JSONResponseBody) AsResourcePolicyDenyError0x31() (ResourcePolicyDenyError0x31, error) {
-	var body ResourcePolicyDenyError0x31
+// AsResourcePolicyDenyError0x3a returns the union data inside the Post409JSONResponseBody as a ResourcePolicyDenyError0x3a
+func (t Post409JSONResponseBody) AsResourcePolicyDenyError0x3a() (ResourcePolicyDenyError0x3a, error) {
+	var body ResourcePolicyDenyError0x3a
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromResourcePolicyDenyError0x31 overwrites any union data inside the Post409JSONResponseBody as the provided ResourcePolicyDenyError0x31
-func (t *Post409JSONResponseBody) FromResourcePolicyDenyError0x31(v ResourcePolicyDenyError0x31) error {
+// FromResourcePolicyDenyError0x3a overwrites any union data inside the Post409JSONResponseBody as the provided ResourcePolicyDenyError0x3a
+func (t *Post409JSONResponseBody) FromResourcePolicyDenyError0x3a(v ResourcePolicyDenyError0x3a) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeResourcePolicyDenyError0x31 performs a merge with any union data inside the Post409JSONResponseBody, using the provided ResourcePolicyDenyError0x31
-func (t *Post409JSONResponseBody) MergeResourcePolicyDenyError0x31(v ResourcePolicyDenyError0x31) error {
+// MergeResourcePolicyDenyError0x3a performs a merge with any union data inside the Post409JSONResponseBody, using the provided ResourcePolicyDenyError0x3a
+func (t *Post409JSONResponseBody) MergeResourcePolicyDenyError0x3a(v ResourcePolicyDenyError0x3a) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -18702,22 +17636,22 @@ func (t *Post409JSONResponseBody) MergeResourcePolicyDenyError0x31(v ResourcePol
 	return err
 }
 
-// AsBudgetExceededError0x32 returns the union data inside the Post409JSONResponseBody as a BudgetExceededError0x32
-func (t Post409JSONResponseBody) AsBudgetExceededError0x32() (BudgetExceededError0x32, error) {
-	var body BudgetExceededError0x32
+// AsBudgetExceededError0x3b returns the union data inside the Post409JSONResponseBody as a BudgetExceededError0x3b
+func (t Post409JSONResponseBody) AsBudgetExceededError0x3b() (BudgetExceededError0x3b, error) {
+	var body BudgetExceededError0x3b
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromBudgetExceededError0x32 overwrites any union data inside the Post409JSONResponseBody as the provided BudgetExceededError0x32
-func (t *Post409JSONResponseBody) FromBudgetExceededError0x32(v BudgetExceededError0x32) error {
+// FromBudgetExceededError0x3b overwrites any union data inside the Post409JSONResponseBody as the provided BudgetExceededError0x3b
+func (t *Post409JSONResponseBody) FromBudgetExceededError0x3b(v BudgetExceededError0x3b) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeBudgetExceededError0x32 performs a merge with any union data inside the Post409JSONResponseBody, using the provided BudgetExceededError0x32
-func (t *Post409JSONResponseBody) MergeBudgetExceededError0x32(v BudgetExceededError0x32) error {
+// MergeBudgetExceededError0x3b performs a merge with any union data inside the Post409JSONResponseBody, using the provided BudgetExceededError0x3b
+func (t *Post409JSONResponseBody) MergeBudgetExceededError0x3b(v BudgetExceededError0x3b) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -18738,22 +17672,22 @@ func (t *Post409JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsSubmittedDataMalformedError0x34 returns the union data inside the Post422JSONResponseBody as a SubmittedDataMalformedError0x34
-func (t Post422JSONResponseBody) AsSubmittedDataMalformedError0x34() (SubmittedDataMalformedError0x34, error) {
-	var body SubmittedDataMalformedError0x34
+// AsSubmittedDataMalformedError0x3d returns the union data inside the Post422JSONResponseBody as a SubmittedDataMalformedError0x3d
+func (t Post422JSONResponseBody) AsSubmittedDataMalformedError0x3d() (SubmittedDataMalformedError0x3d, error) {
+	var body SubmittedDataMalformedError0x3d
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromSubmittedDataMalformedError0x34 overwrites any union data inside the Post422JSONResponseBody as the provided SubmittedDataMalformedError0x34
-func (t *Post422JSONResponseBody) FromSubmittedDataMalformedError0x34(v SubmittedDataMalformedError0x34) error {
+// FromSubmittedDataMalformedError0x3d overwrites any union data inside the Post422JSONResponseBody as the provided SubmittedDataMalformedError0x3d
+func (t *Post422JSONResponseBody) FromSubmittedDataMalformedError0x3d(v SubmittedDataMalformedError0x3d) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeSubmittedDataMalformedError0x34 performs a merge with any union data inside the Post422JSONResponseBody, using the provided SubmittedDataMalformedError0x34
-func (t *Post422JSONResponseBody) MergeSubmittedDataMalformedError0x34(v SubmittedDataMalformedError0x34) error {
+// MergeSubmittedDataMalformedError0x3d performs a merge with any union data inside the Post422JSONResponseBody, using the provided SubmittedDataMalformedError0x3d
+func (t *Post422JSONResponseBody) MergeSubmittedDataMalformedError0x3d(v SubmittedDataMalformedError0x3d) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -18764,22 +17698,22 @@ func (t *Post422JSONResponseBody) MergeSubmittedDataMalformedError0x34(v Submitt
 	return err
 }
 
-// AsDownstreamServiceFailureError0x35 returns the union data inside the Post422JSONResponseBody as a DownstreamServiceFailureError0x35
-func (t Post422JSONResponseBody) AsDownstreamServiceFailureError0x35() (DownstreamServiceFailureError0x35, error) {
-	var body DownstreamServiceFailureError0x35
+// AsDownstreamServiceFailureError0x3e returns the union data inside the Post422JSONResponseBody as a DownstreamServiceFailureError0x3e
+func (t Post422JSONResponseBody) AsDownstreamServiceFailureError0x3e() (DownstreamServiceFailureError0x3e, error) {
+	var body DownstreamServiceFailureError0x3e
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromDownstreamServiceFailureError0x35 overwrites any union data inside the Post422JSONResponseBody as the provided DownstreamServiceFailureError0x35
-func (t *Post422JSONResponseBody) FromDownstreamServiceFailureError0x35(v DownstreamServiceFailureError0x35) error {
+// FromDownstreamServiceFailureError0x3e overwrites any union data inside the Post422JSONResponseBody as the provided DownstreamServiceFailureError0x3e
+func (t *Post422JSONResponseBody) FromDownstreamServiceFailureError0x3e(v DownstreamServiceFailureError0x3e) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeDownstreamServiceFailureError0x35 performs a merge with any union data inside the Post422JSONResponseBody, using the provided DownstreamServiceFailureError0x35
-func (t *Post422JSONResponseBody) MergeDownstreamServiceFailureError0x35(v DownstreamServiceFailureError0x35) error {
+// MergeDownstreamServiceFailureError0x3e performs a merge with any union data inside the Post422JSONResponseBody, using the provided DownstreamServiceFailureError0x3e
+func (t *Post422JSONResponseBody) MergeDownstreamServiceFailureError0x3e(v DownstreamServiceFailureError0x3e) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -18790,22 +17724,22 @@ func (t *Post422JSONResponseBody) MergeDownstreamServiceFailureError0x35(v Downs
 	return err
 }
 
-// AsAssertionFailureError0x36 returns the union data inside the Post422JSONResponseBody as a AssertionFailureError0x36
-func (t Post422JSONResponseBody) AsAssertionFailureError0x36() (AssertionFailureError0x36, error) {
-	var body AssertionFailureError0x36
+// AsAssertionFailureError0x3f returns the union data inside the Post422JSONResponseBody as a AssertionFailureError0x3f
+func (t Post422JSONResponseBody) AsAssertionFailureError0x3f() (AssertionFailureError0x3f, error) {
+	var body AssertionFailureError0x3f
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromAssertionFailureError0x36 overwrites any union data inside the Post422JSONResponseBody as the provided AssertionFailureError0x36
-func (t *Post422JSONResponseBody) FromAssertionFailureError0x36(v AssertionFailureError0x36) error {
+// FromAssertionFailureError0x3f overwrites any union data inside the Post422JSONResponseBody as the provided AssertionFailureError0x3f
+func (t *Post422JSONResponseBody) FromAssertionFailureError0x3f(v AssertionFailureError0x3f) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeAssertionFailureError0x36 performs a merge with any union data inside the Post422JSONResponseBody, using the provided AssertionFailureError0x36
-func (t *Post422JSONResponseBody) MergeAssertionFailureError0x36(v AssertionFailureError0x36) error {
+// MergeAssertionFailureError0x3f performs a merge with any union data inside the Post422JSONResponseBody, using the provided AssertionFailureError0x3f
+func (t *Post422JSONResponseBody) MergeAssertionFailureError0x3f(v AssertionFailureError0x3f) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -18822,6 +17756,404 @@ func (t Post422JSONResponseBody) MarshalJSON() ([]byte, error) {
 }
 
 func (t *Post422JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsParamValidationError0x32 returns the union data inside the GetRead400JSONResponseBody as a ParamValidationError0x32
+func (t GetRead400JSONResponseBody) AsParamValidationError0x32() (ParamValidationError0x32, error) {
+	var body ParamValidationError0x32
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromParamValidationError0x32 overwrites any union data inside the GetRead400JSONResponseBody as the provided ParamValidationError0x32
+func (t *GetRead400JSONResponseBody) FromParamValidationError0x32(v ParamValidationError0x32) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeParamValidationError0x32 performs a merge with any union data inside the GetRead400JSONResponseBody, using the provided ParamValidationError0x32
+func (t *GetRead400JSONResponseBody) MergeParamValidationError0x32(v ParamValidationError0x32) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsDataStreamBrokenError0x33 returns the union data inside the GetRead400JSONResponseBody as a DataStreamBrokenError0x33
+func (t GetRead400JSONResponseBody) AsDataStreamBrokenError0x33() (DataStreamBrokenError0x33, error) {
+	var body DataStreamBrokenError0x33
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDataStreamBrokenError0x33 overwrites any union data inside the GetRead400JSONResponseBody as the provided DataStreamBrokenError0x33
+func (t *GetRead400JSONResponseBody) FromDataStreamBrokenError0x33(v DataStreamBrokenError0x33) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeDataStreamBrokenError0x33 performs a merge with any union data inside the GetRead400JSONResponseBody, using the provided DataStreamBrokenError0x33
+func (t *GetRead400JSONResponseBody) MergeDataStreamBrokenError0x33(v DataStreamBrokenError0x33) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t GetRead400JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *GetRead400JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsAuthenticationFailedError0x34 returns the union data inside the GetRead401JSONResponseBody as a AuthenticationFailedError0x34
+func (t GetRead401JSONResponseBody) AsAuthenticationFailedError0x34() (AuthenticationFailedError0x34, error) {
+	var body AuthenticationFailedError0x34
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAuthenticationFailedError0x34 overwrites any union data inside the GetRead401JSONResponseBody as the provided AuthenticationFailedError0x34
+func (t *GetRead401JSONResponseBody) FromAuthenticationFailedError0x34(v AuthenticationFailedError0x34) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAuthenticationFailedError0x34 performs a merge with any union data inside the GetRead401JSONResponseBody, using the provided AuthenticationFailedError0x34
+func (t *GetRead401JSONResponseBody) MergeAuthenticationFailedError0x34(v AuthenticationFailedError0x34) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAuthenticationRequiredError0x35 returns the union data inside the GetRead401JSONResponseBody as a AuthenticationRequiredError0x35
+func (t GetRead401JSONResponseBody) AsAuthenticationRequiredError0x35() (AuthenticationRequiredError0x35, error) {
+	var body AuthenticationRequiredError0x35
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAuthenticationRequiredError0x35 overwrites any union data inside the GetRead401JSONResponseBody as the provided AuthenticationRequiredError0x35
+func (t *GetRead401JSONResponseBody) FromAuthenticationRequiredError0x35(v AuthenticationRequiredError0x35) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAuthenticationRequiredError0x35 performs a merge with any union data inside the GetRead401JSONResponseBody, using the provided AuthenticationRequiredError0x35
+func (t *GetRead401JSONResponseBody) MergeAuthenticationRequiredError0x35(v AuthenticationRequiredError0x35) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t GetRead401JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *GetRead401JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsTierFeatureConstraintError0x36 returns the union data inside the GetRead402JSONResponseBody as a TierFeatureConstraintError0x36
+func (t GetRead402JSONResponseBody) AsTierFeatureConstraintError0x36() (TierFeatureConstraintError0x36, error) {
+	var body TierFeatureConstraintError0x36
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTierFeatureConstraintError0x36 overwrites any union data inside the GetRead402JSONResponseBody as the provided TierFeatureConstraintError0x36
+func (t *GetRead402JSONResponseBody) FromTierFeatureConstraintError0x36(v TierFeatureConstraintError0x36) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeTierFeatureConstraintError0x36 performs a merge with any union data inside the GetRead402JSONResponseBody, using the provided TierFeatureConstraintError0x36
+func (t *GetRead402JSONResponseBody) MergeTierFeatureConstraintError0x36(v TierFeatureConstraintError0x36) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsInsufficientBalanceError0x37 returns the union data inside the GetRead402JSONResponseBody as a InsufficientBalanceError0x37
+func (t GetRead402JSONResponseBody) AsInsufficientBalanceError0x37() (InsufficientBalanceError0x37, error) {
+	var body InsufficientBalanceError0x37
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromInsufficientBalanceError0x37 overwrites any union data inside the GetRead402JSONResponseBody as the provided InsufficientBalanceError0x37
+func (t *GetRead402JSONResponseBody) FromInsufficientBalanceError0x37(v InsufficientBalanceError0x37) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeInsufficientBalanceError0x37 performs a merge with any union data inside the GetRead402JSONResponseBody, using the provided InsufficientBalanceError0x37
+func (t *GetRead402JSONResponseBody) MergeInsufficientBalanceError0x37(v InsufficientBalanceError0x37) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t GetRead402JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *GetRead402JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsOperationNotAllowedError0x38 returns the union data inside the GetRead403JSONResponseBody as a OperationNotAllowedError0x38
+func (t GetRead403JSONResponseBody) AsOperationNotAllowedError0x38() (OperationNotAllowedError0x38, error) {
+	var body OperationNotAllowedError0x38
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromOperationNotAllowedError0x38 overwrites any union data inside the GetRead403JSONResponseBody as the provided OperationNotAllowedError0x38
+func (t *GetRead403JSONResponseBody) FromOperationNotAllowedError0x38(v OperationNotAllowedError0x38) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeOperationNotAllowedError0x38 performs a merge with any union data inside the GetRead403JSONResponseBody, using the provided OperationNotAllowedError0x38
+func (t *GetRead403JSONResponseBody) MergeOperationNotAllowedError0x38(v OperationNotAllowedError0x38) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAbuseAlleviationError0x39 returns the union data inside the GetRead403JSONResponseBody as a AbuseAlleviationError0x39
+func (t GetRead403JSONResponseBody) AsAbuseAlleviationError0x39() (AbuseAlleviationError0x39, error) {
+	var body AbuseAlleviationError0x39
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAbuseAlleviationError0x39 overwrites any union data inside the GetRead403JSONResponseBody as the provided AbuseAlleviationError0x39
+func (t *GetRead403JSONResponseBody) FromAbuseAlleviationError0x39(v AbuseAlleviationError0x39) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAbuseAlleviationError0x39 performs a merge with any union data inside the GetRead403JSONResponseBody, using the provided AbuseAlleviationError0x39
+func (t *GetRead403JSONResponseBody) MergeAbuseAlleviationError0x39(v AbuseAlleviationError0x39) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t GetRead403JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *GetRead403JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsResourcePolicyDenyError0x3a returns the union data inside the GetRead409JSONResponseBody as a ResourcePolicyDenyError0x3a
+func (t GetRead409JSONResponseBody) AsResourcePolicyDenyError0x3a() (ResourcePolicyDenyError0x3a, error) {
+	var body ResourcePolicyDenyError0x3a
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromResourcePolicyDenyError0x3a overwrites any union data inside the GetRead409JSONResponseBody as the provided ResourcePolicyDenyError0x3a
+func (t *GetRead409JSONResponseBody) FromResourcePolicyDenyError0x3a(v ResourcePolicyDenyError0x3a) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeResourcePolicyDenyError0x3a performs a merge with any union data inside the GetRead409JSONResponseBody, using the provided ResourcePolicyDenyError0x3a
+func (t *GetRead409JSONResponseBody) MergeResourcePolicyDenyError0x3a(v ResourcePolicyDenyError0x3a) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBudgetExceededError0x3b returns the union data inside the GetRead409JSONResponseBody as a BudgetExceededError0x3b
+func (t GetRead409JSONResponseBody) AsBudgetExceededError0x3b() (BudgetExceededError0x3b, error) {
+	var body BudgetExceededError0x3b
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBudgetExceededError0x3b overwrites any union data inside the GetRead409JSONResponseBody as the provided BudgetExceededError0x3b
+func (t *GetRead409JSONResponseBody) FromBudgetExceededError0x3b(v BudgetExceededError0x3b) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBudgetExceededError0x3b performs a merge with any union data inside the GetRead409JSONResponseBody, using the provided BudgetExceededError0x3b
+func (t *GetRead409JSONResponseBody) MergeBudgetExceededError0x3b(v BudgetExceededError0x3b) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t GetRead409JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *GetRead409JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsSubmittedDataMalformedError0x3d returns the union data inside the GetRead422JSONResponseBody as a SubmittedDataMalformedError0x3d
+func (t GetRead422JSONResponseBody) AsSubmittedDataMalformedError0x3d() (SubmittedDataMalformedError0x3d, error) {
+	var body SubmittedDataMalformedError0x3d
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromSubmittedDataMalformedError0x3d overwrites any union data inside the GetRead422JSONResponseBody as the provided SubmittedDataMalformedError0x3d
+func (t *GetRead422JSONResponseBody) FromSubmittedDataMalformedError0x3d(v SubmittedDataMalformedError0x3d) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeSubmittedDataMalformedError0x3d performs a merge with any union data inside the GetRead422JSONResponseBody, using the provided SubmittedDataMalformedError0x3d
+func (t *GetRead422JSONResponseBody) MergeSubmittedDataMalformedError0x3d(v SubmittedDataMalformedError0x3d) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsDownstreamServiceFailureError0x3e returns the union data inside the GetRead422JSONResponseBody as a DownstreamServiceFailureError0x3e
+func (t GetRead422JSONResponseBody) AsDownstreamServiceFailureError0x3e() (DownstreamServiceFailureError0x3e, error) {
+	var body DownstreamServiceFailureError0x3e
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDownstreamServiceFailureError0x3e overwrites any union data inside the GetRead422JSONResponseBody as the provided DownstreamServiceFailureError0x3e
+func (t *GetRead422JSONResponseBody) FromDownstreamServiceFailureError0x3e(v DownstreamServiceFailureError0x3e) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeDownstreamServiceFailureError0x3e performs a merge with any union data inside the GetRead422JSONResponseBody, using the provided DownstreamServiceFailureError0x3e
+func (t *GetRead422JSONResponseBody) MergeDownstreamServiceFailureError0x3e(v DownstreamServiceFailureError0x3e) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAssertionFailureError0x3f returns the union data inside the GetRead422JSONResponseBody as a AssertionFailureError0x3f
+func (t GetRead422JSONResponseBody) AsAssertionFailureError0x3f() (AssertionFailureError0x3f, error) {
+	var body AssertionFailureError0x3f
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAssertionFailureError0x3f overwrites any union data inside the GetRead422JSONResponseBody as the provided AssertionFailureError0x3f
+func (t *GetRead422JSONResponseBody) FromAssertionFailureError0x3f(v AssertionFailureError0x3f) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAssertionFailureError0x3f performs a merge with any union data inside the GetRead422JSONResponseBody, using the provided AssertionFailureError0x3f
+func (t *GetRead422JSONResponseBody) MergeAssertionFailureError0x3f(v AssertionFailureError0x3f) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t GetRead422JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *GetRead422JSONResponseBody) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -20872,22 +20204,22 @@ func (t *PostReadMultipartBody_WithLinksSummary) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsParamValidationError0x29 returns the union data inside the PostRead400JSONResponseBody as a ParamValidationError0x29
-func (t PostRead400JSONResponseBody) AsParamValidationError0x29() (ParamValidationError0x29, error) {
-	var body ParamValidationError0x29
+// AsParamValidationError0x32 returns the union data inside the PostRead400JSONResponseBody as a ParamValidationError0x32
+func (t PostRead400JSONResponseBody) AsParamValidationError0x32() (ParamValidationError0x32, error) {
+	var body ParamValidationError0x32
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromParamValidationError0x29 overwrites any union data inside the PostRead400JSONResponseBody as the provided ParamValidationError0x29
-func (t *PostRead400JSONResponseBody) FromParamValidationError0x29(v ParamValidationError0x29) error {
+// FromParamValidationError0x32 overwrites any union data inside the PostRead400JSONResponseBody as the provided ParamValidationError0x32
+func (t *PostRead400JSONResponseBody) FromParamValidationError0x32(v ParamValidationError0x32) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeParamValidationError0x29 performs a merge with any union data inside the PostRead400JSONResponseBody, using the provided ParamValidationError0x29
-func (t *PostRead400JSONResponseBody) MergeParamValidationError0x29(v ParamValidationError0x29) error {
+// MergeParamValidationError0x32 performs a merge with any union data inside the PostRead400JSONResponseBody, using the provided ParamValidationError0x32
+func (t *PostRead400JSONResponseBody) MergeParamValidationError0x32(v ParamValidationError0x32) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -20898,22 +20230,22 @@ func (t *PostRead400JSONResponseBody) MergeParamValidationError0x29(v ParamValid
 	return err
 }
 
-// AsDataStreamBrokenError0x2a returns the union data inside the PostRead400JSONResponseBody as a DataStreamBrokenError0x2a
-func (t PostRead400JSONResponseBody) AsDataStreamBrokenError0x2a() (DataStreamBrokenError0x2a, error) {
-	var body DataStreamBrokenError0x2a
+// AsDataStreamBrokenError0x33 returns the union data inside the PostRead400JSONResponseBody as a DataStreamBrokenError0x33
+func (t PostRead400JSONResponseBody) AsDataStreamBrokenError0x33() (DataStreamBrokenError0x33, error) {
+	var body DataStreamBrokenError0x33
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromDataStreamBrokenError0x2a overwrites any union data inside the PostRead400JSONResponseBody as the provided DataStreamBrokenError0x2a
-func (t *PostRead400JSONResponseBody) FromDataStreamBrokenError0x2a(v DataStreamBrokenError0x2a) error {
+// FromDataStreamBrokenError0x33 overwrites any union data inside the PostRead400JSONResponseBody as the provided DataStreamBrokenError0x33
+func (t *PostRead400JSONResponseBody) FromDataStreamBrokenError0x33(v DataStreamBrokenError0x33) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeDataStreamBrokenError0x2a performs a merge with any union data inside the PostRead400JSONResponseBody, using the provided DataStreamBrokenError0x2a
-func (t *PostRead400JSONResponseBody) MergeDataStreamBrokenError0x2a(v DataStreamBrokenError0x2a) error {
+// MergeDataStreamBrokenError0x33 performs a merge with any union data inside the PostRead400JSONResponseBody, using the provided DataStreamBrokenError0x33
+func (t *PostRead400JSONResponseBody) MergeDataStreamBrokenError0x33(v DataStreamBrokenError0x33) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -20934,22 +20266,22 @@ func (t *PostRead400JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsAuthenticationFailedError0x2b returns the union data inside the PostRead401JSONResponseBody as a AuthenticationFailedError0x2b
-func (t PostRead401JSONResponseBody) AsAuthenticationFailedError0x2b() (AuthenticationFailedError0x2b, error) {
-	var body AuthenticationFailedError0x2b
+// AsAuthenticationFailedError0x34 returns the union data inside the PostRead401JSONResponseBody as a AuthenticationFailedError0x34
+func (t PostRead401JSONResponseBody) AsAuthenticationFailedError0x34() (AuthenticationFailedError0x34, error) {
+	var body AuthenticationFailedError0x34
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromAuthenticationFailedError0x2b overwrites any union data inside the PostRead401JSONResponseBody as the provided AuthenticationFailedError0x2b
-func (t *PostRead401JSONResponseBody) FromAuthenticationFailedError0x2b(v AuthenticationFailedError0x2b) error {
+// FromAuthenticationFailedError0x34 overwrites any union data inside the PostRead401JSONResponseBody as the provided AuthenticationFailedError0x34
+func (t *PostRead401JSONResponseBody) FromAuthenticationFailedError0x34(v AuthenticationFailedError0x34) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeAuthenticationFailedError0x2b performs a merge with any union data inside the PostRead401JSONResponseBody, using the provided AuthenticationFailedError0x2b
-func (t *PostRead401JSONResponseBody) MergeAuthenticationFailedError0x2b(v AuthenticationFailedError0x2b) error {
+// MergeAuthenticationFailedError0x34 performs a merge with any union data inside the PostRead401JSONResponseBody, using the provided AuthenticationFailedError0x34
+func (t *PostRead401JSONResponseBody) MergeAuthenticationFailedError0x34(v AuthenticationFailedError0x34) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -20960,22 +20292,22 @@ func (t *PostRead401JSONResponseBody) MergeAuthenticationFailedError0x2b(v Authe
 	return err
 }
 
-// AsAuthenticationRequiredError0x2c returns the union data inside the PostRead401JSONResponseBody as a AuthenticationRequiredError0x2c
-func (t PostRead401JSONResponseBody) AsAuthenticationRequiredError0x2c() (AuthenticationRequiredError0x2c, error) {
-	var body AuthenticationRequiredError0x2c
+// AsAuthenticationRequiredError0x35 returns the union data inside the PostRead401JSONResponseBody as a AuthenticationRequiredError0x35
+func (t PostRead401JSONResponseBody) AsAuthenticationRequiredError0x35() (AuthenticationRequiredError0x35, error) {
+	var body AuthenticationRequiredError0x35
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromAuthenticationRequiredError0x2c overwrites any union data inside the PostRead401JSONResponseBody as the provided AuthenticationRequiredError0x2c
-func (t *PostRead401JSONResponseBody) FromAuthenticationRequiredError0x2c(v AuthenticationRequiredError0x2c) error {
+// FromAuthenticationRequiredError0x35 overwrites any union data inside the PostRead401JSONResponseBody as the provided AuthenticationRequiredError0x35
+func (t *PostRead401JSONResponseBody) FromAuthenticationRequiredError0x35(v AuthenticationRequiredError0x35) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeAuthenticationRequiredError0x2c performs a merge with any union data inside the PostRead401JSONResponseBody, using the provided AuthenticationRequiredError0x2c
-func (t *PostRead401JSONResponseBody) MergeAuthenticationRequiredError0x2c(v AuthenticationRequiredError0x2c) error {
+// MergeAuthenticationRequiredError0x35 performs a merge with any union data inside the PostRead401JSONResponseBody, using the provided AuthenticationRequiredError0x35
+func (t *PostRead401JSONResponseBody) MergeAuthenticationRequiredError0x35(v AuthenticationRequiredError0x35) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -20996,22 +20328,22 @@ func (t *PostRead401JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsTierFeatureConstraintError0x2d returns the union data inside the PostRead402JSONResponseBody as a TierFeatureConstraintError0x2d
-func (t PostRead402JSONResponseBody) AsTierFeatureConstraintError0x2d() (TierFeatureConstraintError0x2d, error) {
-	var body TierFeatureConstraintError0x2d
+// AsTierFeatureConstraintError0x36 returns the union data inside the PostRead402JSONResponseBody as a TierFeatureConstraintError0x36
+func (t PostRead402JSONResponseBody) AsTierFeatureConstraintError0x36() (TierFeatureConstraintError0x36, error) {
+	var body TierFeatureConstraintError0x36
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromTierFeatureConstraintError0x2d overwrites any union data inside the PostRead402JSONResponseBody as the provided TierFeatureConstraintError0x2d
-func (t *PostRead402JSONResponseBody) FromTierFeatureConstraintError0x2d(v TierFeatureConstraintError0x2d) error {
+// FromTierFeatureConstraintError0x36 overwrites any union data inside the PostRead402JSONResponseBody as the provided TierFeatureConstraintError0x36
+func (t *PostRead402JSONResponseBody) FromTierFeatureConstraintError0x36(v TierFeatureConstraintError0x36) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeTierFeatureConstraintError0x2d performs a merge with any union data inside the PostRead402JSONResponseBody, using the provided TierFeatureConstraintError0x2d
-func (t *PostRead402JSONResponseBody) MergeTierFeatureConstraintError0x2d(v TierFeatureConstraintError0x2d) error {
+// MergeTierFeatureConstraintError0x36 performs a merge with any union data inside the PostRead402JSONResponseBody, using the provided TierFeatureConstraintError0x36
+func (t *PostRead402JSONResponseBody) MergeTierFeatureConstraintError0x36(v TierFeatureConstraintError0x36) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -21022,22 +20354,22 @@ func (t *PostRead402JSONResponseBody) MergeTierFeatureConstraintError0x2d(v Tier
 	return err
 }
 
-// AsInsufficientBalanceError0x2e returns the union data inside the PostRead402JSONResponseBody as a InsufficientBalanceError0x2e
-func (t PostRead402JSONResponseBody) AsInsufficientBalanceError0x2e() (InsufficientBalanceError0x2e, error) {
-	var body InsufficientBalanceError0x2e
+// AsInsufficientBalanceError0x37 returns the union data inside the PostRead402JSONResponseBody as a InsufficientBalanceError0x37
+func (t PostRead402JSONResponseBody) AsInsufficientBalanceError0x37() (InsufficientBalanceError0x37, error) {
+	var body InsufficientBalanceError0x37
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromInsufficientBalanceError0x2e overwrites any union data inside the PostRead402JSONResponseBody as the provided InsufficientBalanceError0x2e
-func (t *PostRead402JSONResponseBody) FromInsufficientBalanceError0x2e(v InsufficientBalanceError0x2e) error {
+// FromInsufficientBalanceError0x37 overwrites any union data inside the PostRead402JSONResponseBody as the provided InsufficientBalanceError0x37
+func (t *PostRead402JSONResponseBody) FromInsufficientBalanceError0x37(v InsufficientBalanceError0x37) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeInsufficientBalanceError0x2e performs a merge with any union data inside the PostRead402JSONResponseBody, using the provided InsufficientBalanceError0x2e
-func (t *PostRead402JSONResponseBody) MergeInsufficientBalanceError0x2e(v InsufficientBalanceError0x2e) error {
+// MergeInsufficientBalanceError0x37 performs a merge with any union data inside the PostRead402JSONResponseBody, using the provided InsufficientBalanceError0x37
+func (t *PostRead402JSONResponseBody) MergeInsufficientBalanceError0x37(v InsufficientBalanceError0x37) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -21058,22 +20390,22 @@ func (t *PostRead402JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsOperationNotAllowedError0x2f returns the union data inside the PostRead403JSONResponseBody as a OperationNotAllowedError0x2f
-func (t PostRead403JSONResponseBody) AsOperationNotAllowedError0x2f() (OperationNotAllowedError0x2f, error) {
-	var body OperationNotAllowedError0x2f
+// AsOperationNotAllowedError0x38 returns the union data inside the PostRead403JSONResponseBody as a OperationNotAllowedError0x38
+func (t PostRead403JSONResponseBody) AsOperationNotAllowedError0x38() (OperationNotAllowedError0x38, error) {
+	var body OperationNotAllowedError0x38
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromOperationNotAllowedError0x2f overwrites any union data inside the PostRead403JSONResponseBody as the provided OperationNotAllowedError0x2f
-func (t *PostRead403JSONResponseBody) FromOperationNotAllowedError0x2f(v OperationNotAllowedError0x2f) error {
+// FromOperationNotAllowedError0x38 overwrites any union data inside the PostRead403JSONResponseBody as the provided OperationNotAllowedError0x38
+func (t *PostRead403JSONResponseBody) FromOperationNotAllowedError0x38(v OperationNotAllowedError0x38) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeOperationNotAllowedError0x2f performs a merge with any union data inside the PostRead403JSONResponseBody, using the provided OperationNotAllowedError0x2f
-func (t *PostRead403JSONResponseBody) MergeOperationNotAllowedError0x2f(v OperationNotAllowedError0x2f) error {
+// MergeOperationNotAllowedError0x38 performs a merge with any union data inside the PostRead403JSONResponseBody, using the provided OperationNotAllowedError0x38
+func (t *PostRead403JSONResponseBody) MergeOperationNotAllowedError0x38(v OperationNotAllowedError0x38) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -21084,22 +20416,22 @@ func (t *PostRead403JSONResponseBody) MergeOperationNotAllowedError0x2f(v Operat
 	return err
 }
 
-// AsAbuseAlleviationError0x30 returns the union data inside the PostRead403JSONResponseBody as a AbuseAlleviationError0x30
-func (t PostRead403JSONResponseBody) AsAbuseAlleviationError0x30() (AbuseAlleviationError0x30, error) {
-	var body AbuseAlleviationError0x30
+// AsAbuseAlleviationError0x39 returns the union data inside the PostRead403JSONResponseBody as a AbuseAlleviationError0x39
+func (t PostRead403JSONResponseBody) AsAbuseAlleviationError0x39() (AbuseAlleviationError0x39, error) {
+	var body AbuseAlleviationError0x39
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromAbuseAlleviationError0x30 overwrites any union data inside the PostRead403JSONResponseBody as the provided AbuseAlleviationError0x30
-func (t *PostRead403JSONResponseBody) FromAbuseAlleviationError0x30(v AbuseAlleviationError0x30) error {
+// FromAbuseAlleviationError0x39 overwrites any union data inside the PostRead403JSONResponseBody as the provided AbuseAlleviationError0x39
+func (t *PostRead403JSONResponseBody) FromAbuseAlleviationError0x39(v AbuseAlleviationError0x39) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeAbuseAlleviationError0x30 performs a merge with any union data inside the PostRead403JSONResponseBody, using the provided AbuseAlleviationError0x30
-func (t *PostRead403JSONResponseBody) MergeAbuseAlleviationError0x30(v AbuseAlleviationError0x30) error {
+// MergeAbuseAlleviationError0x39 performs a merge with any union data inside the PostRead403JSONResponseBody, using the provided AbuseAlleviationError0x39
+func (t *PostRead403JSONResponseBody) MergeAbuseAlleviationError0x39(v AbuseAlleviationError0x39) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -21120,22 +20452,22 @@ func (t *PostRead403JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsResourcePolicyDenyError0x31 returns the union data inside the PostRead409JSONResponseBody as a ResourcePolicyDenyError0x31
-func (t PostRead409JSONResponseBody) AsResourcePolicyDenyError0x31() (ResourcePolicyDenyError0x31, error) {
-	var body ResourcePolicyDenyError0x31
+// AsResourcePolicyDenyError0x3a returns the union data inside the PostRead409JSONResponseBody as a ResourcePolicyDenyError0x3a
+func (t PostRead409JSONResponseBody) AsResourcePolicyDenyError0x3a() (ResourcePolicyDenyError0x3a, error) {
+	var body ResourcePolicyDenyError0x3a
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromResourcePolicyDenyError0x31 overwrites any union data inside the PostRead409JSONResponseBody as the provided ResourcePolicyDenyError0x31
-func (t *PostRead409JSONResponseBody) FromResourcePolicyDenyError0x31(v ResourcePolicyDenyError0x31) error {
+// FromResourcePolicyDenyError0x3a overwrites any union data inside the PostRead409JSONResponseBody as the provided ResourcePolicyDenyError0x3a
+func (t *PostRead409JSONResponseBody) FromResourcePolicyDenyError0x3a(v ResourcePolicyDenyError0x3a) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeResourcePolicyDenyError0x31 performs a merge with any union data inside the PostRead409JSONResponseBody, using the provided ResourcePolicyDenyError0x31
-func (t *PostRead409JSONResponseBody) MergeResourcePolicyDenyError0x31(v ResourcePolicyDenyError0x31) error {
+// MergeResourcePolicyDenyError0x3a performs a merge with any union data inside the PostRead409JSONResponseBody, using the provided ResourcePolicyDenyError0x3a
+func (t *PostRead409JSONResponseBody) MergeResourcePolicyDenyError0x3a(v ResourcePolicyDenyError0x3a) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -21146,22 +20478,22 @@ func (t *PostRead409JSONResponseBody) MergeResourcePolicyDenyError0x31(v Resourc
 	return err
 }
 
-// AsBudgetExceededError0x32 returns the union data inside the PostRead409JSONResponseBody as a BudgetExceededError0x32
-func (t PostRead409JSONResponseBody) AsBudgetExceededError0x32() (BudgetExceededError0x32, error) {
-	var body BudgetExceededError0x32
+// AsBudgetExceededError0x3b returns the union data inside the PostRead409JSONResponseBody as a BudgetExceededError0x3b
+func (t PostRead409JSONResponseBody) AsBudgetExceededError0x3b() (BudgetExceededError0x3b, error) {
+	var body BudgetExceededError0x3b
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromBudgetExceededError0x32 overwrites any union data inside the PostRead409JSONResponseBody as the provided BudgetExceededError0x32
-func (t *PostRead409JSONResponseBody) FromBudgetExceededError0x32(v BudgetExceededError0x32) error {
+// FromBudgetExceededError0x3b overwrites any union data inside the PostRead409JSONResponseBody as the provided BudgetExceededError0x3b
+func (t *PostRead409JSONResponseBody) FromBudgetExceededError0x3b(v BudgetExceededError0x3b) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeBudgetExceededError0x32 performs a merge with any union data inside the PostRead409JSONResponseBody, using the provided BudgetExceededError0x32
-func (t *PostRead409JSONResponseBody) MergeBudgetExceededError0x32(v BudgetExceededError0x32) error {
+// MergeBudgetExceededError0x3b performs a merge with any union data inside the PostRead409JSONResponseBody, using the provided BudgetExceededError0x3b
+func (t *PostRead409JSONResponseBody) MergeBudgetExceededError0x3b(v BudgetExceededError0x3b) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -21182,22 +20514,22 @@ func (t *PostRead409JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsSubmittedDataMalformedError0x34 returns the union data inside the PostRead422JSONResponseBody as a SubmittedDataMalformedError0x34
-func (t PostRead422JSONResponseBody) AsSubmittedDataMalformedError0x34() (SubmittedDataMalformedError0x34, error) {
-	var body SubmittedDataMalformedError0x34
+// AsSubmittedDataMalformedError0x3d returns the union data inside the PostRead422JSONResponseBody as a SubmittedDataMalformedError0x3d
+func (t PostRead422JSONResponseBody) AsSubmittedDataMalformedError0x3d() (SubmittedDataMalformedError0x3d, error) {
+	var body SubmittedDataMalformedError0x3d
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromSubmittedDataMalformedError0x34 overwrites any union data inside the PostRead422JSONResponseBody as the provided SubmittedDataMalformedError0x34
-func (t *PostRead422JSONResponseBody) FromSubmittedDataMalformedError0x34(v SubmittedDataMalformedError0x34) error {
+// FromSubmittedDataMalformedError0x3d overwrites any union data inside the PostRead422JSONResponseBody as the provided SubmittedDataMalformedError0x3d
+func (t *PostRead422JSONResponseBody) FromSubmittedDataMalformedError0x3d(v SubmittedDataMalformedError0x3d) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeSubmittedDataMalformedError0x34 performs a merge with any union data inside the PostRead422JSONResponseBody, using the provided SubmittedDataMalformedError0x34
-func (t *PostRead422JSONResponseBody) MergeSubmittedDataMalformedError0x34(v SubmittedDataMalformedError0x34) error {
+// MergeSubmittedDataMalformedError0x3d performs a merge with any union data inside the PostRead422JSONResponseBody, using the provided SubmittedDataMalformedError0x3d
+func (t *PostRead422JSONResponseBody) MergeSubmittedDataMalformedError0x3d(v SubmittedDataMalformedError0x3d) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -21208,22 +20540,22 @@ func (t *PostRead422JSONResponseBody) MergeSubmittedDataMalformedError0x34(v Sub
 	return err
 }
 
-// AsDownstreamServiceFailureError0x35 returns the union data inside the PostRead422JSONResponseBody as a DownstreamServiceFailureError0x35
-func (t PostRead422JSONResponseBody) AsDownstreamServiceFailureError0x35() (DownstreamServiceFailureError0x35, error) {
-	var body DownstreamServiceFailureError0x35
+// AsDownstreamServiceFailureError0x3e returns the union data inside the PostRead422JSONResponseBody as a DownstreamServiceFailureError0x3e
+func (t PostRead422JSONResponseBody) AsDownstreamServiceFailureError0x3e() (DownstreamServiceFailureError0x3e, error) {
+	var body DownstreamServiceFailureError0x3e
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromDownstreamServiceFailureError0x35 overwrites any union data inside the PostRead422JSONResponseBody as the provided DownstreamServiceFailureError0x35
-func (t *PostRead422JSONResponseBody) FromDownstreamServiceFailureError0x35(v DownstreamServiceFailureError0x35) error {
+// FromDownstreamServiceFailureError0x3e overwrites any union data inside the PostRead422JSONResponseBody as the provided DownstreamServiceFailureError0x3e
+func (t *PostRead422JSONResponseBody) FromDownstreamServiceFailureError0x3e(v DownstreamServiceFailureError0x3e) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeDownstreamServiceFailureError0x35 performs a merge with any union data inside the PostRead422JSONResponseBody, using the provided DownstreamServiceFailureError0x35
-func (t *PostRead422JSONResponseBody) MergeDownstreamServiceFailureError0x35(v DownstreamServiceFailureError0x35) error {
+// MergeDownstreamServiceFailureError0x3e performs a merge with any union data inside the PostRead422JSONResponseBody, using the provided DownstreamServiceFailureError0x3e
+func (t *PostRead422JSONResponseBody) MergeDownstreamServiceFailureError0x3e(v DownstreamServiceFailureError0x3e) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -21234,22 +20566,22 @@ func (t *PostRead422JSONResponseBody) MergeDownstreamServiceFailureError0x35(v D
 	return err
 }
 
-// AsAssertionFailureError0x36 returns the union data inside the PostRead422JSONResponseBody as a AssertionFailureError0x36
-func (t PostRead422JSONResponseBody) AsAssertionFailureError0x36() (AssertionFailureError0x36, error) {
-	var body AssertionFailureError0x36
+// AsAssertionFailureError0x3f returns the union data inside the PostRead422JSONResponseBody as a AssertionFailureError0x3f
+func (t PostRead422JSONResponseBody) AsAssertionFailureError0x3f() (AssertionFailureError0x3f, error) {
+	var body AssertionFailureError0x3f
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromAssertionFailureError0x36 overwrites any union data inside the PostRead422JSONResponseBody as the provided AssertionFailureError0x36
-func (t *PostRead422JSONResponseBody) FromAssertionFailureError0x36(v AssertionFailureError0x36) error {
+// FromAssertionFailureError0x3f overwrites any union data inside the PostRead422JSONResponseBody as the provided AssertionFailureError0x3f
+func (t *PostRead422JSONResponseBody) FromAssertionFailureError0x3f(v AssertionFailureError0x3f) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeAssertionFailureError0x36 performs a merge with any union data inside the PostRead422JSONResponseBody, using the provided AssertionFailureError0x36
-func (t *PostRead422JSONResponseBody) MergeAssertionFailureError0x36(v AssertionFailureError0x36) error {
+// MergeAssertionFailureError0x3f performs a merge with any union data inside the PostRead422JSONResponseBody, using the provided AssertionFailureError0x3f
+func (t *PostRead422JSONResponseBody) MergeAssertionFailureError0x3f(v AssertionFailureError0x3f) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -21270,22 +20602,22 @@ func (t *PostRead422JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsParamValidationError0x29 returns the union data inside the GetTargetUrl400JSONResponseBody as a ParamValidationError0x29
-func (t GetTargetUrl400JSONResponseBody) AsParamValidationError0x29() (ParamValidationError0x29, error) {
-	var body ParamValidationError0x29
+// AsParamValidationError0x32 returns the union data inside the GetTargetUrl400JSONResponseBody as a ParamValidationError0x32
+func (t GetTargetUrl400JSONResponseBody) AsParamValidationError0x32() (ParamValidationError0x32, error) {
+	var body ParamValidationError0x32
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromParamValidationError0x29 overwrites any union data inside the GetTargetUrl400JSONResponseBody as the provided ParamValidationError0x29
-func (t *GetTargetUrl400JSONResponseBody) FromParamValidationError0x29(v ParamValidationError0x29) error {
+// FromParamValidationError0x32 overwrites any union data inside the GetTargetUrl400JSONResponseBody as the provided ParamValidationError0x32
+func (t *GetTargetUrl400JSONResponseBody) FromParamValidationError0x32(v ParamValidationError0x32) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeParamValidationError0x29 performs a merge with any union data inside the GetTargetUrl400JSONResponseBody, using the provided ParamValidationError0x29
-func (t *GetTargetUrl400JSONResponseBody) MergeParamValidationError0x29(v ParamValidationError0x29) error {
+// MergeParamValidationError0x32 performs a merge with any union data inside the GetTargetUrl400JSONResponseBody, using the provided ParamValidationError0x32
+func (t *GetTargetUrl400JSONResponseBody) MergeParamValidationError0x32(v ParamValidationError0x32) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -21296,22 +20628,22 @@ func (t *GetTargetUrl400JSONResponseBody) MergeParamValidationError0x29(v ParamV
 	return err
 }
 
-// AsDataStreamBrokenError0x2a returns the union data inside the GetTargetUrl400JSONResponseBody as a DataStreamBrokenError0x2a
-func (t GetTargetUrl400JSONResponseBody) AsDataStreamBrokenError0x2a() (DataStreamBrokenError0x2a, error) {
-	var body DataStreamBrokenError0x2a
+// AsDataStreamBrokenError0x33 returns the union data inside the GetTargetUrl400JSONResponseBody as a DataStreamBrokenError0x33
+func (t GetTargetUrl400JSONResponseBody) AsDataStreamBrokenError0x33() (DataStreamBrokenError0x33, error) {
+	var body DataStreamBrokenError0x33
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromDataStreamBrokenError0x2a overwrites any union data inside the GetTargetUrl400JSONResponseBody as the provided DataStreamBrokenError0x2a
-func (t *GetTargetUrl400JSONResponseBody) FromDataStreamBrokenError0x2a(v DataStreamBrokenError0x2a) error {
+// FromDataStreamBrokenError0x33 overwrites any union data inside the GetTargetUrl400JSONResponseBody as the provided DataStreamBrokenError0x33
+func (t *GetTargetUrl400JSONResponseBody) FromDataStreamBrokenError0x33(v DataStreamBrokenError0x33) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeDataStreamBrokenError0x2a performs a merge with any union data inside the GetTargetUrl400JSONResponseBody, using the provided DataStreamBrokenError0x2a
-func (t *GetTargetUrl400JSONResponseBody) MergeDataStreamBrokenError0x2a(v DataStreamBrokenError0x2a) error {
+// MergeDataStreamBrokenError0x33 performs a merge with any union data inside the GetTargetUrl400JSONResponseBody, using the provided DataStreamBrokenError0x33
+func (t *GetTargetUrl400JSONResponseBody) MergeDataStreamBrokenError0x33(v DataStreamBrokenError0x33) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -21332,22 +20664,22 @@ func (t *GetTargetUrl400JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsAuthenticationFailedError0x2b returns the union data inside the GetTargetUrl401JSONResponseBody as a AuthenticationFailedError0x2b
-func (t GetTargetUrl401JSONResponseBody) AsAuthenticationFailedError0x2b() (AuthenticationFailedError0x2b, error) {
-	var body AuthenticationFailedError0x2b
+// AsAuthenticationFailedError0x34 returns the union data inside the GetTargetUrl401JSONResponseBody as a AuthenticationFailedError0x34
+func (t GetTargetUrl401JSONResponseBody) AsAuthenticationFailedError0x34() (AuthenticationFailedError0x34, error) {
+	var body AuthenticationFailedError0x34
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromAuthenticationFailedError0x2b overwrites any union data inside the GetTargetUrl401JSONResponseBody as the provided AuthenticationFailedError0x2b
-func (t *GetTargetUrl401JSONResponseBody) FromAuthenticationFailedError0x2b(v AuthenticationFailedError0x2b) error {
+// FromAuthenticationFailedError0x34 overwrites any union data inside the GetTargetUrl401JSONResponseBody as the provided AuthenticationFailedError0x34
+func (t *GetTargetUrl401JSONResponseBody) FromAuthenticationFailedError0x34(v AuthenticationFailedError0x34) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeAuthenticationFailedError0x2b performs a merge with any union data inside the GetTargetUrl401JSONResponseBody, using the provided AuthenticationFailedError0x2b
-func (t *GetTargetUrl401JSONResponseBody) MergeAuthenticationFailedError0x2b(v AuthenticationFailedError0x2b) error {
+// MergeAuthenticationFailedError0x34 performs a merge with any union data inside the GetTargetUrl401JSONResponseBody, using the provided AuthenticationFailedError0x34
+func (t *GetTargetUrl401JSONResponseBody) MergeAuthenticationFailedError0x34(v AuthenticationFailedError0x34) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -21358,22 +20690,22 @@ func (t *GetTargetUrl401JSONResponseBody) MergeAuthenticationFailedError0x2b(v A
 	return err
 }
 
-// AsAuthenticationRequiredError0x2c returns the union data inside the GetTargetUrl401JSONResponseBody as a AuthenticationRequiredError0x2c
-func (t GetTargetUrl401JSONResponseBody) AsAuthenticationRequiredError0x2c() (AuthenticationRequiredError0x2c, error) {
-	var body AuthenticationRequiredError0x2c
+// AsAuthenticationRequiredError0x35 returns the union data inside the GetTargetUrl401JSONResponseBody as a AuthenticationRequiredError0x35
+func (t GetTargetUrl401JSONResponseBody) AsAuthenticationRequiredError0x35() (AuthenticationRequiredError0x35, error) {
+	var body AuthenticationRequiredError0x35
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromAuthenticationRequiredError0x2c overwrites any union data inside the GetTargetUrl401JSONResponseBody as the provided AuthenticationRequiredError0x2c
-func (t *GetTargetUrl401JSONResponseBody) FromAuthenticationRequiredError0x2c(v AuthenticationRequiredError0x2c) error {
+// FromAuthenticationRequiredError0x35 overwrites any union data inside the GetTargetUrl401JSONResponseBody as the provided AuthenticationRequiredError0x35
+func (t *GetTargetUrl401JSONResponseBody) FromAuthenticationRequiredError0x35(v AuthenticationRequiredError0x35) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeAuthenticationRequiredError0x2c performs a merge with any union data inside the GetTargetUrl401JSONResponseBody, using the provided AuthenticationRequiredError0x2c
-func (t *GetTargetUrl401JSONResponseBody) MergeAuthenticationRequiredError0x2c(v AuthenticationRequiredError0x2c) error {
+// MergeAuthenticationRequiredError0x35 performs a merge with any union data inside the GetTargetUrl401JSONResponseBody, using the provided AuthenticationRequiredError0x35
+func (t *GetTargetUrl401JSONResponseBody) MergeAuthenticationRequiredError0x35(v AuthenticationRequiredError0x35) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -21394,22 +20726,22 @@ func (t *GetTargetUrl401JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsTierFeatureConstraintError0x2d returns the union data inside the GetTargetUrl402JSONResponseBody as a TierFeatureConstraintError0x2d
-func (t GetTargetUrl402JSONResponseBody) AsTierFeatureConstraintError0x2d() (TierFeatureConstraintError0x2d, error) {
-	var body TierFeatureConstraintError0x2d
+// AsTierFeatureConstraintError0x36 returns the union data inside the GetTargetUrl402JSONResponseBody as a TierFeatureConstraintError0x36
+func (t GetTargetUrl402JSONResponseBody) AsTierFeatureConstraintError0x36() (TierFeatureConstraintError0x36, error) {
+	var body TierFeatureConstraintError0x36
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromTierFeatureConstraintError0x2d overwrites any union data inside the GetTargetUrl402JSONResponseBody as the provided TierFeatureConstraintError0x2d
-func (t *GetTargetUrl402JSONResponseBody) FromTierFeatureConstraintError0x2d(v TierFeatureConstraintError0x2d) error {
+// FromTierFeatureConstraintError0x36 overwrites any union data inside the GetTargetUrl402JSONResponseBody as the provided TierFeatureConstraintError0x36
+func (t *GetTargetUrl402JSONResponseBody) FromTierFeatureConstraintError0x36(v TierFeatureConstraintError0x36) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeTierFeatureConstraintError0x2d performs a merge with any union data inside the GetTargetUrl402JSONResponseBody, using the provided TierFeatureConstraintError0x2d
-func (t *GetTargetUrl402JSONResponseBody) MergeTierFeatureConstraintError0x2d(v TierFeatureConstraintError0x2d) error {
+// MergeTierFeatureConstraintError0x36 performs a merge with any union data inside the GetTargetUrl402JSONResponseBody, using the provided TierFeatureConstraintError0x36
+func (t *GetTargetUrl402JSONResponseBody) MergeTierFeatureConstraintError0x36(v TierFeatureConstraintError0x36) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -21420,22 +20752,22 @@ func (t *GetTargetUrl402JSONResponseBody) MergeTierFeatureConstraintError0x2d(v 
 	return err
 }
 
-// AsInsufficientBalanceError0x2e returns the union data inside the GetTargetUrl402JSONResponseBody as a InsufficientBalanceError0x2e
-func (t GetTargetUrl402JSONResponseBody) AsInsufficientBalanceError0x2e() (InsufficientBalanceError0x2e, error) {
-	var body InsufficientBalanceError0x2e
+// AsInsufficientBalanceError0x37 returns the union data inside the GetTargetUrl402JSONResponseBody as a InsufficientBalanceError0x37
+func (t GetTargetUrl402JSONResponseBody) AsInsufficientBalanceError0x37() (InsufficientBalanceError0x37, error) {
+	var body InsufficientBalanceError0x37
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromInsufficientBalanceError0x2e overwrites any union data inside the GetTargetUrl402JSONResponseBody as the provided InsufficientBalanceError0x2e
-func (t *GetTargetUrl402JSONResponseBody) FromInsufficientBalanceError0x2e(v InsufficientBalanceError0x2e) error {
+// FromInsufficientBalanceError0x37 overwrites any union data inside the GetTargetUrl402JSONResponseBody as the provided InsufficientBalanceError0x37
+func (t *GetTargetUrl402JSONResponseBody) FromInsufficientBalanceError0x37(v InsufficientBalanceError0x37) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeInsufficientBalanceError0x2e performs a merge with any union data inside the GetTargetUrl402JSONResponseBody, using the provided InsufficientBalanceError0x2e
-func (t *GetTargetUrl402JSONResponseBody) MergeInsufficientBalanceError0x2e(v InsufficientBalanceError0x2e) error {
+// MergeInsufficientBalanceError0x37 performs a merge with any union data inside the GetTargetUrl402JSONResponseBody, using the provided InsufficientBalanceError0x37
+func (t *GetTargetUrl402JSONResponseBody) MergeInsufficientBalanceError0x37(v InsufficientBalanceError0x37) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -21456,22 +20788,22 @@ func (t *GetTargetUrl402JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsOperationNotAllowedError0x2f returns the union data inside the GetTargetUrl403JSONResponseBody as a OperationNotAllowedError0x2f
-func (t GetTargetUrl403JSONResponseBody) AsOperationNotAllowedError0x2f() (OperationNotAllowedError0x2f, error) {
-	var body OperationNotAllowedError0x2f
+// AsOperationNotAllowedError0x38 returns the union data inside the GetTargetUrl403JSONResponseBody as a OperationNotAllowedError0x38
+func (t GetTargetUrl403JSONResponseBody) AsOperationNotAllowedError0x38() (OperationNotAllowedError0x38, error) {
+	var body OperationNotAllowedError0x38
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromOperationNotAllowedError0x2f overwrites any union data inside the GetTargetUrl403JSONResponseBody as the provided OperationNotAllowedError0x2f
-func (t *GetTargetUrl403JSONResponseBody) FromOperationNotAllowedError0x2f(v OperationNotAllowedError0x2f) error {
+// FromOperationNotAllowedError0x38 overwrites any union data inside the GetTargetUrl403JSONResponseBody as the provided OperationNotAllowedError0x38
+func (t *GetTargetUrl403JSONResponseBody) FromOperationNotAllowedError0x38(v OperationNotAllowedError0x38) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeOperationNotAllowedError0x2f performs a merge with any union data inside the GetTargetUrl403JSONResponseBody, using the provided OperationNotAllowedError0x2f
-func (t *GetTargetUrl403JSONResponseBody) MergeOperationNotAllowedError0x2f(v OperationNotAllowedError0x2f) error {
+// MergeOperationNotAllowedError0x38 performs a merge with any union data inside the GetTargetUrl403JSONResponseBody, using the provided OperationNotAllowedError0x38
+func (t *GetTargetUrl403JSONResponseBody) MergeOperationNotAllowedError0x38(v OperationNotAllowedError0x38) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -21482,22 +20814,22 @@ func (t *GetTargetUrl403JSONResponseBody) MergeOperationNotAllowedError0x2f(v Op
 	return err
 }
 
-// AsAbuseAlleviationError0x30 returns the union data inside the GetTargetUrl403JSONResponseBody as a AbuseAlleviationError0x30
-func (t GetTargetUrl403JSONResponseBody) AsAbuseAlleviationError0x30() (AbuseAlleviationError0x30, error) {
-	var body AbuseAlleviationError0x30
+// AsAbuseAlleviationError0x39 returns the union data inside the GetTargetUrl403JSONResponseBody as a AbuseAlleviationError0x39
+func (t GetTargetUrl403JSONResponseBody) AsAbuseAlleviationError0x39() (AbuseAlleviationError0x39, error) {
+	var body AbuseAlleviationError0x39
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromAbuseAlleviationError0x30 overwrites any union data inside the GetTargetUrl403JSONResponseBody as the provided AbuseAlleviationError0x30
-func (t *GetTargetUrl403JSONResponseBody) FromAbuseAlleviationError0x30(v AbuseAlleviationError0x30) error {
+// FromAbuseAlleviationError0x39 overwrites any union data inside the GetTargetUrl403JSONResponseBody as the provided AbuseAlleviationError0x39
+func (t *GetTargetUrl403JSONResponseBody) FromAbuseAlleviationError0x39(v AbuseAlleviationError0x39) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeAbuseAlleviationError0x30 performs a merge with any union data inside the GetTargetUrl403JSONResponseBody, using the provided AbuseAlleviationError0x30
-func (t *GetTargetUrl403JSONResponseBody) MergeAbuseAlleviationError0x30(v AbuseAlleviationError0x30) error {
+// MergeAbuseAlleviationError0x39 performs a merge with any union data inside the GetTargetUrl403JSONResponseBody, using the provided AbuseAlleviationError0x39
+func (t *GetTargetUrl403JSONResponseBody) MergeAbuseAlleviationError0x39(v AbuseAlleviationError0x39) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -21518,22 +20850,22 @@ func (t *GetTargetUrl403JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsResourcePolicyDenyError0x31 returns the union data inside the GetTargetUrl409JSONResponseBody as a ResourcePolicyDenyError0x31
-func (t GetTargetUrl409JSONResponseBody) AsResourcePolicyDenyError0x31() (ResourcePolicyDenyError0x31, error) {
-	var body ResourcePolicyDenyError0x31
+// AsResourcePolicyDenyError0x3a returns the union data inside the GetTargetUrl409JSONResponseBody as a ResourcePolicyDenyError0x3a
+func (t GetTargetUrl409JSONResponseBody) AsResourcePolicyDenyError0x3a() (ResourcePolicyDenyError0x3a, error) {
+	var body ResourcePolicyDenyError0x3a
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromResourcePolicyDenyError0x31 overwrites any union data inside the GetTargetUrl409JSONResponseBody as the provided ResourcePolicyDenyError0x31
-func (t *GetTargetUrl409JSONResponseBody) FromResourcePolicyDenyError0x31(v ResourcePolicyDenyError0x31) error {
+// FromResourcePolicyDenyError0x3a overwrites any union data inside the GetTargetUrl409JSONResponseBody as the provided ResourcePolicyDenyError0x3a
+func (t *GetTargetUrl409JSONResponseBody) FromResourcePolicyDenyError0x3a(v ResourcePolicyDenyError0x3a) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeResourcePolicyDenyError0x31 performs a merge with any union data inside the GetTargetUrl409JSONResponseBody, using the provided ResourcePolicyDenyError0x31
-func (t *GetTargetUrl409JSONResponseBody) MergeResourcePolicyDenyError0x31(v ResourcePolicyDenyError0x31) error {
+// MergeResourcePolicyDenyError0x3a performs a merge with any union data inside the GetTargetUrl409JSONResponseBody, using the provided ResourcePolicyDenyError0x3a
+func (t *GetTargetUrl409JSONResponseBody) MergeResourcePolicyDenyError0x3a(v ResourcePolicyDenyError0x3a) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -21544,22 +20876,22 @@ func (t *GetTargetUrl409JSONResponseBody) MergeResourcePolicyDenyError0x31(v Res
 	return err
 }
 
-// AsBudgetExceededError0x32 returns the union data inside the GetTargetUrl409JSONResponseBody as a BudgetExceededError0x32
-func (t GetTargetUrl409JSONResponseBody) AsBudgetExceededError0x32() (BudgetExceededError0x32, error) {
-	var body BudgetExceededError0x32
+// AsBudgetExceededError0x3b returns the union data inside the GetTargetUrl409JSONResponseBody as a BudgetExceededError0x3b
+func (t GetTargetUrl409JSONResponseBody) AsBudgetExceededError0x3b() (BudgetExceededError0x3b, error) {
+	var body BudgetExceededError0x3b
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromBudgetExceededError0x32 overwrites any union data inside the GetTargetUrl409JSONResponseBody as the provided BudgetExceededError0x32
-func (t *GetTargetUrl409JSONResponseBody) FromBudgetExceededError0x32(v BudgetExceededError0x32) error {
+// FromBudgetExceededError0x3b overwrites any union data inside the GetTargetUrl409JSONResponseBody as the provided BudgetExceededError0x3b
+func (t *GetTargetUrl409JSONResponseBody) FromBudgetExceededError0x3b(v BudgetExceededError0x3b) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeBudgetExceededError0x32 performs a merge with any union data inside the GetTargetUrl409JSONResponseBody, using the provided BudgetExceededError0x32
-func (t *GetTargetUrl409JSONResponseBody) MergeBudgetExceededError0x32(v BudgetExceededError0x32) error {
+// MergeBudgetExceededError0x3b performs a merge with any union data inside the GetTargetUrl409JSONResponseBody, using the provided BudgetExceededError0x3b
+func (t *GetTargetUrl409JSONResponseBody) MergeBudgetExceededError0x3b(v BudgetExceededError0x3b) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -21580,22 +20912,22 @@ func (t *GetTargetUrl409JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsSubmittedDataMalformedError0x34 returns the union data inside the GetTargetUrl422JSONResponseBody as a SubmittedDataMalformedError0x34
-func (t GetTargetUrl422JSONResponseBody) AsSubmittedDataMalformedError0x34() (SubmittedDataMalformedError0x34, error) {
-	var body SubmittedDataMalformedError0x34
+// AsSubmittedDataMalformedError0x3d returns the union data inside the GetTargetUrl422JSONResponseBody as a SubmittedDataMalformedError0x3d
+func (t GetTargetUrl422JSONResponseBody) AsSubmittedDataMalformedError0x3d() (SubmittedDataMalformedError0x3d, error) {
+	var body SubmittedDataMalformedError0x3d
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromSubmittedDataMalformedError0x34 overwrites any union data inside the GetTargetUrl422JSONResponseBody as the provided SubmittedDataMalformedError0x34
-func (t *GetTargetUrl422JSONResponseBody) FromSubmittedDataMalformedError0x34(v SubmittedDataMalformedError0x34) error {
+// FromSubmittedDataMalformedError0x3d overwrites any union data inside the GetTargetUrl422JSONResponseBody as the provided SubmittedDataMalformedError0x3d
+func (t *GetTargetUrl422JSONResponseBody) FromSubmittedDataMalformedError0x3d(v SubmittedDataMalformedError0x3d) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeSubmittedDataMalformedError0x34 performs a merge with any union data inside the GetTargetUrl422JSONResponseBody, using the provided SubmittedDataMalformedError0x34
-func (t *GetTargetUrl422JSONResponseBody) MergeSubmittedDataMalformedError0x34(v SubmittedDataMalformedError0x34) error {
+// MergeSubmittedDataMalformedError0x3d performs a merge with any union data inside the GetTargetUrl422JSONResponseBody, using the provided SubmittedDataMalformedError0x3d
+func (t *GetTargetUrl422JSONResponseBody) MergeSubmittedDataMalformedError0x3d(v SubmittedDataMalformedError0x3d) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -21606,22 +20938,22 @@ func (t *GetTargetUrl422JSONResponseBody) MergeSubmittedDataMalformedError0x34(v
 	return err
 }
 
-// AsDownstreamServiceFailureError0x35 returns the union data inside the GetTargetUrl422JSONResponseBody as a DownstreamServiceFailureError0x35
-func (t GetTargetUrl422JSONResponseBody) AsDownstreamServiceFailureError0x35() (DownstreamServiceFailureError0x35, error) {
-	var body DownstreamServiceFailureError0x35
+// AsDownstreamServiceFailureError0x3e returns the union data inside the GetTargetUrl422JSONResponseBody as a DownstreamServiceFailureError0x3e
+func (t GetTargetUrl422JSONResponseBody) AsDownstreamServiceFailureError0x3e() (DownstreamServiceFailureError0x3e, error) {
+	var body DownstreamServiceFailureError0x3e
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromDownstreamServiceFailureError0x35 overwrites any union data inside the GetTargetUrl422JSONResponseBody as the provided DownstreamServiceFailureError0x35
-func (t *GetTargetUrl422JSONResponseBody) FromDownstreamServiceFailureError0x35(v DownstreamServiceFailureError0x35) error {
+// FromDownstreamServiceFailureError0x3e overwrites any union data inside the GetTargetUrl422JSONResponseBody as the provided DownstreamServiceFailureError0x3e
+func (t *GetTargetUrl422JSONResponseBody) FromDownstreamServiceFailureError0x3e(v DownstreamServiceFailureError0x3e) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeDownstreamServiceFailureError0x35 performs a merge with any union data inside the GetTargetUrl422JSONResponseBody, using the provided DownstreamServiceFailureError0x35
-func (t *GetTargetUrl422JSONResponseBody) MergeDownstreamServiceFailureError0x35(v DownstreamServiceFailureError0x35) error {
+// MergeDownstreamServiceFailureError0x3e performs a merge with any union data inside the GetTargetUrl422JSONResponseBody, using the provided DownstreamServiceFailureError0x3e
+func (t *GetTargetUrl422JSONResponseBody) MergeDownstreamServiceFailureError0x3e(v DownstreamServiceFailureError0x3e) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -21632,22 +20964,22 @@ func (t *GetTargetUrl422JSONResponseBody) MergeDownstreamServiceFailureError0x35
 	return err
 }
 
-// AsAssertionFailureError0x36 returns the union data inside the GetTargetUrl422JSONResponseBody as a AssertionFailureError0x36
-func (t GetTargetUrl422JSONResponseBody) AsAssertionFailureError0x36() (AssertionFailureError0x36, error) {
-	var body AssertionFailureError0x36
+// AsAssertionFailureError0x3f returns the union data inside the GetTargetUrl422JSONResponseBody as a AssertionFailureError0x3f
+func (t GetTargetUrl422JSONResponseBody) AsAssertionFailureError0x3f() (AssertionFailureError0x3f, error) {
+	var body AssertionFailureError0x3f
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromAssertionFailureError0x36 overwrites any union data inside the GetTargetUrl422JSONResponseBody as the provided AssertionFailureError0x36
-func (t *GetTargetUrl422JSONResponseBody) FromAssertionFailureError0x36(v AssertionFailureError0x36) error {
+// FromAssertionFailureError0x3f overwrites any union data inside the GetTargetUrl422JSONResponseBody as the provided AssertionFailureError0x3f
+func (t *GetTargetUrl422JSONResponseBody) FromAssertionFailureError0x3f(v AssertionFailureError0x3f) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeAssertionFailureError0x36 performs a merge with any union data inside the GetTargetUrl422JSONResponseBody, using the provided AssertionFailureError0x36
-func (t *GetTargetUrl422JSONResponseBody) MergeAssertionFailureError0x36(v AssertionFailureError0x36) error {
+// MergeAssertionFailureError0x3f performs a merge with any union data inside the GetTargetUrl422JSONResponseBody, using the provided AssertionFailureError0x3f
+func (t *GetTargetUrl422JSONResponseBody) MergeAssertionFailureError0x3f(v AssertionFailureError0x3f) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -23714,22 +23046,22 @@ func (t *PostTargetUrlMultipartBody_WithLinksSummary) UnmarshalJSON(b []byte) er
 	return err
 }
 
-// AsParamValidationError0x29 returns the union data inside the PostTargetUrl400JSONResponseBody as a ParamValidationError0x29
-func (t PostTargetUrl400JSONResponseBody) AsParamValidationError0x29() (ParamValidationError0x29, error) {
-	var body ParamValidationError0x29
+// AsParamValidationError0x32 returns the union data inside the PostTargetUrl400JSONResponseBody as a ParamValidationError0x32
+func (t PostTargetUrl400JSONResponseBody) AsParamValidationError0x32() (ParamValidationError0x32, error) {
+	var body ParamValidationError0x32
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromParamValidationError0x29 overwrites any union data inside the PostTargetUrl400JSONResponseBody as the provided ParamValidationError0x29
-func (t *PostTargetUrl400JSONResponseBody) FromParamValidationError0x29(v ParamValidationError0x29) error {
+// FromParamValidationError0x32 overwrites any union data inside the PostTargetUrl400JSONResponseBody as the provided ParamValidationError0x32
+func (t *PostTargetUrl400JSONResponseBody) FromParamValidationError0x32(v ParamValidationError0x32) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeParamValidationError0x29 performs a merge with any union data inside the PostTargetUrl400JSONResponseBody, using the provided ParamValidationError0x29
-func (t *PostTargetUrl400JSONResponseBody) MergeParamValidationError0x29(v ParamValidationError0x29) error {
+// MergeParamValidationError0x32 performs a merge with any union data inside the PostTargetUrl400JSONResponseBody, using the provided ParamValidationError0x32
+func (t *PostTargetUrl400JSONResponseBody) MergeParamValidationError0x32(v ParamValidationError0x32) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -23740,22 +23072,22 @@ func (t *PostTargetUrl400JSONResponseBody) MergeParamValidationError0x29(v Param
 	return err
 }
 
-// AsDataStreamBrokenError0x2a returns the union data inside the PostTargetUrl400JSONResponseBody as a DataStreamBrokenError0x2a
-func (t PostTargetUrl400JSONResponseBody) AsDataStreamBrokenError0x2a() (DataStreamBrokenError0x2a, error) {
-	var body DataStreamBrokenError0x2a
+// AsDataStreamBrokenError0x33 returns the union data inside the PostTargetUrl400JSONResponseBody as a DataStreamBrokenError0x33
+func (t PostTargetUrl400JSONResponseBody) AsDataStreamBrokenError0x33() (DataStreamBrokenError0x33, error) {
+	var body DataStreamBrokenError0x33
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromDataStreamBrokenError0x2a overwrites any union data inside the PostTargetUrl400JSONResponseBody as the provided DataStreamBrokenError0x2a
-func (t *PostTargetUrl400JSONResponseBody) FromDataStreamBrokenError0x2a(v DataStreamBrokenError0x2a) error {
+// FromDataStreamBrokenError0x33 overwrites any union data inside the PostTargetUrl400JSONResponseBody as the provided DataStreamBrokenError0x33
+func (t *PostTargetUrl400JSONResponseBody) FromDataStreamBrokenError0x33(v DataStreamBrokenError0x33) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeDataStreamBrokenError0x2a performs a merge with any union data inside the PostTargetUrl400JSONResponseBody, using the provided DataStreamBrokenError0x2a
-func (t *PostTargetUrl400JSONResponseBody) MergeDataStreamBrokenError0x2a(v DataStreamBrokenError0x2a) error {
+// MergeDataStreamBrokenError0x33 performs a merge with any union data inside the PostTargetUrl400JSONResponseBody, using the provided DataStreamBrokenError0x33
+func (t *PostTargetUrl400JSONResponseBody) MergeDataStreamBrokenError0x33(v DataStreamBrokenError0x33) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -23776,22 +23108,22 @@ func (t *PostTargetUrl400JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsAuthenticationFailedError0x2b returns the union data inside the PostTargetUrl401JSONResponseBody as a AuthenticationFailedError0x2b
-func (t PostTargetUrl401JSONResponseBody) AsAuthenticationFailedError0x2b() (AuthenticationFailedError0x2b, error) {
-	var body AuthenticationFailedError0x2b
+// AsAuthenticationFailedError0x34 returns the union data inside the PostTargetUrl401JSONResponseBody as a AuthenticationFailedError0x34
+func (t PostTargetUrl401JSONResponseBody) AsAuthenticationFailedError0x34() (AuthenticationFailedError0x34, error) {
+	var body AuthenticationFailedError0x34
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromAuthenticationFailedError0x2b overwrites any union data inside the PostTargetUrl401JSONResponseBody as the provided AuthenticationFailedError0x2b
-func (t *PostTargetUrl401JSONResponseBody) FromAuthenticationFailedError0x2b(v AuthenticationFailedError0x2b) error {
+// FromAuthenticationFailedError0x34 overwrites any union data inside the PostTargetUrl401JSONResponseBody as the provided AuthenticationFailedError0x34
+func (t *PostTargetUrl401JSONResponseBody) FromAuthenticationFailedError0x34(v AuthenticationFailedError0x34) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeAuthenticationFailedError0x2b performs a merge with any union data inside the PostTargetUrl401JSONResponseBody, using the provided AuthenticationFailedError0x2b
-func (t *PostTargetUrl401JSONResponseBody) MergeAuthenticationFailedError0x2b(v AuthenticationFailedError0x2b) error {
+// MergeAuthenticationFailedError0x34 performs a merge with any union data inside the PostTargetUrl401JSONResponseBody, using the provided AuthenticationFailedError0x34
+func (t *PostTargetUrl401JSONResponseBody) MergeAuthenticationFailedError0x34(v AuthenticationFailedError0x34) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -23802,22 +23134,22 @@ func (t *PostTargetUrl401JSONResponseBody) MergeAuthenticationFailedError0x2b(v 
 	return err
 }
 
-// AsAuthenticationRequiredError0x2c returns the union data inside the PostTargetUrl401JSONResponseBody as a AuthenticationRequiredError0x2c
-func (t PostTargetUrl401JSONResponseBody) AsAuthenticationRequiredError0x2c() (AuthenticationRequiredError0x2c, error) {
-	var body AuthenticationRequiredError0x2c
+// AsAuthenticationRequiredError0x35 returns the union data inside the PostTargetUrl401JSONResponseBody as a AuthenticationRequiredError0x35
+func (t PostTargetUrl401JSONResponseBody) AsAuthenticationRequiredError0x35() (AuthenticationRequiredError0x35, error) {
+	var body AuthenticationRequiredError0x35
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromAuthenticationRequiredError0x2c overwrites any union data inside the PostTargetUrl401JSONResponseBody as the provided AuthenticationRequiredError0x2c
-func (t *PostTargetUrl401JSONResponseBody) FromAuthenticationRequiredError0x2c(v AuthenticationRequiredError0x2c) error {
+// FromAuthenticationRequiredError0x35 overwrites any union data inside the PostTargetUrl401JSONResponseBody as the provided AuthenticationRequiredError0x35
+func (t *PostTargetUrl401JSONResponseBody) FromAuthenticationRequiredError0x35(v AuthenticationRequiredError0x35) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeAuthenticationRequiredError0x2c performs a merge with any union data inside the PostTargetUrl401JSONResponseBody, using the provided AuthenticationRequiredError0x2c
-func (t *PostTargetUrl401JSONResponseBody) MergeAuthenticationRequiredError0x2c(v AuthenticationRequiredError0x2c) error {
+// MergeAuthenticationRequiredError0x35 performs a merge with any union data inside the PostTargetUrl401JSONResponseBody, using the provided AuthenticationRequiredError0x35
+func (t *PostTargetUrl401JSONResponseBody) MergeAuthenticationRequiredError0x35(v AuthenticationRequiredError0x35) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -23838,22 +23170,22 @@ func (t *PostTargetUrl401JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsTierFeatureConstraintError0x2d returns the union data inside the PostTargetUrl402JSONResponseBody as a TierFeatureConstraintError0x2d
-func (t PostTargetUrl402JSONResponseBody) AsTierFeatureConstraintError0x2d() (TierFeatureConstraintError0x2d, error) {
-	var body TierFeatureConstraintError0x2d
+// AsTierFeatureConstraintError0x36 returns the union data inside the PostTargetUrl402JSONResponseBody as a TierFeatureConstraintError0x36
+func (t PostTargetUrl402JSONResponseBody) AsTierFeatureConstraintError0x36() (TierFeatureConstraintError0x36, error) {
+	var body TierFeatureConstraintError0x36
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromTierFeatureConstraintError0x2d overwrites any union data inside the PostTargetUrl402JSONResponseBody as the provided TierFeatureConstraintError0x2d
-func (t *PostTargetUrl402JSONResponseBody) FromTierFeatureConstraintError0x2d(v TierFeatureConstraintError0x2d) error {
+// FromTierFeatureConstraintError0x36 overwrites any union data inside the PostTargetUrl402JSONResponseBody as the provided TierFeatureConstraintError0x36
+func (t *PostTargetUrl402JSONResponseBody) FromTierFeatureConstraintError0x36(v TierFeatureConstraintError0x36) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeTierFeatureConstraintError0x2d performs a merge with any union data inside the PostTargetUrl402JSONResponseBody, using the provided TierFeatureConstraintError0x2d
-func (t *PostTargetUrl402JSONResponseBody) MergeTierFeatureConstraintError0x2d(v TierFeatureConstraintError0x2d) error {
+// MergeTierFeatureConstraintError0x36 performs a merge with any union data inside the PostTargetUrl402JSONResponseBody, using the provided TierFeatureConstraintError0x36
+func (t *PostTargetUrl402JSONResponseBody) MergeTierFeatureConstraintError0x36(v TierFeatureConstraintError0x36) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -23864,22 +23196,22 @@ func (t *PostTargetUrl402JSONResponseBody) MergeTierFeatureConstraintError0x2d(v
 	return err
 }
 
-// AsInsufficientBalanceError0x2e returns the union data inside the PostTargetUrl402JSONResponseBody as a InsufficientBalanceError0x2e
-func (t PostTargetUrl402JSONResponseBody) AsInsufficientBalanceError0x2e() (InsufficientBalanceError0x2e, error) {
-	var body InsufficientBalanceError0x2e
+// AsInsufficientBalanceError0x37 returns the union data inside the PostTargetUrl402JSONResponseBody as a InsufficientBalanceError0x37
+func (t PostTargetUrl402JSONResponseBody) AsInsufficientBalanceError0x37() (InsufficientBalanceError0x37, error) {
+	var body InsufficientBalanceError0x37
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromInsufficientBalanceError0x2e overwrites any union data inside the PostTargetUrl402JSONResponseBody as the provided InsufficientBalanceError0x2e
-func (t *PostTargetUrl402JSONResponseBody) FromInsufficientBalanceError0x2e(v InsufficientBalanceError0x2e) error {
+// FromInsufficientBalanceError0x37 overwrites any union data inside the PostTargetUrl402JSONResponseBody as the provided InsufficientBalanceError0x37
+func (t *PostTargetUrl402JSONResponseBody) FromInsufficientBalanceError0x37(v InsufficientBalanceError0x37) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeInsufficientBalanceError0x2e performs a merge with any union data inside the PostTargetUrl402JSONResponseBody, using the provided InsufficientBalanceError0x2e
-func (t *PostTargetUrl402JSONResponseBody) MergeInsufficientBalanceError0x2e(v InsufficientBalanceError0x2e) error {
+// MergeInsufficientBalanceError0x37 performs a merge with any union data inside the PostTargetUrl402JSONResponseBody, using the provided InsufficientBalanceError0x37
+func (t *PostTargetUrl402JSONResponseBody) MergeInsufficientBalanceError0x37(v InsufficientBalanceError0x37) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -23900,22 +23232,22 @@ func (t *PostTargetUrl402JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsOperationNotAllowedError0x2f returns the union data inside the PostTargetUrl403JSONResponseBody as a OperationNotAllowedError0x2f
-func (t PostTargetUrl403JSONResponseBody) AsOperationNotAllowedError0x2f() (OperationNotAllowedError0x2f, error) {
-	var body OperationNotAllowedError0x2f
+// AsOperationNotAllowedError0x38 returns the union data inside the PostTargetUrl403JSONResponseBody as a OperationNotAllowedError0x38
+func (t PostTargetUrl403JSONResponseBody) AsOperationNotAllowedError0x38() (OperationNotAllowedError0x38, error) {
+	var body OperationNotAllowedError0x38
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromOperationNotAllowedError0x2f overwrites any union data inside the PostTargetUrl403JSONResponseBody as the provided OperationNotAllowedError0x2f
-func (t *PostTargetUrl403JSONResponseBody) FromOperationNotAllowedError0x2f(v OperationNotAllowedError0x2f) error {
+// FromOperationNotAllowedError0x38 overwrites any union data inside the PostTargetUrl403JSONResponseBody as the provided OperationNotAllowedError0x38
+func (t *PostTargetUrl403JSONResponseBody) FromOperationNotAllowedError0x38(v OperationNotAllowedError0x38) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeOperationNotAllowedError0x2f performs a merge with any union data inside the PostTargetUrl403JSONResponseBody, using the provided OperationNotAllowedError0x2f
-func (t *PostTargetUrl403JSONResponseBody) MergeOperationNotAllowedError0x2f(v OperationNotAllowedError0x2f) error {
+// MergeOperationNotAllowedError0x38 performs a merge with any union data inside the PostTargetUrl403JSONResponseBody, using the provided OperationNotAllowedError0x38
+func (t *PostTargetUrl403JSONResponseBody) MergeOperationNotAllowedError0x38(v OperationNotAllowedError0x38) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -23926,22 +23258,22 @@ func (t *PostTargetUrl403JSONResponseBody) MergeOperationNotAllowedError0x2f(v O
 	return err
 }
 
-// AsAbuseAlleviationError0x30 returns the union data inside the PostTargetUrl403JSONResponseBody as a AbuseAlleviationError0x30
-func (t PostTargetUrl403JSONResponseBody) AsAbuseAlleviationError0x30() (AbuseAlleviationError0x30, error) {
-	var body AbuseAlleviationError0x30
+// AsAbuseAlleviationError0x39 returns the union data inside the PostTargetUrl403JSONResponseBody as a AbuseAlleviationError0x39
+func (t PostTargetUrl403JSONResponseBody) AsAbuseAlleviationError0x39() (AbuseAlleviationError0x39, error) {
+	var body AbuseAlleviationError0x39
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromAbuseAlleviationError0x30 overwrites any union data inside the PostTargetUrl403JSONResponseBody as the provided AbuseAlleviationError0x30
-func (t *PostTargetUrl403JSONResponseBody) FromAbuseAlleviationError0x30(v AbuseAlleviationError0x30) error {
+// FromAbuseAlleviationError0x39 overwrites any union data inside the PostTargetUrl403JSONResponseBody as the provided AbuseAlleviationError0x39
+func (t *PostTargetUrl403JSONResponseBody) FromAbuseAlleviationError0x39(v AbuseAlleviationError0x39) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeAbuseAlleviationError0x30 performs a merge with any union data inside the PostTargetUrl403JSONResponseBody, using the provided AbuseAlleviationError0x30
-func (t *PostTargetUrl403JSONResponseBody) MergeAbuseAlleviationError0x30(v AbuseAlleviationError0x30) error {
+// MergeAbuseAlleviationError0x39 performs a merge with any union data inside the PostTargetUrl403JSONResponseBody, using the provided AbuseAlleviationError0x39
+func (t *PostTargetUrl403JSONResponseBody) MergeAbuseAlleviationError0x39(v AbuseAlleviationError0x39) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -23962,22 +23294,22 @@ func (t *PostTargetUrl403JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsResourcePolicyDenyError0x31 returns the union data inside the PostTargetUrl409JSONResponseBody as a ResourcePolicyDenyError0x31
-func (t PostTargetUrl409JSONResponseBody) AsResourcePolicyDenyError0x31() (ResourcePolicyDenyError0x31, error) {
-	var body ResourcePolicyDenyError0x31
+// AsResourcePolicyDenyError0x3a returns the union data inside the PostTargetUrl409JSONResponseBody as a ResourcePolicyDenyError0x3a
+func (t PostTargetUrl409JSONResponseBody) AsResourcePolicyDenyError0x3a() (ResourcePolicyDenyError0x3a, error) {
+	var body ResourcePolicyDenyError0x3a
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromResourcePolicyDenyError0x31 overwrites any union data inside the PostTargetUrl409JSONResponseBody as the provided ResourcePolicyDenyError0x31
-func (t *PostTargetUrl409JSONResponseBody) FromResourcePolicyDenyError0x31(v ResourcePolicyDenyError0x31) error {
+// FromResourcePolicyDenyError0x3a overwrites any union data inside the PostTargetUrl409JSONResponseBody as the provided ResourcePolicyDenyError0x3a
+func (t *PostTargetUrl409JSONResponseBody) FromResourcePolicyDenyError0x3a(v ResourcePolicyDenyError0x3a) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeResourcePolicyDenyError0x31 performs a merge with any union data inside the PostTargetUrl409JSONResponseBody, using the provided ResourcePolicyDenyError0x31
-func (t *PostTargetUrl409JSONResponseBody) MergeResourcePolicyDenyError0x31(v ResourcePolicyDenyError0x31) error {
+// MergeResourcePolicyDenyError0x3a performs a merge with any union data inside the PostTargetUrl409JSONResponseBody, using the provided ResourcePolicyDenyError0x3a
+func (t *PostTargetUrl409JSONResponseBody) MergeResourcePolicyDenyError0x3a(v ResourcePolicyDenyError0x3a) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -23988,22 +23320,22 @@ func (t *PostTargetUrl409JSONResponseBody) MergeResourcePolicyDenyError0x31(v Re
 	return err
 }
 
-// AsBudgetExceededError0x32 returns the union data inside the PostTargetUrl409JSONResponseBody as a BudgetExceededError0x32
-func (t PostTargetUrl409JSONResponseBody) AsBudgetExceededError0x32() (BudgetExceededError0x32, error) {
-	var body BudgetExceededError0x32
+// AsBudgetExceededError0x3b returns the union data inside the PostTargetUrl409JSONResponseBody as a BudgetExceededError0x3b
+func (t PostTargetUrl409JSONResponseBody) AsBudgetExceededError0x3b() (BudgetExceededError0x3b, error) {
+	var body BudgetExceededError0x3b
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromBudgetExceededError0x32 overwrites any union data inside the PostTargetUrl409JSONResponseBody as the provided BudgetExceededError0x32
-func (t *PostTargetUrl409JSONResponseBody) FromBudgetExceededError0x32(v BudgetExceededError0x32) error {
+// FromBudgetExceededError0x3b overwrites any union data inside the PostTargetUrl409JSONResponseBody as the provided BudgetExceededError0x3b
+func (t *PostTargetUrl409JSONResponseBody) FromBudgetExceededError0x3b(v BudgetExceededError0x3b) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeBudgetExceededError0x32 performs a merge with any union data inside the PostTargetUrl409JSONResponseBody, using the provided BudgetExceededError0x32
-func (t *PostTargetUrl409JSONResponseBody) MergeBudgetExceededError0x32(v BudgetExceededError0x32) error {
+// MergeBudgetExceededError0x3b performs a merge with any union data inside the PostTargetUrl409JSONResponseBody, using the provided BudgetExceededError0x3b
+func (t *PostTargetUrl409JSONResponseBody) MergeBudgetExceededError0x3b(v BudgetExceededError0x3b) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -24024,22 +23356,22 @@ func (t *PostTargetUrl409JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsSubmittedDataMalformedError0x34 returns the union data inside the PostTargetUrl422JSONResponseBody as a SubmittedDataMalformedError0x34
-func (t PostTargetUrl422JSONResponseBody) AsSubmittedDataMalformedError0x34() (SubmittedDataMalformedError0x34, error) {
-	var body SubmittedDataMalformedError0x34
+// AsSubmittedDataMalformedError0x3d returns the union data inside the PostTargetUrl422JSONResponseBody as a SubmittedDataMalformedError0x3d
+func (t PostTargetUrl422JSONResponseBody) AsSubmittedDataMalformedError0x3d() (SubmittedDataMalformedError0x3d, error) {
+	var body SubmittedDataMalformedError0x3d
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromSubmittedDataMalformedError0x34 overwrites any union data inside the PostTargetUrl422JSONResponseBody as the provided SubmittedDataMalformedError0x34
-func (t *PostTargetUrl422JSONResponseBody) FromSubmittedDataMalformedError0x34(v SubmittedDataMalformedError0x34) error {
+// FromSubmittedDataMalformedError0x3d overwrites any union data inside the PostTargetUrl422JSONResponseBody as the provided SubmittedDataMalformedError0x3d
+func (t *PostTargetUrl422JSONResponseBody) FromSubmittedDataMalformedError0x3d(v SubmittedDataMalformedError0x3d) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeSubmittedDataMalformedError0x34 performs a merge with any union data inside the PostTargetUrl422JSONResponseBody, using the provided SubmittedDataMalformedError0x34
-func (t *PostTargetUrl422JSONResponseBody) MergeSubmittedDataMalformedError0x34(v SubmittedDataMalformedError0x34) error {
+// MergeSubmittedDataMalformedError0x3d performs a merge with any union data inside the PostTargetUrl422JSONResponseBody, using the provided SubmittedDataMalformedError0x3d
+func (t *PostTargetUrl422JSONResponseBody) MergeSubmittedDataMalformedError0x3d(v SubmittedDataMalformedError0x3d) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -24050,22 +23382,22 @@ func (t *PostTargetUrl422JSONResponseBody) MergeSubmittedDataMalformedError0x34(
 	return err
 }
 
-// AsDownstreamServiceFailureError0x35 returns the union data inside the PostTargetUrl422JSONResponseBody as a DownstreamServiceFailureError0x35
-func (t PostTargetUrl422JSONResponseBody) AsDownstreamServiceFailureError0x35() (DownstreamServiceFailureError0x35, error) {
-	var body DownstreamServiceFailureError0x35
+// AsDownstreamServiceFailureError0x3e returns the union data inside the PostTargetUrl422JSONResponseBody as a DownstreamServiceFailureError0x3e
+func (t PostTargetUrl422JSONResponseBody) AsDownstreamServiceFailureError0x3e() (DownstreamServiceFailureError0x3e, error) {
+	var body DownstreamServiceFailureError0x3e
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromDownstreamServiceFailureError0x35 overwrites any union data inside the PostTargetUrl422JSONResponseBody as the provided DownstreamServiceFailureError0x35
-func (t *PostTargetUrl422JSONResponseBody) FromDownstreamServiceFailureError0x35(v DownstreamServiceFailureError0x35) error {
+// FromDownstreamServiceFailureError0x3e overwrites any union data inside the PostTargetUrl422JSONResponseBody as the provided DownstreamServiceFailureError0x3e
+func (t *PostTargetUrl422JSONResponseBody) FromDownstreamServiceFailureError0x3e(v DownstreamServiceFailureError0x3e) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeDownstreamServiceFailureError0x35 performs a merge with any union data inside the PostTargetUrl422JSONResponseBody, using the provided DownstreamServiceFailureError0x35
-func (t *PostTargetUrl422JSONResponseBody) MergeDownstreamServiceFailureError0x35(v DownstreamServiceFailureError0x35) error {
+// MergeDownstreamServiceFailureError0x3e performs a merge with any union data inside the PostTargetUrl422JSONResponseBody, using the provided DownstreamServiceFailureError0x3e
+func (t *PostTargetUrl422JSONResponseBody) MergeDownstreamServiceFailureError0x3e(v DownstreamServiceFailureError0x3e) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -24076,22 +23408,22 @@ func (t *PostTargetUrl422JSONResponseBody) MergeDownstreamServiceFailureError0x3
 	return err
 }
 
-// AsAssertionFailureError0x36 returns the union data inside the PostTargetUrl422JSONResponseBody as a AssertionFailureError0x36
-func (t PostTargetUrl422JSONResponseBody) AsAssertionFailureError0x36() (AssertionFailureError0x36, error) {
-	var body AssertionFailureError0x36
+// AsAssertionFailureError0x3f returns the union data inside the PostTargetUrl422JSONResponseBody as a AssertionFailureError0x3f
+func (t PostTargetUrl422JSONResponseBody) AsAssertionFailureError0x3f() (AssertionFailureError0x3f, error) {
+	var body AssertionFailureError0x3f
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromAssertionFailureError0x36 overwrites any union data inside the PostTargetUrl422JSONResponseBody as the provided AssertionFailureError0x36
-func (t *PostTargetUrl422JSONResponseBody) FromAssertionFailureError0x36(v AssertionFailureError0x36) error {
+// FromAssertionFailureError0x3f overwrites any union data inside the PostTargetUrl422JSONResponseBody as the provided AssertionFailureError0x3f
+func (t *PostTargetUrl422JSONResponseBody) FromAssertionFailureError0x3f(v AssertionFailureError0x3f) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeAssertionFailureError0x36 performs a merge with any union data inside the PostTargetUrl422JSONResponseBody, using the provided AssertionFailureError0x36
-func (t *PostTargetUrl422JSONResponseBody) MergeAssertionFailureError0x36(v AssertionFailureError0x36) error {
+// MergeAssertionFailureError0x3f performs a merge with any union data inside the PostTargetUrl422JSONResponseBody, using the provided AssertionFailureError0x3f
+func (t *PostTargetUrl422JSONResponseBody) MergeAssertionFailureError0x3f(v AssertionFailureError0x3f) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err

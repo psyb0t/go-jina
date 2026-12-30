@@ -2,6 +2,19 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.11.0, 2026-12-30
+
+- Added the Reader API operation `GET /read` (`readDedicatedEntrypoint`) to `jinareader`. New `Client` method `GetRead`, new `ClientWithResponses` method `GetReadWithResponse`, and the new type `GetReadParams` with the request builder and response parser for it.
+- The `ClientInterface` and `ClientWithResponsesInterface` interfaces in `jinareader` gained `GetRead` and `GetReadWithResponse`. Custom implementations or mocks of these interfaces must add them.
+- Removed the crawler option fields from `GetTargetUrlParams` and `PostTargetUrlParams`, for example `Base`, `Engine`, `Html`, `NoCache`, `Preset`, `Proxy`, `RespondWith` and `KeepLinkDataUrl`, together with their numbered helper types such as `GetTargetUrlParamsEngine1`. `NewGetTargetUrlRequest` no longer sends them. Code that sets these fields must stop.
+- Removed `CrawlerOptionsHeaderOnly0x3c` and its numbered member types.
+- Removed `Get200JSONResponseBody`, `Get200JSONResponseBody0` and `Get200JSONResponseBody1`. `GetResponse.JSON200` and `GetResponse.GetJSON200` now use an anonymous struct with `Code`, `Data` (`*FormattedPageDto0x30`), `Meta` and `Status`.
+- The position-based names oapi-codegen gives anonymous and union types in `jinareader` shifted again. For example `FormattedPageDto0x44` is now `FormattedPageDto0x30`, `AbuseAlleviationError0x30` is now `AbuseAlleviationError0x39` and `AssertionFailureError0x36` is now `AssertionFailureError0x3f`. Their `From`, `Merge` and `As` helpers were renamed the same way. Code that names these generated types directly must update it.
+- Added new generated types `PageSelection0x0f`, `OCRPreferences0x25`, `LocalStorageItem0x19`, `LocalStorageOrigin0x1a`, `FancyFile0x0e` and `JinaEmbeddingsAuthDTO0x0b`.
+- Added the response field `ReadableMessage` (`*string`, JSON `readableMessage`) to several error types.
+- Updated the doc comments for the `content` and `readability` response formats.
+- `jinareader` generates from Reader spec version 1.0.15, up from 1.0.13. The `jina` package is unchanged.
+
 ## v0.10.1, 2026-12-29
 
 - Added the optional field `KeepLinkDataUrl` (`*PseudoBooleanLoose0x0c`, query and JSON name `keepLinkDataUrl`) to `CrawlerOptions0x28`, `CrawlerOptionsHeaderOnly0x3c`, `GetParams`, `PostParams`, `PostReadParams`, `GetTargetUrlParams` and `PostTargetUrlParams`, and to the `Post`, `PostRead` and `PostTargetUrl` JSON, form data and multipart body types and their request body aliases. It keeps data-urls in links as they are instead of turning them into object-urls, for markdown output only.
